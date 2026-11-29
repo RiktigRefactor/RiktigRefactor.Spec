@@ -9,6 +9,8 @@ Together with [Make method static](make-method-static.md) and [Convert static me
 - A cursor on the declaration of the member, or on any reference to it.
 - `target`: the destination, as a qualified name in the language's own syntax (C# `Shop.Pricing`, Java `com.shop.Pricing`, C++ `shop::Pricing`, Python `shop.pricing.Pricing` or a module `shop.pricing`, TypeScript `src/pricing.ts#Pricing` or a module `src/pricing.ts`, Rust `crate::pricing::Pricing` or a module `crate::pricing`, Go an import path `example.com/shop/pricing`).
 
+- `widenAccessibility` (optional, default `false`): allow the move to widen accessibility where it requires it (see [Widening accessibility](#widening-accessibility)).
+
 The target must be declared in the workspace, and must be a kind of container that can hold the member.
 
 ## What can move
@@ -43,6 +45,7 @@ Types, operators, constructors, and instance members do not move with this refac
    Every recorded reference to the member binds to the moved member; every other recorded reference binds to the same symbol as before, including names in the moved body and calls elsewhere that now see the moved member in an overload set.
    Refuse if any binding changed.
 1. Check the refactoring-specific invariants: initialization (below), accessibility, and the import graph.
+   With `widenAccessibility`, the widenings are part of the result that the re-binding check examines.
 
 Placement inside the target follows the language's conventions.
 Where declaration order matters (C++ namespace scope, Python class and module bodies, TypeScript class static initializers and `const` declarations), the member goes before its first use in the target.
@@ -82,7 +85,7 @@ So:
 - No member with the same name in the target, except overloads (C#, Java, C++) that pass the re-binding check.
 - The moved member does not hide, shadow, or override anything it did not before (an inherited static with the same name in the target's base types, a module-level name in Python, a glob-imported name in Rust).
 - Every reference to the member can still access it from the target, with its current accessibility; and the body does not use anything the target cannot access (private members of the source, C++ `friend` grants, Rust module-private items, Go unexported identifiers of the source package).
-  Widening accessibility is a design change, so the tool refuses rather than doing it.
+  Widening accessibility is a design change, so the tool refuses unless asked to with [`widenAccessibility`](#widening-accessibility), and the refusal suggests that option.
 - The member does not use the source's type parameters (C#, Java, C++ templates, Rust generic `impl`s).
   C#: no field moves out of or into a generic type, since each constructed generic type has its own copy of its static fields.
 - The member is not partial (C# partial methods), not an interface implementation or `abstract`/`virtual` static (C# static abstract interface members), not an `override`, and not required by a convention that names its container (C# `Main`, Java `main`, Python `__init_subclass__`).
@@ -91,6 +94,18 @@ So:
 - References through an expression keep that expression's evaluation: the expression must be side-effect free (a local, a parameter, `this`).
 - No reference the tool cannot see statically: reflection, string-based lookup, Python `getattr`, TypeScript bracket access with a computed key (see [limitations.md](../limitations.md)).
 - No conditional compilation spanning the member or a reference (see [limitations.md](../limitations.md)).
+
+## Widening accessibility
+
+With `widenAccessibility`, the tool widens only what the move needs: the moved member, and members of the source that its signature or body uses.
+Each gets the least accessibility that every reference to it needs after the move.
+Nothing is narrowed, and every other precondition still applies.
+
+- The result has a warning for each widened declaration, naming its old and new accessibility.
+- The re-binding check covers the widened declarations, since a more accessible member can join an overload set or hide another name.
+- Refuse if a widening would change more than that declaration's own accessibility, for example an override or interface contract that must change with it.
+- Go: exporting an identifier changes its name, so the option does not do it; use [Rename](rename.md) first.
+- Python has no enforced accessibility, so the option has no effect.
 
 ## Language-specific rules
 
@@ -153,6 +168,9 @@ So:
 - A call in the target that bound to an existing overload and would bind to the moved member (`Target.M(long)` versus moved `M(int)`).
 - A member in the target's base type with the same name, which the moved member would hide.
 - The body uses another member of the source unqualified, and the target has a member with that name.
+- The moved body needs an import that the target file lacks.
+- A `private` member that moves, and a body that uses a `private` member of the source: refused without `widenAccessibility`, widened to the least needed level with it.
+- A widening that would change which overload or name another reference binds to.
 - References through subclasses (`Derived.M()`), through `using static` / static imports / `from m import f` / `use` paths, and through method groups or function references.
 - Static initialization with observable effects in the source, the target, and the member's initializer; tests record the trace of initializers.
 - Java `expr.m()` with a side-effecting `expr`, and with `expr` evaluating to `null`.
