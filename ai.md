@@ -12,6 +12,8 @@ These tools should work well for people using AI agents like Claude, and for the
 - **Checked locations.** Agents often miscount lines and columns, so every MCP location requires [`selectionPattern`](protocol.md#checking-the-location).
   The skill and the tool descriptions explain it in these words:
 
+  > It is important to specify accurately the thing to be refactored: serious mistakes have been made by getting this wrong.
+  > A wrong location can still succeed, preserving behavior while changing the wrong code.
   > Line and column numbers are easy to get wrong.
   > In `selectionPattern`, give a regex for the code you intend to change: the identifier for a cursor, or the whole selection for a range.
   > Write it from what you mean to change, not by reading back what is at your line and column, or it checks nothing.
