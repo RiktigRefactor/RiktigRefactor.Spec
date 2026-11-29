@@ -11,7 +11,9 @@ Together with [Make method static](make-method-static.md) and [Convert static me
 
 - `widenAccessibility` (optional, default `false`): allow the move to widen accessibility where it requires it (see [Widening accessibility](#widening-accessibility)).
 
-The target must be declared in the workspace, and must be a kind of container that can hold the member.
+- `createTarget` (optional, default `false`): create the target if it does not exist (see [Creating the target](#creating-the-target)).
+
+The target must be declared in the workspace (unless `createTarget` creates it), and must be a kind of container that can hold the member.
 
 ## What can move
 
@@ -32,7 +34,7 @@ Types, operators, constructors, and instance members do not move with this refac
 1. Resolve the member and every declaration of it (a C++ declaration and its out-of-line definition move together).
    Refuse if it is not one of the kinds above, or is not declared in the workspace.
 1. Resolve the target.
-   Refuse if it is the current container, is not in the workspace, or cannot hold the member.
+   Refuse if it is the current container, is not in the workspace (without `createTarget`), or cannot hold the member.
 1. Record the binding of every identifier that could be affected:
    every reference to the member, including implicit ones (extension method calls, `using static`, static imports, `from m import f`, `use` paths, ADL);
    every name used in the member's signature and body, which today resolve from the source's scope;
@@ -107,6 +109,22 @@ Nothing is narrowed, and every other precondition still applies.
 - Go: exporting an identifier changes its name, so the option does not do it; use [Rename](rename.md) first.
 - Python has no enforced accessibility, so the option has no effect.
 
+## Creating the target
+
+With `createTarget`, a target that does not exist is created, and the member then moves into it under the same algorithm and preconditions.
+Without it, a missing target is refused, so a misspelled name cannot create a type, and the refusal suggests the option.
+If the target already exists, the option has no effect.
+
+- The new target goes in its own file next to the member's file, named by the language's conventions.
+  Refuse if that file already exists.
+- Its namespace, package or module comes from the qualified `target` name.
+  Refuse if that would require creating more than the one file, or if a name in it would change what another reference binds to.
+- It is the narrowest kind of container for the member (a static class in C#, a final class with a private constructor in Java, a class in C++, Python and TypeScript, a type with an inherent `impl` in Rust).
+  Where the target syntax names a module or package, a module or package is created.
+- It gets the least accessibility that every reference to it needs.
+- The workspace's build must include the new file; refuse if that would require editing project or build files.
+- One member moves per request.
+
 ## Language-specific rules
 
 ### C#
@@ -171,6 +189,7 @@ Nothing is narrowed, and every other precondition still applies.
 - The moved body needs an import that the target file lacks.
 - A `private` member that moves, and a body that uses a `private` member of the source: refused without `widenAccessibility`, widened to the least needed level with it.
 - A widening that would change which overload or name another reference binds to.
+- A missing target with and without `createTarget`; a new type name that would change what an existing reference binds to; an existing file at the new file's path.
 - References through subclasses (`Derived.M()`), through `using static` / static imports / `from m import f` / `use` paths, and through method groups or function references.
 - Static initialization with observable effects in the source, the target, and the member's initializer; tests record the trace of initializers.
 - Java `expr.m()` with a side-effecting `expr`, and with `expr` evaluating to `null`.
