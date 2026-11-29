@@ -26,6 +26,7 @@ riktig-cs rename --workspace App.sln --file src/Foo.cs --at 12:5 --selection-pat
 riktig-cs extract-iife --workspace App.sln --file src/Foo.cs --range 12:5-14:20 --selection-pattern 'var total.*return total;'
 riktig-cs batch --workspace App.sln actions.jsonl [--best-effort]
 riktig-cs mcp
+riktig-cs skill
 ```
 
 - Default is preview: prints a unified diff.
@@ -34,6 +35,8 @@ riktig-cs mcp
 - Selection via `--at` / `--range` or markers in the file.
 - `--selection-pattern` checks the location (see [protocol.md](protocol.md#checking-the-location)).
 - `--commit-message` prints a generated commit message (see [commits.md](commits.md)).
+- `skill` prints the tool's `SKILL.md` for AI callers, matching the installed version (see [ai.md](ai.md)).
+  `--help` ends by telling AI agents to run it.
 
 ## MCP
 

@@ -5,6 +5,8 @@ These tools should work well for people using AI agents like Claude, and for the
 ## Mechanisms
 
 - **Skill per repo.** Each language repo ships a skill (`SKILL.md`) explaining: what each refactoring does and when to use it; how to express selections; how to read refusals and adjust; when to batch; that refactoring commits should be kept separate from behavior changes.
+  The tool embeds it, and `skill` on the CLI prints it to stdout.
+  It tells CLI callers to always pass `--selection-pattern`.
 - **Agent-quality MCP tool descriptions.** Often the only documentation an agent reads.
   Include preconditions and the most common refusal codes.
 - **Checked locations.** Agents often miscount lines and columns, so every MCP location requires [`selectionPattern`](protocol.md#checking-the-location).
