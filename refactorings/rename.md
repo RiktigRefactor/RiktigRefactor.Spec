@@ -10,6 +10,9 @@ Rename a symbol (variable, parameter, field, property, method, type, namespace/m
   Without it, the tool refuses when such code may use the renamed name.
   With it, the tool proceeds and reports a warning at each such use; the program's behavior can change.
   It does not relax any other precondition.
+- Finer options (optional, default `false`), each allowing one kind of such code, named `allow<Kind>Access`, such as Python's `allowEvalAccess`.
+  Each language defines its own kinds and documents them; `allowDynamicAccess` is all of them together.
+  A kind is named for the construct written in the code, not for what it can reach.
 
 ## Scope
 
