@@ -13,6 +13,7 @@ Out of scope (see [limitations.md](limitations.md)): performance, memory/allocat
 - If a precondition cannot be *proven*, the tool **refuses**.
   It never guesses.
 - Every refusal carries a stable reason code, a human-readable explanation, the source location responsible, and where possible a suggested next step (e.g. "shrink the selection to exclude line 42").
+- When an option can lift a refusal, the refusal message includes that option, spelled as the caller passes it (for example `--allow-caller-info-changes` in the CLI, `allowCallerInfoChanges` elsewhere).
 - When future refactorings can get users out of a refusal (e.g. a transformation that removes a `return` from the selection), refusal messages should point to them.
 
 ## Semantic, not textual
