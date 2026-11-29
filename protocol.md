@@ -25,6 +25,9 @@ Every location, including each of several in one request, takes `selectionPatter
 
 - For a range, it must match the whole selected text, from `start` to `end`.
 - For a cursor, it must match the whole identifier at the cursor, such as the name of the symbol or method.
+- If it has a capturing group, the group is the thing acted on, and the two rules above apply to the group.
+  The rest of the pattern is context that must surround it: `var (count) = 0;` matches only that `count`.
+  A pattern with more than one capturing group is refused; use non-capturing `(?:…)` groups for anything else.
 - `.` also matches line breaks, and line breaks are matched as `\n`, so `var total.*return total;` can describe a long selection.
 - Each language uses its own regex engine.
 

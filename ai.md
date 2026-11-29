@@ -15,6 +15,9 @@ These tools should work well for people using AI agents like Claude, and for the
   > Line and column numbers are easy to get wrong.
   > In `selectionPattern`, give a regex for the code you intend to change: the identifier for a cursor, or the whole selection for a range.
   > Write it from what you mean to change, not by reading back what is at your line and column, or it checks nothing.
+  > To say which occurrence you mean, include the surrounding code and put a group around the target, as in `var (count) = 0;`.
+  > The line and column still point at the target, not at the surrounding code.
+  > Use only one capturing group; write any others as `(?:…)`.
   > Escape regex characters such as `(`, `.` and `[`.
   > If the call is refused for a mismatch, correct the line and column; do not loosen the regex to something like `.*`.
 - **Actionable refusals.** Every refusal has a stable code, a plain explanation, a location, and a suggested next step, so an agent can adjust the selection and retry.
