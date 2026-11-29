@@ -31,6 +31,17 @@ After producing edits, they re-analyze the result and check that:
 
 If any check fails, the refactoring is refused (reason code `internal-verification-failed`) and the failure is reported as a bug.
 
+## Caller information
+
+Some features pass a value taken from the source text at a call site: C# `[CallerFilePath]`, `[CallerMemberName]` and `[CallerArgumentExpression]`, C++ `__FILE__`, `__func__` and `std::source_location`, and their equivalents.
+A refactoring that moves or rewrites code can change those values.
+
+Every refactoring except [Rename](refactorings/rename.md), which changes names by design (see [limitations.md](limitations.md)), takes the option `allowCallerInfoChanges` (optional, default `false`).
+Without it, the tool refuses when such a value would change, and the refusal suggests the option.
+With it, the tool proceeds and reports a warning at each affected call.
+
+Line numbers are not covered: see [limitations.md](limitations.md#line-numbers-change).
+
 ## Evaluation order
 
 Refactorings that move expressions, or change how a value reaches a function, keep the order and the number of times every expression is evaluated.

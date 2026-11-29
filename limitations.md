@@ -22,6 +22,11 @@ The tool does not detect these cases:
 - Rust: output of `#[derive(Debug)]`, `std::any::type_name`, and serialization derives such as serde's.
 - Go: `%+v` and `%T` output, `reflect`, and `encoding/json` field names when a field has no tag.
 
+## Line numbers change
+
+Refactorings add, remove and move lines, so line numbers seen at run time can differ: C# `[CallerLineNumber]`, C++ `__LINE__` and `std::source_location`, Python traceback and `inspect` line numbers, and their equivalents in other languages.
+The tool does not account for code that depends on them, and does not refuse or warn, with or without [`allowCallerInfoChanges`](principles.md#caller-information).
+
 ## Rename: symbols only
 
 Rename updates symbols and their references.
