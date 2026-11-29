@@ -8,9 +8,7 @@ Together with [Make method static](make-method-static.md) and [Convert static me
 
 - A cursor on the declaration of the member, or on any reference to it.
 - `target`: the destination, as a qualified name in the language's own syntax (C# `Shop.Pricing`, Java `com.shop.Pricing`, C++ `shop::Pricing`, Python `shop.pricing.Pricing` or a module `shop.pricing`, TypeScript `src/pricing.ts#Pricing` or a module `src/pricing.ts`, Rust `crate::pricing::Pricing` or a module `crate::pricing`, Go an import path `example.com/shop/pricing`).
-
 - `widenAccessibility` (optional, default `false`): allow the move to widen accessibility where it requires it (see [Widening accessibility](#widening-accessibility)).
-
 - `createTarget` (optional, default `false`): create the target if it does not exist (see [Creating the target](#creating-the-target)).
 
 The target must be declared in the workspace (unless `createTarget` creates it), and must be a kind of container that can hold the member.
