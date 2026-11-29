@@ -22,8 +22,8 @@ One tool per language provides both the CLI and the MCP server (`riktig-cs mcp`)
 ## CLI
 
 ```
-riktig-cs rename --workspace App.sln --file src/Foo.cs --at 12:5 --new-name count
-riktig-cs extract-iife --workspace App.sln --file src/Foo.cs --range 12:5-14:20
+riktig-cs rename --workspace App.sln --file src/Foo.cs --at 12:5 --selection-pattern Totl --new-name count
+riktig-cs extract-iife --workspace App.sln --file src/Foo.cs --range 12:5-14:20 --selection-pattern 'var total.*return total;'
 riktig-cs batch --workspace App.sln actions.jsonl [--best-effort]
 riktig-cs mcp
 ```
@@ -32,12 +32,14 @@ riktig-cs mcp
   `--apply` writes files.
 - `--json` emits the protocol result.
 - Selection via `--at` / `--range` or markers in the file.
+- `--selection-pattern` checks the location (see [protocol.md](protocol.md#checking-the-location)).
 - `--commit-message` prints a generated commit message (see [commits.md](commits.md)).
 
 ## MCP
 
 - One MCP server per language tool.
   Tools: one per refactoring (`rename`, `extract_iife`, `move_static_member`, `make_method_static`, `convert_to_instance_method`, `extract_object_from_arguments`, `replace_duplicate_method`), `batch`, `explain_refusal`, `list_refactorings`.
+- Every location requires `selectionPattern`.
 - Returns edits by default; writing files requires an explicit `apply: true`.
 - Tool descriptions are written for agents (see [ai.md](ai.md)).
 

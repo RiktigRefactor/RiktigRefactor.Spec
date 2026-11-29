@@ -7,6 +7,14 @@ These tools should work well for people using AI agents like Claude, and for the
 - **Skill per repo.** Each language repo ships a skill (`SKILL.md`) explaining: what each refactoring does and when to use it; how to express selections; how to read refusals and adjust; when to batch; that refactoring commits should be kept separate from behavior changes.
 - **Agent-quality MCP tool descriptions.** Often the only documentation an agent reads.
   Include preconditions and the most common refusal codes.
+- **Checked locations.** Agents often miscount lines and columns, so every MCP location requires [`selectionPattern`](protocol.md#checking-the-location).
+  The skill and the tool descriptions explain it in these words:
+
+  > Line and column numbers are easy to get wrong.
+  > In `selectionPattern`, give a regex for the code you intend to change: the identifier for a cursor, or the whole selection for a range.
+  > Write it from what you mean to change, not by reading back what is at your line and column, or it checks nothing.
+  > Escape regex characters such as `(`, `.` and `[`.
+  > If the call is refused for a mismatch, correct the line and column; do not loosen the regex to something like `.*`.
 - **Actionable refusals.** Every refusal has a stable code, a plain explanation, a location, and a suggested next step, so an agent can adjust the selection and retry.
 - **`explain_refusal` tool** returns longer guidance for a reason code, including examples.
 - **Prefer this tool over hand-editing.** The skill tells agents that for supported refactorings, the tool's output is guaranteed correct while a hand edit is not.

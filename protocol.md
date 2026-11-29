@@ -8,15 +8,32 @@ One JSON schema is shared by every language and every interface (library, CLI, M
 {
   "refactoring": "rename",
   "workspace": "path/to/MyApp.sln",
-  "location": { "file": "src/Foo.cs", "start": { "line": 12, "column": 5 }, "end": { "line": 12, "column": 5 } },
+  "location": { "file": "src/Foo.cs", "start": { "line": 12, "column": 5 }, "end": { "line": 12, "column": 5 }, "selectionPattern": "Totl" },
   "options": { "newName": "count" }
 }
 ```
 
 - Lines and columns are 1-based; columns count Unicode scalar values.
   A cursor has `start == end`.
+- `selectionPattern` guards against a miscounted line or column (see [Checking the location](#checking-the-location)).
 - `location` may be omitted when the file contains selection markers (the CLI and test runner accept this).
 - Workspace: C# `.sln`/`.csproj`; C++ `compile_commands.json` (required: without it, macros and includes cannot be resolved soundly, so the tool refuses); Python project root plus interpreter path; Java Maven or Gradle build; TypeScript `tsconfig.json`; Rust `Cargo.toml` (a package or a Cargo workspace); Go `go.mod` or `go.work`.
+
+## Checking the location
+
+Every location, including each of several in one request, takes `selectionPattern`: a regular expression describing the code the caller means to act on.
+
+- For a range, it must match the whole selected text, from `start` to `end`.
+- For a cursor, it must match the whole identifier at the cursor, such as the name of the symbol or method.
+- `.` also matches line breaks, and line breaks are matched as `\n`, so `var total.*return total;` can describe a long selection.
+- Each language uses its own regex engine.
+
+The tool checks `selectionPattern` before anything else.
+On a mismatch it refuses, and the message shows the text actually at the location and the places in the file where `selectionPattern` does match.
+It never moves the selection to one of them itself.
+
+`selectionPattern` is optional in the protocol, because editors compute positions reliably.
+MCP tools require it.
 
 ## Result
 
