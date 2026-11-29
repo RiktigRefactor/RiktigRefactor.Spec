@@ -6,10 +6,10 @@ Rename a symbol (variable, parameter, field, property, method, type, namespace/m
 
 - A cursor on any declaration or reference of the symbol.
 - `newName`: the new identifier.
-- `allowLocalsAccess` (optional, default `false`), for languages where code can list or look up local variables by name at run time, such as Python's `locals()`.
-  Without it, the tool refuses when such code may see the renamed name.
+- `allowDynamicAccess` (optional, default `false`), for languages where code can use a name by its spelling at run time, such as Python's `eval`, `getattr` and `locals()`.
+  Without it, the tool refuses when such code may use the renamed name.
   With it, the tool proceeds and reports a warning at each such use; the program's behavior can change.
-  It does not relax any other precondition, such as those for `eval`.
+  It does not relax any other precondition.
 
 ## Scope
 
