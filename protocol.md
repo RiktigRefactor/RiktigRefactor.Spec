@@ -29,6 +29,7 @@ Every location, including each of several in one request, takes `selectionPatter
   The rest of the pattern is context that must surround it: `var (count) = 0;` matches only that `count`.
   A pattern with more than one capturing group is refused; use non-capturing `(?:…)` groups for anything else.
 - `.` also matches line breaks, and line breaks are matched as `\n`, so `var total.*return total;` can describe a long selection.
+- `^` and `$` match at the start and end of each line, and `\A` and `\z` (or the language's equivalents) at the start and end of the file.
 - Each language uses its own regex engine.
 
 The tool checks `selectionPattern` before anything else.
