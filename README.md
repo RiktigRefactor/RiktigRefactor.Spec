@@ -41,6 +41,7 @@ The goal is to cover every language people care about.
 - [refactorings/extract-constant.md](refactorings/extract-constant.md)
 - [refactorings/extract-variable.md](refactorings/extract-variable.md)
 - [refactorings/inline-function.md](refactorings/inline-function.md)
+- [refactorings/consolidate-duplicate-conditional-fragments.md](refactorings/consolidate-duplicate-conditional-fragments.md) (draft)
 - [test-format.md](test-format.md) — executable input/expected test cases
 - [protocol.md](protocol.md) — request/result schema, batch mode
 - [interfaces.md](interfaces.md) — library, CLI, MCP, VS Code
