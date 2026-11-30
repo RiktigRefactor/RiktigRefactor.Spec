@@ -56,6 +56,10 @@ When the method is visible outside the workspace (public in a library, exported 
 The number and names of a function's parameters are also visible at runtime: JavaScript `Function.length`, Python `inspect.signature`, and reflection over parameters.
 The tool does not account for code that inspects them.
 
+## Literals moved to another place: object identity
+
+Replace parameter with value moves a literal from every call into the function's body, so whether it is the same object as another equal literal (Python `is` and `id`, Java `==` on strings) can change; languages that do not promise object identity for equal immutable literals leave this out of scope.
+
 ## Conditional compilation
 
 `#if` (C#) and preprocessor conditionals/macros spanning a selection (C++) are **not supported** for now.
