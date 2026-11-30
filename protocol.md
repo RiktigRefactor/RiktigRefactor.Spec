@@ -67,6 +67,8 @@ Refusal:
 }
 ```
 
+An edit to a `file` that does not exist creates it, with `newText` as its whole text: such an edit's `start` and `end` are both line 1, column 1, and it is the only edit to that file.
+
 Every `file` in a result is relative to `workspaceRoot` and uses `/` as the separator on every OS, so results are the same on every machine.
 `workspaceRoot` is absolute, in the OS's native form; clients that need absolute paths join it with `file`.
 
