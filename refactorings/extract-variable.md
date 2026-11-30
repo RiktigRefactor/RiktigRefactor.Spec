@@ -21,8 +21,11 @@ def total_cost(price, qty, shipping):
 - `newName`: the name of the new variable, chosen by the caller.
 - `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../principles.md#caller-information)).
 
-Only the selected occurrence is replaced.
-Other occurrences of the same text are left alone, even when they are equivalent; replacing them is a different refactoring.
+- `additionalOccurrences` (optional): a list of locations, each covering exactly one expression, to replace with the variable too, as in [Extract Constant](extract-constant.md#input).
+
+The tool does not look for occurrences itself; only the selection and the given occurrences are replaced.
+Each additional occurrence must be written the same as the selection, be where the new variable is certainly assigned and means the same (the selection's statement or a later one in its block, and not in a nested function), and see the same value and object as evaluating it there would give.
+Refuse unless the tool can prove this: for example, the expression is a literal that is one object however often it is evaluated, or a read of a variable that nothing assigns from the statement on.
 
 ## Evaluation order and count
 
