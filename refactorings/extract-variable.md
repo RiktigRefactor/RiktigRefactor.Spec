@@ -1,0 +1,107 @@
+# Extract Variable
+
+(Fowler: *Extract Variable*, also called *Introduce Explaining Variable*.)
+
+Assign a selected expression to a new local variable, declared in a statement inserted immediately before the statement that contains the expression, and replace the selected occurrence with the variable.
+
+```python
+# Before
+def total_cost(price, qty, shipping):
+    return price * qty + shipping
+
+# After
+def total_cost(price, qty, shipping):
+    subtotal = price * qty
+    return subtotal + shipping
+```
+
+## Input
+
+- A range selection covering exactly one expression.
+- `newName`: the name of the new variable, chosen by the caller.
+- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../principles.md#caller-information)).
+
+Only the selected occurrence is replaced.
+Other occurrences of the same text are left alone, even when they are equivalent; replacing them is a different refactoring.
+
+## Evaluation order and count
+
+The new statement evaluates the expression before everything else in its statement, so the refactoring is a reordering (see [Evaluation order](../principles.md#evaluation-order)).
+It must keep the order and the number of times every expression is evaluated:
+
+- **Count**: the expression is evaluated exactly once each time its statement runs.
+  Refuse when it might be evaluated zero or several times: after the first operand of a short-circuit operator (`&&`, `||`, `and`, `or`, `??`), in a branch of a conditional expression, later in a chained comparison, inside a lambda, local function, or comprehension, in a loop condition (`while`, the condition and update of a C-style `for`), in an `else if` / `elif` condition (no statement can go before it), or in a `switch` / `match` arm.
+- **Order**: everything the statement evaluates before the expression, in the language's evaluation order, must be independent of it.
+  This includes implicit steps: the callee and receiver of a call (a method looked up on an object, a virtual dispatch target), the target of a compound assignment (read before the right side), earlier arguments, earlier elements of a collection literal, and unpacking or spreading of earlier arguments.
+  Where an expression is written before the selection but evaluated after it (an assignment target in Python, arguments that a language evaluates out of textual order), refuse unless the tool models that order.
+
+A simple sound rule, enough for most uses: accept when nothing is evaluated before the expression in its statement, or when everything evaluated before it is **stable**, or when the expression itself is stable.
+A stable expression has no observable effect, cannot throw, and gives the same value whatever else runs: a literal, or a read of a local or parameter that is definitely assigned and that nothing else can write during the statement (no closure, reference, or pointer that writes it, no assignment in the statement).
+A language may add reads that it can prove unchanging, such as a `const`, a `readonly` field of a value that cannot be mutated, or a module function that nothing rebinds.
+
+## Name
+
+- The name must be a valid identifier that is not a keyword.
+- The new variable must not change what any name refers to: refuse when the name is already declared, or used, in the scope where it is declared or in any scope that can see it (nested functions, lambdas, local classes), including names that would now be shadowed (a field, a global, a builtin, a type) and names that a nested scope would now capture.
+- Refuse when code can observe the set of local variables by spelling (Python `locals()`, `eval`; JavaScript `eval` and `with`).
+
+## Type and value
+
+- The variable's declared type, where the language needs one, must give the expression the same type, conversion, and overload resolution as before (see Extract IIFE's list of target-typing hazards: `null`, `default`, lambdas, `new()`, collection expressions, implicit conversions, untyped constants).
+  Where the type cannot be written (an anonymous type), use inference (`var`, `auto`, `let`, `:=`) only when it infers the same type.
+- Taking the value into a variable must not change what the expression's context does with it: copying a value type that the statement mutated in place, ending the lifetime of a temporary at a different point (C++ temporaries, Rust drops), turning an rvalue into an lvalue (C++ overload resolution and moves), or moving out of a value (Rust) are changes; refuse unless the tool can prove them harmless.
+- The variable's lifetime is longer than the temporary's: the value lives until the end of the scope.
+  Where finalization is deterministic and observable (C++ destructors, Rust `Drop`, C# `using` declarations, Python reference counting), refuse or document it.
+
+## Placement
+
+- The new statement goes immediately before the statement that contains the expression, in the same block, with the same indentation.
+  Refuse when there is no such place: a statement that shares its line with an earlier one, the one-line body of a compound statement, a field initializer, a constructor's base call arguments, a default parameter value, an attribute or decorator argument, a constant expression.
+- The new statement is inside the same `try`, `using`, `with`, `lock`, and loop as before, so an exception from the expression reaches the same handlers.
+- Comments and whitespace inside the selection move with it.
+  An expression that spans lines must still parse at its new place (Python: wrap it in parentheses).
+
+## Preconditions (refuse otherwise)
+
+- The selection is one complete expression that is a value: not an assignment target, an `out` / `ref` argument, a statement expression whose value is discarded where the language forbids declaring it, a pattern, a type, or a partial expression (`a + b` out of `a + b + c` is not a node).
+- Evaluation order and count are kept, as above.
+- The name changes no binding, as above.
+- The expression is not in a context that observes its source text: Python f-string `=`, C# `[CallerArgumentExpression]`, C/C++ macros that stringize their argument.
+  For `[CallerArgumentExpression]` and the like, refuse unless `allowCallerInfoChanges`, and warn at each affected call.
+- C#: not in an expression tree (`Expression<...>` lambdas), a query expression, or a `ref` / `stackalloc` / `fixed` context; definite assignment is preserved; a `ref` local is not introduced implicitly.
+- C++: value category, lifetime extension of temporaries bound to references, copy elision, and `decltype` of the expression are unchanged; not in a constant expression unless the new variable is `constexpr` with the same value.
+- Java: a lambda that later captures the variable needs it effectively final (it is, being assigned once); boxing does not change.
+- TypeScript: the variable gets the same type as the expression in context (contextual typing of lambdas and object literals, literal types), using `const`.
+- Rust: the borrow checker accepts the result, and the temporary's drop does not move to the end of the block in an observable way.
+- Go: an untyped constant keeps its type in context; `:=` does not shadow a name the statement uses.
+- Python: see below.
+
+### Python
+
+- The statement is in a function; module-level and class-level variables are attributes that other code can see by name.
+- Python evaluates left to right, except that an assignment's value is evaluated before its targets, and a call evaluates starred arguments before keyword arguments written earlier.
+- `and`, `or`, conditional expressions, chained comparisons after the first, comprehensions, lambdas, `while` conditions, and `elif` conditions are refused for the count.
+- Name lookups of globals and builtins can be affected by code the expression runs (a `global` statement, a module attribute assignment); treat them as stable only when nothing rebinds them.
+- A local is stable only when it is definitely assigned (or the read would raise `UnboundLocalError` at a different point) and no nested function assigns it with `nonlocal`.
+- An assignment expression (`:=`) in the statement before the selection, or in the selection, can change what the other reads.
+- The new name must not be mangled (`__x` in a class), and the function must not use `locals()`, `vars()`, `dir()`, `eval`, `exec`, or frames.
+- The selection must not be inside an f-string (the `=` specifier prints the source text) or a template string, and must not be a docstring.
+- The new variable keeps the value alive until the function returns or the variable is assigned again; under reference counting, a finalizer can run later than before.
+
+## Edge cases that must be handled (tests required)
+
+- An operand evaluated before the selection that has an effect (a trace of two calls in order).
+- A method looked up before its argument, where the argument replaces the method.
+- A global or field read before the selection that the selection changes.
+- A local read before the selection that a closure called by the selection assigns.
+- A local read before the selection that may be unassigned (the read throws, so the selection did not run).
+- A compound assignment whose target is read before the selection, and the selection changes it.
+- The right operand of a short-circuit operator, a branch of a conditional expression, and a later operand of a chained comparison.
+- Inside a lambda or comprehension, a loop condition, and an `else if` condition.
+- A name that shadows a global used in the function, and a name that a nested function would capture.
+- A self-documenting f-string, and `[CallerArgumentExpression]` with and without `allowCallerInfoChanges`.
+- An expression that spans lines and has a comment inside it.
+
+## Refusal reasons
+
+Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
