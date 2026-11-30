@@ -32,8 +32,8 @@ riktig-cs skill
 - Default is preview: prints a unified diff.
   `--apply` writes files.
 - `--json` emits the protocol result.
-- Selection via `--at` / `--range` or markers in the file.
-- `--selection-pattern` checks the location (see [protocol.md](protocol.md#checking-the-location)).
+- Selection via `--at` / `--range` or markers in the file, or `--selection-pattern` alone.
+- `--selection-pattern` checks the location (see [protocol.md](protocol.md#checking-the-location)); without `--at`, `--range`, or markers, it gives the location (see [Locating by pattern](protocol.md#locating-by-pattern)).
 - `--commit-message` prints a generated commit message (see [commits.md](commits.md)).
 - `skill` prints the tool's `SKILL.md` for AI callers, matching the installed version (see [ai.md](ai.md)).
   `--help` ends by telling AI agents to run it.

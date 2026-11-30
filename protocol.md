@@ -16,6 +16,7 @@ One JSON schema is shared by every language and every interface (library, CLI, M
 - Lines and columns are 1-based; columns count Unicode scalar values.
   A cursor has `start == end`.
 - `selectionPattern` guards against a miscounted line or column (see [Checking the location](#checking-the-location)).
+- A location may leave out `start` and `end` and give only `file` and `selectionPattern`; the tool then finds it (see [Locating by pattern](#locating-by-pattern)).
 - `location` may be omitted when the file contains selection markers (the CLI and test runner accept this).
 - Workspace: C# `.sln`/`.csproj`; C++ `compile_commands.json` (required: without it, macros and includes cannot be resolved soundly, so the tool refuses); Python project root plus interpreter path; Java Maven or Gradle build; TypeScript `tsconfig.json`; Rust `Cargo.toml` (a package or a Cargo workspace); Go `go.mod` or `go.work`.
 
@@ -29,6 +30,7 @@ Every location, including each of several in one request, takes `selectionPatter
   The rest of the pattern is context that must surround it: `var (count) = 0;` matches only that `count`.
   A pattern with more than one capturing group is refused; use non-capturing `(?:…)` groups for anything else.
 - `.` also matches line breaks, and line breaks are matched as `\n`, so `var total.*return total;` can describe a long selection.
+- `^` and `$` match at the start and end of each line, and `\A` and `\z` (or the language's equivalents) at the start and end of the file.
 - Each language uses its own regex engine.
 
 The tool checks `selectionPattern` before anything else.
@@ -37,6 +39,25 @@ It never moves the selection to one of them itself.
 
 `selectionPattern` is optional in the protocol, because editors compute positions reliably.
 MCP tools require it.
+
+## Locating by pattern
+
+A location may give only `file` and `selectionPattern`, without `start` and `end`.
+Positions are the most common mistake when an agent writes a request, and a pattern still finds its target after other changes have moved it, so a recorded request can be replayed on newer code.
+
+- The pattern has exactly one capturing group: the thing acted on.
+  Without one, it is refused like a malformed pattern.
+- It must match exactly once in the file, counting the matches a left-to-right scan finds, which do not overlap, and only those in which the group takes part.
+  Otherwise the tool refuses with `pattern-not-found` (no match) or `pattern-ambiguous` (more than one, listing where).
+  It never picks one of several matches.
+- A refactoring that takes a cursor puts it at the start of the group; one that takes a range takes the whole group.
+  Each refactoring's page says which it takes.
+- The location found is then checked as in [Checking the location](#checking-the-location), so for a cursor the group must be the whole identifier.
+- In a [batch](#batch-mode), the pattern is matched in the original files, like every other location.
+
+```json
+{ "refactoring": "rename", "location": { "file": "src/Foo.cs", "selectionPattern": "var (count) = 0;" }, "options": { "newName": "total" } }
+```
 
 ## Result
 
@@ -75,16 +96,16 @@ Messages may change.
 New codes may be added in any minor version, so clients must handle codes they don't recognize (see [Releases](process.md#releases)).
 
 Each language defines its own reason codes, because the hazards differ by language.
-The spec does not list or require any code other than `internal-verification-failed`; codes in examples, such as the one above, are illustrative.
+The spec does not list or require any code other than `internal-verification-failed`, `pattern-not-found`, and `pattern-ambiguous`; codes in examples, such as the one above, are illustrative.
 Each language repo is the source of truth for its codes, and documents them where agents and `explain_refusal` can find them.
-Only `internal-verification-failed` is common to all languages (see [principles.md](principles.md)).
+Only these three are common to all languages: `internal-verification-failed` (see [principles.md](principles.md)), and the two of [Locating by pattern](#locating-by-pattern), which works the same in every language.
 
 ## Batch mode
 
 Input: JSON Lines, one request per line.
 The workspace is loaded once.
 
-**Snapshot semantics only.** Every location refers to the original files.
+**Snapshot semantics only.** Every location refers to the original files, including one given only by `selectionPattern`.
 The tool maps each location through the edits of other actions.
 There is no sequential mode.
 
