@@ -10,6 +10,7 @@ Together with [Make method static](make-method-static.md) and [Convert static me
 - `target`: the destination, as a qualified name in the language's own syntax (C# `Shop.Pricing`, Java `com.shop.Pricing`, C++ `shop::Pricing`, Python `shop.pricing.Pricing` or a module `shop.pricing`, TypeScript `src/pricing.ts#Pricing` or a module `src/pricing.ts`, Rust `crate::pricing::Pricing` or a module `crate::pricing`, Go an import path `example.com/shop/pricing`).
 - `widenAccessibility` (optional, default `false`): allow the move to widen accessibility where it requires it (see [Widening accessibility](#widening-accessibility)).
 - `createTarget` (optional, default `false`): create the target if it does not exist (see [Creating the target](#creating-the-target)).
+- `allowImportChanges` (optional, default `false`): allow import changes that the tool cannot prove unobservable (see [Imports](#imports)).
 
 The target must be declared in the workspace (unless `createTarget` creates it), and must be a kind of container that can hold the member.
 
@@ -55,8 +56,14 @@ Where declaration order matters (C++ namespace scope, Python class and module bo
 Adding or removing an import can run code (Python, TypeScript, Go package initialization) or change other bindings (C# `using`, C++ `#include`).
 
 - Imports are added only when the re-binding check passes over every file that gains one.
+- An import change that can change what runs, or when, is made only when it is provably unobservable, by the rules for each language below.
+  With `allowImportChanges`, the tool also makes the import changes the move needs that it cannot prove unobservable, and reports a warning for each.
+  Without it, it refuses them, and the refusal suggests the option.
+  The option lifts only those refusals: the re-binding check, the C++ `#include` rule, and the import cycle rule still apply.
 - C++: refuse when a reference site would need an `#include` that it does not already have, directly or transitively; adding a header can define macros that change other code.
-- Python: never remove an import (it may be the only thing that runs the module); refuse when a file would need a new import of a module that it does not already import.
+- Python: an import runs the module the first time, so adding one can run code earlier or at all, and removing one can stop code from running.
+  Without `allowImportChanges`, a file gains an import of a module that it does not already import earlier, or stops importing a module, only when that is provably unobservable:
+  the module and the packages that hold it run nothing observable when first imported (only undecorated definitions, constant assignments, and imports of such modules; a module that `createTarget` creates, holding the member and such imports, is one), `from m import x` cannot raise `ImportError`, and no code reads what loading a module changes (`sys.modules`, or a submodule as an attribute of its package).
 - TypeScript: when an import is left with no bindings, keep it as `import "./source";` if it was emitted at runtime under the project's compiler options; otherwise remove it.
 - Go: unused imports must be removed.
   Refuse if adding or removing an import changes the program's package initialization order, unless every package whose position changes has no `init` functions and only constant package-level initializers.
@@ -117,8 +124,9 @@ If the target already exists, the option has no effect.
   Refuse if that file already exists.
 - Its namespace, package or module comes from the qualified `target` name.
   Refuse if that would require creating more than the one file, or if a name in it would change what another reference binds to.
-- It is the narrowest kind of container for the member (a static class in C#, a final class with a private constructor in Java, a class in C++, Python and TypeScript, a type with an inherent `impl` in Rust).
+- It is the narrowest kind of container for the member (a static class in C#, a final class with a private constructor in Java, a class in C++ and TypeScript, a type with an inherent `impl` in Rust).
   Where the target syntax names a module or package, a module or package is created.
+  Python's syntax is the same for both, so Python creates a module for a module-level function or variable, and a class for a member of a class.
 - It gets the least accessibility that every reference to it needs.
 - The workspace's build must include the new file; refuse if that would require editing project or build files.
 - One member moves per request.
@@ -155,7 +163,10 @@ If the target already exists, the option has no effect.
 - A variable moves only if it is assigned once, at its definition.
   `from source import x` copies the binding at import time, so a variable rebound later behaves differently depending on where it lives.
 - A moved function's free names resolve in the target module's globals.
-  Each one must already resolve there to the same object, or be importable without a new import (above).
+  Each one must already resolve there to the same object, or be a name the source binds by an import, which the target then gains (an import change, above), provided the target does not use that name for anything else.
+  A name that the source defines itself is refused, and the refusal suggests moving that name first: the target would have to import the source, which ties them together and often forms an import cycle.
+- A new module goes in the source file's directory, so the target's package must be the source's.
+  Refuse if the new module could shadow another module: one of the standard library or the environment, or one that an import or a string in the workspace names, under any name the new file may be imported as (a test runner can make a directory an import root, so `tests/helpers.py` may be `helpers`).
 - Refuse bodies that use `global`, and decorators other than `@staticmethod`.
 
 ### TypeScript
@@ -195,6 +206,7 @@ If the target already exists, the option has no effect.
 - C# static field of a generic type.
 - C++ declaration in a header with an out-of-line definition; ADL-only calls.
 - Python: a reference through `self`, a subclass that defines the same name, a module that would need a new import, a moved function whose body uses a global of the source module.
+- Python: a body that uses a name the source imports, from a module with no import effects and from one with them, with and without `allowImportChanges`; a target module that `createTarget` creates, and one whose name would shadow a standard module.
 - TypeScript: a module that is only imported for the moved binding, an import cycle, a static method using `this`.
 - Rust: `Self` in the body; a trait method with the same name; glob imports.
 - Go: package initialization order; unexported identifiers; an import cycle.
