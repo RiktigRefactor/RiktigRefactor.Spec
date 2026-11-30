@@ -38,6 +38,7 @@ The goal is to cover every language people care about.
 - [refactorings/return-from-each-branch.md](refactorings/return-from-each-branch.md)
 - [refactorings/replace-parameter-with-value.md](refactorings/replace-parameter-with-value.md)
 - [refactorings/unroll-loop.md](refactorings/unroll-loop.md)
+- [refactorings/simplify-constant-condition.md](refactorings/simplify-constant-condition.md)
 - [refactorings/extract-constant.md](refactorings/extract-constant.md)
 - [refactorings/extract-variable.md](refactorings/extract-variable.md)
 - [refactorings/inline-function.md](refactorings/inline-function.md)
