@@ -1,0 +1,108 @@
+# Extract Constant
+
+Move a selected literal to a new constant at the top level of its module, file, or type, with a name the caller gives, and write the constant's name in place of the literal.
+The caller may also name other occurrences of the same literal to replace with the constant.
+
+## Input
+
+- A range selection covering exactly one literal expression (see [Literals](#literals)).
+- `name` (required): the name of the new constant.
+- `additionalOccurrences` (optional): a list of locations, each covering exactly one expression, to replace with the constant too.
+  Each location takes its own `selectionPattern` (see [Checking the location](../protocol.md#checking-the-location)).
+  Each must be a literal written the same as the selection (same type and same value, so `1`, `1.0` and `true` are different), in a place where the constant is visible.
+  The tool does not look for occurrences itself: two equal literals can mean different things, and only the caller knows which ones are the same concept.
+
+## Literals
+
+A literal is accepted when evaluating it has no observable effect, cannot fail, reads no variable, and always gives an equal value:
+
+- **Immutable literals**: numbers (with a sign), strings, characters, booleans, the null value, and tuples or immutable aggregates of these, as each language defines them.
+- **Mutable literals**: list, array, map, dictionary, and set literals whose elements are immutable literals.
+  See [Sharing one object](#sharing-one-object).
+
+Interpolated strings (f-strings, template literals, `$"..."`) are not literals: they read variables.
+
+## Generated form
+
+### Python
+
+```python
+# Before
+def running_score(points):
+    return {0: "Love", 1: "Fifteen", 2: "Thirty", 3: "Forty"}[points]
+
+# After
+POINT_NAMES = {0: "Love", 1: "Fifteen", 2: "Thirty", 3: "Forty"}
+
+
+def running_score(points):
+    return POINT_NAMES[points]
+```
+
+The constant is a module global, defined after the module docstring, `from __future__` imports, and the other imports at the top of the module, before any other statement.
+
+### Other languages
+
+- C#: a `const` field where the type allows it, otherwise `static readonly`, in the innermost type that contains every occurrence.
+- Java: a `static final` field in the innermost class that contains every occurrence.
+- C++: a `constexpr` variable at namespace scope (in an unnamed namespace in a source file) or a `static constexpr` member.
+- TypeScript: a `const` at the top of the module, before any statement that can run code that reads it.
+- Rust: a `const` item in the module.
+- Go: a package-level `const`, or `var` for a composite literal.
+
+## Where the constant goes
+
+The constant must be initialized before any occurrence can run, and its initialization must not be observable:
+
+- Put it before every statement of its module, file, or type that can run code, except the declarations the language requires to come first (Python docstrings and future statements, package and import declarations).
+  Imports may run code of other modules, but no code of this module that contains an occurrence can run before the module's own statements after the imports.
+- Evaluating the literal at load time instead of at each use is safe only because a literal has no effect, cannot fail, and gives an equal value each time.
+- The occurrences must all be in the same module or file as the constant, unless the language can reach it without an import that changes load order.
+
+## Sharing one object
+
+A literal evaluated at each use may give a new object each time; a constant gives the same object to every use.
+
+- **Immutable literals**: identity is visible only through identity comparison (Python `is`, Java `==` on references, JavaScript `===` on objects).
+  A replaced literal must have had the same identity as the constant: true where the language or implementation makes one object of equal literals in a compilation unit (Python in CPython, Java string literals, C# string literals).
+  A literal that is part of a larger expression made only of literals (`(1, 2)`, `-1`, `60 * 60`) is refused: the compiler may compute that expression once, and with a name in it, each evaluation would make a new object.
+- **Mutable literals**: accepted only when no replaced use can change the shared object or let code keep a reference to it.
+  A use is safe when it only reads an element, and the element is an immutable literal: an index or key lookup (`{...}[key]`, `[...][i]`), a lookup with a default (`{...}.get(key, default)`), or a membership test (`x in {...}`).
+  Anything else (returning it, assigning it, passing it to a function, iterating it, calling another method on it, assigning to an element) is refused.
+  Where the language has an immutable form (`frozenset`, `ImmutableDictionary`, `List.of`, `ReadonlyArray` with `as const`), the tool must not switch to it, since that changes the type.
+
+## Preconditions (refuse otherwise)
+
+- The selection, and every additional occurrence, is exactly one accepted literal, and every additional occurrence is written the same as the selection.
+- The name is a valid identifier that does not need mangling or special lookup (Python: no leading `__`), and nothing in the workspace already uses it where the constant would be visible: no binding, parameter, import, field, or member of that name in the module, file, or type, no builtin or global of that name, and no attribute of that name used on the module.
+  Adding the constant must not shadow anything, or be shadowed at any occurrence (re-binding check).
+- No code may list or use the module's or type's names by spelling: Python `globals()`, `dir()`, `vars()`, `eval`, `exec`, `getattr` with the name, `from m import *` of the module; reflection over fields in C# and Java.
+- Each occurrence is in a position where a name means the same as the literal:
+  - not a whole expression statement (a Python docstring or a JavaScript directive such as `"use strict"`);
+  - not in a pattern (Python `case "quit":` would become a capture pattern; C# and Java `case` labels need a constant expression, so the constant must be `const`);
+  - not in an annotation, attribute or decorator argument that is read as source text, a type alias, or a type parameter;
+  - not in an interpolated string whose source text is observable (Python `f"{'x'=}"`);
+  - not where the name would be looked up somewhere else first (Python class bodies, whose namespace a metaclass's `__prepare__` controls);
+  - not part of a larger expression made only of literals (see above).
+- Comments inside an additional occurrence would be deleted: refuse.
+  Comments inside the selection move with the literal into the constant.
+- The re-binding check passes, and the new constant is read exactly at the replaced positions and bound once, to the same literal.
+
+## Edge cases that must be handled (tests required)
+
+- A mutable literal that is returned and then changed by the caller (refused).
+- A mutable literal assigned to with `{...}[key] += 1` (refused).
+- A list slice `[...][1:]` that the caller changes (accepted: a slice is a copy).
+- An additional occurrence that is equal but of another type: `1` and `true`/`True` (refused).
+- A literal inside a tuple of literals, with an identity comparison between two functions' results (refused).
+- A name that a local, a parameter, or a builtin already has (refused).
+- A docstring, a match pattern, and an f-string `=` field (refused).
+- A class body whose metaclass supplies the name (refused).
+- A module with a docstring and a future statement (the constant goes after them).
+- A module-level occurrence that runs at load time (the constant is defined before it).
+- A literal next to a keyword with no space, `return"x"` (the name gets a space).
+- A module that lists its globals, and a star import of the module from another module (refused).
+
+## Refusal reasons
+
+Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.

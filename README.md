@@ -38,6 +38,7 @@ The goal is to cover every language people care about.
 - [refactorings/return-from-each-branch.md](refactorings/return-from-each-branch.md)
 - [refactorings/replace-parameter-with-value.md](refactorings/replace-parameter-with-value.md)
 - [refactorings/unroll-loop.md](refactorings/unroll-loop.md)
+- [refactorings/extract-constant.md](refactorings/extract-constant.md)
 - [test-format.md](test-format.md) — executable input/expected test cases
 - [protocol.md](protocol.md) — request/result schema, batch mode
 - [interfaces.md](interfaces.md) — library, CLI, MCP, VS Code
