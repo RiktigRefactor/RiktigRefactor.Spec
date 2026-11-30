@@ -19,13 +19,15 @@ def total_cost(price, qty, shipping):
 
 - A range selection covering exactly one expression.
 - `newName`: the name of the new variable, chosen by the caller.
+- `allowFewerEvaluations` (optional, default `false`): replace additional occurrences even where one evaluation may not give what an evaluation at each occurrence would, such as a call or an operator.
+  The result can behave differently, and the tool warns. Still refuse where the tool sees that a variable the expression reads is assigned from the statement on.
 - `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../principles.md#caller-information)).
 
 - `additionalOccurrences` (optional): a list of locations, each covering exactly one expression, to replace with the variable too, as in [Extract Constant](extract-constant.md#input).
 
 The tool does not look for occurrences itself; only the selection and the given occurrences are replaced.
 Each additional occurrence must be written the same as the selection, be where the new variable is certainly assigned and means the same (the selection's statement or a later one in its block, and not in a nested function), and see the same value and object as evaluating it there would give.
-Refuse unless the tool can prove this: for example, the expression is a literal that is one object however often it is evaluated, or a read of a variable that nothing assigns from the statement on.
+Unless `allowFewerEvaluations`, refuse unless the tool can prove this: for example, the expression is a literal that is one object however often it is evaluated, or a read of a variable that nothing assigns from the statement on.
 
 ## Evaluation order and count
 
