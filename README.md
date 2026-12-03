@@ -19,7 +19,6 @@ Each language has its own implementation repo.
 | `RiktigRefactor.CSharp` | C# library, CLI, MCP server, language server | C# on Roslyn |
 | `RiktigRefactor.Python` | Python library, CLI, MCP server, language server | Python |
 | `RiktigRefactor.Cpp` | C++ library, CLI, MCP server, language server | C++ on clang LibTooling |
-| `RiktigRefactor.VSCode` | VS Code extension (thin client over each language server) | TypeScript |
 
 Initial languages: C#, Python, C++.
 The refactoring specs also cover Java, TypeScript, Rust and Go, ahead of their implementations.

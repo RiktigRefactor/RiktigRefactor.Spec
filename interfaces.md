@@ -49,7 +49,7 @@ riktig-cs skill
 ## Language server and VS Code
 
 - Each language tool runs as a long-lived language server so the workspace stays loaded.
-- The `vscode` extension is a thin client.
+- A VS Code extension (`RiktigRefactor.VSCode`, a thin client) is not planned for now; the rest of this section describes its intended design.
 - Refactorings appear as code actions (lightbulb, Ctrl+.).
   Refactorings that would refuse appear **disabled with the reason**, so the user sees why without trying.
 - Edits go through VS Code's refactor preview.
