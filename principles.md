@@ -55,6 +55,11 @@ When the tool cannot prove two expressions independent, it treats them as depend
 Where a language leaves an order unspecified (for example C++ function arguments, or Go operands that are not calls), the original program may already run in any of the allowed orders.
 A refactoring may not narrow or widen the set of allowed orders unless the expressions whose relative order changes are independent.
 
+## Standalone
+
+Each tool runs without anything else installed and without depending on the runtime or SDK of the repo being refactored.
+It may call the repo's own build tool to learn about the code.
+
 ## Whole-workspace
 
 Refactorings operate on a workspace, not a single file.
