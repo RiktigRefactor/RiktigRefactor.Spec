@@ -28,6 +28,7 @@ This is what the [re-binding check](principles.md#verification-after-transformat
 
 The compiler or runtime picks a declaration for code that does not spell it: constructors, operators, conversions, indexers, deconstruction, enumeration, disposal, awaiting, interpolated-string handlers, collection builders.
 The re-binding check must compare these too, or the refactoring must refuse where they can change.
+An analysis API may not tell all of them; where the compiler writes code that can be compared, comparing it before and after a rename or a move finds them all.
 
 ### H-3: Relationships that no reference names
 
