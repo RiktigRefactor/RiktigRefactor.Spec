@@ -39,6 +39,7 @@ Includes default interface members, explicit re-implementation, `static virtual`
 
 Entry points, `Dispose`, `GetEnumerator`, `toString`, dunder methods, finalizers, serialization hooks, module initializers.
 Types count as well: a compiler can recognize an attribute or a type by its full name, such as `System.Diagnostics.ConditionalAttribute`, also when the workspace declares it.
+So do members that only compiled code calls, such as those of a C# `async` method builder, and members matched by name with something else, such as a property with the positional parameter of its record.
 A member can gain or lose such a role by its name, its signature, or its container.
 
 ### H-5: Binding at run time
@@ -114,9 +115,10 @@ Attributes, decorators, locks on the type object, thread-local markers, and attr
 
 ### H-19: Code the tool does not see in this configuration
 
-Conditional compilation, other target frameworks, source files that only some build configurations compile, generated code, linked files, files that do not parse.
+Conditional compilation, other target frameworks, source files that only some build configurations compile, generated code, files that the build writes, linked files, files that do not parse.
 
 ### H-20: Where code runs, seen from inside
 
 Line numbers, stack frames, stack depth, `__name__`, reflection over members, caller information.
 Almost every edit changes some of these, so they are [limitations](limitations.md), except [caller information](principles.md#caller-information) and the cases the limitations page names.
+A position that the compiler resolves to a declaration or a call, such as C# `[InterceptsLocation]`, is not one of them.

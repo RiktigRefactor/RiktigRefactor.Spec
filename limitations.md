@@ -88,6 +88,12 @@ A tool loads the workspace in one configuration, on one platform, with every tar
 A project that compiles different source files in another configuration is refused.
 Anything else that depends on the configuration is not accounted for: references, compiler options, and properties given on the build's command line.
 
+## Analyzers
+
+A tool checks that the compiler accepts the change, not what analyzers report about it.
+If the build treats an analyzer's diagnostic as an error, such as a style rule or a C# trimming warning, it can fail after a refactoring.
+The change is still behavior-preserving, and the build says where the problem is.
+
 ## Language versions
 
 For now, each tool targets the latest stable language version.
