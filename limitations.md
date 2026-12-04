@@ -21,7 +21,7 @@ Reflection also observes names as text, and a rename changes that text.
 The tool does not detect these cases:
 
 - `typeof(T).Name`: it returns the new type name.
-- Member names seen through expression trees: for `b => b.Count`, code that prints or inspects the member name sees the new name after the rename.
+- Member and parameter names seen through expression trees: for `b => b.Count`, code that prints or inspects the tree sees the new names after the rename.
 - Java: `getClass().getName()`, `Enum.name()`, a record's `toString()`, and Java serialization's field names.
 - TypeScript and JavaScript: a function's or class's `.name`, including names inferred from the variable a function is assigned to.
 - Rust: output of `#[derive(Debug)]`, `std::any::type_name`, and serialization derives such as serde's.
@@ -81,6 +81,12 @@ Replace parameter with value moves a literal from every call into the function's
 `#if` (C#) and preprocessor conditionals/macros spanning a selection (C++) are **not supported** for now.
 Selections or renames that touch conditional regions are refused.
 If you need this, please open an issue; we'll prioritize based on demand.
+
+## Other build configurations
+
+A tool loads the workspace in one configuration, on one platform, with every target framework.
+A project that compiles different source files in another configuration is refused.
+Anything else that depends on the configuration is not accounted for: references, compiler options, and properties given on the build's command line.
 
 ## Language versions
 

@@ -114,7 +114,7 @@ Attributes, decorators, locks on the type object, thread-local markers, and attr
 
 ### H-19: Code the tool does not see in this configuration
 
-Conditional compilation, other target frameworks, generated code, linked files, files that do not parse.
+Conditional compilation, other target frameworks, source files that only some build configurations compile, generated code, linked files, files that do not parse.
 
 ### H-20: Where code runs, seen from inside
 
