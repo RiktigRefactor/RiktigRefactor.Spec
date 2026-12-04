@@ -21,7 +21,8 @@ There is one list for all languages and refactorings, so a hazard learned in one
 ### H-1: Capture, hiding and overloads
 
 A name binds to another declaration, or an overload set gains or loses a candidate.
-This is what the [re-binding check](principles.md#verification-after-transformation) compares.
+A name can also stop being a name: a word that is a keyword only in some places, such as C# `field`, `not` and `_`, is parsed differently there.
+This is what the [re-binding check](principles.md#verification-after-transformation) compares, and it must compare the changed text parsed again, not the tree the tool made.
 
 ### H-2: Choices made without a name
 
@@ -36,7 +37,8 @@ Includes default interface members, explicit re-implementation, `static virtual`
 
 ### H-4: Names the language or runtime looks up by convention
 
-Entry points, `Dispose`, `GetEnumerator`, `toString`, dunder methods, serialization hooks, module initializers.
+Entry points, `Dispose`, `GetEnumerator`, `toString`, dunder methods, finalizers, serialization hooks, module initializers.
+Types count as well: a compiler can recognize an attribute or a type by its full name, such as `System.Diagnostics.ConditionalAttribute`, also when the workspace declares it.
 A member can gain or lose such a role by its name, its signature, or its container.
 
 ### H-5: Binding at run time
@@ -74,10 +76,11 @@ Checked or unchecked arithmetic, integer width, and floating-point evaluation di
 ### H-11: Copies of values
 
 A variable is replaced by a copy of its value, so a later write to one is not seen through the other: structs, by-reference variables, pointers, spans, closures, `ref` returns, boxing.
+The write can be in a member that the code does not name, such as a getter called by a pattern.
 
 ### H-12: Identity of objects and functions
 
-A new object, function or type is created where one was shared, or the reverse: lambdas and delegates, interned strings, literals, classes created in a function.
+A new object, function or type is created where one was shared, or the reverse: lambdas and delegates (which can be equal as long as they capture the same object), interned strings, literals, classes created in a function.
 
 ### H-13: Lifetime
 
