@@ -1,5 +1,7 @@
 # RiktigRefactor
 
+**Safe refactoring, built for AI agents.**
+
 *Riktig* (Swedish/Norwegian): correct, right, proper.
 
 RiktigRefactor is a family of refactoring tools that **always preserve behavior**, including in weird edge cases, in untested code, and in very large and complicated code.
