@@ -86,8 +86,13 @@ If you need this, please open an issue; we'll prioritize based on demand.
 ## Other build configurations
 
 A tool loads the workspace in one configuration, on one platform, with every target framework.
-A project that compiles different source files in another configuration is refused.
+A project that may compile different source files in another configuration is refused, as far as its own build files tell; those of the SDK and of packages are not read.
 Anything else that depends on the configuration is not accounted for: references, compiler options, and properties given on the build's command line.
+
+## Files that the build writes
+
+A tool does not edit a file that it can recognize as generated: by its name, its header, its directory, or because a build file names it as something the build may write.
+A file that the build overwrites without any of these signs, such as one written by a program that the build runs, is treated as source, so the next build undoes the change in it.
 
 ## Analyzers
 
