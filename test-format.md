@@ -101,7 +101,8 @@ Only one selection per test file (batch tests use a JSONL file instead; see belo
 
 ## Assertions
 
-- Every input contains at least one assertion, checked when the program runs.
+- Every input contains at least one assertion, checked when the program runs, or prints what it does.
+  A case about order, timing or identity should print, because the runner compares the output before and after.
 - For order-sensitive behavior, test code appends to a trace log and asserts on the whole trace.
   This catches double evaluation and reordering.
 - **Assertions must be able to fail.** Each refactoring keeps a deliberately naive implementation.
@@ -117,6 +118,9 @@ Only one selection per test file (batch tests use a JSONL file instead; see belo
    (Mismatch with a passing step 4 = cosmetic issue.)
 1. The output runs and passes its assertion.
    (Failure = correctness bug, highest severity.)
+1. The input and the output print the same text, and end the same way (exit code, and the type and message of an unhandled exception).
+   (Failure = correctness bug, highest severity.)
+   This compares the two programs with each other, so it does not depend on the author having asserted the right thing.
 
 ## Batch tests
 

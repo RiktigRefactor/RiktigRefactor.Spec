@@ -14,6 +14,15 @@ Models systematically review the spec for edge cases and correctness, section by
 - Oracle: compile, re-binding check, and where the project has tests, run them before and after.
 - Runs nightly, not on every commit.
 - Any failure is reduced to a minimal test case and added to the suite.
+- A corpus entry that fails is never replaced by another that passes.
+  It stays until the tool refuses or is fixed, or the entry is marked as an expected failure that links the [limitation](limitations.md) it shows.
+
+## Adversarial review
+
+Before a refactoring earns its ✅ in a language, a different model than the one that wrote it tries to break it: it writes small programs, applies the refactoring, and compares the output before and after.
+It gets the spec page, the hazard catalogue and the built tool, and not the tests or the author's reasoning.
+Every behavior change becomes a test case, its hazard is re-checked for every refactoring, and the pass is repeated until it finds nothing.
+The result of each pass, including what held, is recorded in the language repo's `docs/hazards.md`.
 
 ## CI
 

@@ -16,6 +16,35 @@ Out of scope (see [limitations.md](limitations.md)): performance, memory/allocat
 - When an option can lift a refusal, the refusal message includes that option, spelled as the caller passes it (for example `--allow-caller-info-changes` in the CLI, `allowCallerInfoChanges` elsewhere).
 - When future refactorings can get users out of a refusal (e.g. a transformation that removes a `return` from the selection), refusal messages should point to them.
 
+## Allow-lists
+
+Preconditions name what the refactoring has an argument for, and refuse everything else.
+A list of known-bad constructs is not a precondition: it accepts every construct that nobody thought of.
+
+- The allow-list is over what the compiler or runtime does (bound operations, kinds of symbol, kinds of initializer), and its default is to refuse.
+- A construct is added to an allow-list together with the reason it is safe and a test.
+- A new language version's constructs are refused until someone adds them.
+- Extra refusals for a hazard inside an allowed construct are fine; they narrow the list.
+
+## Safety arguments
+
+Each refactoring's page has a *Safety argument*: what changes, why each change preserves behavior, and the assumptions that rests on.
+A refactoring answers every entry of the [hazard catalogue](hazards.md), in every language.
+
+## Experimental refactorings
+
+A refactoring is **experimental** in a language until it has earned its ✅ there:
+
+1. Its page has a safety argument with its assumptions.
+1. Its preconditions are allow-lists.
+1. The language repo's `docs/hazards.md` answers every hazard for it.
+1. Its tests compare what the program prints before and after (see [test-format.md](test-format.md#what-the-runner-checks)).
+1. An adversarial pass by a different model than the one that wrote it finds no behavior change.
+
+Until a refactoring has an agreed place in this process, the CLI refuses it without `--experimental`, and the README does not show it as available.
+The **core set** comes first: Rename, Extract IIFE, and Move static member, in C# and Python.
+They can be used without the flag while they earn their ✅; the README marks them as in development.
+
 ## Semantic, not textual
 
 Every implementation uses a real semantic model of its language (binding, types, scopes, data flow, control flow).
@@ -28,7 +57,12 @@ After producing edits, they re-analyze the result and check that:
 
 1. it parses and type-checks (where the language has a type checker);
 1. **re-binding check**: every reference that existed before resolves to the same symbol after (accounting for intended renames), and no reference changed which symbol it binds to;
+1. **dispatch check** (where the language has overriding or interfaces): every override and every interface slot is filled by the same member as before;
 1. any refactoring-specific invariants hold.
+
+These checks are a backstop, not a proof.
+They compare what names and calls refer to; they cannot see evaluation order, timing, identity, or copies.
+Those are the job of the preconditions, so a passing check is never a reason to leave a hazard unanswered.
 
 If any check fails, the refactoring is refused (reason code `internal-verification-failed`) and the failure is reported as a bug.
 

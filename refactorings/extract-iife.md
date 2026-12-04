@@ -151,6 +151,27 @@ A method receiver is an ordinary variable and is passed like any other.
 - Go: no `defer` (it would run when the function literal returns), `recover()`, `goto`, labels, `fallthrough`, `break`, `continue` or `return` out of the selection; not in a constant expression; an untyped constant expression keeps its type (write the return type it had in context, and refuse non-constant shifts whose type came from context); every type is nameable from the current package.
 - Where a language cannot express the form in a given context, the tool refuses: Java where no statement can hold a needed local declaration, Rust `const` contexts, Go constant expressions.
 
+## Safety argument
+
+*What changes:* the selected code runs inside a function that is created and called at the same point, once for each time the selection would have run.
+Variables from outside are copied in at the call, and the ones that are needed afterwards are copied out at the return.
+
+1. *Same order and count.*
+   The call is where the selection was.
+   Reading the arguments has no effect and cannot fail, because each is a plain variable that is definitely assigned.
+1. *Same values inside.*
+   A copy equals the variable for as long as the selection runs, because nothing else can write the variable in that time, and no closure, reference or pointer to it exists that would reach one and not the other.
+   For a mutable value type, the copy is also not mutated without being returned.
+1. *Same values after.*
+   Each variable that the selection can write and later code can read is returned and assigned.
+   If the selection can leave by an exception, no such write can be observed afterwards.
+1. *Same operations.*
+   Every operation in the selection is on the allow-list of operations that mean the same inside a lambda, with the same conversions, operators and overloads.
+1. *Same use of the result.*
+   The call's type and conversion are those of the selection, and the surrounding code did not depend on the selection being a variable or a [constant](../hazards.md#h-9-constants), or on a variable that becomes a parameter being one.
+
+*Assumptions:* the stack frame, the line numbers and the generated function's name are [not behavior](../limitations.md); a thread does not race with the selection on a variable it can reach.
+
 ## Refusal reasons
 
 Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.

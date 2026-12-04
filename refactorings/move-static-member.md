@@ -87,6 +87,24 @@ So:
 - The source's and the target's static initialization must both be free of observable effects.
   Otherwise, using the member could stop triggering the source's initialization or start triggering the target's.
 
+## Safety argument
+
+*What changes:* the container that declares one static member, how references spell it, and possibly imports.
+The member's body is the same code, called with the same arguments.
+
+1. *Same references.*
+   The re-binding check compares every name in the workspace and in the moved declaration, and the [choices made without a name](../hazards.md#h-2-choices-made-without-a-name) in the moved declaration.
+1. *Same initialization.*
+   Using the member may stop initializing the source and start initializing the target, so neither may have initialization that can be observed.
+   This covers everything that initializing a type triggers: static constructors, all static initializers, and the same for base types and, where the language initializes them, interfaces.
+   An initializer is allowed only when it is a constant *of the declared type*, so that no user-defined conversion runs.
+1. *Same role.*
+   In the target, the member does not hide, override or implement anything ([H-3](../hazards.md#h-3-relationships-that-no-reference-names)), and has no conventional role there or in the source ([H-4](../hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention)).
+1. *Same context.*
+   The body does not depend on its container: access, type parameters, locks on the type object, run-time binding from the container, and attributes the container gives its members.
+
+*Assumptions:* the workspace is the whole program; nothing inspects which type declares the member (see [limitations.md](../limitations.md)).
+
 ## Preconditions (refuse otherwise)
 
 - No member with the same name in the target, except overloads (C#, Java, C++) that pass the re-binding check.

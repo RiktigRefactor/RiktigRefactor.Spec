@@ -1,5 +1,10 @@
 # Limitations
 
+The boundary is fixed on purpose.
+No refactoring preserves everything a program can observe about its own source, so what a program learns by inspecting itself is generally documented here instead of refused.
+Everything else is behavior.
+An entry is added here because of what kind of observation it is, never because a test or a fuzzed project failed.
+
 ## Not part of "behavior"
 
 Performance, memory and allocations, stack depth, and the contents of exception stack traces are **out of scope**.
@@ -22,10 +27,21 @@ The tool does not detect these cases:
 - Rust: output of `#[derive(Debug)]`, `std::any::type_name`, and serialization derives such as serde's.
 - Go: `%+v` and `%T` output, `reflect`, and `encoding/json` field names when a field has no tag.
 
+Binding at run time that is part of the language is not reflection, and is not excluded: C# `dynamic`, and Python's own attribute and global lookups, are refused or proven (see [H-5](hazards.md#h-5-binding-at-run-time)).
+
+Reflection that lists members (Python `dir`, `inspect.getmembers`, `vars(obj)`; .NET `GetMembers`, `GetFields`) sees members that moved or have another name.
+The tool does not account for it.
+
 ## Line numbers change
 
 Refactorings add, remove and move lines, so line numbers seen at run time can differ: C# `[CallerLineNumber]`, C++ `__LINE__` and `std::source_location`, Python traceback and `inspect` line numbers, and their equivalents in other languages.
 The tool does not account for code that depends on them, and does not refuse or warn, with or without [`allowCallerInfoChanges`](principles.md#caller-information).
+This includes what is keyed on a line or a frame: Python `warnings` (`stacklevel`, and the filter that shows a warning once per line) and `logging` (`stacklevel`, `funcName`).
+
+## Threads
+
+The tool assumes that a local variable is not written by another thread unless a closure or a reference makes that possible, and that the program has no data races on the state a refactoring touches.
+Moving code does not add or remove synchronization; a program that depends on an unsynchronized race can behave differently.
 
 ## Rename: symbols only
 

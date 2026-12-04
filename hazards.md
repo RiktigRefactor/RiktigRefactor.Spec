@@ -1,0 +1,119 @@
+# Hazards
+
+The ways a refactoring can change behavior while every name still refers to the same declaration.
+There is one list for all languages and refactorings, so a hazard learned in one place is checked everywhere.
+
+## How to use it
+
+- Every refactoring answers every hazard, in every language that implements it.
+  Each language repo keeps its answers in `docs/hazards.md`.
+- An answer is one of:
+  - **Cannot arise**, with the reason.
+  - **Refused** or **Preserved**, naming the check that does it and a test case that fails without that check.
+  - **Limitation**, linking the entry in [limitations.md](limitations.md) that covers it.
+- "We have not seen it" is not an answer.
+- When a behavior change is found, first find its hazard here, or add one.
+  Then re-read the answers of every refactoring to that hazard, not only the one that failed.
+- IDs are stable: a hazard is never renumbered, and a removed one leaves its number unused.
+
+## Which names mean what
+
+### H-1: Capture, hiding and overloads
+
+A name binds to another declaration, or an overload set gains or loses a candidate.
+This is what the [re-binding check](principles.md#verification-after-transformation) compares.
+
+### H-2: Choices made without a name
+
+The compiler or runtime picks a declaration for code that does not spell it: constructors, operators, conversions, indexers, deconstruction, enumeration, disposal, awaiting, interpolated-string handlers, collection builders.
+The re-binding check must compare these too, or the refactoring must refuse where they can change.
+
+### H-3: Relationships that no reference names
+
+Which member overrides which, and which member fills an interface slot.
+A member that gains a name, a signature, or a container can start to override or implement something, and one that loses them can stop.
+Includes default interface members, explicit re-implementation, `static virtual` members, and members of library types.
+
+### H-4: Names the language or runtime looks up by convention
+
+Entry points, `Dispose`, `GetEnumerator`, `toString`, dunder methods, serialization hooks, module initializers.
+A member can gain or lose such a role by its name, its signature, or its container.
+
+### H-5: Binding at run time
+
+Code that binds by spelling or by run-time type as part of the language: C# `dynamic`, every Python attribute and global lookup, JavaScript property access.
+This is the language's own name lookup, not reflection, so it is refused or proven, not documented away.
+
+### H-6: Names in strings
+
+A string that a library resolves to a declaration: `getattr(x, "name")`, `mock.patch("module.name")`, `nameof`-like attributes.
+A string literal that spells an affected name in a form the language's common libraries resolve is refused or gets a warning.
+Names computed at run time are a [limitation](limitations.md#reflection-and-dynamic-access).
+
+## What is evaluated
+
+### H-7: Order and count
+
+An expression runs earlier, later, twice, or not at all, including conversions and property reads that look like plain values.
+
+### H-8: Arguments that are not always evaluated
+
+Short-circuit operators, conditional expressions, `[Conditional]` methods, interpolated-string handlers that skip their holes, macros, default arguments.
+
+### H-9: Constants
+
+An expression stops being a compile-time constant, or becomes one.
+That changes implicit conversions, overload resolution, string interning, constant folding, reachability, definite assignment, `dynamic` binding, and what a `switch` or an attribute accepts.
+
+### H-10: Arithmetic context
+
+Checked or unchecked arithmetic, integer width, and floating-point evaluation differ at the new place.
+
+## Which object
+
+### H-11: Copies of values
+
+A variable is replaced by a copy of its value, so a later write to one is not seen through the other: structs, by-reference variables, pointers, spans, closures, `ref` returns, boxing.
+
+### H-12: Identity of objects and functions
+
+A new object, function or type is created where one was shared, or the reverse: lambdas and delegates, interned strings, literals, classes created in a function.
+
+### H-13: Lifetime
+
+When an object is destroyed, disposed or collected changes.
+Deterministic destruction (C++ destructors, `using`, Python context managers) is behavior; garbage collection timing is a limitation.
+
+## When things run
+
+### H-14: Initialization of the types or modules involved
+
+Static constructors, static initializers, class bodies, module top levels, including those of base types, interfaces, and modules imported indirectly.
+A constant-looking initializer can run code through a user-defined conversion.
+
+### H-15: Failure
+
+An exception is raised at another point, has another type, or leaves variables in another state, because writes that had happened are lost.
+
+### H-16: Suspension and concurrency
+
+Code moves across an `await`, a `yield`, or a lock, or a variable that another thread can write is read at another time.
+
+## Where code lives
+
+### H-17: Access, linkage and scope of the new place
+
+Private and protected access, nullable and `unsafe` contexts, `checked` options, pragmas, file-local types, and type parameters of the old container.
+
+### H-18: Attributes and markers tied to a declaration
+
+Attributes, decorators, locks on the type object, thread-local markers, and attributes that the new declaration inherits from its container.
+
+### H-19: Code the tool does not see in this configuration
+
+Conditional compilation, other target frameworks, generated code, linked files, files that do not parse.
+
+### H-20: Where code runs, seen from inside
+
+Line numbers, stack frames, stack depth, `__name__`, reflection over members, caller information.
+Almost every edit changes some of these, so they are [limitations](limitations.md), except [caller information](principles.md#caller-information) and the cases the limitations page names.

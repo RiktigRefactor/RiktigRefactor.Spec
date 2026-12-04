@@ -33,6 +33,7 @@ riktig-cs skill
   `--apply` writes files.
 - `--json` emits the protocol result.
 - Selection via `--at` / `--range` or markers in the file.
+- `--experimental` is needed to run a refactoring that is [experimental](principles.md#experimental-refactorings) in that tool; without it the command refuses with `experimental-refactoring`.
 - `--selection-pattern` checks the location (see [protocol.md](protocol.md#checking-the-location)).
 - `--commit-message` prints a generated commit message (see [commits.md](commits.md)).
 - `skill` prints the tool's `SKILL.md` for AI callers, matching the installed version (see [ai.md](ai.md)).
