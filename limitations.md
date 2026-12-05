@@ -20,7 +20,7 @@ It cannot detect all such cases.
 Reflection also observes names as text, and a rename changes that text.
 The tool does not detect these cases:
 
-- `typeof(T).Name`: it returns the new type name.
+- `typeof(T).Name`: it returns the new type name, and so do the names that libraries take from it, such as the default name of a C# `EventSource`.
 - Member and parameter names seen through expression trees: for `b => b.Count`, code that prints or inspects the tree sees the new names after the rename.
 - Java: `getClass().getName()`, `Enum.name()`, a record's `toString()`, and Java serialization's field names.
 - TypeScript and JavaScript: a function's or class's `.name`, including names inferred from the variable a function is assigned to.
