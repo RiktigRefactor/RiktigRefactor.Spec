@@ -87,6 +87,7 @@ If you need this, please open an issue; we'll prioritize based on demand.
 
 A tool loads the workspace in one configuration, on one platform, with every target framework.
 A project that may compile different source files in another configuration is refused, as far as its own build files tell; those of the SDK and of packages are not read.
+So is a project whose own targets may give the compiler files or options that are not loaded.
 Anything else that depends on the configuration is not accounted for: references, compiler options, and properties given on the build's command line.
 
 ## Files that the build writes
