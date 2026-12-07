@@ -52,7 +52,7 @@ A language may add reads that it can prove unchanging, such as a `const`, a `rea
 
 ## Type and value
 
-- The variable's declared type, where the language needs one, must give the expression the same type, conversion, and overload resolution as before (see Extract IIFE's list of target-typing hazards: `null`, `default`, lambdas, `new()`, collection expressions, implicit conversions, untyped constants).
+- The variable's declared type, where the language needs one, must give the expression the same type, conversion, and overload resolution as before (see Extract Non-capturing Lambda / IIFE's list of target-typing hazards: `null`, `default`, lambdas, `new()`, collection expressions, implicit conversions, untyped constants).
   Where the type cannot be written (an anonymous type), use inference (`var`, `auto`, `let`, `:=`) only when it infers the same type.
 - Taking the value into a variable must not change what the expression's context does with it: copying a value type that the statement mutated in place, ending the lifetime of a temporary at a different point (C++ temporaries, Rust drops), turning an rvalue into an lvalue (C++ overload resolution and moves), or moving out of a value (Rust) are changes; refuse unless the tool can prove them harmless.
 - The variable's lifetime is longer than the temporary's: the value lives until the end of the scope.

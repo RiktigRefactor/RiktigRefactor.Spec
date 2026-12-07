@@ -42,7 +42,7 @@ A refactoring is **experimental** in a language until it has earned its ✅ ther
 1. An adversarial pass by a different model than the one that wrote it finds no behavior change.
 
 Until a refactoring has an agreed place in this process, the CLI refuses it without `--experimental`, and the README does not show it as available.
-The **core set** comes first: Rename, Extract IIFE, and Move static member, in C# and Python.
+The **core set** comes first: Rename, Extract Non-capturing Lambda / IIFE, and Move static member, in C# and Python.
 They can be used without the flag while they earn their ✅; the README marks them as in development.
 
 ## Semantic, not textual

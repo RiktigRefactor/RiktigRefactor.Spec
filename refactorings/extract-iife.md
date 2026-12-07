@@ -1,4 +1,4 @@
-# Extract IIFE
+# Extract Non-capturing Lambda / IIFE
 
 (In C#, also called "extract static lambda".)
 
