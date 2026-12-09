@@ -38,7 +38,7 @@ A refactoring is **experimental** in a language until it has earned its ✅ ther
 1. Its page has a safety argument with its assumptions.
 1. Its preconditions are allow-lists.
 1. The language repo's `docs/hazards.md` answers every hazard for it.
-1. Its tests compare what the program prints before and after (see [test-format.md](test-format.md#what-the-runner-checks)).
+1. Each of its tests asserts on the code being refactored, so the test fails if the refactoring changes that code's behavior (see [test-format.md](test-format.md#assertions)).
 1. An adversarial pass by a different model than the one that wrote it finds no behavior change.
 
 Until a refactoring has an agreed place in this process, the CLI refuses it without `--experimental`, and the README does not show it as available.
