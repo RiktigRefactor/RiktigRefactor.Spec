@@ -101,10 +101,12 @@ Only one selection per test file (batch tests use a JSONL file instead; see belo
 
 ## Assertions
 
-- Every input contains at least one assertion, checked when the program runs, or prints what it does.
-  A case about order, timing or identity should print, because the runner compares the output before and after.
+- Every input asserts something about the code being refactored, checked when the program runs, so that if the refactoring changes that code's behavior, the assertion fails.
+  An assertion that holds whatever the refactored code does is not enough.
+- Printing is not an assertion: the runner does not compare the output of the input and the output programs.
 - For order-sensitive behavior, test code appends to a trace log and asserts on the whole trace.
   This catches double evaluation and reordering.
+- For identity, timing, and other behavior that is easy to only print, assert on it directly, for example that two references are the same object, or that a trace shows when an initializer ran.
 - **Assertions must be able to fail.** Each refactoring keeps a deliberately naive implementation.
   CI checks that every edge-case test (`naiveShouldFail`) fails under the naive version (cheap mutation testing).
   A test that passes under the naive version is flagged.
@@ -118,9 +120,6 @@ Only one selection per test file (batch tests use a JSONL file instead; see belo
    (Mismatch with a passing step 4 = cosmetic issue.)
 1. The output runs and passes its assertion.
    (Failure = correctness bug, highest severity.)
-1. The input and the output print the same text, and end the same way (exit code, and the type and message of an unhandled exception).
-   (Failure = correctness bug, highest severity.)
-   This compares the two programs with each other, so it does not depend on the author having asserted the right thing.
 
 ## Batch tests
 
