@@ -1,10 +1,15 @@
 [tools]
 dotnet = "11.0.100"
+"npm:markdownlint-cli2" = "0.24.2"
 
 [tasks.tidy-code]
 description = "Update markdown snippets"
-run = [{ task = "mdsnippets" }]
+run = [{ task = "mdsnippets" }, { task = "markdownlint" }]
 
 [tasks.mdsnippets]
 description = "Update snippets and the table of contents in markdown files"
 run = ["dotnet tool restore", "dotnet mdsnippets"]
+
+[tasks.markdownlint]
+description = "Lint markdown files, applying safe autofixes"
+run = "markdownlint-cli2 --fix"

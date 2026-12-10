@@ -1,0 +1,12 @@
+{
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules/**", ".claude/**", ".ignore/**", "bin/**", "obj/**"],
+  "fix": true,
+  "config": {
+    "default": true,
+    "MD041": false,
+    "MD013": false,
+    "MD040": false,
+    "MD003": false
+  }
+}
