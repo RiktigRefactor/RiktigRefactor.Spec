@@ -9,7 +9,7 @@ The test suite runs through the library; a small set of integration tests covers
 Pattern: `RiktigRefactor.{Language}`, matching the repo names, adapted to each ecosystem's conventions.
 
 | Language | Library | Tool (CLI + MCP) |
-|---|---|---|
+| --- | --- | --- |
 | C# | NuGet `RiktigRefactor` | dotnet tool `RiktigRefactor.CSharp.Tool`, command `riktig-cs` |
 | Python | PyPI `riktigrefactor`, import `riktigrefactor` | same package, command `riktig-py` |
 | C++ | `riktigrefactor` (vcpkg, Conan) | binary `riktig-cpp` (Homebrew, release binaries) |

@@ -53,7 +53,7 @@ Each language defines its own way of citing its language specification, and docu
 The examples below show the idea: the language, the section's ID, and its title, so the coverage report can catch a wrong section ID.
 
 | Language | Reference (each language repo has the final say) | Example |
-|---|---|---|
+| --- | --- | --- |
 | C# | The [C# standard](https://github.com/dotnet/csharpstandard) (ECMA-334) | `C# §12.6.4 Overload resolution` |
 | C# (not yet in the standard) | The Microsoft feature specification, by name | `C# feature: extension members` |
 | C++ | The standard's stable section names | `C++ [over.match]` |

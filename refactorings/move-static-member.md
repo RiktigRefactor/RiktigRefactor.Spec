@@ -17,7 +17,7 @@ The target must be declared in the workspace (unless `createTarget` creates it),
 ## What can move
 
 | Language | Members | Targets |
-|---|---|---|
+| --- | --- | --- |
 | C# | static methods (including extension methods), fields, properties, events, constants | classes, structs, records; a static class for extension methods |
 | Java | static methods and fields | classes, records, enums; interfaces for static methods and constants |
 | C++ | static member functions and data members; namespace-scope functions and variables | classes, namespaces |
@@ -151,7 +151,7 @@ If the target already exists, the option has no effect.
 
 ## Language-specific rules
 
-### C#
+### C #
 
 - Extension methods move only to a top-level, non-generic static class.
   Every call site written as `x.M()` must still find `M` by extension lookup; adding a `using` for the target's namespace is allowed only if the re-binding check passes for the whole file, since it can change other extension and type lookups.

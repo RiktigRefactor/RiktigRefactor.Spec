@@ -11,7 +11,7 @@ Variables the code would capture from the surrounding scope are passed in as par
 
 ## Generated form
 
-### C#
+### C #
 
 Uses `Func`/`Action` with a `static` lambda.
 

@@ -17,7 +17,7 @@ Each language has its own implementation repo.
 ## Repositories
 
 | Repo | Contents | Implementation language |
-|---|---|---|
+| --- | --- | --- |
 | `RiktigRefactor.Spec` | This specification, shared schemas, shared test-format docs | — |
 | `RiktigRefactor.CSharp` | C# library, CLI, MCP server, language server | C# on Roslyn |
 | `RiktigRefactor.Python` | Python library, CLI, MCP server, language server | Python |
