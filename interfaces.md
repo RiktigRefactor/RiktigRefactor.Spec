@@ -28,6 +28,7 @@ riktig-cs batch --workspace App.sln actions.jsonl [--best-effort]
 riktig-cs mcp
 riktig-cs skill
 riktig-cs install
+riktig-cs report-issue
 ```
 
 - Default is preview: prints a unified diff.
@@ -43,6 +44,50 @@ riktig-cs install
   `--help` ends by telling AI agents to run it.
 - `install` prints instructions that let an AI agent install a `riktig-cs` skill its own way (see [ai.md](ai.md#installing-the-skill)).
   It changes nothing itself.
+- `report-issue` prints a draft issue (see [Reporting an issue](#reporting-an-issue)).
+
+## Reporting an issue
+
+`report-issue` prints a draft issue body to stdout, for a person or an AI agent to fill in and file.
+It never sends anything itself, so the person decides each time what leaves their machine.
+The draft is Markdown whose headings match the [issue forms](https://github.com/RiktigRefactor/.github/tree/main/.github/ISSUE_TEMPLATE), so an issue filed with `gh issue create --body-file` looks like one filed through the web form.
+Issues go to the language's own repo.
+
+For `riktig-cs` version 0.1.1 it prints this, with the tool name, version, repo, operating system and runtime filled in by each tool:
+
+```markdown
+<!--
+Report a problem with riktig-cs 0.1.1 at
+https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/new/choose
+or file this text with:
+gh issue create --repo RiktigRefactor/RiktigRefactor.CSharp --title "<one-line summary>" --body-file <this file>
+
+Before filing:
+- Cut the case down to a small standalone program that still shows the problem.
+- Leave out code you may not share.
+- AI agents: show the person the complete issue text, and file it only with their approval.
+-->
+
+### What kind of problem
+
+<!-- Behavior change or wrong output, wrong or unhelpful refusal, or crash. -->
+
+### Tool and environment
+
+riktig-cs 0.1.1
+Windows 10.0.26300
+.NET 10.0.1
+
+### Command or request
+
+### Minimal input
+
+### What happened
+
+### What you expected
+```
+
+When the tool crashes, it ends its error output with `This is a bug in riktig-cs 0.1.1. To report it, run: riktig-cs report-issue`.
 
 ## MCP
 
