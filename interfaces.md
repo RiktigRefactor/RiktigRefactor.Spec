@@ -27,6 +27,7 @@ riktig-cs extract-iife --workspace App.sln --file src/Foo.cs --range 12:5-14:20 
 riktig-cs batch --workspace App.sln actions.jsonl [--best-effort]
 riktig-cs mcp
 riktig-cs skill
+riktig-cs install
 ```
 
 - Default is preview: prints a unified diff.
@@ -40,6 +41,8 @@ riktig-cs skill
   It is not supported with `batch`.
 - `skill` prints the tool's `SKILL.md` for AI callers, matching the installed version (see [ai.md](ai.md)).
   `--help` ends by telling AI agents to run it.
+- `install` prints instructions that let an AI agent install a `riktig-cs` skill its own way (see [ai.md](ai.md#installing-the-skill)).
+  It changes nothing itself.
 
 ## MCP
 
