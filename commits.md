@@ -30,11 +30,11 @@ Names are qualified (`Type.member`, a namespace, and so on, in the language's ow
 | [Convert static method to instance method](refactorings/convert-to-instance-method.md) | ``make instance `Pricing.Total` on `Order` `` |
 | [Move static member](refactorings/move-static-member.md) | ``move `Order.Tax` -> `Pricing.Tax` `` |
 | [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md) | ``replace `Order.Sum` with `Order.Total` `` |
-| [Replace parameter with value](refactorings/replace-parameter-with-value.md) | ``replace parameter `rate` of `Order.Total` with value `` |
+| [Replace parameter with value](refactorings/replace-parameter-with-value.md) | ``replace parameter `rate` of `Order.Total` with value`` |
 | [Return from each branch](refactorings/return-from-each-branch.md) | ``return from each branch in `Order.Total` `` |
 | [Unroll loop](refactorings/unroll-loop.md) | ``unroll loop in `Order.Total` `` |
 
-Every subject starts with the prefix `. r ` (unless the prefix is turned off, see below).
+Every subject starts with the prefix `. r` (unless the prefix is turned off, see below).
 The body and trailers are as below.
 
 ## Body and trailers
