@@ -77,9 +77,10 @@ Messages may change.
 New codes may be added in any minor version, so clients must handle codes they don't recognize (see [Releases](process.md#releases)).
 
 Each language defines its own reason codes, because the hazards differ by language.
-The spec does not list or require any code other than `internal-verification-failed`; codes in examples, such as the one above, are illustrative.
+The spec does not list or require any code other than `internal-verification-failed` and those of `--commit`; codes in examples, such as the one above, are illustrative.
 Each language repo is the source of truth for its codes, and documents them where agents and `explain_refusal` can find them.
-Only `internal-verification-failed` is common to all languages (see [principles.md](principles.md)).
+Only `internal-verification-failed` and the codes of `--commit` are common to all languages (see [principles.md](principles.md) and [commits.md](commits.md#committing)).
+The codes of `--commit` are `not-a-git-repository`, `uncommitted-changes` and `commit-unsupported-for-batch`; the warning `commit-failed` goes with them.
 
 ## Batch mode
 

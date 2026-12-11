@@ -45,3 +45,21 @@ The body and trailers are as below.
 - Tools warn when a working tree mixes a refactoring with other changes, and suggest committing them separately.
   A commit that mixes them is no longer `. r`.
 - Projects that don't use Arlo's Commit Notation can turn off the prefix.
+
+## Committing
+
+`--commit` implies `--apply`, then commits the result with the same message as `--commit-message`, including whatever prefix setting applies.
+The message always includes the `Refactor-Tool:` trailer, which is how the commit shows that Riktig made it.
+There is no extra line in the body, and the git author stays whoever runs the tool.
+
+- It stages and commits only the files the refactoring edited, never anything else in the tree.
+- It refuses, before applying anything, when:
+  - the workspace is not a git repository (`not-a-git-repository`);
+  - any file the refactoring would edit has uncommitted changes, staged or unstaged (`uncommitted-changes`), because a mixed commit is no longer `. r`;
+  - it is combined with `batch` (`commit-unsupported-for-batch`).
+- It never amends, never pushes, and never skips hooks (no `--no-verify`).
+- If applying succeeds but the commit fails, for example because a hook rejects it, the edits stay applied and are not rolled back.
+  The result is `success` with the edits, plus a warning `commit-failed` whose message holds git's output.
+  The command exits with a non-zero status, so callers can tell that no commit was made.
+
+Batch commits are planned for later: one commit per batch, with one trailer per action, as for messages today.
