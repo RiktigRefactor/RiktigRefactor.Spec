@@ -40,10 +40,11 @@ This formatting applies every time you present a decision, even a quick one.
 
 ## To-do list
 
-The claude.ai project "RiktigRefactor" holds the only to-do list, in its `claude/todo.md` doc.
+[TODO.md](TODO.md) holds the only cross-repo to-do list.
 It is the source of truth for open decisions and remaining work, across all repos.
-Update it as items are decided or done.
-Don't keep a copy in a repo, so there is only one list to keep current.
+Update it as items are decided or done, and delete what is done.
+Each repo's own `TODO.md` holds that repo's remaining work.
+Don't use the claude.ai project's to-do doc.
 
 - Think before coding. State assumptions, surface tradeoffs, push back when warranted.
 - Simplicity first. Minimum code that solves the problem. Nothing speculative.

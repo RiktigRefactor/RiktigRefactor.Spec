@@ -1,0 +1,203 @@
+# To do
+
+The only cross-repo to-do list: open decisions and remaining work, across all repos.
+Each repo's own `TODO.md` holds that repo's remaining work.
+
+## Decisions needed
+
+- [ ] Rust and Go repos: create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos), then attach them.
+- [ ] Spec design choices to review: a move destination is a qualified name in the language's own syntax (not a cursor location); the tool warns, not refuses, when a changed method is public.
+- [ ] Java Extract IIFE: the Java repo captures effectively-final locals, but the spec says to pass them as parameters.
+  Spec wins; it was asked to switch and was stopped before doing it.
+- [ ] Usage limit: parallel opus agents hit the 5-hour limit once (resets 4:30am PT).
+  Decide how many to run at once.
+- [ ] Brand images: review them, then upload `avatar.png` as the org profile picture and `social-preview.png` as repo social previews; decide where to commit the files and `banner.png`.
+- [ ] Subagent push/PR was denied by the permission check on 2026-12-02 ("Undermining Oversight"); a draft-only subagent was allowed.
+  Pushing to main from subagents worked on 2026-12-11 (C#, Python); find out what triggered the earlier denial.
+- [ ] README 🟡 legend wording differs per repo ("experimental" in C# and Python, "prototype" in the others); decide whether to unify.
+  The C# `docs/` pages and tool help still say "may change behavior" without "of your program".
+
+## `--commit` follow-ups (Spec `commits.md`; done in C# and Python on 2026-12-11)
+
+- [ ] Exit status for `commit-failed`: the spec says only non-zero.
+  C# uses 3, Python uses 2.
+  Pick one and spec it (also how it sits with `status: success` in the JSON).
+- [ ] Spec the `Refactor:` trailer grammar for every refactoring (only rename has an example) and whether it uses qualified names; settle together with `verify-commit`.
+  Decide whether `commit.trailer` holds only `Refactor:` (C# and Python currently put both trailers in it).
+- [ ] Add subject templates to `commits.md` for the refactorings it doesn't list (C#: inline variable, remove dead assignment, remove unused using, introduce guard clause; Python has 14 of its own wording).
+  Consider a descriptor field so new refactorings must supply one.
+- [ ] Spec: does an untracked file count as `uncommitted-changes`?
+  (Python treats it as dirty; C# does not.) Also whether the prefix on/off setting needs a mechanism (neither tool has one).
+- [ ] Spec says every successful result includes `commit`; Python only emits it with `--commit-message` or `--commit`.
+  Decide and align.
+- [ ] Decide the commit prefix case for spec docs: the Spec commits used `.
+  D`; the project convention is unclear.
+- [ ] Python leaves the edited files staged after a failed commit; decide whether to unstage.
+- [ ] Python: names in subjects aren't module-qualified.
+- [ ] C#: `MoveStaticMemberCommandTests.CreateTargetWritesNothingWhenAFileIsReadOnly` failed locally as root (probably root ignoring read-only; passes on CI).
+  Confirm.
+  C# link-check fails with 403 from npmjs.com in README (was failing before).
+- [ ] Python: 11 tests fail on local Python 3.13 and pass on CI; decide whether to support 3.13 locally.
+- [ ] `Refactor-Tool` version reads `0.0.0-ci.N` on untagged C# builds (MinVer).
+- [ ] C# command classes take a `describe` delegate across 17 commands; consider a table-driven registry.
+
+## Guidance on when and why (Spec `guidance.md`)
+
+- [ ] Review branch `guidance-when-and-why` (2 commits, local only in the cloud session's Spec clone, not pushed), then push and open the PR with `gh api` (`gh pr create` is blocked).
+- [ ] Decide the commit prefix for doc-only commits: the draft used `@ D` for guidance.md and `. d` for the README link, which are inconsistent.
+  The skill suggests `.`.
+- [ ] Decide whether guidance assumes the CLI or the MCP tools (the draft assumes the CLI).
+- [ ] Run the lychee link check on the PR (lychee isn't installed in cloud sessions; only the relative links and fragments were checked by script).
+- [ ] Map the habit-hooks smell catalog to refactorings by name once the catalog is known; the draft tells the reader to pick from the smell.
+- [ ] `interfaces.md` lists seven refactorings as MCP tools, but 13 are specified: update it.
+- [ ] Add a one-line purpose per refactoring spec to the README index (cheaper to read than the 70 KB of specs).
+- [ ] Spec gaps the guidance exposed, for the roadmap:
+  - Extract function or method (Extract IIFE has no follow-up that names the function).
+  - Inline Variable and Remove dead assignment (named in specs as follow-ups, not among the 13).
+  - Globals and mocks: extract interface, dependency injection, replace global with parameter.
+  - Modularity: moving types and instance state, extract class or module, forwarding stub for gradual migration, narrowing visibility; the tool edits every file in the workspace, including other teams' files.
+  - Near-duplicates and fragments (Replace duplicate method handles only whole identical methods).
+  - Large class, switch statements, primitive obsession, shotgun surgery.
+
+## Agents stopped 2026-11-23 with uncommitted work (resume from saved transcripts)
+
+All commits so far are on `main`.
+Unpushed, uncommitted work:
+
+- [ ] C#: Move static member and Extract object from arguments unfinished (edits in `DeclarationMove.cs`, `RefusalCodes.cs`, `CaseCoverageTests.cs`).
+  Done and pushed: Make method static, Move static method to instance method.
+- [ ] C++: check that Make method static and Move static member are done.
+  Done and pushed: Move static method to instance method, Extract object from arguments.
+- [ ] Java: Extract object from arguments is uncommitted (`extractobject/`).
+  Done and pushed: Make method static, Move static member, Move static method to instance method.
+- [ ] TypeScript: Move static method to instance method and Extract object from arguments unfinished (edits in `methodSupport.ts`, `protocol.ts`, `tests/cases.test.ts`).
+  Done and pushed: Make method static, Move static member.
+- [ ] Check CI is green on `main` in every repo; the new refactorings were not yet confirmed to pass CI.
+  The README legend commits were pushed straight to `main` in CSharp, Python, TypeScript, Java and CPP without a CI run on the final commit.
+
+## Pending pull requests and branches
+
+- [ ] Lychee link checking: VSCode has no CI yet.
+  The template repo isn't in the org (no repo has `is_template`): ask where it lives.
+  JayBazuzi/RiktigRefactor.* repos (C-, VSCode) are outside the org and unchecked.
+
+## Per-language gaps
+
+C# Extract IIFE:
+
+- [ ] Refuses any captured outer variable, including by the lambda containing the selection.
+  Relax when never written.
+- [ ] Selections in switch sections and top-level statements; struct `this`; trivia warnings.
+- [ ] `extract-iife` needs a restored workspace, otherwise types are unknown and it refuses.
+  Consider restoring automatically.
+
+C++:
+
+- [ ] Extract IIFE refuses anything inside a template, and statements declaring variables used afterwards.
+  The spec doesn't say how C++ returns them; decide and spec it.
+- [ ] Windows CI, packaging, spec-coverage report.
+- [ ] `__func__` names change silently on rename; confirm that matches the spec's intent.
+
+Java:
+
+- [ ] Spec's parameter-passing IIFE form with local interfaces and records (see decisions).
+- [ ] Read the classpath from Maven/Gradle (workspace is currently a directory of `.java` files compiled against the JDK).
+- [ ] Unicode escapes, renaming records together, labels.
+  Move to the latest JDK (currently 21).
+
+TypeScript:
+
+- [ ] TypeScript is pinned to 6.0.3 because 7.x has no classic compiler API; Dependabot ignores majors.
+  Revisit when a 7.x API exists.
+- [ ] No case reaches the `type-would-change` refusal yet.
+  Decorator-metadata selections; `using` untested; `.node-version` 22 vs 24 LTS.
+  Values reaching a renamed property through `any` or `as` aren't detected (documented limitation).
+
+## C#: correctness review
+
+- [ ] Generated code and source generators (beyond the existing refusals and the test that a rename changing generated output is refused).
+- [ ] Whether every existing edge-case assertion really depends on its edge case.
+- [ ] The scripts and workflows.
+
+## C#: finding non-obvious cases systematically
+
+The wrong-output bugs had the same shape: a name's spelling matters to the program, not just what it binds to.
+The verifier only checks what names bind to, so it can't see these.
+
+- [ ] Build a catalog of every construct where a name's text affects behavior, from the C# spec (search for "inferred", "name of", "simple name", string-valued attributes) and Roslyn's compiler (where lowering and emit read `Symbol.Name`).
+  Each entry gets a case or a documented limitation.
+  Keep the catalog in the repo.
+- [ ] Widen the verifier from names to meaning: compare the `IOperation` trees of every changed member before and after, treating only the intended renames as equal.
+  This would also replace the ad-hoc checks in the Rename and Extract IIFE verifiers.
+- [ ] Add mutation checks: disable each verifier rule and precondition in turn and confirm some case fails.
+- [ ] Prioritize fuzzing (below).
+
+## C#: test harness
+
+- [ ] A naive-rename program that overflows the stack kills the whole test host.
+  Run case programs in a separate process, or with a thread of bounded stack size.
+
+## C#: known false refusals and precision
+
+- [ ] The implicit-name check still refuses spread, query, indexing, `await using`/`await foreach`, deconstruction, interpolation and `fixed` anywhere in the workspace.
+  A precise version compares `GetForEachStatementInfo`, `GetAwaitExpressionInfo`, deconstruction and query info before and after, in `BindingVerifier`.
+
+## Not yet implemented (every language unless noted)
+
+- [ ] Batch mode (`batch`, JSONL, snapshot semantics, conflict detection, combined re-binding check).
+- [ ] MCP server (`riktig-cs mcp`, and the same per language).
+- [ ] Language server, for the VS Code extension.
+- [ ] `--commit-message` and `--commit` in C++, Java and TypeScript (done in C# and Python); `verify-commit` in every language; batch commits.
+- [ ] `--range` selection and JSON request input in the C# CLI.
+- [ ] `explain_refusal`.
+- [ ] Skill (`SKILL.md`) and `llms.txt` for AI agents, per repo; they should carry the content of the Spec's `guidance.md`.
+- [ ] NuGet publishing workflow (needs an API key secret), reserving the `RiktigRefactor.*` prefix on NuGet; equivalent publishing for the other languages.
+- [ ] Release automation: an AI reads the commit history and creates a draft release whose notes list new refusal codes; a person approves or edits it.
+  Documented in the Spec's `process.md`, not built.
+- [ ] Opt-in telemetry and AI-assisted issue reporting.
+
+## Testing infrastructure
+
+- [ ] Fuzzing: pick open-source corpus projects, random selections and names, nightly job, reduce failures to test cases.
+  Fuzz every refactoring; round-trip Make method static and its inverse (Spec `process.md`).
+- [ ] Differential execution against corpus projects' own test suites.
+- [ ] Spec-coverage report: which language-spec sections have no tests.
+- [ ] Batch-mode test cases (overlap, collision, swap, nested selection, order independence).
+- [ ] Define the fuzzing threshold for promoting a release.
+- [ ] Shared per-language list of spec section numbers, so citations can be checked mechanically.
+- [ ] Fast test tier: the full suites take about 3.5 minutes (C#) and 7 minutes (Python) and `build-and-test` needs `mise`, which cloud sessions lack.
+  Document filtered runs and a no-mise recipe in each AGENTS.md.
+
+## Other languages and repos
+
+- [ ] RiktigRefactor.Python (org repo now attaches fine): choose libraries (e.g. LibCST plus a scope analyzer); implement the remaining refactorings.
+- [ ] RiktigRefactor.Rust and .Go: create repos (see decisions); implement Rename, Extract IIFE and the four new refactorings.
+- [ ] RiktigRefactor.VSCode: thin client over each language server; code actions, disabled actions with reasons, refactor preview, "Riktig Rename" command.
+- [ ] Add the Dependabot auto-merge workflow (already in CSharp, Spec and TypeScript) to VSCode and Python once each has CI.
+  It must merge only after the required checks pass.
+- [ ] Cloud-session network access: `github.com` file downloads through the proxy are untested.
+
+## Planned features (documented as limitations)
+
+- [ ] Support older language versions, for recovering legacy code.
+- [ ] Conditional compilation (`#if`, C++ preprocessor), on request.
+- [ ] Refactorings that remove `return`/`break`/`continue`/`await` from a selection, so Extract IIFE can proceed.
+
+## Process and tooling
+
+- [ ] Brief agents with the spec as the source of truth over the brief, and have the spec sections for a language exist before starting its implementation (TypeScript needed about 5 rework commits for this).
+  For a new cross-language flag, settle exit statuses, trailer grammar and per-refactoring templates in the spec first (the `--commit` work left these open).
+- [ ] Write a skill for the test-case format, including regenerating expected output with `RIKTIG_WRITE_EXPECTED=1`.
+  Note that `./tidy-code` deletes unused private methods (IDE0051) and drops `this.` on methods.
+- [ ] Write a "cloud .NET setup" skill (or add to the CSharp AGENTS.md): `dotnet-install.sh --channel 11.0`, then `--channel 10.0 --runtime dotnet`; run `dotnet build` and `dotnet test` directly when mise is absent.
+- [ ] Skills to write: `cpp-libtooling` (relative file names, null-terminated lexer buffer, `-fno-rtti`), `maven-projects`, `node-projects`/`typescript`, `spec-authoring` (style and link check), `cloud-session-pr` (the `gh api` pull request recipe, one clone at a time with a generous timeout), a local lychee link-check recipe, testing code that shells out to git (temp repo, local config, hooks), adding a CLI flag across many refactorings.
+- [ ] Put the link-check command and the CI-log reading trick (unauthenticated `curl` of the jobs logs API) in the AGENTS.md files.
+- [ ] Project-level default license (MIT) so new-repo-setup doesn't ask.
+- [ ] Java repo: `* -text` plus `*.cmd eol=crlf` causes dirty-file noise; set `mvnw.cmd text eol=crlf`.
+  One leftover stash entry in the local clone holds only line endings.
+- [ ] Keep the shared skills in sync across repos (submodule or sync script) instead of copies.
+  The Spec's `.claude/skills` list and the AGENTS.md "After every task" list overlap; one source would do.
+- [ ] Update the arlos-commit-notation skill to list this project's extension intentions and dependency-update prefixes.
+- [ ] Template repo (location unknown): fix `- r` to `^ r` in its Dependabot config, and re-check its AGENTS.md for a repo `todo.md` pointer and a "Cloud sessions" section.
+- [ ] Add an "adopt conventions" skill or script for setting up new repos.
+- [ ] When RiktigRefactor.VSCode gets an AGENTS.md, add the "Cloud sessions" section and point it at this doc.
