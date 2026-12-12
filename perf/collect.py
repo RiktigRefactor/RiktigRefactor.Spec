@@ -71,19 +71,21 @@ def render_row(name, repository, results):
     if results is None:
         return f"| {link} | " + " | ".join("pending" for _ in COLUMNS) + " | pending |"
     projects = {project["id"]: project for project in results["projects"]}
-    cells = [render_cell(projects.get(identifier)) for identifier, _ in COLUMNS]
+    cells = [render_cell(projects.get(identifier), identifier != "1-line") for identifier, _ in COLUMNS]
     return f"| {link} | " + " | ".join(cells) + f" | {render_run(results)} |"
 
 
-def render_cell(project):
+def render_cell(project, whole_seconds=False):
     if project is None:
         return "pending"
     if project["status"] != "ok":
         return f"failed: {project['error'].splitlines()[0][:80]}".replace("|", "/")
-    return format_seconds(project['medianSeconds'])
+    return format_seconds(project['medianSeconds'], whole_seconds)
 
 
-def format_seconds(seconds):
+def format_seconds(seconds, whole_seconds=False):
+    if whole_seconds:
+        return f"{round(seconds)} s"
     return f"{seconds:.2f} s" if seconds < 10 else f"{seconds:.1f} s"
 
 
