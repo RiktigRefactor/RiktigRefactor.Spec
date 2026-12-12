@@ -112,14 +112,17 @@ def fail(result, error):
 
 
 def check(completed):
-    if completed.returncode != 0:
-        return f"exit code {completed.returncode}: {(completed.stdout + completed.stderr)[-500:]}"
     try:
         outcome = json.loads(completed.stdout)
     except json.JSONDecodeError:
-        return f"the output is not JSON: {completed.stdout[:200]}"
+        outcome = None
+    if outcome is None:
+        return f"exit code {completed.returncode}, the output is not JSON: {(completed.stdout + completed.stderr)[-500:]}"
+    if completed.returncode != 0 and outcome.get("status") == "success":
+        return f"exit code {completed.returncode}: {completed.stderr[-500:]}"
     if outcome.get("status") != "success":
-        return f"status {outcome.get('status')}: {json.dumps(outcome.get('reasons'))[:500]}"
+        reasons = "; ".join(f"{reason.get('code')}: {reason.get('message')}" for reason in outcome.get("reasons") or [])
+        return f"status {outcome.get('status')}: {reasons[:500]}"
     return None
 
 
