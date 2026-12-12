@@ -29,6 +29,7 @@ riktig-cs mcp
 riktig-cs skill
 riktig-cs install
 riktig-cs report-issue
+riktig-cs doctor [--workspace App.sln]
 ```
 
 - Default is preview: prints a unified diff.
@@ -45,6 +46,7 @@ riktig-cs report-issue
 - `install` prints instructions that let an AI agent install a `riktig-cs` skill its own way (see [ai.md](ai.md#installing-the-skill)).
   It changes nothing itself.
 - `report-issue` prints a draft issue (see [Reporting an issue](#reporting-an-issue)).
+- `doctor` checks whether the tool can work in a workspace (see [Doctor](#doctor)).
 
 ## Reporting an issue
 
@@ -88,6 +90,34 @@ Windows 10.0.26300
 ```
 
 When the tool crashes, it ends its error output with `This is a bug in riktig-cs 0.1.1. To report it, run: riktig-cs report-issue`.
+
+## Doctor
+
+`doctor` reports whether the tool can refactor in a workspace, so a person or an AI agent can find a problem before a refactoring is refused for it.
+It changes nothing.
+
+```text
+riktig-cs doctor --workspace App.sln
+```
+
+It reports:
+
+- **Tool**: the tool's name and version, the operating system and the runtime, as in [Reporting an issue](#reporting-an-issue).
+- **Newer version**: whether npm has a newer version, by the same check as [Newer versions](#newer-versions).
+  Unlike that notice, `doctor` waits for the registry, and reports a network or registry error instead of staying silent.
+  It skips the check under the same conditions.
+- **Workspace**: whether the workspace was found and loads, and what the tool loaded it with:
+  the SDK for C#, the interpreter and its version for Python, `compile_commands.json` for C++, and the build or project file for the other languages (see [protocol.md](protocol.md#request)).
+  When a file the language needs is missing, it says so and names the refusal code a refactoring would get.
+- **Refactorings**: each refactoring the tool supports, marked [experimental](principles.md#experimental-refactorings) where it needs `--experimental`.
+- **Git**: whether `git` is on the path and the workspace is in a git repository, which `--commit` needs (see [Committing](commits.md#committing)).
+
+It does not report compile errors in the workspace's code.
+
+- Without `--workspace`, it skips the workspace and git checks and says so.
+- `--json` emits the same report as JSON.
+- It exits with a non-zero status when the workspace does not load, and with 0 otherwise.
+  A newer version, an unreachable registry, or a missing git repository is reported but does not change the exit status.
 
 ## MCP
 
