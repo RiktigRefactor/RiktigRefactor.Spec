@@ -68,7 +68,7 @@ private static decimal Total(decimal price, int qty) => price * qty;
 - The selection is in the body of a method, constructor, accessor, operator or local function of a class, struct or record, or in a lambda in one.
   Refuse everywhere else: field and property initializers, constructor initializers (`: base(...)`), attribute arguments, default parameter values, top-level statements, interfaces and extension blocks.
 - In a struct, a selection in an instance member always becomes an instance method, also when it does not use `this`.
-  Calling a static method can run the struct's static constructor, which an instance member of a `default` value has not run.
+  Calling a static method is a point where the struct's static constructor must run, and ECMA-335 does not promise that an instance member of a `default` value has run it (CoreCLR does run it), so an instance method keeps the points where it can run the same.
   The new method is `readonly` exactly when the enclosing member is (by its own modifier, its accessor's, or the struct's), so that `this` is copied in the same places as before.
   Refuse an instance method in a struct constructor, where `this` is not yet assigned.
 - Refuse a selection that assigns a `readonly` field or an `init`-only or getter-only property, which only a constructor or `init` accessor may do.
