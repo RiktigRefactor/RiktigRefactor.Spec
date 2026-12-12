@@ -51,7 +51,25 @@ The goal is to cover every language people care about.
 - [commits.md](commits.md) — commit message generation
 - [limitations.md](limitations.md) — what is out of scope
 - [process.md](process.md) — testing, fuzzing, releases, packaging, telemetry
+- [perf/README.md](perf/README.md) — the performance benchmark
 - [CONTRIBUTING.md](CONTRIBUTING.md) — commit conventions
+
+## Performance
+
+Wall-clock time of Rename, the median of several runs, in projects of three sizes.
+The table is rewritten every night from the results that each language repo's nightly workflow publishes; see [perf/README.md](perf/README.md).
+
+<!-- perf:start -->
+
+| Language | 1 line | About 10,000 lines | About 100,000 lines | Run |
+| --- | --- | --- | --- | --- |
+| [Python](https://github.com/RiktigRefactor/RiktigRefactor.Python) | 0.10 s (1 line, 5 runs) | pending | pending | 2026-12-12, local run on 2 cores |
+| [C#](https://github.com/RiktigRefactor/RiktigRefactor.CSharp) | 3.45 s (1 line, 5 runs) | 31.1 s (11,752 lines, [MediatR](https://github.com/jbogard/MediatR/tree/1fad4c7a35c8dd4e733a0f8d43e28eddc1aa5f5b), 5 runs, 31 files edited) | pending | 2026-12-12, local run on 2 cores |
+| [Java](https://github.com/RiktigRefactor/RiktigRefactor.Java) | 0.37 s (1 line, 5 runs) | pending | pending | 2026-12-12, local run on 2 cores |
+| [TypeScript](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript) | 2.01 s (1 line, 5 runs) | 11.2 s (13,012 lines, [cheerio](https://github.com/cheeriojs/cheerio/tree/46fb8606efbbc6a64b45277835785113b98e41f2), 5 runs, 5 files edited) | 13.8 s (91,431 lines, [date-fns](https://github.com/date-fns/date-fns/tree/a9739fb3e5384a810e90d7376446f6d84ecc5029), 5 runs, 117 files edited) | 2026-12-12, local run on 2 cores |
+| [C++](https://github.com/RiktigRefactor/RiktigRefactor.CPP) | 0.02 s (1 line, 5 runs) | 25.1 s (14,342 lines, [yaml-cpp](https://github.com/jbeder/yaml-cpp/tree/eccc4b1075e26f92df7d43cb585988867e65fbb5), 5 runs, 8 files edited) | pending | 2026-12-12, local run on 2 cores |
+
+<!-- perf:end -->
 
 ## License
 

@@ -142,6 +142,14 @@ The verifier only checks what names bind to, so it can't see these.
 - [ ] The implicit-name check still refuses spread, query, indexing, `await using`/`await foreach`, deconstruction, interpolation and `fixed` anywhere in the workspace.
   A precise version compares `GetForEachStatementInfo`, `GetAwaitExpressionInfo`, deconstruction and query info before and after, in `BindingVerifier`.
 
+## Performance dashboard (Spec `perf/`)
+
+- [ ] Check the first nightly run of each language repo's `perf` workflow and of the Spec `Performance table` workflow; none has run yet, and the README numbers are from a local 2-core run.
+- [ ] Fork these projects into `RiktigRefactor-Corpus` (cloud sessions can't fork) and change `repo` in each `perf/config.json`: `jbogard/MediatR` (C#), `cheeriojs/cheerio` and `date-fns/date-fns` (TypeScript), `jbeder/yaml-cpp` (C++).
+- [ ] Missing projects, with the reason in each repo's `TODO.md`: Python 10k and 100k, Java 10k and 100k, C# 100k, C++ 100k.
+- [ ] Java: support Unicode escapes in Rename (a single escape anywhere in the workspace refuses every rename), or the Java benchmark has few projects to choose from.
+- [ ] Decide whether `process.md` should say that FuzzTesting's corpus also holds the performance projects; today they are pinned in each language repo's `perf/config.json`.
+
 ## Not yet implemented (every language unless noted)
 
 - [ ] Batch mode (`batch`, JSONL, snapshot semantics, conflict detection, combined re-binding check).
