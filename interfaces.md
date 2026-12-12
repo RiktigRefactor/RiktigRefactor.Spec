@@ -112,13 +112,26 @@ It reports:
   When a file the language needs is missing, it says so and names the refusal code a refactoring would get.
 - **Refactorings**: each refactoring the tool supports, marked [experimental](principles.md#experimental-refactorings) where it needs `--experimental`.
 - **Git**: whether `git` is on the path and the workspace is in a git repository, which `--commit` needs (see [Committing](commits.md#committing)).
+- **Skill**: when it runs under Claude Code, whether Claude Code can find the tool's skill (see [Skill check](#skill-check)).
 
 It does not report compile errors in the workspace's code.
 
 - Without `--workspace`, it skips the workspace and git checks and says so.
 - `--json` emits the same report as JSON.
 - It exits with a non-zero status when the workspace does not load, and with 0 otherwise.
-  A newer version, an unreachable registry, or a missing git repository is reported but does not change the exit status.
+  A newer version, an unreachable registry, a missing git repository, or a missing skill is reported but does not change the exit status.
+
+### Skill check
+
+An agent that has no skill for the tool may not know to use it, or to run `skill` first (see [ai.md](ai.md#installing-the-skill)).
+
+- `doctor` knows it runs under Claude Code when the `CLAUDECODE` environment variable is `1`.
+  Otherwise it skips the check and says so.
+- It looks for `skills/riktig-cs/SKILL.md` (with the tool's own name) in:
+  - `.claude/` in the current directory and each parent up to the root of the git repository;
+  - the user's Claude Code directory: `CLAUDE_CONFIG_DIR` when set, else `~/.claude`.
+- It reports each place it finds the skill.
+- When it finds none, it says Claude Code may still have the skill from a place `doctor` cannot see, such as a plugin, and suggests running `riktig-cs install`.
 
 ## Newer versions
 
