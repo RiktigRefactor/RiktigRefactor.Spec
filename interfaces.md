@@ -24,6 +24,7 @@ One tool per language provides both the CLI and the MCP server (`riktig-cs mcp`)
 ```
 riktig-cs rename --workspace App.sln --file src/Foo.cs --at 12:5 --selection-pattern Totl --new-name count
 riktig-cs extract-iife --workspace App.sln --file src/Foo.cs --range 12:5-14:20 --selection-pattern 'var total.*return total;'
+riktig-cs extract-method --workspace App.sln --file src/Foo.cs --range 12:5-14:20 --selection-pattern 'var total.*return total;' --new-name ComputeTotal
 riktig-cs batch --workspace App.sln actions.jsonl [--best-effort]
 riktig-cs mcp
 riktig-cs skill
@@ -153,7 +154,7 @@ riktig-cs 0.2.0 is available; this is 0.1.1. Update with: npm install --global r
 ## MCP
 
 - One MCP server per language tool.
-  Tools: one per refactoring (`rename`, `extract_iife`, `move_static_member`, `make_method_static`, `convert_to_instance_method`, `extract_object_from_arguments`, `replace_duplicate_method`), `batch`, `explain_refusal`, `list_refactorings`.
+  Tools: one per refactoring (`rename`, `extract_iife`, `extract_method`, `move_static_member`, `make_method_static`, `convert_to_instance_method`, `extract_object_from_arguments`, `replace_duplicate_method`), `batch`, `explain_refusal`, `list_refactorings`.
 - Every location requires `selectionPattern`.
 - Returns edits by default; writing files requires an explicit `apply: true`.
 - Tool descriptions are written for agents (see [ai.md](ai.md)).

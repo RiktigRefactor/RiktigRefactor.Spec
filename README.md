@@ -33,6 +33,7 @@ The goal is to cover every language people care about.
 - [hazards.md](hazards.md) — the ways a refactoring can change behavior, which every refactoring answers
 - [refactorings/rename.md](refactorings/rename.md)
 - [refactorings/extract-iife.md](refactorings/extract-iife.md)
+- [refactorings/extract-method.md](refactorings/extract-method.md)
 - [refactorings/move-static-member.md](refactorings/move-static-member.md)
 - [refactorings/make-method-static.md](refactorings/make-method-static.md)
 - [refactorings/convert-to-instance-method.md](refactorings/convert-to-instance-method.md)
