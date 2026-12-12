@@ -14,19 +14,6 @@ A conservative tool that is always right beats a clever one that is right 99.9% 
 This repo holds the cross-language specification.
 Each language has its own implementation repo.
 
-## Repositories
-
-| Repo | Contents | Implementation language |
-| --- | --- | --- |
-| `RiktigRefactor.Spec` | This specification, shared schemas, shared test-format docs | — |
-| `RiktigRefactor.CSharp` | C# library, CLI, MCP server, language server | C# on Roslyn |
-| `RiktigRefactor.Python` | Python library, CLI, MCP server, language server | Python |
-| `RiktigRefactor.Cpp` | C++ library, CLI, MCP server, language server | C++ on clang LibTooling |
-
-Initial languages: C#, Python, C++.
-The refactoring specs also cover Java, TypeScript, Rust and Go, ahead of their implementations.
-The goal is to cover every language people care about.
-
 ## Contents
 
 - [principles.md](principles.md) — correctness model, refusal policy
