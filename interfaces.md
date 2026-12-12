@@ -47,6 +47,7 @@ riktig-cs doctor [--workspace App.sln]
   It changes nothing itself.
 - `report-issue` prints a draft issue (see [Reporting an issue](#reporting-an-issue)).
 - `doctor` checks whether the tool can work in a workspace (see [Doctor](#doctor)).
+- When installed from npm, the tool says on stderr when a newer version exists (see [Newer versions](#newer-versions)).
 
 ## Reporting an issue
 
@@ -118,6 +119,23 @@ It does not report compile errors in the workspace's code.
 - `--json` emits the same report as JSON.
 - It exits with a non-zero status when the workspace does not load, and with 0 otherwise.
   A newer version, an unreachable registry, or a missing git repository is reported but does not change the exit status.
+
+## Newer versions
+
+The npm launcher of each tool tells the caller when npm has a newer version of it.
+It asks the registry for the package's dist-tags while the tool runs, and after the tool exits it writes one line to stderr:
+
+```text
+riktig-cs 0.2.0 is available; this is 0.1.1. Update with: npm install --global riktig-cs@latest
+```
+
+- An installed `X.Y.Z` compares with the `latest` tag; an installed `X.Y.Z-main.N` compares with `latest` and `next`, and names the newer.
+- The notice never touches stdout or the exit code, so `--json` output and scripts that read it are unchanged.
+- It never slows the tool: the launcher stops waiting for the registry when the tool exits, and stays silent on any network or registry error.
+- The answer is cached for a day, in `riktigrefactor/` under the user's cache directory (`XDG_CACHE_HOME`, else `LOCALAPPDATA` on Windows, else `~/.cache`).
+- The registry is `npm_config_registry` when set, else `https://registry.npmjs.org/`.
+  The request carries no information beyond the package name.
+- There is no check when `CI`, `NO_UPDATE_NOTIFIER`, or `RIKTIG_NO_UPDATE_CHECK` is set, for `skill`, or when the version is `0.0.0` (a build from source).
 
 ## MCP
 
