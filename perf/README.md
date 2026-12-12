@@ -32,6 +32,7 @@ The table is in the [README](../README.md#performance).
 | `projects[].setup` | Shell commands that run once in the checkout, untimed: restore, install, configure. |
 | `projects[].directory` | Where the tool runs, relative to the checkout; the default is the checkout root. |
 | `projects[].countPaths` | Where to count source lines, relative to the checkout; the default is the whole checkout. |
+| `projects[].countExclude` | A regular expression for file names that do not count, such as test files that the workspace does not build. |
 | `projects[].workspace` | The `--workspace` argument. |
 | `projects[].rename` | The symbol: `file`, `line`, `column`, `newName` and a `description`. |
 

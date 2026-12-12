@@ -11,6 +11,7 @@ import glob
 import json
 import os
 import platform
+import re
 import shlex
 import shutil
 import statistics
@@ -74,7 +75,7 @@ def measure(project, config, tool, work_directory, runs_override):
         "name": project["name"],
         "repository": project.get("repo"),
         "commit": project.get("commit"),
-        "lines": count_lines(checkout, project.get("countPaths", ["."]), config["extensions"]),
+        "lines": count_lines(checkout, project.get("countPaths", ["."]), config["extensions"], project.get("countExclude")),
         "symbol": project["rename"]["description"],
     }
     rename = project["rename"]
@@ -147,13 +148,13 @@ def prepare(project, work_directory):
     return directory
 
 
-def count_lines(directory, paths, extensions):
+def count_lines(directory, paths, extensions, exclude=None):
     total = 0
     for path in paths:
         for root, directories, files in os.walk(os.path.join(directory, path)):
             directories[:] = [name for name in directories if name not in IGNORED_DIRECTORIES]
             for name in files:
-                if name.endswith(tuple(extensions)):
+                if name.endswith(tuple(extensions)) and not (exclude and re.search(exclude, name)):
                     with open(os.path.join(root, name), encoding="utf-8", errors="replace") as file:
                         total += sum(1 for line in file if line.strip())
     return total
