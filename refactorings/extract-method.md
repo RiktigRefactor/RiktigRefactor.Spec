@@ -118,7 +118,8 @@ private static double total(double price, int qty) { return price * qty; }
 - A selection that declares an anonymous or local class, or creates an instance of an inner class (`new Inner()`), in an instance context becomes an instance method, so the class keeps its enclosing instance (serialization and reflection can see it).
 - Refuse a selection that assigns a `final` field.
 - A `private static` method of a class that is still being initialized makes a thread other than the initializing one wait, as any static member access does; a new one adds such a point only where the enclosing code is an instance member reached while another thread initializes the class, which the tool assumes does not happen (H-14).
-- A private method is not inherited, so subclasses need no check, except classes nested in the same top-level class, which the name check covers.
+- Refuse when a subclass in the workspace declares or inherits a member with the new name: private methods are not inherited, but the JVM resolves a method in superclasses before interfaces, so a subclass's call of an interface's default method of that name would reach the new private method and fail with `IllegalAccessError`.
+  A subclass outside the workspace is a [limitation](../limitations.md#changed-signatures-and-external-callers).
 
 ### Python
 

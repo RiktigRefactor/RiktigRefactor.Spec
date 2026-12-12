@@ -69,6 +69,7 @@ int total = ((IntBinaryOperator) (price, qty) -> price * qty).applyAsInt(price, 
 
 The interface is a `java.util.function` type only when its parameter and return types match exactly, without boxing (`Function`, `Supplier` and `BiFunction` for reference types; `IntUnaryOperator`, `DoubleSupplier`, `ToIntFunction` and the like for primitives) and the selection throws no checked exception.
 Boxing would change `==` on the parameters and could add a `NullPointerException` on unboxing.
+Refuse an expression that is a call or field access whose erased declared type is not a subtype of the expression's erased type (a generic `list.get(0)`): returning it from the function adds a cast that the original did not have, and that throws on heap pollution.
 Otherwise the tool declares a local interface immediately before the enclosing statement, with exact types and a `throws` clause listing the checked exceptions the selection can throw:
 
 ```java
