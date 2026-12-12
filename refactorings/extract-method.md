@@ -35,7 +35,8 @@ def invoice(items, rate):
 
 ## Generated form
 
-The parameters are the selection's inputs in the order the selection first reads them, each under the name of the variable it carries.
+The parameters are the selection's inputs in the order the selection first uses them, each under the name of the variable it carries.
+A local that has no value before the selection and that the selection assigns is not an input; where the language cannot declare it inside the new function and still assign it at the call, refuse.
 Writes are returned as in Extract IIFE: one value directly, several in the language's tuple, record or object form, and assigned at the call.
 A variable declared in the selection and used after it is handled as that language's Extract IIFE handles it.
 Parameter and return types are written out; the new function has no default values, attributes, decorators or annotations beyond them, so declaring it evaluates nothing.
@@ -71,6 +72,8 @@ private static decimal Total(decimal price, int qty) => price * qty;
   Calling a static method is a point where the struct's static constructor must run, and ECMA-335 does not promise that an instance member of a `default` value has run it (CoreCLR does run it), so an instance method keeps the points where it can run the same.
   The new method is `readonly` exactly when the enclosing member is (by its own modifier, its accessor's, or the struct's), so that `this` is copied in the same places as before.
   Refuse an instance method in a struct constructor, where `this` is not yet assigned.
+- In a class with an explicit static constructor, a selection in an instance member, or in a lambda or local function in one, becomes an instance method too, or is refused.
+  Without `beforefieldinit`, calling a static method is a point where the static constructor runs, and another thread that is running it could make the call wait or deadlock.
 - Refuse a selection that assigns a `readonly` field or an `init`-only or getter-only property, which only a constructor or `init` accessor may do.
 - Refuse when the selection is inside a `checked` or `unchecked` block or expression that is not part of it, and when the enclosing member, type or module has `[SkipLocalsInit]`.
 - A private method is not visible in derived types, so they need no check, except types nested in the containing type, which the name check covers.
@@ -112,7 +115,9 @@ private static double total(double price, int qty) { return price * qty; }
 
 - The selection is in the body of a method or constructor of a top-level or member class, enum or record, or in a lambda in one.
   Refuse everywhere else: field initializers, initializer blocks, an explicit constructor call's arguments and the statements before it, interfaces, annotations, anonymous classes (enum constant bodies included) and local classes.
+- A selection that declares an anonymous or local class, or creates an instance of an inner class (`new Inner()`), in an instance context becomes an instance method, so the class keeps its enclosing instance (serialization and reflection can see it).
 - Refuse a selection that assigns a `final` field.
+- A `private static` method of a class that is still being initialized makes a thread other than the initializing one wait, as any static member access does; a new one adds such a point only where the enclosing code is an instance member reached while another thread initializes the class, which the tool assumes does not happen (H-14).
 - A private method is not inherited, so subclasses need no check, except classes nested in the same top-level class, which the name check covers.
 
 ### Python
@@ -131,6 +136,8 @@ It has the same module globals as the enclosing function, so globals and builtin
   - another module in the workspace imports the module with `*`, unless the name starts with `_` or the module's `__all__` is a literal list that does not hold it;
   - any code in the workspace reads the name as an attribute of the module or imports it from the module (it may now be served by a module `__getattr__` or fail), or the module is a package and the name is one of its submodules.
 - Refuse a `__x` name (two leading underscores, not a dunder) in a selection inside a class, and as `newName` there: the class body mangles it and the module level does not.
+- Refuse a selection whose first statement is a string literal expression: it would become the new function's docstring.
+- Refuse a `newName` of the form `_C__x`, which code in a class `C` reaches by writing `__x`.
 - An `async def` is not generated; `await` is refused as in Extract IIFE.
 - Decorators of the enclosing function and class are not refused.
   A decorator gets the function object; the body still runs inside every call of it, and only a decorator that reads the function's code or source can see the change ([reflection](../limitations.md#reflection-and-dynamic-access)).
@@ -167,7 +174,7 @@ Refuse:
 - a selection that uses a name `self` for anything else;
 - a file that calls `eval` directly.
 
-Types are written out as in Extract IIFE; type parameters of enclosing functions and classes that the selection mentions become the new function's own, with the same constraints.
+Types are written out as in Extract IIFE; type parameters of enclosing functions and classes that the selection mentions become the new function's own, with the same constraints, and the call names the type arguments explicitly.
 
 ### Rust
 
