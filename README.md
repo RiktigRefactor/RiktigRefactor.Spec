@@ -49,7 +49,7 @@ The table is rewritten every night from the results that each language repo's ni
 
 <!-- perf:start -->
 
-| Language | 1 line | About 10,000 lines | About 100,000 lines | Run |
+| Language | 1 line | About 10,000 lines | About 100,000 lines | Last Run |
 | --- | --- | --- | --- | --- |
 | [Python](https://github.com/RiktigRefactor/RiktigRefactor.Python) | 0.13 s | 4 s | pending | [2026-12-12](https://github.com/RiktigRefactor/RiktigRefactor.Python/actions/runs/49001623337) |
 | [C#](https://github.com/RiktigRefactor/RiktigRefactor.CSharp) | 2.67 s | 26 s | 37 s | [2026-12-12](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/actions/runs/48997147757) |
