@@ -24,6 +24,7 @@ Names are qualified (`Type.member`, a namespace, and so on, in the language's ow
 | [Extract Constant](refactorings/extract-constant.md) | ``extract constant `Pricing.TaxRate` `` |
 | [Extract Variable](refactorings/extract-variable.md) | ``extract variable `subtotal` in `Order.Total` `` |
 | [Extract Non-capturing Lambda / IIFE](refactorings/extract-iife.md) | ``extract iife in `Order.Total` `` |
+| [Extract Method](refactorings/extract-method.md) | ``extract method `Order.ComputeTax` from `Order.Total` `` |
 | [Extract object from arguments](refactorings/extract-object-from-arguments.md) | ``extract object `Money` from arguments of `Order.Add` `` |
 | [Inline Function](refactorings/inline-function.md) | ``inline function `Order.Total` `` |
 | [Make method static](refactorings/make-method-static.md) | ``make static `Order.Total` `` |
