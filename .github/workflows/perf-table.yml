@@ -1,0 +1,30 @@
+name: Performance table
+
+# Rewrites the performance table in README.md from every language repo's perf/results.json; see perf/README.md.
+# Runs after the language repos' nightly perf workflows.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '47 6 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  perf-table:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 perf/collect.py
+      - name: Commit the table
+        run: |
+          if git diff --quiet README.md; then
+            echo "The table is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m ". a Update the performance table"
+          git push
