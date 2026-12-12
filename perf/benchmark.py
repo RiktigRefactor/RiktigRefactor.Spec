@@ -65,7 +65,8 @@ def measure(project, config, tool, work_directory, runs_override):
     checkout = prepare(project, work_directory)
     for command in project.get("setup", []):
         print(f"[{project['id']}] setup: {command}", flush=True)
-        subprocess.run(command, shell=True, cwd=checkout, check=True)
+        if subprocess.run(command, shell=True, cwd=checkout).returncode != 0:
+            return fail({"id": project["id"], "name": project["name"]}, f"setup failed: {command}")
     project_directory = os.path.join(checkout, project.get("directory", "."))
 
     result = {
@@ -93,16 +94,21 @@ def measure(project, config, tool, work_directory, runs_override):
         try:
             completed = subprocess.run(command, cwd=project_directory, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
-            return {**result, "status": "failed", "error": f"timed out after {timeout} seconds"}
+            return fail(result, f"timed out after {timeout} seconds")
         elapsed = time.perf_counter() - started
         failure = check(completed)
         if failure:
-            return {**result, "status": "failed", "error": failure}
+            return fail(result, failure)
         outcome = json.loads(completed.stdout)
         result["filesEdited"] = len({edit["file"] for edit in outcome["edits"]})
         seconds.append(round(elapsed, 3))
         print(f"[{project['id']}] run {index + 1}/{runs}: {elapsed:.3f} s, {result['filesEdited']} files edited", flush=True)
     return {**result, "status": "ok", "runs": runs, "seconds": seconds, "medianSeconds": round(statistics.median(seconds), 3)}
+
+
+def fail(result, error):
+    print(f"[{result['id']}] failed: {error}", flush=True)
+    return {**result, "status": "failed", "error": error}
 
 
 def check(completed):
