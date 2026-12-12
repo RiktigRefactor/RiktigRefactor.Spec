@@ -2,7 +2,8 @@
 
 Every language tool is timed on one refactoring, Rename, in three projects: a one-line project, one of about 10,000 lines and one of about 100,000 lines.
 The only metric is wall-clock time, from starting the tool's command line until it exits, including process start-up, loading the workspace and the verification that follows the edit.
-The result is the median of several runs, and the table says how many.
+The result is the median of several runs.
+Each table cell holds only that time; the project, line count, files edited and number of runs are in `perf/results.json`.
 
 The table is in the [README](../README.md#performance).
 

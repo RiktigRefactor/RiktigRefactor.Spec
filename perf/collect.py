@@ -80,13 +80,7 @@ def render_cell(project):
         return "pending"
     if project["status"] != "ok":
         return f"failed: {project['error'].splitlines()[0][:80]}".replace("|", "/")
-    lines = "1 line" if project["lines"] == 1 else f"{project['lines']:,} lines"
-    if project.get("repository"):
-        lines += f", [{project['name']}](https://github.com/{project['repository']}/tree/{project['commit']})"
-    details = f"{lines}, {project['runs']} runs"
-    if project["lines"] > 1:
-        details += f", {project['filesEdited']} files edited"
-    return f"{format_seconds(project['medianSeconds'])} ({details})"
+    return format_seconds(project['medianSeconds'])
 
 
 def format_seconds(seconds):
