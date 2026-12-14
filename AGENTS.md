@@ -6,6 +6,8 @@ If the change has more than one thing going on, split it into multiple commits, 
 Especially separate refactoring from behavior changes.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the commit notation convention.
 
+Push a working branch as progress is made, after each commit or small group of commits that passes its tests; don't wait until the whole task is done.
+
 ## Cloud sessions
 
 - `gh pr create` is blocked in cloud sessions (it uses GraphQL).
