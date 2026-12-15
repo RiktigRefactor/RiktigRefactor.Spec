@@ -7,7 +7,8 @@ An entry is added here because of what kind of observation it is, never because 
 
 ## Not part of "behavior"
 
-Performance, memory and allocations, stack depth, and the contents of exception stack traces are **out of scope**.
+Performance, memory and allocations, stack depth, the contents of exception stack traces, and compiler warnings are **out of scope**.
+A refactoring may add or remove a compiler warning (a C# nullable warning, a Python `SyntaxWarning`), which a build that treats warnings as errors could observe; the tool avoids adding one where it can.
 For example, Extract Non-capturing Lambda / IIFE adds a stack frame and may allocate a delegate; code that inspects stack traces could observe that.
 We do not consider this a behavior change.
 
