@@ -80,6 +80,17 @@ With it, the tool proceeds and reports a warning at each affected call.
 
 Line numbers are not covered: see [limitations.md](limitations.md#line-numbers-change).
 
+## Delegate identity
+
+Where a function value is created can decide whether it is one object or a new one each time: the C# compiler keeps the delegate of a lambda that captures nothing, or of a static method group, and reuses it, except in a static constructor, and keeps the variables that lambdas capture from one scope in one object, the delegate's `Target`.
+A refactoring that moves such code can make two delegates the same object that were not, or the reverse, though they still compare equal as before: the same lambda gives the same method on the same target, so `==`, `Equals` and unsubscribing an event behave as before.
+Only reference identity changes: `ReferenceEquals`, an identity-keyed collection, or which object `Target` is.
+
+Extract Method and Extract IIFE take the option `allowDelegateIdentityChanges` (optional, default `false`).
+Without it, the tool refuses when only the reference identity of a delegate, or of its `Target`, could change, and the refusal suggests the option.
+With it, the tool proceeds and reports a warning at the selection.
+It never allows a change that `==` or `Equals` could see, such as a lambda that captures `this` becoming one that captures a copy of it.
+
 ## Evaluation order
 
 Refactorings that move expressions, or change how a value reaches a function, keep the order and the number of times every expression is evaluated.
