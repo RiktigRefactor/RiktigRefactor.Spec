@@ -41,4 +41,3 @@ It is the source of truth for open decisions and remaining work, across all repo
 Update it as items are decided or done, and delete what is done.
 Each repo's own `TODO.md` holds that repo's remaining work.
 Don't use the claude.ai project's to-do doc.
-
