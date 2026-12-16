@@ -1,0 +1,83 @@
+# Split Variable
+
+(Fowler: *Split Variable*, also called *Split Temporary Variable*.)
+
+Give one assignment of a local variable that is assigned more than once, and the reads that only that assignment reaches, a new variable.
+After the split, each variable has one meaning, so it can be renamed or inlined on its own.
+
+```python
+# Before
+def score(first, second):
+    player_number = 1
+    if player_number == 1:
+        result = first
+    player_number = 2
+    if player_number == 1:
+        result = second
+    return result
+
+# After (split at the second assignment, newName: second_player)
+def score(first, second):
+    player_number = 1
+    if player_number == 1:
+        result = first
+    second_player = 2
+    if second_player == 1:
+        result = second
+    return result
+```
+
+[Unroll loop](unroll-loop.md) leaves code like the *Before*; Inline Variable then inlines each variable, and a later step can fold `if 1 == 1`.
+
+## Input
+
+- A cursor on the target of an assignment of a whole value (`name = value`) to a local variable.
+- `newName`: the name of the new variable, chosen by the caller.
+
+## Generated form
+
+- The assignment becomes the new variable's first binding: in Python a plain assignment to `newName`; where variables are declared, a declaration with the old variable's declared type (not the value's type, which can change overload resolution or inference), such as `T newName = value;`.
+- Every read that the assignment reaches is renamed: the reads after it in its block, up to the next assignment of a whole value to the variable in the same block, and the reads in that next assignment's value.
+- Reads in the assignment's own value read the earlier value and keep the old name.
+- Nothing else changes; the old variable keeps its other assignments and reads.
+
+## Preconditions (refuse otherwise)
+
+The tool must prove that the assignment is the only definition that reaches each renamed read, and that it reaches no read that keeps the old name.
+A simple sound rule, enough for the common cases:
+
+- The variable is a local of a function (not a field, global, or module variable), and the assignment assigns it as a whole (not a compound assignment such as `+=`, not a destructuring or chained assignment, not through a reference).
+- The assignment is not in the body of a loop: on the next iteration, its value could reach earlier statements of the body, the loop condition, or the update.
+- Between the assignment and the next whole assignment in its block, the variable is only read: not assigned in a nested statement, by a compound assignment, a loop variable, a pattern, a `catch` or `except` variable, an assignment expression, or an `out`/`ref` argument, and not deleted.
+- When the block has no next whole assignment, no read of the variable comes after the block (where the value could flow, including through an exception that a handler or a `finally` catches).
+- When it has one, a read after it is accepted only if no exception can skip it to a place that reads the variable: no `try`, `using`/`with`, or other construct around the assignment can catch or observe the exception, or suppress it.
+- No closure, lambda, local function, local class, or comprehension uses the variable, and nothing takes its address or a reference to it: they could read or write it at any time.
+- The variable stays a local of the function after the split (in Python, the assignment is not its only binding while it has other uses).
+- `newName` is a valid identifier, and is not used in the function or in code nested in it, so the new variable captures, shadows, and merges with nothing.
+- No code reads the variable by its spelling or its source text: `eval`, `locals()`, reflection over the frame, and source-text features such as Python's f-string `=` fields, C# `nameof` and `[CallerArgumentExpression]`.
+- The language must not read the variable implicitly: in Python, zero-argument `super()` reads the function's first parameter, so splitting that parameter is refused.
+- The split must not create an unused-variable error (Go: both variables must still be read).
+
+## Python
+
+- Only `name = value` with a single plain-name target; module and class variables, and names declared `global` or `nonlocal`, are refused.
+- `try`, `except*`, and `with` (including `async with`) statements around the assignment count as places that can catch an exception: a `with` statement's context manager can suppress it.
+- An f-string `=` field and a template string interpolation show the source text, so a renamed read inside one is refused.
+- The old variable keeps its earlier value until it is assigned again or the function returns, and the new one keeps its value past the old variable's next assignment, which can delay a finalizer; that is out of scope like memory use (see [principles.md](../principles.md#behavior-preservation)).
+
+## Edge cases that must be handled (tests required)
+
+- A read after the next assignment, which keeps the old name, and a read in the next assignment's value, which is renamed.
+- An assignment in a loop body, with a read before it that sees the previous iteration's value.
+- A read after the end of the assignment's block (the value flows out of an `if` branch).
+- An exception that skips the next assignment and is caught by a `try` or suppressed by a `with` statement around it.
+- A read in an exception handler of a `try` whose body holds the assignment.
+- A closure that reads or writes the variable, defined before or after the assignment.
+- A compound assignment, a nested assignment, a deletion, an assignment expression, and a loop variable between the assignment and the next one.
+- A new name that is already used in the function, including a global or builtin it reads.
+- An assignment that is the variable's only binding, with a read before it.
+- Reads of the variable by spelling or source text.
+
+## Refusal reasons
+
+Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
