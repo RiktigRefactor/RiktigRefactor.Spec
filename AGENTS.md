@@ -14,11 +14,4 @@ Follow these skills:
 - committing: how to commit and when to push.
 - after-every-task: the end-of-task report, and keeping guidance out of persistent memory.
 - decisions: how to present a decision.
-
-## To-do list
-
-[TODO.md](TODO.md) holds the only cross-repo to-do list.
-It is the source of truth for open decisions and remaining work, across all repos.
-Update it as items are decided or done, and delete what is done.
-Each repo's own `TODO.md` holds that repo's remaining work.
-Don't use the claude.ai project's to-do doc.
+- todo-list: where remaining work and open decisions are tracked.
