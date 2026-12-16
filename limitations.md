@@ -79,6 +79,13 @@ When the method is visible outside the workspace (public in a library, exported 
 The number and names of a function's parameters are also visible at runtime: JavaScript `Function.length`, Python `inspect.signature`, and reflection over parameters.
 The tool does not account for code that inspects them.
 
+## Files that are not source
+
+A tool reads the files that its language's build or import system takes as the program's source, and the files that it lists as able to name the program's symbols, such as build files.
+Code in other files under the workspace is outside the program, like code in other repositories: installed packages and virtual environments, caches and compiled output, the data of version control, and files that the program runs by their path at run time, such as a file of another suffix given to `exec`.
+A refactoring can change what such code does.
+Each language repo lists the files and directories that it does not read.
+
 ## Literals moved to another place: object identity
 
 Replace parameter with value moves a literal from every call into the function's body, so whether it is the same object as another equal literal (Python `is` and `id`, Java `==` on strings) can change; languages that do not promise object identity for equal immutable literals leave this out of scope.
