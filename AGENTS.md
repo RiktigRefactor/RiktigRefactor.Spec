@@ -7,13 +7,11 @@ Don't bother touching line endings and BOMs.
 - Surgical changes. Touch only what you must. Clean up only your own mess.
 - Goal-driven execution. Define success criteria. Loop until verified.
 
-## Committing
+## Skills
 
-If the change has more than one thing going on, split it into multiple commits, each with a clear purpose.
-Especially separate refactoring from behavior changes.
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the commit notation convention.
+Follow these skills:
 
-Push a working branch as progress is made, after each commit or small group of commits that passes its tests; don't wait until the whole task is done.
+- committing: how to commit and when to push.
 
 ## After every task
 
