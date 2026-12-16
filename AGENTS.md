@@ -26,10 +26,12 @@ Durable guidance (conventions, process corrections, preferences) belongs in-repo
 
 When you need input on a decision:
 
-- First, pick the option you think is best and propose it. Start that message with `⭐ 1:`
-- Also list the alternatives you rejected, each with a brief reason why. Start each with `❌ n:`
+- First, pick the option you think is best and propose it. Start that message with `⭐ O1:`
+- Also list the alternatives you rejected, each with a brief reason why. Start each with `❌ On:`
 
-Then have a discussion.
+If you need to ask me more than one question at the same time, be sure to use unique values for all the proposals.
+
+Then have a discussion with me.
 This formatting applies every time you present a decision, even a quick one.
 
 ## To-do list
