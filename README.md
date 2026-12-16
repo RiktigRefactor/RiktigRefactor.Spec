@@ -32,6 +32,7 @@ Each language has its own implementation repo.
 - [refactorings/extract-constant.md](refactorings/extract-constant.md)
 - [refactorings/extract-variable.md](refactorings/extract-variable.md)
 - [refactorings/inline-function.md](refactorings/inline-function.md)
+- [refactorings/chain-exclusive-ifs.md](refactorings/chain-exclusive-ifs.md) (draft)
 - [test-format.md](test-format.md) — executable input/expected test cases
 - [protocol.md](protocol.md) — request/result schema, batch mode
 - [interfaces.md](interfaces.md) — library, CLI, MCP, VS Code
