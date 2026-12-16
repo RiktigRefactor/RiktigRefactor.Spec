@@ -1,5 +1,12 @@
 Don't bother touching line endings and BOMs.
 
+# The four core rules
+
+- Think before coding. State assumptions, surface tradeoffs, push back when warranted.
+- Simplicity first. Minimum code that solves the problem. Nothing speculative.
+- Surgical changes. Touch only what you must. Clean up only your own mess.
+- Goal-driven execution. Define success criteria. Loop until verified.
+
 ## Committing
 
 If the change has more than one thing going on, split it into multiple commits, each with a clear purpose.
@@ -41,7 +48,3 @@ Update it as items are decided or done, and delete what is done.
 Each repo's own `TODO.md` holds that repo's remaining work.
 Don't use the claude.ai project's to-do doc.
 
-- Think before coding. State assumptions, surface tradeoffs, push back when warranted.
-- Simplicity first. Minimum code that solves the problem. Nothing speculative.
-- Surgical changes. Touch only what you must. Clean up only your own mess.
-- Goal-driven execution. Define success criteria. Loop until verified.
