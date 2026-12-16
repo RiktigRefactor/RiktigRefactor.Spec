@@ -8,13 +8,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the commit notation convention.
 
 Push a working branch as progress is made, after each commit or small group of commits that passes its tests; don't wait until the whole task is done.
 
-## Cloud sessions
-
-- `gh pr create` is blocked in cloud sessions (it uses GraphQL).
-  Open pull requests with `gh api repos/OWNER/REPO/pulls -f title=... -f head=... -f base=main -f body=...`.
-- Cloud sessions reach the network only through an allowlisting proxy.
-  Hosts needed: NuGet (`api.nuget.org`, `*.nuget.org`), PyPI (`pypi.org`, `files.pythonhosted.org`), and LLVM (`apt.llvm.org`, `github.com` for LLVM release downloads).
-
 ## After every task
 
 At the end of every task report on all of these, briefly:
