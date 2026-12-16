@@ -46,7 +46,8 @@ A refactoring is **experimental** in a language until it has earned its ✅ ther
 
 Until a refactoring has an agreed place in this process, the CLI refuses it without `--experimental`, and the README does not show it as available.
 The **core set** comes first: Rename, Extract Non-capturing Lambda / IIFE, and Move static member, in C# and Python.
-They can be used without the flag while they earn their ✅; the README marks them as in development.
+Extract Method, in C# and Python, comes next.
+These can be used without the flag while they earn their ✅; the README marks them 🚧, in development and hardening.
 
 ## Semantic, not textual
 
