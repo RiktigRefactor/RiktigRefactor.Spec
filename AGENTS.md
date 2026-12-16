@@ -12,13 +12,7 @@ Don't bother touching line endings and BOMs.
 Follow these skills:
 
 - committing: how to commit and when to push.
-
-## After every task
-
-At the end of every task, report which skills were used.
-  
-Never use Claude Code's persistent memory system for this project.
-Durable guidance (conventions, process corrections, preferences) belongs in-repo instead — this file or a skill — so it's visible in version control and to every contributor.
+- after-every-task: the end-of-task report, and keeping guidance out of persistent memory.
 
 ## Decisions
 
