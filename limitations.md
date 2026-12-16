@@ -86,6 +86,14 @@ Code in other files under the workspace is outside the program, like code in oth
 A refactoring can change what such code does.
 Each language repo lists the files and directories that it does not read.
 
+## When the runtime prepares code
+
+A runtime that compiles a function when it is first called, such as the .NET runtime, loads the types and assemblies the function names and interns its string literals then, before its first statement runs.
+A refactoring that moves code into another function moves that work to the first call of the new function, or skips it when that call is never reached.
+So a type that fails to load (`TypeLoadException`) may fail at another time or not at all, an assembly may load later or not at all (`AppDomain.AssemblyLoad`, `GetAssemblies`), and a literal may be interned later (`string.IsInterned`, `ReferenceEquals` with a string the program interned itself).
+These timings are out of scope, like garbage collection.
+Static initialization is not: it runs when the program first uses the type, which refactorings keep (hazard H-14).
+
 ## Literals moved to another place: object identity
 
 Replace parameter with value moves a literal from every call into the function's body, so whether it is the same object as another equal literal (Python `is` and `id`, Java `==` on strings) can change; languages that do not promise object identity for equal immutable literals leave this out of scope.
