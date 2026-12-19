@@ -17,7 +17,7 @@ The new parameter takes the position of the first grouped parameter.
 
 ## Generated form
 
-### C#
+### C #
 
 ```csharp
 // Before
@@ -93,13 +93,13 @@ Reference parameters give the struct lifetime parameters (`struct QuoteLine<'a> 
 
 ```go
 type QuoteLine struct {
-	Price float64
-	Qty   int
+ Price float64
+ Qty   int
 }
 
 func Quote(sku string, line QuoteLine) float64 {
-	price, qty := line.Price, line.Qty
-	return price * float64(qty)
+ price, qty := line.Price, line.Qty
+ return price * float64(qty)
 }
 
 q := Quote(sku(), QuoteLine{Price: price(), Qty: qty()})

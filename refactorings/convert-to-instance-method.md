@@ -16,7 +16,7 @@ In Python, which has no static types, `T` is the class that the tool proves ever
 
 ## Generated form
 
-### C#
+### C #
 
 ```csharp
 // Before

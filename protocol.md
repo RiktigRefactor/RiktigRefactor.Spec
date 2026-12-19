@@ -88,6 +88,8 @@ Refusal:
 }
 ```
 
+An edit to a `file` that does not exist creates it, with `newText` as its whole text: such an edit's `start` and `end` are both line 1, column 1, and it is the only edit to that file.
+
 Every `file` in a result is relative to `workspaceRoot` and uses `/` as the separator on every OS, so results are the same on every machine.
 `workspaceRoot` is absolute, in the OS's native form; clients that need absolute paths join it with `file`.
 
@@ -96,9 +98,13 @@ Messages may change.
 New codes may be added in any minor version, so clients must handle codes they don't recognize (see [Releases](process.md#releases)).
 
 Each language defines its own reason codes, because the hazards differ by language.
-The spec does not list or require any code other than `internal-verification-failed`, `pattern-not-found`, and `pattern-ambiguous`; codes in examples, such as the one above, are illustrative.
+The spec does not list or require any code other than `internal-verification-failed`, `pattern-not-found`, `pattern-ambiguous`, and those of `--commit`; codes in examples, such as the one above, are illustrative.
 Each language repo is the source of truth for its codes, and documents them where agents and `explain_refusal` can find them.
-Only these three are common to all languages: `internal-verification-failed` (see [principles.md](principles.md)), and the two of [Locating by pattern](#locating-by-pattern), which works the same in every language.
+Only these are common to all languages:
+
+- `internal-verification-failed` (see [principles.md](principles.md)).
+- `pattern-not-found` and `pattern-ambiguous`, because [Locating by pattern](#locating-by-pattern) works the same in every language.
+- The codes of `--commit` (see [commits.md](commits.md#committing)): `not-a-git-repository`, `uncommitted-changes` and `commit-unsupported-for-batch`; the warning `commit-failed` goes with them.
 
 ## Batch mode
 

@@ -41,7 +41,7 @@ score = running_score(game)
 The assignment goes after the docstring, so the docstring stays one.
 An argument passed by keyword (`running_score(game, _result="")`) is removed the same way.
 
-### C#
+### C #
 
 ```csharp
 // Before

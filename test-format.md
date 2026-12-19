@@ -53,7 +53,7 @@ Each language defines its own way of citing its language specification, and docu
 The examples below show the idea: the language, the section's ID, and its title, so the coverage report can catch a wrong section ID.
 
 | Language | Reference (each language repo has the final say) | Example |
-|---|---|---|
+| --- | --- | --- |
 | C# | The [C# standard](https://github.com/dotnet/csharpstandard) (ECMA-334) | `C# §12.6.4 Overload resolution` |
 | C# (not yet in the standard) | The Microsoft feature specification, by name | `C# feature: extension members` |
 | C++ | The standard's stable section names | `C++ [over.match]` |
@@ -101,9 +101,12 @@ Only one selection per test file (batch tests use a JSONL file instead; see belo
 
 ## Assertions
 
-- Every input contains at least one assertion, checked when the program runs.
+- Every input asserts something about the code being refactored, checked when the program runs, so that if the refactoring changes that code's behavior, the assertion fails.
+  An assertion that holds whatever the refactored code does is not enough.
+- Printing is not an assertion: the runner does not compare the output of the input and the output programs.
 - For order-sensitive behavior, test code appends to a trace log and asserts on the whole trace.
   This catches double evaluation and reordering.
+- For identity, timing, and other behavior that is easy to only print, assert on it directly, for example that two references are the same object, or that a trace shows when an initializer ran.
 - **Assertions must be able to fail.** Each refactoring keeps a deliberately naive implementation.
   CI checks that every edge-case test (`naiveShouldFail`) fails under the naive version (cheap mutation testing).
   A test that passes under the naive version is flagged.

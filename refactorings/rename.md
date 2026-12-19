@@ -44,6 +44,25 @@ This differs from names captured as strings (`nameof` and similar), which change
 Conflict repairs that insert casts are never accepted: the tool refuses instead.
 For example, renaming `G(short)` to `F` next to an existing `F(int)` would make `G(1)` call `F(int)`; Roslyn's repair, `F((short)1)`, is not accepted.
 
+## Safety argument
+
+*What changes:* the spelling of one symbol, at its declaration and at every reference.
+No code moves, so nothing is evaluated at another time, another number of times, or in another context.
+Behavior can therefore change only through something that depends on spelling:
+
+1. *Names in the source.*
+   The re-binding check compares every name in the workspace, including those that have the new name already.
+1. *Choices made without a name* ([H-2](../hazards.md#h-2-choices-made-without-a-name)) and *conventional names* ([H-4](../hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention)).
+   Refused when either the old or the new name has such a role for that kind of symbol.
+1. *Overriding and interface slots* ([H-3](../hazards.md#h-3-relationships-that-no-reference-names)).
+   The dispatch check compares every slot of every type in the workspace, including slots that library types and interfaces declare.
+1. *Binding at run time* ([H-5](../hazards.md#h-5-binding-at-run-time)).
+   Refused when a run-time lookup spells the old or the new name.
+1. *Strings* ([H-6](../hazards.md#h-6-names-in-strings)).
+   Refused or warned about as that entry says.
+
+*Assumptions:* the workspace is the whole program; nothing inspects names as text in ways that [limitations.md](../limitations.md) excludes; the language implementation's own model of binding is right.
+
 ## Edge cases that must be handled (tests required)
 
 - **Capture**: renaming `x` to `y` where an inner reference to `x` would now bind to an existing inner `y`.
