@@ -74,7 +74,8 @@ Adding or removing an import can run code (Python, TypeScript, Go package initia
 When static state is initialized is observable, and it is tied to the container:
 
 - Java: using a static method or a non-constant field initializes its class (running static initializers), and only that class.
-- C#: a type with a static constructor runs it before first use; a type without one (`beforefieldinit`) runs its field initializers at some point before the first field access.
+- C#: a type with a static constructor runs it before first use; a type without one (`beforefieldinit`) runs its field initializers at some point before the first access to one of its static fields.
+  Calling a method of such a type is not an access to a field, so it does not start them.
 - C++: namespace-scope and static data member variables with dynamic initialization run in an order that depends on the translation unit.
 - Python: class and module bodies run when the class statement or import runs; default argument values and decorators run when the `def` runs.
 - TypeScript: static fields and `static {}` blocks run when the class definition is evaluated; module top-level code runs on first import.
@@ -86,6 +87,9 @@ So:
 - The member's own initializer (field, constant, variable, Python default arguments) must be a constant expression, or provably free of observable effects.
 - The source's and the target's static initialization must both be free of observable effects.
   Otherwise, using the member could stop triggering the source's initialization or start triggering the target's.
+- C#: when the member has no storage, only a static constructor in the source or the target is refused, and their static initializers may have any effects.
+  A method has no storage, and neither does a property or event whose accessors are written out and do not use `field`.
+  A field, an automatically implemented property, a property that uses `field`, and an event without accessors have storage, and follow the rule above.
 
 ## Safety argument
 
@@ -98,6 +102,10 @@ The member's body is the same code, called with the same arguments.
    Using the member may stop initializing the source and start initializing the target, so neither may have initialization that can be observed.
    This covers everything that initializing a type triggers: static constructors, all static initializers, and the same for base types and, where the language initializes them, interfaces.
    An initializer is allowed only when it is a constant *of the declared type*, so that no user-defined conversion runs.
+   In C#, using a member without storage initializes neither type when neither has a static constructor: only an access to a static field can start a `beforefieldinit` type's initializers (ECMA-335 §II.10.5.3.1).
+   The fields that the member's body reads and writes stay in the types that declare them, and the body accesses them at the same points as before.
+   The runtime may run such initializers earlier than the first access, before the move as well as after it.
+   This assumes that the runtime does not choose that earlier time by which type a method is declared in; CoreCLR runs them at the access.
 1. *Same role.*
    In the target, the member does not hide, override or implement anything ([H-3](../hazards.md#h-3-relationships-that-no-reference-names)), and has no conventional role there or in the source ([H-4](../hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention)).
 1. *Same context.*
@@ -219,6 +227,7 @@ If the target already exists, the option has no effect.
 - A missing target with and without `createTarget`; a new type name that would change what an existing reference binds to; an existing file at the new file's path.
 - References through subclasses (`Derived.M()`), through `using static` / static imports / `from m import f` / `use` paths, and through method groups or function references.
 - Static initialization with observable effects in the source, the target, and the member's initializer; tests record the trace of initializers.
+- C#: static initializers with observable effects in the source and the target, for members with and without storage, and for a method that reads a field of the source.
 - Java `expr.m()` with a side-effecting `expr`, and with `expr` evaluating to `null`.
 - C# extension method calls after the move, with and without the target namespace imported.
 - C# static field of a generic type.
