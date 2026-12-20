@@ -27,7 +27,7 @@ def score(first, second):
     return result
 ```
 
-[Unroll loop](unroll-loop.md) leaves code like the *Before*; Inline Variable then inlines each variable, and a later step can fold `if 1 == 1`.
+[Unroll loop](unroll-loop.md) leaves code like the *Before*; Inline Variable then inlines each variable, and [Simplify constant condition](simplify-constant-condition.md) then folds `if 1 == 1`.
 
 ## Input
 

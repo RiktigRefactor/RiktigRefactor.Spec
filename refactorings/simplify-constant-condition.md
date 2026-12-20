@@ -59,15 +59,18 @@ A block left empty gets the language's empty statement (Python `pass`), and a br
 - A string that becomes the first statement of a module, class, or function body becomes its docstring: refuse.
 - The `if`, `elif`, and `else:` lines and the dropped branch go away; refuse when they hold a comment, so no comment is lost.
 - Lines inside multi-line strings are not re-indented.
+- Introspection can still see that the code is gone (a code object's `co_consts` and `co_varnames`, a class's `__static_attributes__`); the implementation documents that as a limitation.
 
 ## Preconditions (refuse otherwise)
 
 - The cursor is on the header of an `if` statement or an `else if` / `elif` clause.
 - The condition is accepted (above), and evaluating it succeeds.
 - Removing the code that does not run changes no declaration, scope, or compile-time property of the code that is left (Python's cases above).
+  Other languages have such cases too: the only `yield` of a C# iterator, a `var` or function declaration that JavaScript hoists out of the branch, and a preprocessor directive (C, C++, C#), which takes effect even in code that never runs.
   Labels in the dropped branch (C, C++, C#, Go) must not be the target of a jump from outside it.
   In C++, refuse inside templates, where a branch of `if constexpr` is not instantiated and the rules differ.
-- The result still compiles without new diagnostics: where reachability is checked (Java's unreachable-statement error, C#'s warning), a kept body that cannot complete normally (it ends in `return`, `throw`, `break`, or `continue`) followed by more statements makes them unreachable; refuse, or remove them only as a separate step.
+- The result still compiles: where unreachable code is an error (Java), a kept body that cannot complete normally (it ends in `return`, `throw`, `break`, or `continue`) followed by more statements makes them unreachable; refuse, or remove them only as a separate step.
+  Where it is only a warning (C#), proceed (see [principles.md](../principles.md#behavior-preservation)).
 - No declaration in the kept body would clash with, or start shadowing, one in the enclosing block once its braces are removed (keep the braces otherwise).
 - A string would not become a docstring (Python), and no comment would be lost.
 
