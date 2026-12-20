@@ -36,9 +36,9 @@ riktig-cs doctor [--workspace App.sln]
 - Default is preview: prints a unified diff.
   `--apply` writes files.
 - `--json` emits the protocol result.
-- Selection via `--at` / `--range` or markers in the file.
+- Selection via `--at` / `--range` or markers in the file, or `--selection-pattern` alone.
 - `--experimental` is needed to run a refactoring that is [experimental](principles.md#experimental-refactorings) in that tool; without it the command refuses with `experimental-refactoring`.
-- `--selection-pattern` checks the location (see [protocol.md](protocol.md#checking-the-location)).
+- `--selection-pattern` checks the location (see [protocol.md](protocol.md#checking-the-location)); without `--at`, `--range`, or markers, it gives the location (see [Locating by pattern](protocol.md#locating-by-pattern)).
 - `--commit-message` prints a generated commit message (see [commits.md](commits.md)).
 - `--commit` implies `--apply` and commits the result with that same generated message (see [Committing](commits.md#committing)).
   It is not supported with `batch`.
