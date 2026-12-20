@@ -9,7 +9,7 @@ The test suite runs through the library; a small set of integration tests covers
 Pattern: `RiktigRefactor.{Language}`, matching the repo names, adapted to each ecosystem's conventions.
 
 | Language | Library | Tool (CLI + MCP) |
-|---|---|---|
+| --- | --- | --- |
 | C# | NuGet `RiktigRefactor` | dotnet tool `RiktigRefactor.CSharp.Tool`, command `riktig-cs` |
 | Python | PyPI `riktigrefactor`, import `riktigrefactor` | same package, command `riktig-py` |
 | C++ | `riktigrefactor` (vcpkg, Conan) | binary `riktig-cpp` (Homebrew, release binaries) |
@@ -24,24 +24,137 @@ One tool per language provides both the CLI and the MCP server (`riktig-cs mcp`)
 ```
 riktig-cs rename --workspace App.sln --file src/Foo.cs --at 12:5 --selection-pattern Totl --new-name count
 riktig-cs extract-iife --workspace App.sln --file src/Foo.cs --range 12:5-14:20 --selection-pattern 'var total.*return total;'
+riktig-cs extract-method --workspace App.sln --file src/Foo.cs --range 12:5-14:20 --selection-pattern 'var total.*return total;' --new-name ComputeTotal
 riktig-cs batch --workspace App.sln actions.jsonl [--best-effort]
 riktig-cs mcp
 riktig-cs skill
+riktig-cs install
+riktig-cs report-issue
+riktig-cs doctor [--workspace App.sln]
 ```
 
 - Default is preview: prints a unified diff.
   `--apply` writes files.
 - `--json` emits the protocol result.
-- Selection via `--at` / `--range` or markers in the file.
-- `--selection-pattern` checks the location (see [protocol.md](protocol.md#checking-the-location)).
+- Selection via `--at` / `--range` or markers in the file, or `--selection-pattern` alone.
+- `--experimental` is needed to run a refactoring that is [experimental](principles.md#experimental-refactorings) in that tool; without it the command refuses with `experimental-refactoring`.
+- `--selection-pattern` checks the location (see [protocol.md](protocol.md#checking-the-location)); without `--at`, `--range`, or markers, it gives the location (see [Locating by pattern](protocol.md#locating-by-pattern)).
 - `--commit-message` prints a generated commit message (see [commits.md](commits.md)).
+- `--commit` implies `--apply` and commits the result with that same generated message (see [Committing](commits.md#committing)).
+  It is not supported with `batch`.
 - `skill` prints the tool's `SKILL.md` for AI callers, matching the installed version (see [ai.md](ai.md)).
   `--help` ends by telling AI agents to run it.
+- `install` prints instructions that let an AI agent install a `riktig-cs` skill its own way (see [ai.md](ai.md#installing-the-skill)).
+  It changes nothing itself.
+- `report-issue` prints a draft issue (see [Reporting an issue](#reporting-an-issue)).
+- `doctor` checks whether the tool can work in a workspace (see [Doctor](#doctor)).
+- When installed from npm, the tool says on stderr when a newer version exists (see [Newer versions](#newer-versions)).
+
+## Reporting an issue
+
+`report-issue` prints a draft issue body to stdout, for a person or an AI agent to fill in and file.
+It never sends anything itself, so the person decides each time what leaves their machine.
+The draft is Markdown whose headings match the [issue forms](https://github.com/RiktigRefactor/.github/tree/main/.github/ISSUE_TEMPLATE), so an issue filed with `gh issue create --body-file` looks like one filed through the web form.
+Issues go to the language's own repo.
+
+For `riktig-cs` version 0.1.1 it prints this, with the tool name, version, repo, operating system and runtime filled in by each tool:
+
+```markdown
+<!--
+Report a problem with riktig-cs 0.1.1 at
+https://github.com/RiktigRefactor/RiktigRefactor.CSharp/issues/new/choose
+or file this text with:
+gh issue create --repo RiktigRefactor/RiktigRefactor.CSharp --title "<one-line summary>" --body-file <this file>
+
+Before filing:
+- Cut the case down to a small standalone program that still shows the problem.
+- Leave out code you may not share.
+- AI agents: show the person the complete issue text, and file it only with their approval.
+-->
+
+### What kind of problem
+
+<!-- Behavior change or wrong output, wrong or unhelpful refusal, or crash. -->
+
+### Tool and environment
+
+riktig-cs 0.1.1
+Windows 10.0.26300
+.NET 10.0.1
+
+### Command or request
+
+### Minimal input
+
+### What happened
+
+### What you expected
+```
+
+When the tool crashes, it ends its error output with `This is a bug in riktig-cs 0.1.1. To report it, run: riktig-cs report-issue`.
+
+## Doctor
+
+`doctor` reports whether the tool can refactor in a workspace, so a person or an AI agent can find a problem before a refactoring is refused for it.
+It changes nothing.
+
+```text
+riktig-cs doctor --workspace App.sln
+```
+
+It reports:
+
+- **Tool**: the tool's name and version, the operating system and the runtime, as in [Reporting an issue](#reporting-an-issue).
+- **Newer version**: whether npm has a newer version, by the same check as [Newer versions](#newer-versions).
+  Unlike that notice, `doctor` waits for the registry, and reports a network or registry error instead of staying silent.
+  It skips the check under the same conditions.
+- **Workspace**: whether the workspace was found and loads, and what the tool loaded it with:
+  the SDK for C#, the interpreter and its version for Python, `compile_commands.json` for C++, and the build or project file for the other languages (see [protocol.md](protocol.md#request)).
+  When a file the language needs is missing, it says so and names the refusal code a refactoring would get.
+- **Refactorings**: each refactoring the tool supports, marked [experimental](principles.md#experimental-refactorings) where it needs `--experimental`.
+- **Git**: whether `git` is on the path and the workspace is in a git repository, which `--commit` needs (see [Committing](commits.md#committing)).
+- **Skill**: when it runs under Claude Code, whether Claude Code can find the tool's skill (see [Skill check](#skill-check)).
+
+It does not report compile errors in the workspace's code.
+
+- Without `--workspace`, it skips the workspace and git checks and says so.
+- `--json` emits the same report as JSON.
+- It exits with a non-zero status when the workspace does not load, and with 0 otherwise.
+  A newer version, an unreachable registry, a missing git repository, or a missing skill is reported but does not change the exit status.
+
+### Skill check
+
+An agent that has no skill for the tool may not know to use it, or to run `skill` first (see [ai.md](ai.md#installing-the-skill)).
+
+- `doctor` knows it runs under Claude Code when the `CLAUDECODE` environment variable is `1`.
+  Otherwise it skips the check and says so.
+- It looks for `skills/riktig-cs/SKILL.md` (with the tool's own name) in:
+  - `.claude/` in the current directory and each parent up to the root of the git repository;
+  - the user's Claude Code directory: `CLAUDE_CONFIG_DIR` when set, else `~/.claude`.
+- It reports each place it finds the skill.
+- When it finds none, it says Claude Code may still have the skill from a place `doctor` cannot see, such as a plugin, and suggests running `riktig-cs install`.
+
+## Newer versions
+
+The npm launcher of each tool tells the caller when npm has a newer version of it.
+It asks the registry for the package's dist-tags while the tool runs, and after the tool exits it writes one line to stderr:
+
+```text
+riktig-cs 0.2.0 is available; this is 0.1.1. Update with: npm install --global riktig-cs@latest
+```
+
+- An installed `X.Y.Z` compares with the `latest` tag; an installed `X.Y.Z-main.N` compares with `latest` and `next`, and names the newer.
+- The notice never touches stdout or the exit code, so `--json` output and scripts that read it are unchanged.
+- It never slows the tool: the launcher stops waiting for the registry when the tool exits, and stays silent on any network or registry error.
+- The answer is cached for a day, in `riktigrefactor/` under the user's cache directory (`XDG_CACHE_HOME`, else `LOCALAPPDATA` on Windows, else `~/.cache`).
+- The registry is `npm_config_registry` when set, else `https://registry.npmjs.org/`.
+  The request carries no information beyond the package name.
+- There is no check when `CI`, `NO_UPDATE_NOTIFIER`, or `RIKTIG_NO_UPDATE_CHECK` is set, for `skill`, or when the version is `0.0.0` (a build from source).
 
 ## MCP
 
 - One MCP server per language tool.
-  Tools: one per refactoring (`rename`, `extract_iife`, `move_static_member`, `make_method_static`, `convert_to_instance_method`, `extract_object_from_arguments`, `replace_duplicate_method`), `batch`, `explain_refusal`, `list_refactorings`.
+  Tools: one per refactoring (`rename`, `extract_iife`, `extract_method`, `move_static_member`, `make_method_static`, `convert_to_instance_method`, `extract_object_from_arguments`, `replace_duplicate_method`), `batch`, `explain_refusal`, `list_refactorings`.
 - Every location requires `selectionPattern`.
 - Returns edits by default; writing files requires an explicit `apply: true`.
 - Tool descriptions are written for agents (see [ai.md](ai.md)).
@@ -49,7 +162,7 @@ riktig-cs skill
 ## Language server and VS Code
 
 - Each language tool runs as a long-lived language server so the workspace stays loaded.
-- The `vscode` extension is a thin client.
+- A VS Code extension (`RiktigRefactor.VSCode`, a thin client) is not planned for now; the rest of this section describes its intended design.
 - Refactorings appear as code actions (lightbulb, Ctrl+.).
   Refactorings that would refuse appear **disabled with the reason**, so the user sees why without trying.
 - Edits go through VS Code's refactor preview.

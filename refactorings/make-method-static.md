@@ -16,7 +16,7 @@ The inverse is [Convert static method to instance method](convert-to-instance-me
 
 ## Generated form
 
-### C#
+### C #
 
 ```csharp
 // Before
