@@ -3,7 +3,7 @@
 Replace a loop that runs a small, known number of times with one copy of its body per iteration, each preceded by the binding of the loop variable to that iteration's value.
 
 The refactoring only unrolls.
-It does not simplify code that the known values make constant (an `if (i == 1)` stays as it is); that is a separate step.
+It does not simplify code that the known values make constant (an `if (i == 1)` stays as it is); that is a separate step, [Simplify constant condition](simplify-constant-condition.md).
 
 ## Input
 
