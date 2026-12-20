@@ -48,6 +48,8 @@ A simple sound rule, enough for the common cases:
 
 - The variable is a local of a function (not a field, global, or module variable), and the assignment assigns it as a whole (not a compound assignment such as `+=`, not a destructuring or chained assignment, not through a reference).
 - The assignment is not in the body of a loop: on the next iteration, its value could reach earlier statements of the body, the loop condition, or the update.
+  A backward jump (`goto` in C, C++, C#, and Go) makes a loop too.
+- Assigning the variable runs no code of its own and ends no object's life in a way that the program can observe, since the new variable is initialized instead and the old one keeps its value: in C++ the type is trivially copyable and trivially destructible, and in Rust it has no drop glue.
 - Between the assignment and the next whole assignment in its block, the variable is only read: not assigned in a nested statement, by a compound assignment, a loop variable, a pattern, a `catch` or `except` variable, an assignment expression, or an `out`/`ref` argument, and not deleted.
 - When the block has no next whole assignment, no read of the variable comes after the block (where the value could flow, including through an exception that a handler or a `finally` catches).
 - When it has one, a read after it is accepted only if no exception can skip it to a place that reads the variable: no `try`, `using`/`with`, or other construct around the assignment can catch or observe the exception, or suppress it.
@@ -55,7 +57,7 @@ A simple sound rule, enough for the common cases:
 - The variable stays a local of the function after the split (in Python, the assignment is not its only binding while it has other uses).
 - `newName` is a valid identifier, and is not used in the function or in code nested in it, so the new variable captures, shadows, and merges with nothing.
 - No code reads the variable by its spelling or its source text: `eval`, `locals()`, reflection over the frame, and source-text features such as Python's f-string `=` fields, C# `nameof` and `[CallerArgumentExpression]`.
-- The language must not read the variable implicitly: in Python, zero-argument `super()` reads the function's first parameter, so splitting that parameter is refused.
+- The language must not read the variable implicitly: in Python, zero-argument `super()` reads the function's first parameter, so splitting that parameter is refused where `super()` could run in the function (see [Python](#python)).
 - The split must not create an unused-variable error (Go: both variables must still be read).
 
 ## Python
@@ -63,6 +65,9 @@ A simple sound rule, enough for the common cases:
 - Only `name = value` with a single plain-name target; module and class variables, and names declared `global` or `nonlocal`, are refused.
 - `try`, `except*`, and `with` (including `async with`) statements around the assignment count as places that can catch an exception: a `with` statement's context manager can suppress it.
 - An f-string `=` field and a template string interpolation show the source text, so a renamed read inside one is refused.
+  Whitespace, closing parentheses, and comments can come between the expression and the `=`.
+- Zero-argument `super()` also reads the first parameter from inside a comprehension, which can run in the function's own frame, and under another name (`parent = super`) where the function uses `__class__`.
+  Refusing to split the first parameter of any function that uses the name `super` or `__class__` covers them all.
 - The old variable keeps its earlier value until it is assigned again or the function returns, and the new one keeps its value past the old variable's next assignment, which can delay a finalizer; that is out of scope like memory use (see [principles.md](../principles.md#behavior-preservation)).
 
 ## Edge cases that must be handled (tests required)
@@ -77,6 +82,7 @@ A simple sound rule, enough for the common cases:
 - A new name that is already used in the function, including a global or builtin it reads.
 - An assignment that is the variable's only binding, with a read before it.
 - Reads of the variable by spelling or source text.
+- Python: a first parameter with `super()` called directly, in a comprehension, and under another name.
 
 ## Refusal reasons
 

@@ -33,6 +33,7 @@ Names are qualified (`Type.member`, a namespace, and so on, in the language's ow
 | [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md) | ``replace `Order.Sum` with `Order.Total` `` |
 | [Replace parameter with value](refactorings/replace-parameter-with-value.md) | ``replace parameter `rate` of `Order.Total` with value`` |
 | [Return from each branch](refactorings/return-from-each-branch.md) | ``return from each branch in `Order.Total` `` |
+| [Split Variable](refactorings/split-variable.md) | ``split variable `tax` from `Order.Total.amount` `` |
 | [Unroll loop](refactorings/unroll-loop.md) | ``unroll loop in `Order.Total` `` |
 
 Every subject starts with the prefix `. r` (unless the prefix is turned off, see below).
