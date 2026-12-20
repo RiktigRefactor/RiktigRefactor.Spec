@@ -19,10 +19,15 @@ def total_cost(price, qty, shipping):
 
 - A range selection covering exactly one expression.
 - `newName`: the name of the new variable, chosen by the caller.
+- `allowFewerEvaluations` (optional, default `false`): replace additional occurrences even where one evaluation may not give what an evaluation at each occurrence would, such as a call or an operator.
+  The result can behave differently, and the tool warns. Still refuse where the tool sees that a variable the expression reads is assigned from the statement on.
 - `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../principles.md#caller-information)).
 
-Only the selected occurrence is replaced.
-Other occurrences of the same text are left alone, even when they are equivalent; replacing them is a different refactoring.
+- `additionalOccurrences` (optional): a list of locations, each covering exactly one expression, to replace with the variable too, as in [Extract Constant](extract-constant.md#input).
+
+The tool does not look for occurrences itself; only the selection and the given occurrences are replaced.
+Each additional occurrence must be written the same as the selection, be where the new variable is certainly assigned and means the same (the selection's statement or a later one in its block, and not in a nested function), and see the same value and object as evaluating it there would give.
+Unless `allowFewerEvaluations`, refuse unless the tool can prove this: for example, the expression is a literal that is one object however often it is evaluated, or a read of a variable that nothing assigns from the statement on.
 
 ## Evaluation order and count
 
@@ -47,7 +52,7 @@ A language may add reads that it can prove unchanging, such as a `const`, a `rea
 
 ## Type and value
 
-- The variable's declared type, where the language needs one, must give the expression the same type, conversion, and overload resolution as before (see Extract IIFE's list of target-typing hazards: `null`, `default`, lambdas, `new()`, collection expressions, implicit conversions, untyped constants).
+- The variable's declared type, where the language needs one, must give the expression the same type, conversion, and overload resolution as before (see Extract Non-capturing Lambda / IIFE's list of target-typing hazards: `null`, `default`, lambdas, `new()`, collection expressions, implicit conversions, untyped constants).
   Where the type cannot be written (an anonymous type), use inference (`var`, `auto`, `let`, `:=`) only when it infers the same type.
 - Taking the value into a variable must not change what the expression's context does with it: copying a value type that the statement mutated in place, ending the lifetime of a temporary at a different point (C++ temporaries, Rust drops), turning an rvalue into an lvalue (C++ overload resolution and moves), or moving out of a value (Rust) are changes; refuse unless the tool can prove them harmless.
 - The variable's lifetime is longer than the temporary's: the value lives until the end of the scope.

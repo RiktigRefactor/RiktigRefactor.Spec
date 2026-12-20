@@ -12,7 +12,9 @@ If a source project has no CI, point out that it's missing.
 
 ## What CI runs
 
-CI runs the same build-and-test script that developers run locally (see the developer-experience skill). Keep the CI configuration thin. Put any real logic in the script, not in the CI configuration, so it can be run and debugged locally.
+CI runs the same build-and-test script that developers run locally (see the developer-experience skill).
+Keep the CI configuration thin.
+Put any real logic in the script, not in the CI configuration, so it can be run and debugged locally.
 
 ## When it runs
 
@@ -27,6 +29,8 @@ CI runs the same build-and-test script that developers run locally (see the deve
 - Use the CI system built into the repo's host (e.g. GitHub Actions for a GitHub repo).
 - CI starts from a clean machine, so it checks the developer-experience goal that a fresh clone builds and tests with no extra setup.
     - Where appropriate, use `ubuntu-slim` and let our configuration handle installing any additional dependencies.
+    - A job on `ubuntu-slim` is cancelled after 15 minutes.
+      If a job may take longer, use `ubuntu-latest` and add a comment saying why.
 - If CI needs a setup step that a developer wouldn't, ask whether build-and-test should handle it instead.
 - If the project is meant to work on more than one OS, run CI on each of them.
 
@@ -35,19 +39,21 @@ CI runs the same build-and-test script that developers run locally (see the deve
 - Run formatting and mdsnippets and commit
 - Release
 - Check markdown links:
+    When setting it up, run it 10 times to make sure it is stable.
     ```yaml
-    - uses: tcort/github-action-markdown-link-check@e7c7a18363c842693fadde5d41a3bd3573a7a225 # v1.1.2
-      with:
-        use-quiet-mode: 'yes'
-        config-file: 'mlc_config.json'
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --no-progress --root-dir "${{ github.workspace }}" --include-fragments --hidden '**/*.md'
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     ```
-    with configuration in `mlc_config.json` at the repo root:
-    ```json
-    {
-      "ignorePatterns": [
-        {
-          "pattern": "^/"
-        }
-      ]
-    }
-    ```
+
+## Background
+
+- Problem: link check CI was failing due to flakiness, and it was unclear whether it was configured right.
+- Tried: running new link check CI 10 times.
+- Result: 10 of 10 manual runs passed after tidying the token and runner config.
+- Problem: the C++ Build and Test job on `ubuntu-slim` was cancelled at the 15-minute limit on every run.
+- Tried: moving it to `ubuntu-latest`.
+- Result: it passed in under 7 minutes.

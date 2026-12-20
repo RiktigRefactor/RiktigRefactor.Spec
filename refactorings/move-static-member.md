@@ -10,13 +10,14 @@ Together with [Make method static](make-method-static.md) and [Convert static me
 - `target`: the destination, as a qualified name in the language's own syntax (C# `Shop.Pricing`, Java `com.shop.Pricing`, C++ `shop::Pricing`, Python `shop.pricing.Pricing` or a module `shop.pricing`, TypeScript `src/pricing.ts#Pricing` or a module `src/pricing.ts`, Rust `crate::pricing::Pricing` or a module `crate::pricing`, Go an import path `example.com/shop/pricing`).
 - `widenAccessibility` (optional, default `false`): allow the move to widen accessibility where it requires it (see [Widening accessibility](#widening-accessibility)).
 - `createTarget` (optional, default `false`): create the target if it does not exist (see [Creating the target](#creating-the-target)).
+- `allowImportChanges` (optional, default `false`): allow import changes that the tool cannot prove unobservable (see [Imports](#imports)).
 
 The target must be declared in the workspace (unless `createTarget` creates it), and must be a kind of container that can hold the member.
 
 ## What can move
 
 | Language | Members | Targets |
-|---|---|---|
+| --- | --- | --- |
 | C# | static methods (including extension methods), fields, properties, events, constants | classes, structs, records; a static class for extension methods |
 | Java | static methods and fields | classes, records, enums; interfaces for static methods and constants |
 | C++ | static member functions and data members; namespace-scope functions and variables | classes, namespaces |
@@ -55,8 +56,14 @@ Where declaration order matters (C++ namespace scope, Python class and module bo
 Adding or removing an import can run code (Python, TypeScript, Go package initialization) or change other bindings (C# `using`, C++ `#include`).
 
 - Imports are added only when the re-binding check passes over every file that gains one.
+- An import change that can change what runs, or when, is made only when it is provably unobservable, by the rules for each language below.
+  With `allowImportChanges`, the tool also makes the import changes the move needs that it cannot prove unobservable, and reports a warning for each.
+  Without it, it refuses them, and the refusal suggests the option.
+  The option lifts only those refusals: the re-binding check, the C++ `#include` rule, and the import cycle rule still apply.
 - C++: refuse when a reference site would need an `#include` that it does not already have, directly or transitively; adding a header can define macros that change other code.
-- Python: never remove an import (it may be the only thing that runs the module); refuse when a file would need a new import of a module that it does not already import.
+- Python: an import runs the module the first time, so adding one can run code earlier or at all, and removing one can stop code from running.
+  Without `allowImportChanges`, a file gains an import of a module that it does not already import earlier, or stops importing a module, only when that is provably unobservable:
+  the module and the packages that hold it run nothing observable when first imported (only undecorated definitions, constant assignments, and imports of such modules; a module that `createTarget` creates, holding the member and such imports, is one), `from m import x` cannot raise `ImportError`, and no code reads what loading a module changes (`sys.modules`, or a submodule as an attribute of its package).
 - TypeScript: when an import is left with no bindings, keep it as `import "./source";` if it was emitted at runtime under the project's compiler options; otherwise remove it.
 - Go: unused imports must be removed.
   Refuse if adding or removing an import changes the program's package initialization order, unless every package whose position changes has no `init` functions and only constant package-level initializers.
@@ -67,7 +74,8 @@ Adding or removing an import can run code (Python, TypeScript, Go package initia
 When static state is initialized is observable, and it is tied to the container:
 
 - Java: using a static method or a non-constant field initializes its class (running static initializers), and only that class.
-- C#: a type with a static constructor runs it before first use; a type without one (`beforefieldinit`) runs its field initializers at some point before the first field access.
+- C#: a type with a static constructor runs it before first use; a type without one (`beforefieldinit`) runs its field initializers at some point before the first access to one of its static fields.
+  Calling a method of such a type is not an access to a field, so it does not start them.
 - C++: namespace-scope and static data member variables with dynamic initialization run in an order that depends on the translation unit.
 - Python: class and module bodies run when the class statement or import runs; default argument values and decorators run when the `def` runs.
 - TypeScript: static fields and `static {}` blocks run when the class definition is evaluated; module top-level code runs on first import.
@@ -79,6 +87,31 @@ So:
 - The member's own initializer (field, constant, variable, Python default arguments) must be a constant expression, or provably free of observable effects.
 - The source's and the target's static initialization must both be free of observable effects.
   Otherwise, using the member could stop triggering the source's initialization or start triggering the target's.
+- C#: when the member has no storage, only a static constructor in the source or the target is refused, and their static initializers may have any effects.
+  A method has no storage, and neither does a property or event whose accessors are written out and do not use `field`.
+  A field, an automatically implemented property, a property that uses `field`, and an event without accessors have storage, and follow the rule above.
+
+## Safety argument
+
+*What changes:* the container that declares one static member, how references spell it, and possibly imports.
+The member's body is the same code, called with the same arguments.
+
+1. *Same references.*
+   The re-binding check compares every name in the workspace and in the moved declaration, and the [choices made without a name](../hazards.md#h-2-choices-made-without-a-name) in the moved declaration.
+1. *Same initialization.*
+   Using the member may stop initializing the source and start initializing the target, so neither may have initialization that can be observed.
+   This covers everything that initializing a type triggers: static constructors, all static initializers, and the same for base types and, where the language initializes them, interfaces.
+   An initializer is allowed only when it is a constant *of the declared type*, so that no user-defined conversion runs.
+   In C#, using a member without storage initializes neither type when neither has a static constructor: only an access to a static field can start a `beforefieldinit` type's initializers (ECMA-335 §II.10.5.3.1).
+   The fields that the member's body reads and writes stay in the types that declare them, and the body accesses them at the same points as before.
+   The runtime may run such initializers earlier than the first access, before the move as well as after it.
+   This assumes that the runtime does not choose that earlier time by which type a method is declared in; CoreCLR runs them at the access.
+1. *Same role.*
+   In the target, the member does not hide, override or implement anything ([H-3](../hazards.md#h-3-relationships-that-no-reference-names)), and has no conventional role there or in the source ([H-4](../hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention)).
+1. *Same context.*
+   The body does not depend on its container: access, type parameters, locks on the type object, run-time binding from the container, and attributes the container gives its members.
+
+*Assumptions:* the workspace is the whole program; nothing inspects which type declares the member (see [limitations.md](../limitations.md)).
 
 ## Preconditions (refuse otherwise)
 
@@ -117,15 +150,16 @@ If the target already exists, the option has no effect.
   Refuse if that file already exists.
 - Its namespace, package or module comes from the qualified `target` name.
   Refuse if that would require creating more than the one file, or if a name in it would change what another reference binds to.
-- It is the narrowest kind of container for the member (a static class in C#, a final class with a private constructor in Java, a class in C++, Python and TypeScript, a type with an inherent `impl` in Rust).
+- It is the narrowest kind of container for the member (a static class in C#, a final class with a private constructor in Java, a class in C++ and TypeScript, a type with an inherent `impl` in Rust).
   Where the target syntax names a module or package, a module or package is created.
+  Python's syntax is the same for both, so Python creates a module for a module-level function or variable, and a class for a member of a class.
 - It gets the least accessibility that every reference to it needs.
 - The workspace's build must include the new file; refuse if that would require editing project or build files.
 - One member moves per request.
 
 ## Language-specific rules
 
-### C#
+### C #
 
 - Extension methods move only to a top-level, non-generic static class.
   Every call site written as `x.M()` must still find `M` by extension lookup; adding a `using` for the target's namespace is allowed only if the re-binding check passes for the whole file, since it can change other extension and type lookups.
@@ -155,7 +189,10 @@ If the target already exists, the option has no effect.
 - A variable moves only if it is assigned once, at its definition.
   `from source import x` copies the binding at import time, so a variable rebound later behaves differently depending on where it lives.
 - A moved function's free names resolve in the target module's globals.
-  Each one must already resolve there to the same object, or be importable without a new import (above).
+  Each one must already resolve there to the same object, or be a name the source binds by an import, which the target then gains (an import change, above), provided the target does not use that name for anything else.
+  A name that the source defines itself is refused, and the refusal suggests moving that name first: the target would have to import the source, which ties them together and often forms an import cycle.
+- A new module goes in the source file's directory, so the target's package must be the source's.
+  Refuse if the new module could shadow another module: one of the standard library or the environment, or one that an import or a string in the workspace names, under any name the new file may be imported as (a test runner can make a directory an import root, so `tests/helpers.py` may be `helpers`).
 - Refuse bodies that use `global`, and decorators other than `@staticmethod`.
 
 ### TypeScript
@@ -190,11 +227,13 @@ If the target already exists, the option has no effect.
 - A missing target with and without `createTarget`; a new type name that would change what an existing reference binds to; an existing file at the new file's path.
 - References through subclasses (`Derived.M()`), through `using static` / static imports / `from m import f` / `use` paths, and through method groups or function references.
 - Static initialization with observable effects in the source, the target, and the member's initializer; tests record the trace of initializers.
+- C#: static initializers with observable effects in the source and the target, for members with and without storage, and for a method that reads a field of the source.
 - Java `expr.m()` with a side-effecting `expr`, and with `expr` evaluating to `null`.
 - C# extension method calls after the move, with and without the target namespace imported.
 - C# static field of a generic type.
 - C++ declaration in a header with an out-of-line definition; ADL-only calls.
 - Python: a reference through `self`, a subclass that defines the same name, a module that would need a new import, a moved function whose body uses a global of the source module.
+- Python: a body that uses a name the source imports, from a module with no import effects and from one with them, with and without `allowImportChanges`; a target module that `createTarget` creates, and one whose name would shadow a standard module.
 - TypeScript: a module that is only imported for the moved binding, an import cycle, a static method using `this`.
 - Rust: `Self` in the body; a trait method with the same name; glob imports.
 - Go: package initialization order; unexported identifiers; an import cycle.

@@ -3,7 +3,7 @@
 (Fowler: *Inline Function*, also called *Inline Method*.)
 
 Replace a call of a function with the function's body.
-It is the counterpart of [Extract IIFE](extract-iife.md): the arguments are assigned to new locals named after the parameters, the body's statements run where the call's statement was, and the returned expression takes the call's place.
+It is the counterpart of [Extract Non-capturing Lambda / IIFE](extract-iife.md): the arguments are assigned to new locals named after the parameters, the body's statements run where the call's statement was, and the returned expression takes the call's place.
 
 ## Input
 

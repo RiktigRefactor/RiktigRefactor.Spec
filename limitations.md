@@ -1,9 +1,15 @@
 # Limitations
 
+The boundary is fixed on purpose.
+No refactoring preserves everything a program can observe about its own source, so what a program learns by inspecting itself is generally documented here instead of refused.
+Everything else is behavior.
+An entry is added here because of what kind of observation it is, never because a test or a fuzzed project failed.
+
 ## Not part of "behavior"
 
-Performance, memory and allocations, stack depth, and the contents of exception stack traces are **out of scope**.
-For example, Extract IIFE adds a stack frame and may allocate a delegate; code that inspects stack traces could observe that.
+Performance, memory and allocations, stack depth, the contents of exception stack traces, and compiler warnings are **out of scope**.
+A refactoring may add or remove a compiler warning (a C# nullable warning, a Python `SyntaxWarning`), which a build that treats warnings as errors could observe; the tool avoids adding one where it can.
+For example, Extract Non-capturing Lambda / IIFE adds a stack frame and may allocate a delegate; code that inspects stack traces could observe that.
 We do not consider this a behavior change.
 
 ## Reflection and dynamic access
@@ -15,17 +21,33 @@ It cannot detect all such cases.
 Reflection also observes names as text, and a rename changes that text.
 The tool does not detect these cases:
 
-- `typeof(T).Name`: it returns the new type name.
-- Member names seen through expression trees: for `b => b.Count`, code that prints or inspects the member name sees the new name after the rename.
+- `typeof(T).Name`: it returns the new type name, and so do the names that libraries take from it, such as the default name of a C# `EventSource`.
+- Member and parameter names seen through expression trees: for `b => b.Count`, code that prints or inspects the tree sees the new names after the rename.
 - Java: `getClass().getName()`, `Enum.name()`, a record's `toString()`, and Java serialization's field names.
 - TypeScript and JavaScript: a function's or class's `.name`, including names inferred from the variable a function is assigned to.
 - Rust: output of `#[derive(Debug)]`, `std::any::type_name`, and serialization derives such as serde's.
 - Go: `%+v` and `%T` output, `reflect`, and `encoding/json` field names when a field has no tag.
 
+Binding at run time that is part of the language is not reflection, and is not excluded: C# `dynamic`, and Python's own attribute and global lookups, are refused or proven (see [H-5](hazards.md#h-5-binding-at-run-time)).
+
+Reflection that lists members (Python `dir`, `inspect.getmembers`, `vars(obj)`; .NET `GetMembers`, `GetFields`) sees members that moved or have another name.
+It also sees members that a refactoring adds, such as the function Extract Method creates: a listing of a module or type (`vars(module)`, `dir`, `help`, `pydoc`, `module.__dict__`, `GetMethods`) has one more entry, also when another process lists it.
+The tool does not account for it.
+A name is protected only where code spells it (see [H-5](hazards.md#h-5-binding-at-run-time) and [H-6](hazards.md#h-6-names-in-strings)); reaching a module or type as a value is not by itself a reason to refuse.
+
+Reflection on compiled code is not accounted for either: Python `__code__`, `gi_code` and other code objects run with other globals (`types.FunctionType(f.__code__, other_globals)`), `dis`, `sys.monitoring`, and their equivalents.
+Code moved into a new function calls it by name, which such a copy may not find.
+
 ## Line numbers change
 
 Refactorings add, remove and move lines, so line numbers seen at run time can differ: C# `[CallerLineNumber]`, C++ `__LINE__` and `std::source_location`, Python traceback and `inspect` line numbers, and their equivalents in other languages.
 The tool does not account for code that depends on them, and does not refuse or warn, with or without [`allowCallerInfoChanges`](principles.md#caller-information).
+This includes what is keyed on a line or a frame: Python `warnings` (`stacklevel`, and the filter that shows a warning once per line) and `logging` (`stacklevel`, `funcName`).
+
+## Threads
+
+The tool assumes that a local variable is not written by another thread unless a closure or a reference makes that possible, and that the program has no data races on the state a refactoring touches.
+Moving code does not add or remove synchronization; a program that depends on an unsynchronized race can behave differently.
 
 ## Rename: symbols only
 
@@ -38,6 +60,7 @@ Some language features turn a name into a string at compile time: C#'s `nameof`,
 A rename changes those strings, by design, so they keep matching the source.
 This includes a rename that changes the value a `[CallerMemberName]` or `[CallerArgumentExpression]` parameter receives; that is acceptable.
 For example, renaming `customer` to `client` in `ArgumentNullException.ThrowIfNull(customer)` changes the exception's parameter name from `"customer"` to `"client"`.
+A string that the compiler or the runtime itself acts on is not covered: if a rename would change the entry point of a `[DllImport]` or the symbol of a `[Conditional]` through `nameof`, it is refused.
 Renaming an enum member likewise changes its name as text: `ToString()`, `Enum.Parse`, and serializers that write enum names (such as JSON) use the new name.
 Renaming a C# record or one of its properties changes what the record's synthesized `ToString()` prints.
 Code that depends on the exact text, such as tests that compare error messages, tools that parse logs, or stored data and config files that contain these names, may see a difference.
@@ -56,6 +79,21 @@ When the method is visible outside the workspace (public in a library, exported 
 The number and names of a function's parameters are also visible at runtime: JavaScript `Function.length`, Python `inspect.signature`, and reflection over parameters.
 The tool does not account for code that inspects them.
 
+## Files that are not source
+
+A tool reads the files that its language's build or import system takes as the program's source, and the files that it lists as able to name the program's symbols, such as build files.
+Code in other files under the workspace is outside the program, like code in other repositories: installed packages and virtual environments, caches and compiled output, the data of version control, and files that the program runs by their path at run time, such as a file of another suffix given to `exec`.
+A refactoring can change what such code does.
+Each language repo lists the files and directories that it does not read.
+
+## When the runtime prepares code
+
+A runtime that compiles a function when it is first called, such as the .NET runtime, loads the types and assemblies the function names and interns its string literals then, before its first statement runs.
+A refactoring that moves code into another function moves that work to the first call of the new function, or skips it when that call is never reached.
+So a type that fails to load (`TypeLoadException`) may fail at another time or not at all, an assembly may load later or not at all (`AppDomain.AssemblyLoad`, `GetAssemblies`), and a literal may be interned later (`string.IsInterned`, `ReferenceEquals` with a string the program interned itself).
+These timings are out of scope, like garbage collection.
+Static initialization is not: it runs when the program first uses the type, which refactorings keep (hazard H-14).
+
 ## Literals moved to another place: object identity
 
 Replace parameter with value moves a literal from every call into the function's body, so whether it is the same object as another equal literal (Python `is` and `id`, Java `==` on strings) can change; languages that do not promise object identity for equal immutable literals leave this out of scope.
@@ -65,6 +103,24 @@ Replace parameter with value moves a literal from every call into the function's
 `#if` (C#) and preprocessor conditionals/macros spanning a selection (C++) are **not supported** for now.
 Selections or renames that touch conditional regions are refused.
 If you need this, please open an issue; we'll prioritize based on demand.
+
+## Other build configurations
+
+A tool loads the workspace in one configuration, on one platform, with every target framework.
+A project that may compile different source files in another configuration is refused, as far as its own build files tell; those of the SDK and of packages are not read.
+So is a project whose own targets may give the compiler files or options that are not loaded.
+Anything else that depends on the configuration is not accounted for: references, compiler options, and properties given on the build's command line.
+
+## Files that the build writes
+
+A tool does not edit a file that it can recognize as generated: by its name, its header, its directory, or because a build file names it as something the build may write.
+A file that the build overwrites without any of these signs, such as one written by a program that the build runs, is treated as source, so the next build undoes the change in it.
+
+## Analyzers
+
+A tool checks that the compiler accepts the change, not what analyzers report about it.
+If the build treats an analyzer's diagnostic as an error, such as a style rule or a C# trimming warning, it can fail after a refactoring.
+The change is still behavior-preserving, and the build says where the problem is.
 
 ## Language versions
 

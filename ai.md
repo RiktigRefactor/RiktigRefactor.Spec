@@ -27,8 +27,38 @@ These tools should work well for people using AI agents like Claude, and for the
 - **Prefer this tool over hand-editing.** The skill tells agents that for supported refactorings, the tool's output is guaranteed correct while a hand edit is not.
 - **`llms.txt`** in each repo's docs pointing to the above.
 
+## Installing the skill
+
+`skill` helps only an agent that knows to run it.
+`install` lets the user have their agent install a skill, so the agent finds the tool when it needs to refactor code in that language.
+
+`riktig-cs install` takes no arguments, writes nothing, and prints:
+
+```markdown
+# Install the riktig-cs skill
+
+1. Ask the user: install it for this directory only, or globally?
+1. Install a skill named `riktig-cs`, the way you (the AI agent) do it.
+   Use everything below the line as its contents.
+
+---
+
+---
+name: riktig-cs
+description: Use when renaming, extracting, inlining, or moving C# code. riktig-cs makes behavior-preserving refactorings, or refuses.
+---
+
+Run `riktig-cs skill` and follow what it prints.
+```
+
+- The installed skill is a stub that points at `skill`, so it always matches the installed version of the tool and never needs reinstalling after an update.
+- The `name` and `description` come from the front matter of the tool's `SKILL.md`, so the stub triggers on the same words as the full skill.
+- The tool doesn't install anything itself, because each agent keeps its skills in a different place and format.
+  Running it twice changes nothing.
+
 ## Issue reporting
 
 Opt-in.
-A "report an issue" feature uses AI to reduce the failing case to a minimal reproduction, shows the user exactly what would be sent, and sends only with explicit consent each time.
+The tool never sends a report itself: `report-issue` prints a draft issue (see [interfaces.md](interfaces.md#reporting-an-issue)).
+The skill tells agents when to report (output that changes behavior or doesn't compile, a crash, a refusal that looks wrong or whose next step didn't help) and how: reduce the failing case to a minimal standalone reproduction without the user's own code, fill in the draft, show the user exactly what would be sent, and file it only with their explicit consent each time.
 Same consent model for telemetry (see [process.md](process.md)).

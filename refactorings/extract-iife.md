@@ -1,4 +1,4 @@
-# Extract IIFE
+# Extract Non-capturing Lambda / IIFE
 
 (In C#, also called "extract static lambda".)
 
@@ -8,10 +8,11 @@ Variables the code would capture from the surrounding scope are passed in as par
 ## Input
 
 - A range selection covering exactly one expression, or a contiguous sequence of whole statements in the same block.
+- `allowDelegateIdentityChanges` (optional, default `false`; see [Delegate identity](../principles.md#delegate-identity)).
 
 ## Generated form
 
-### C#
+### C #
 
 Uses `Func`/`Action` with a `static` lambda.
 
@@ -69,6 +70,7 @@ int total = ((IntBinaryOperator) (price, qty) -> price * qty).applyAsInt(price, 
 
 The interface is a `java.util.function` type only when its parameter and return types match exactly, without boxing (`Function`, `Supplier` and `BiFunction` for reference types; `IntUnaryOperator`, `DoubleSupplier`, `ToIntFunction` and the like for primitives) and the selection throws no checked exception.
 Boxing would change `==` on the parameters and could add a `NullPointerException` on unboxing.
+Refuse an expression that is a call or field access whose erased declared type is not a subtype of the expression's erased type (a generic `list.get(0)`): returning it from the function adds a cast that the original did not have, and that throws on heap pollution.
 Otherwise the tool declares a local interface immediately before the enclosing statement, with exact types and a `throws` clause listing the checked exceptions the selection can throw:
 
 ```java
@@ -140,6 +142,7 @@ A method receiver is an ordinary variable and is passed like any other.
 - The type of the expression and every parameter can be written out explicitly (no anonymous types in C#, etc.).
 - Wrapping does not change the type, conversion, or overload resolution of the expression (target typing: `null`, `default`, lambdas, `new()`, collection expressions, implicit conversions).
 - Evaluation order and evaluation count of every subexpression are unchanged.
+- No variable that is a [constant](../hazards.md#h-9-constants) (a Java `final` local with a constant initializer, a C# `const` local) becomes a parameter, and the selection is not part of an expression the compiler folds or shares as one object (Python tuples and operators over literals, H-12).
 - A closure created in the selection (lambda, local function, anonymous class, nested `def`) that uses an outer variable would capture the new parameter, a copy, instead of the variable.
   Refuse unless that variable is not written, inside or outside the selection, while the closure can still run.
 - C#: no `ref` locals, `ref struct` values, `stackalloc`, pointers or `fixed` across the boundary; no `base.` access; definite-assignment state is preserved.
@@ -150,6 +153,27 @@ A method receiver is an ordinary variable and is passed like any other.
 - Rust: no `?`, `.await`, labeled `break` or `return` out of the selection; not in a `const` context (closures cannot be called there); no temporary with an observable `Drop` (a `MutexGuard`, a type with a user `Drop`) whose lifetime would end at the closure's return instead of the enclosing statement; no conditional move of a value with drop glue; the borrow checker accepts the result.
 - Go: no `defer` (it would run when the function literal returns), `recover()`, `goto`, labels, `fallthrough`, `break`, `continue` or `return` out of the selection; not in a constant expression; an untyped constant expression keeps its type (write the return type it had in context, and refuse non-constant shifts whose type came from context); every type is nameable from the current package.
 - Where a language cannot express the form in a given context, the tool refuses: Java where no statement can hold a needed local declaration, Rust `const` contexts, Go constant expressions.
+
+## Safety argument
+
+*What changes:* the selected code runs inside a function that is created and called at the same point, once for each time the selection would have run.
+Variables from outside are copied in at the call, and the ones that are needed afterwards are copied out at the return.
+
+1. *Same order and count.*
+   The call is where the selection was.
+   Reading the arguments has no effect and cannot fail, because each is a plain variable that is definitely assigned.
+1. *Same values inside.*
+   A copy equals the variable for as long as the selection runs, because nothing else can write the variable in that time, and no closure, reference or pointer to it exists that would reach one and not the other.
+   For a mutable value type, the copy is also not mutated without being returned.
+1. *Same values after.*
+   Each variable that the selection can write and later code can read is returned and assigned.
+   If the selection can leave by an exception, no such write can be observed afterwards.
+1. *Same operations.*
+   Every operation in the selection is on the allow-list of operations that mean the same inside a lambda, with the same conversions, operators and overloads.
+1. *Same use of the result.*
+   The call's type and conversion are those of the selection, and the surrounding code did not depend on the selection being a variable or a [constant](../hazards.md#h-9-constants), or on a variable that becomes a parameter being one.
+
+*Assumptions:* the stack frame, the line numbers and the generated function's name are [not behavior](../limitations.md); a thread does not race with the selection on a variable it can reach.
 
 ## Refusal reasons
 
