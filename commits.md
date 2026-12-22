@@ -58,7 +58,10 @@ There is no extra line in the body, and the git author stays whoever runs the to
 - It stages and commits only the files the refactoring edited, never anything else in the tree.
 - It refuses, before applying anything, when:
   - the workspace is not a git repository (`not-a-git-repository`);
-  - any file the refactoring would edit has uncommitted changes, staged or unstaged (`uncommitted-changes`), because a mixed commit is no longer `. r`;
+  - any file the refactoring would edit has uncommitted changes, staged or unstaged, or is not tracked (`uncommitted-changes`), because a mixed commit is no longer `. r`;
+  - any other source or build file that the workspace is built from has uncommitted changes, is not tracked, or is deleted (`uncommitted-changes`).
+    The tool checked the change with the files on disk, but the commit has the last committed version of the files it does not edit, so it could change behavior though the result on disk does not.
+    Files that version control ignores, and files that the build does not read, do not count;
   - it is combined with `batch` (`commit-unsupported-for-batch`).
 - It never amends, never pushes, and never skips hooks (no `--no-verify`).
 - If applying succeeds but the commit fails, for example because a hook rejects it, the edits stay applied and are not rolled back.

@@ -19,6 +19,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 ## `--commit` follow-ups (Spec `commits.md`; done in C# and Python on 2026-12-11)
 
+- [ ] Python: `--commit` must refuse when another source or build file of the workspace has uncommitted changes, as `commits.md` says now and C# does.
 - [ ] Exit status for `commit-failed`: the spec says only non-zero.
   C# uses 3, Python uses 2.
   Pick one and spec it (also how it sits with `status: success` in the JSON).
@@ -26,8 +27,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
   Decide whether `commit.trailer` holds only `Refactor:` (C# and Python currently put both trailers in it).
 - [ ] Add subject templates to `commits.md` for the refactorings it doesn't list (C#: inline variable, remove dead assignment, remove unused using, introduce guard clause; Python has 14 of its own wording).
   Consider a descriptor field so new refactorings must supply one.
-- [ ] Spec: does an untracked file count as `uncommitted-changes`?
-  (Python treats it as dirty; C# does not.) Also whether the prefix on/off setting needs a mechanism (neither tool has one).
+- [ ] Spec: whether the prefix on/off setting needs a mechanism (neither tool has one).
 - [ ] Spec says every successful result includes `commit`; Python only emits it with `--commit-message` or `--commit`.
   Decide and align.
 - [ ] Decide the commit prefix case for spec docs: the Spec commits used `.

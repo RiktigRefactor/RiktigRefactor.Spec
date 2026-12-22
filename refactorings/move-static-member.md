@@ -10,6 +10,7 @@ Together with [Make method static](make-method-static.md) and [Convert static me
 - `target`: the destination, as a qualified name in the language's own syntax (C# `Shop.Pricing`, Java `com.shop.Pricing`, C++ `shop::Pricing`, Python `shop.pricing.Pricing` or a module `shop.pricing`, TypeScript `src/pricing.ts#Pricing` or a module `src/pricing.ts`, Rust `crate::pricing::Pricing` or a module `crate::pricing`, Go an import path `example.com/shop/pricing`).
 - `widenAccessibility` (optional, default `false`): allow the move to widen accessibility where it requires it (see [Widening accessibility](#widening-accessibility)).
 - `createTarget` (optional, default `false`): create the target if it does not exist (see [Creating the target](#creating-the-target)).
+- `allowDelegateIdentityChanges` (optional, default `false`): allow a change that only the reference identity of a delegate could show (see [Delegate identity](../principles.md#delegate-identity)).
 - `allowImportChanges` (optional, default `false`): allow import changes that the tool cannot prove unobservable (see [Imports](#imports)).
 
 The target must be declared in the workspace (unless `createTarget` creates it), and must be a kind of container that can hold the member.
@@ -101,7 +102,7 @@ The member's body is the same code, called with the same arguments.
 1. *Same initialization.*
    Using the member may stop initializing the source and start initializing the target, so neither may have initialization that can be observed.
    This covers everything that initializing a type triggers: static constructors, all static initializers, and the same for base types and, where the language initializes them, interfaces.
-   An initializer is allowed only when it is a constant *of the declared type*, so that no user-defined conversion runs.
+   An initializer is allowed only when it is a constant *of the declared type*, so that no user-defined conversion runs, and no factory, as for a C# interpolated string converted to `FormattableString`.
    In C#, using a member without storage initializes neither type when neither has a static constructor: only an access to a static field can start a `beforefieldinit` type's initializers (ECMA-335 §II.10.5.3.1).
    The fields that the member's body reads and writes stay in the types that declare them, and the body accesses them at the same points as before.
    The runtime may run such initializers earlier than the first access, before the move as well as after it.
@@ -127,6 +128,8 @@ The member's body is the same code, called with the same arguments.
 - References through an expression keep that expression's evaluation: the expression must be side-effect free (a local, a parameter, `this`).
 - No reference the tool cannot see statically: reflection, string-based lookup, Python `getattr`, TypeScript bracket access with a computed key (see [limitations.md](../limitations.md)).
 - No conditional compilation spanning the member or a reference (see [limitations.md](../limitations.md)).
+  C#: nor any elsewhere that depends on more than the target framework, as another configuration could give the source or the target a static constructor, or a moved or rewritten name another meaning.
+- C#: the member makes no delegate that shares its object, or its `Target`, with one made elsewhere in the source or the target, without `allowDelegateIdentityChanges`.
 
 ## Widening accessibility
 
