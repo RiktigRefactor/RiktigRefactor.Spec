@@ -37,7 +37,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 - [ ] C#: `MoveStaticMemberCommandTests.CreateTargetWritesNothingWhenAFileIsReadOnly` failed locally as root (probably root ignoring read-only; passes on CI).
   Confirm.
   C# link-check fails with 403 from npmjs.com in README (was failing before).
-- [ ] Python: 11 tests fail on local Python 3.13 and pass on CI; decide whether to support 3.13 locally.
 - [ ] `Refactor-Tool` version reads `0.0.0-ci.N` on untagged C# builds (MinVer).
 - [ ] C# command classes take a `describe` delegate across 17 commands; consider a table-driven registry.
 
