@@ -38,6 +38,7 @@ C# examples:
 
 - An anonymous type member whose name is inferred: renaming `Count` in `new { box.Count }` gives `new { Count = box.Size }`, so the member name, `ToString()` output, and equality stay the same.
 - A `[DllImport]` method with no `EntryPoint`: renaming `strlen` writes `[DllImport("c", EntryPoint = "strlen")]`, so the native function called stays the same.
+  The attribute can be on another part of a partial method than the cursor, or on an accessor, whose name comes from the property: refuse where the entry point can't be written.
 
 This differs from names captured as strings (`nameof` and similar), which change on purpose (see [limitations.md](../limitations.md)).
 
