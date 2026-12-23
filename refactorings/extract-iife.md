@@ -256,12 +256,14 @@ TypeScript:
 
 Python:
 
-- A selection that defines a `def` or class and has a `return` that names it other than by calling it, as a decorator returns its wrapper.
-  Its `__qualname__` would name the new function.
-  A definition that leaves through another variable, a container or an instance of it is the [limitation](../limitations.md) on what a program can observe about itself.
 - A selection in which only code after a `return` or `raise`, which never runs, reads a variable from outside, unless the variable is passed all the same.
   The read makes the variable no input, so in the new function the name would mean another variable.
   This also applies to a selection without `return`.
+
+A selection may return a `def` or class that it defines, as a decorator returns its wrapper.
+Its `__qualname__` then names the new function, which is a [limitation](../limitations.md#extracted-definitions-the-qualified-name-changes).
+Such a definition is a closure created in the selection, so the [precondition](#preconditions-refuse-otherwise) on those applies, and matters more here, because it runs after the enclosing function ended.
+Refuse when a variable that it uses from outside the selection could still be assigned, such as by a closure with `nonlocal` made before the selection.
 
 The closure check above is the one that a Python implementation is most likely to have skipped.
 
@@ -336,7 +338,9 @@ For [a selection that returns](#a-selection-that-returns):
 - C++: `main` that falls through, a constructor and a destructor, a function-try-block, a returned move-only outer local, an earlier `return` with a type that prints its moves, a scope guard that reads a selected local, a throwing destructor, a recursive `auto` function, and `musttail`.
 - TypeScript: an inferred type predicate, an inferred union, a constructor, an async function that returns a promise, and an async generator with and without a value, with `catch` and `finally` in the selection.
 - Python: a generator, a coroutine, an async generator, a Python 2 generator, and a generator expression that reads a variable the selection writes (refused).
-- Python: a returned `def` or class of the selection, and a variable that only code after a `return` or `raise` reads.
+- Python: a returned `def` or class of the selection: a decorator's wrapper, a recursive function, and a class with private names.
+- Python: a returned `def` or class that uses a variable which a closure made before the selection, or the function around the enclosing one, assigns later (refused).
+- Python: a variable that only code after a `return` or `raise` reads (refused).
 
 ## Refusal reasons
 

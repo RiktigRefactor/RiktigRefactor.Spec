@@ -6,7 +6,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 ## Decisions needed
 
 - [ ] Rust and Go repos: create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos), then attach them.
-- [ ] Python: a returning tail that defines a function or class and returns it (the decorator `return wrapper`) is refused, because its `__qualname__` changes; decide whether to accept that as a limitation instead.
 - [ ] Spec design choices to review: a move destination is a qualified name in the language's own syntax (not a cursor location); the tool warns, not refuses, when a changed method is public.
 - [ ] Java Extract IIFE: the Java repo captures effectively-final locals, but the spec says to pass them as parameters.
   Spec wins; it was asked to switch and was stopped before doing it.
