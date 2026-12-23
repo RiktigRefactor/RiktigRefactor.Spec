@@ -234,6 +234,7 @@ C++:
 - A `return x;` that returns by value, where `x` is declared outside the selection and passed by reference, unless `x` is trivially copyable and has exactly the return type.
   In the enclosing function `x` was moved, or built in place as the result; through a reference it is copied, which can call another constructor or not compile.
 - A returned reference or pointer that could refer to a parameter that the new function takes by value.
+- A braced list that is returned and uses a local constant declared outside the selection: a constant may be converted to a narrower type there, and in the new function it is a parameter, which is not a constant.
 - A selection with a local of a class whose moves can be observed, when the enclosing function has an earlier `return` outside the selection.
   The earlier `return` can stop the compiler from building that local in place as the result, and in the new function nothing stops it.
 - A selected local, or an object the selection returns, whose address or `this` could be kept and read by a destructor of an object declared before the selection.
