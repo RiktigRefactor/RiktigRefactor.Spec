@@ -102,7 +102,7 @@ No expression is evaluated a different number of times or in another order, so H
   A copy that uses a variable declared in its branch binds to a different symbol in each branch, so it is refused.
 - At its new place, every name in the statement still binds to that symbol.
   A variable declared in the header of the `if` (C++ and Go initializers, C++ condition declarations) is not in scope after it.
-- Leaving a branch runs no code: no branch block directly contains a `using` or `await using` declaration (C#, TypeScript), and no local of a branch, or variable of the `if` header, has a non-trivial destructor (C++) or drop glue (Rust).
+- Leaving a branch runs no code: no branch block directly contains a `using` or `await using` declaration (C#, TypeScript), with or without a label before it (`L: using var d = ...;`), and no local of a branch, or variable of the `if` header, has a non-trivial destructor (C++) or drop glue (Rust).
   Otherwise the statement would run after the disposal instead of before it, and outside the handling of its exceptions.
 - The statement contains nothing that is a separate function, type, or variable at each place it is written:
   - C#: no lambda, anonymous method, query expression, or local function.
@@ -119,6 +119,7 @@ No expression is evaluated a different number of times or in another order, so H
   A declaration that only the moved copy needs could be hoisted, but that is a separate step.
 - The statement has no label, and is not labeled.
 - No preprocessor directive (C#, C++) is inside the `if` statement, and in C++ no token of it comes from a macro that expands to part of a statement.
+- C#, C++: in every configuration, the `if` statement and the code around it are the same (see [Conditional code around a statement](../correctness-and-refusal-principles.md#conditional-code-around-a-statement)).
 - The layout lets the statement move without changing what else is on its lines (Python: no statement shares a line with a copy, and no branch is on its header's line).
 
 The implementation then analyzes the result again and refuses when it has a new compile error, for example in definite assignment or TypeScript's narrowing.
@@ -144,11 +145,11 @@ A statement that every branch starts with would run before the condition instead
 - One-line branches (`if a: x`) and statements after a semicolon (refused or handled).
 - A `global` declaration and an annotated assignment in a class body (refused).
 - An expression that continues onto another line inside a Python template string (refused), and C# `[CallerArgumentExpression]` with an argument that spans lines, with and without `allowCallerInfoChanges`.
-- C#: a branch with a `using` declaration, where the trace shows the disposal and the statement in order (refused).
+- C#: a branch with a `using` declaration, where the trace shows the disposal and the statement in order, also with labels before the declaration (refused).
 - C#: a statement with a lambda, added to a `HashSet<Action>` in a loop that takes both branches (refused).
 - C#: a statement that uses a local of its branch with the same name in every branch (refused).
 - C#: a local declaration, `out var`, and a local function as the duplicate (refused).
-- C#: an unbraced branch, an `if` that is the unbraced body of a loop, and an `#if` in a branch (refused).
+- C#: an unbraced branch, an `if` that is the unbraced body of a loop, an `#if` in a branch, and a loop around the `if` that only another configuration has (refused).
 - C#: a `switch` section whose `if` branches all end with `break`.
 - C#: a multi-line raw or verbatim string in the statement, whose value stays the same.
 

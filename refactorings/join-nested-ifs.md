@@ -84,6 +84,7 @@ There it can clash with another declaration, or capture a name that meant a fiel
   Rust: no operand of the joined condition but the last creates a temporary whose type has drop glue.
 - No comment is in the outer header, between the two headers, in the inner condition, or between the inner statement's end and the outer closing brace.
 - No preprocessor directive (C#, C++) is inside the outer `if` statement, and in C++ no token of the headers comes from a macro that expands to part of them.
+- C#, C++: in every configuration, the outer `if` statement and the code around it are the same (see [Conditional code around a statement](../correctness-and-refusal-principles.md#conditional-code-around-a-statement)).
 - Re-indenting the body does not change it, with the same rule and option as for [Split And-Condition](split-and-condition.md#preconditions-refuse-otherwise).
 - Python: no line to re-indent has a form feed in its indentation.
 - After the edit, the syntax tree is the old one with only the outer `if` replaced by one `if` whose condition is the `and` of the operands of both conditions (an `and` chain compared as a flat list); every name binds to the same symbol, and there is no new compile error.
@@ -100,8 +101,9 @@ There it can clash with another declaration, or capture a name that meant a fiel
 - C#: a `dynamic` condition, and a condition of a type with an implicit conversion to `bool` (refused).
 - C#: an inner `o is T t` or `out var x` used only in the inner body (joined); the same name declared by a later `if` one block deeper (in the same block, the original does not compile), or used after the `if` for a field that it assigns (refused).
 - C#: a variable of the inner condition captured by a lambda, with a `goto` back to before the `if` (refused).
-- C#: `??`, `?:`, an assignment, and `||` as either condition, which need parentheses.
+- C#: `??`, `?:`, an assignment, `||`, and a query expression as either condition, which need parentheses.
 - C#: outer and inner bodies without braces; `if (a) if (b) s(); else t();` (refused: the `else` is the inner one's); a joined `if` that is itself followed by the `else` of another, `if (x) { if (a) if (b) s(); } else t();`.
+- C#: after the outer `if`, an `else` inside an `#if` that is not compiled (refused).
 - C#: a body with a multi-line raw or verbatim string, an `#if` or `#pragma` (refused), and a `[CallerArgumentExpression]` argument that spans lines, with and without `allowCallerInfoChanges`.
 
 ## Refusal reasons

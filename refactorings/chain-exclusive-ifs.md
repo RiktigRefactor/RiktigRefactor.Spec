@@ -81,6 +81,7 @@ Assumptions:
 
 - No other thread writes `v` (see [Threads](../limitations.md#threads)).
 - Nothing outside the workspace's source, such as an installed package or a debugger, assigns the locals of a running function (see [Reflection and dynamic access](../limitations.md#reflection-and-dynamic-access)).
+- Unsafe code does not use a pointer or reference to `v` that it kept from a call that got `v` as an `out` argument, which is not valid once that call has returned, and nothing overwrites the characters of a string (see [Values that the language does not allow](../limitations.md#values-that-the-language-does-not-allow)).
 - With `allowCustomEquality`, `v` has the built-in equality.
 
 The hazards that need a check are:
@@ -105,6 +106,7 @@ The hazards that need a check are:
   In C and C++, no `case` or other label is inside a body of the first statement either: a jump to it runs the body although its condition is false.
 - Between the statements there are only whitespace and comments (Go: only whitespace), and no preprocessor directive.
   No conditional directive (`#if` and the like) is inside either statement, and in C++ no token of a header comes from a macro that expands to part of the statement.
+- C#, C++: in every configuration, both statements and the code around them are the same (see [Conditional code around a statement](../correctness-and-refusal-principles.md#conditional-code-around-a-statement)).
 
 ### The conditions
 
@@ -127,12 +129,19 @@ The hazards that need a check are:
 - `v` is not itself a reference: C# `ref`, `in`, `out`, and `ref readonly` parameters and `ref` locals, and C++ references, are refused.
   C and C++ `volatile` variables are refused: their reads are observable.
 - C#, C++: code of the function that `#if` leaves out in this configuration does not mention `v`.
-- Every use of `v` in the function, including nested functions, is one that this list allows:
+- Every use of `v` in the function, including nested functions, is one that this list allows.
+  In C#, the clauses of a query expression are nested functions too, since each is a lambda that can assign `v`, and runs when the query is enumerated.
   - a read of its value;
   - its declaration or an assignment to it (including compound assignment, increment, and a pattern or loop that binds it), in the function itself and outside the first statement;
   - C#: an `out` argument, outside the first statement, of a call that returns no reference or `ref struct`, and that has no argument or receiver that is a `ref struct`, so that the reference cannot outlive the call; this rule holds as well for the call that declares `v`, with `out var v`.
 
-  Everything else is refused: any assignment in the first statement or in a nested function, any other reference to `v` or its address (C# `ref` and `in`, an extension method with a `ref this` parameter, `&v`; C++ `&v`, binding to a reference, or capture by reference; Go `&v`, or a method with a pointer receiver), and deletion.
+  Everything else is refused: any assignment in the first statement or in a nested function, any other reference to `v` or its address (C# `ref` and `in`, an extension method with a `ref this` or `in this` parameter, `&v`, and the uses below that do not say so; C++ `&v`, binding to a reference, or capture by reference; Go `&v`, or a method with a pointer receiver), and deletion.
+  In C#, these uses also pass a reference to `v`, though nothing at the use says so, and are refused:
+  - an operand of a user-defined operator, compound assignment operator or conversion whose parameter is `in`;
+  - a pattern (also in a `switch`, and on an element of a tuple literal), a deconstruction or a `foreach` that uses `Deconstruct`, `GetEnumerator` or a property of an extension whose receiver is `ref`, `in` or `ref readonly`.
+
+  A use inside a C# expression tree is refused, since code can take `v` out of the tree and build an assignment to it.
+
   Where the reference is made does not matter: `int& r = v;` before the statements lets a body change `v`.
 - `v` has a type in the table.
 
@@ -203,11 +212,14 @@ Refuse when it does not parse as the first statement's clauses followed by the s
 - A first body that leaves with `return` or `continue`.
 - Python: a `v` whose value is an object with a custom `__eq__` (refused, and changed by the option, with the warning); a parameter (refused without `allowCustomEquality`, chained with it).
 - C#: `ref int r = ref v;` before the statements, with a body that assigns `r`; `v` as a `ref` or `out` parameter that aliases a field that a body assigns; an extension method with `ref this` called on `v` in a body (all refused).
+- C#: in a body, a user-defined conversion, a binary operator and a compound assignment operator with an `in` parameter that get `v`, and a positional pattern, a property pattern, a pattern on a tuple literal with `v` in it, and a `foreach` that call an extension with a by-reference receiver (all refused); the same with by-value parameters (chained).
+- C#: a query whose `select` clause assigns `v`, enumerated in a body (refused), and one that only reads it (chained).
+- C#: an expression tree that reads `v`, from a lambda and from a query (refused).
 - C#: `v` assigned by `int.TryParse(s, out v)` or `out var v` before the statements (chained).
 - C#: a `byte`, a `string` with `null`, an `int?` with `null`, and an enumeration (chained); two members of an enumeration with one value, and `'A'` and `65` (refused).
 - C#: `uint v` compared with `-1`, which compares in `long`, and with `1`, which compares in `uint` (refused).
 - C#: `double`, `decimal`, `object`, `dynamic`, and a class or struct with its own `==` (refused).
-- C#: an `#if` or `#region` between the statements (refused).
+- C#: an `#if` or `#region` between the statements (refused); after the second one, an `else` inside an `#if` that is not compiled (refused).
 - C++: `float v` with `16777216` and `16777217`, and `unsigned v` with `-1` and `4294967295` (refused); an initializer in the second statement (refused); a `volatile` variable; a `case` label in the first body (refused).
 - Java: a `float` variable, and an enumeration compared after `null` (refused).
 - JavaScript: `==` with `""` and `"0"` (refused).

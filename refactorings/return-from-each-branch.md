@@ -64,10 +64,12 @@ The preconditions rule out every way to observe the variable after the assignmen
 - The statement right after the `if` statement, in the same block, is `return name` and nothing else.
 - Nothing can observe the variable after the assignment:
   - no closure, lambda, local function, nested class, or comprehension uses it (a captured variable could be read after the function returns, and Python generator expressions run later);
+  - C#, C++: code of the function that `#if` leaves out in this configuration does not mention it;
   - the `if` statement is not inside a `try` with a `finally` clause, a `using` or `with` statement, a `defer` (Go), or a scope whose destructors run after the return value is computed (C++ and Rust local destructors that could see the variable through a reference, such as a scope guard); a Python implementation may refuse any `try` or `with` around the `if`;
   - no reflection or debugging hook can read locals by name (Python `locals()`, `vars()`, `eval`, `exec`, frames and `f_locals`).
 - C++: the variable's type is not a reference, and returning the value directly does not change copy elision, conversions, or the selected constructor; refuse unless the value has exactly the function's return type, or is a type the language converts without user-defined code.
   C#, Java, TypeScript, Go: returning the value does not change its conversion to the return type (for example a lambda or a `null` that was typed by the variable's declaration).
+- C#, C++: in every configuration, the `if` has the same branches, each assignment is the last statement of its branch, the `return` follows, and the code around them is the same (see [Conditional code around a statement](../correctness-and-refusal-principles.md#conditional-code-around-a-statement)).
 - Comments on the `return` line are not lost: refuse when the deleted `return` statement has one.
 
 ## Edge cases that must be handled (tests required)
@@ -79,6 +81,7 @@ The preconditions rule out every way to observe the variable after the assignmen
 - A `finally` clause that reads the variable after the return (refused).
 - A tracer that reads the frame's locals on return (Python `sys.settrace` with `f_locals`) (refused).
 - One-line branches (`if c: x=1`), a parenthesized target (`(x) = 1`), and a value that spans lines.
+- C#: a branch that has another assignment after the last one, and a `finally` that reads the variable, in another configuration only (refused).
 - A `yield` value (Python), which needs parentheses.
 - The `if` inside a loop, where the `return` leaves the loop.
 

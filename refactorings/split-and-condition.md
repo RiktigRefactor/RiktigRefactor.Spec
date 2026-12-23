@@ -77,7 +77,8 @@ What remains is how each operand's truth is tested, when temporaries are destroy
   An implementation must have a test that fails if its interpreter stops doing this.
 - C#: with a user-defined `&` and `operator true`/`operator false`, `a && b` calls `operator false` on `a` and `operator &`, and the `if` then calls `operator true` on the result; the nested form calls `operator true` on each operand.
   With a `dynamic` operand, the runtime chooses among these calls, and the nested form converts each operand on its own instead.
-  When every operand has the type `bool` and every `&&` is the predefined one, nothing is called or converted in either form.
+  When every operand has the type `bool` and every `&&` is the predefined one, nothing is called or converted in either form, and both are true for the same operands as long as each is `true` or `false`.
+  For a `bool` whose byte is neither 0 nor 1 they can differ, since the compiler may combine the operands of `&&` with a bitwise `and`; that is a [limitation](../limitations.md#values-that-the-language-does-not-allow).
 - C#: a variable that an `if` condition declares (`out var x`, `is T x`) is in scope in the block that contains the `if`, also after it.
   A variable of `a` keeps that scope, but a variable of `b` is in scope only inside the outer body afterwards.
   A use of the name after the `if` would fail to compile or, if a field has the same name, silently mean the field.
@@ -113,6 +114,7 @@ The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-captur
 - The `if` has no `else` (Python: no `elif` or `else`), which both ifs would need.
 - No comment is inside the condition, where splitting it would lose it.
 - No preprocessor directive (C#, C++) is inside the `if` statement, and in C++ no token of its header comes from a macro that expands to part of the condition.
+- C#, C++: in every configuration, the `if` statement and the code around it are the same (see [Conditional code around a statement](../correctness-and-refusal-principles.md#conditional-code-around-a-statement)).
 - Re-indenting the body does not change it: refuse when it has text that a language feature records and that spans lines, such as an expression inside a Python template string or an f-string `=` field that continues onto another line.
   Where the text is caller information (C# `[CallerArgumentExpression]`), refuse unless `allowCallerInfoChanges`, and warn at each affected call.
 - The body's indentation can be extended (Python: refuse a form feed in its indentation, which resets the indentation that Python counts).
@@ -132,6 +134,8 @@ The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-captur
 - C#: `(a && b) && c`, parentheses around the whole condition, `a || b && c` (refused), and a constant operand (refused).
 - C#: `else if (a && b)` without an `else` (split) and with one (refused); an unbraced body; an `if` that is itself the unbraced body of another `if` that has an `else`, `if (x) { if (a && b) s(); } else t();`.
 - C#: a body with a multi-line raw or verbatim string, an `#if` or `#pragma` (refused), and a `[CallerArgumentExpression]` argument that spans lines, with and without `allowCallerInfoChanges`.
+- C#: after the `if`, an `else` inside an `#if` that is not compiled; braces around the `if`, or a call that takes it in a lambda, that only one configuration has (all refused); an `#if` around another statement next to the `if` (split).
+- C#: an `if` in a lambda in the base arguments of a primary constructor.
 - Rust: a middle operand with a temporary that has drop glue (refused).
 - Python: `:=` in an operand; an `elif`; a body on the header's line; an operand that spans lines; a multi-line string in the body; a class body.
 

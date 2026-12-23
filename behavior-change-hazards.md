@@ -79,6 +79,8 @@ Checked or unchecked arithmetic, integer width, and floating-point evaluation di
 
 A variable is replaced by a copy of its value, so a later write to one is not seen through the other: structs, by-reference variables, pointers, spans, closures, `ref` returns, boxing.
 The write can be in a member that the code does not name, such as a getter called by a pattern.
+A reference can be made without saying so: a C# operator or conversion with an `in` parameter, and an extension that a pattern, a deconstruction or a loop calls, get a reference to the variable itself.
+A closure can be written without looking like one: the clauses of a C# query are lambdas, and can assign what they capture.
 
 ### H-12: Identity of objects and functions
 
@@ -117,7 +119,7 @@ Attributes, decorators, locks on the type object, thread-local markers, and attr
 
 ### H-19: Code the tool does not see in this configuration
 
-Conditional compilation, other target frameworks, source files that only some build configurations compile, generated code, files that the build writes, linked files, files that do not parse.
+Conditional compilation, also [next to the code that changes](correctness-and-refusal-principles.md#conditional-code-around-a-statement), other target frameworks, source files that only some build configurations compile, generated code, files that the build writes, linked files, files that do not parse.
 
 ### H-20: Where code runs, seen from inside
 

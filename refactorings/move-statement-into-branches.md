@@ -77,12 +77,13 @@ Exactly one copy runs whenever the statement ran, so H-7 and H-8 cannot arise on
   The copy would use the name before its declaration, which is a syntax error.
 - In each branch that gets a copy, every name of the statement binds to the same symbol as after the `if`: no local, local function, pattern variable, or `if`-header variable of the branch has that name.
   Assigning a field `x` after the `if` would otherwise assign a branch's own `x`.
-- Leaving a branch that gets a copy runs no code: its block does not directly contain a `using` or `await using` declaration (C#, TypeScript), and none of its locals, nor a variable of the `if` header, has a non-trivial destructor (C++) or drop glue (Rust).
+- Leaving a branch that gets a copy runs no code: its block does not directly contain a `using` or `await using` declaration (C#, TypeScript), with or without a label before it, and none of its locals, nor a variable of the `if` header, has a non-trivial destructor (C++) or drop glue (Rust).
 - The statement contains nothing that is a separate function, type, or variable at each place it is written, unless exactly one branch gets a copy.
   The list is the one of [Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md#preconditions-refuse-otherwise): for example, C# refuses lambdas, anonymous methods, query expressions, and local functions, whose delegates would no longer be equal between branches.
 - Re-indenting the statement does not change it: refuse when it has text that a language feature records and that spans lines, such as an expression inside a Python template string or an f-string `=` field that continues onto another line.
   Where the text is caller information (C# `[CallerArgumentExpression]`), refuse unless `allowCallerInfoChanges`, and warn at each affected call.
 - No preprocessor directive (C#, C++) is inside the `if` statement, inside the statement, or between them, and in C++ no token of either comes from a macro that expands to part of a statement.
+- C#, C++: in every configuration, the `if`, the statement and the code around them are the same (see [Conditional code around a statement](../correctness-and-refusal-principles.md#conditional-code-around-a-statement)).
 - The layout lets the copies go at the ends of the branches (Python: the statement and the last statement of each branch do not share a line with another statement, and no branch is on its header's line).
 
 The implementation then analyzes the result again and refuses when it has a new compile error.
@@ -102,11 +103,11 @@ The implementation then analyzes the result again and refuses when it has a new 
 - A `global` declaration in a later branch of a name that the statement uses (refused).
 - An expression that continues onto another line inside a Python template string (refused), and C# `[CallerArgumentExpression]` with an argument that spans lines, with and without `allowCallerInfoChanges`.
 - C#: a branch with a local that has the name of a field that the statement assigns (refused).
-- C#: a branch with a `using` declaration, where the trace shows the disposal and the statement in order (refused); the same in a branch that ends with `return`, which gets no copy (accepted).
+- C#: a branch with a `using` declaration, where the trace shows the disposal and the statement in order, also with a label before the declaration (refused); the same in a branch that ends with `return`, which gets no copy (accepted).
 - C#: a statement with a lambda, added to a `HashSet<Action>` in a loop that takes both branches (refused).
 - C#: a branch that ends with `while (true)`, `goto`, `yield break`, or a nested `if`/`else` that always returns (no copy).
 - C#: a local declaration, `out var`, a labeled statement, and a local function as the statement (refused).
-- C#: an unbraced branch, and an `#if` in a branch or between the `if` and the statement (refused).
+- C#: an unbraced branch, an `#if` in a branch or between the `if` and the statement, a loop around the `if` that only another configuration has, and an `else` after the statement that only another configuration has (refused).
 - C#: a multi-line raw or verbatim string in the statement, whose value stays the same.
 
 ## Refusal reasons

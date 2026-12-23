@@ -93,6 +93,19 @@ So a type that fails to load (`TypeLoadException`) may fail at another time or n
 These timings are out of scope, like garbage collection.
 Static initialization is not: it runs when the program first uses the type, which refactorings keep (hazard H-14).
 
+## Values that the language does not allow
+
+A refactoring relies on what the language's specification says about values, and the specification says nothing about a value that only unsafe code, a reinterpreted memory layout or native code can make.
+Refusing wherever such a value is possible would refuse nearly every use, since nothing in the code at hand shows where a value came from.
+So the tool does not account for:
+
+- A `bool` that is neither 0 nor 1, such as one read through a `bool*` from the byte 2, from a C# struct whose fields overlap, or from interop.
+  C# leaves open how such a value behaves, and the compiler tests it differently in `if (a) { if (b) ... }`, which branches on each value, and in `if (a && b)`, which can combine the two with a bitwise `and`.
+  This matters to [Split And-Condition](refactorings/split-and-condition.md) and [Join Nested Ifs](refactorings/join-nested-ifs.md).
+- A string whose characters are overwritten, such as through C# `MemoryMarshal.AsMemory`.
+  Strings are immutable: the runtime and the compiler share them, and .NET does not support changing one.
+- A pointer or reference that is used after what it points to may have moved or ended, such as a C# pointer kept after its `fixed` statement ends.
+
 ## Literals moved to another place: object identity
 
 Replace Parameter with Value moves a literal from every call into the function's body, so whether it is the same object as another equal literal (Python `is` and `id`, Java `==` on strings) can change; languages that do not promise object identity for equal immutable literals leave this out of scope.
@@ -109,6 +122,7 @@ A tool loads the workspace in one configuration, on one platform, with every tar
 A project that may compile different source files in another configuration is refused, as far as its own build files tell; those of the SDK and of packages are not read.
 So is a project whose own targets may give the compiler files or options that are not loaded.
 Anything else that depends on the configuration is not accounted for: references, compiler options, and properties given on the build's command line.
+This includes code elsewhere that `#if` compiles differently there, such as a `using` alias that names another type or a method with other parameters, except where the page of a refactoring says that it refuses.
 
 ## Files that the build writes
 

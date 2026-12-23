@@ -83,6 +83,23 @@ With it, the tool proceeds and reports a warning at each affected call.
 
 Line numbers are not covered: see [limitations.md](limitations.md#line-numbers-change).
 
+## Conditional code around a statement
+
+A refactoring that changes how statements are nested or where they are must also be right where `#if` (C#) or the preprocessor (C++) compiles other code around them.
+Refusing a directive inside the code to change is not enough:
+
+- An `else` that follows an `if` only in another configuration can belong to another `if` after a change of the nesting, or run in other cases.
+- Braces that only some configurations have change which statements are in the scope of a variable.
+- A loop, an `if` without braces or a `try` around a statement in another configuration decides how often a statement that is moved out of it runs, or what runs after it.
+- A call around a statement in another configuration, such as one that takes it in a lambda, can receive its text as [caller information](#caller-information).
+
+So refuse unless, in every configuration that the directives around the statement allow, each statement that the refactoring changes, moves or gives another place is left out, or is the same statement: it begins and ends at the same places, and has the same constructs around it.
+A statement that the refactoring needs to be the last of its block is the last one there too.
+Conditional code that makes no such difference, such as a statement for debugging before the `if`, is no reason to refuse.
+
+An implementation can parse the file once for each combination of the symbols that these directives test, compare what is at and around the statement, and leave out combinations that do not parse.
+Languages without a preprocessor have nothing to check.
+
 ## Evaluation order
 
 Refactorings that move expressions, or change how a value reaches a function, keep the order and the number of times every expression is evaluated.
