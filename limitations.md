@@ -123,7 +123,7 @@ The change is still behavior-preserving, and the build says where the problem is
 
 ## Language versions
 
-The Python tool supports Python 3.9 and later.
+The Python tool supports Python 3.5 and later when installed with npm, and Python 3.7 and later when installed from PyPI.
 For now, the other tools target only the latest stable version of their language; support for older versions is planned, see [correctness-and-refusal-principles.md](correctness-and-refusal-principles.md#language-versions).
 
 ## Trivia
