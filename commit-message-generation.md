@@ -5,7 +5,7 @@ Every successful result includes a suggested commit message in [Arlo's Commit No
 A refactoring done by a trusted automated tool is a provable refactoring, so the risk level is `.` and the intention is `r`:
 
 ```text
-. r rename `Order.Totl` -> `Order.Total`
+. r Rename `Order.Totl` -> `Order.Total`
 
 Behavior-preserving rename across 7 files (14 references).
 
@@ -20,27 +20,27 @@ Names are qualified (`Type.member`, a namespace, and so on, in the language's ow
 
 | Refactoring | Subject template |
 | --- | --- |
-| [Rename](refactorings/rename.md) | ``rename `Order.Totl` -> `Order.Total` `` |
-| [Chain Exclusive Ifs](refactorings/chain-exclusive-ifs.md) | ``chain exclusive ifs in `Order.Total` `` |
-| [Consolidate Duplicate Conditional Fragments](refactorings/consolidate-duplicate-conditional-fragments.md) | ``consolidate duplicate conditional fragments in `Order.Total` `` |
-| [Extract Constant](refactorings/extract-constant.md) | ``extract constant `Pricing.TaxRate` `` |
-| [Extract Variable](refactorings/extract-variable.md) | ``extract variable `subtotal` in `Order.Total` `` |
-| [Extract Non-capturing Lambda / IIFE](refactorings/extract-iife.md) | ``extract iife in `Order.Total` `` |
-| [Extract Method](refactorings/extract-method.md) | ``extract method `Order.ComputeTax` from `Order.Total` `` |
-| [Extract Object from Arguments](refactorings/extract-object-from-arguments.md) | ``extract object `Money` from arguments of `Order.Add` `` |
-| [Inline Function](refactorings/inline-function.md) | ``inline function `Order.Total` `` |
-| [Join Nested Ifs](refactorings/join-nested-ifs.md) | ``join nested ifs in `Order.Total` `` |
-| [Make Method Static](refactorings/make-method-static.md) | ``make static `Order.Total` `` |
-| [Convert Static Method to Instance Method](refactorings/convert-to-instance-method.md) | ``make instance `Pricing.Total` on `Order` `` |
-| [Move Statement into Branches](refactorings/move-statement-into-branches.md) | ``move statement into branches in `Order.Total` `` |
-| [Move Static Member](refactorings/move-static-member.md) | ``move `Order.Tax` -> `Pricing.Tax` `` |
-| [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md) | ``replace `Order.Sum` with `Order.Total` `` |
-| [Replace Parameter with Value](refactorings/replace-parameter-with-value.md) | ``replace parameter `rate` of `Order.Total` with value`` |
-| [Return from Each Branch](refactorings/return-from-each-branch.md) | ``return from each branch in `Order.Total` `` |
-| [Simplify Constant Condition](refactorings/simplify-constant-condition.md) | ``simplify constant condition in `Order.Total` `` |
-| [Split And-Condition](refactorings/split-and-condition.md) | ``split and-condition in `Order.Total` `` |
-| [Split Variable](refactorings/split-variable.md) | ``split variable `tax` from `Order.Total.amount` `` |
-| [Unroll Loop](refactorings/unroll-loop.md) | ``unroll loop in `Order.Total` `` |
+| [Rename](refactorings/rename.md) | ``Rename `Order.Totl` -> `Order.Total` `` |
+| [Chain Exclusive Ifs](refactorings/chain-exclusive-ifs.md) | ``Chain Exclusive Ifs in `Order.Total` `` |
+| [Consolidate Duplicate Conditional Fragments](refactorings/consolidate-duplicate-conditional-fragments.md) | ``Consolidate Duplicate Conditional Fragments in `Order.Total` `` |
+| [Extract Constant](refactorings/extract-constant.md) | ``Extract Constant `Pricing.TaxRate` `` |
+| [Extract Variable](refactorings/extract-variable.md) | ``Extract Variable `subtotal` in `Order.Total` `` |
+| [Extract Non-capturing Lambda / IIFE](refactorings/extract-iife.md) | ``Extract IIFE in `Order.Total` `` |
+| [Extract Method](refactorings/extract-method.md) | ``Extract Method `Order.ComputeTax` from `Order.Total` `` |
+| [Extract Object from Arguments](refactorings/extract-object-from-arguments.md) | ``Extract Object `Money` from Arguments of `Order.Add` `` |
+| [Inline Function](refactorings/inline-function.md) | ``Inline Function `Order.Total` `` |
+| [Join Nested Ifs](refactorings/join-nested-ifs.md) | ``Join Nested Ifs in `Order.Total` `` |
+| [Make Method Static](refactorings/make-method-static.md) | ``Make Static `Order.Total` `` |
+| [Convert Static Method to Instance Method](refactorings/convert-to-instance-method.md) | ``Make Instance `Pricing.Total` on `Order` `` |
+| [Move Statement into Branches](refactorings/move-statement-into-branches.md) | ``Move Statement into Branches in `Order.Total` `` |
+| [Move Static Member](refactorings/move-static-member.md) | ``Move `Order.Tax` -> `Pricing.Tax` `` |
+| [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md) | ``Replace `Order.Sum` with `Order.Total` `` |
+| [Replace Parameter with Value](refactorings/replace-parameter-with-value.md) | ``Replace Parameter `rate` of `Order.Total` with Value`` |
+| [Return from Each Branch](refactorings/return-from-each-branch.md) | ``Return from Each Branch in `Order.Total` `` |
+| [Simplify Constant Condition](refactorings/simplify-constant-condition.md) | ``Simplify Constant Condition in `Order.Total` `` |
+| [Split And-Condition](refactorings/split-and-condition.md) | ``Split And-Condition in `Order.Total` `` |
+| [Split Variable](refactorings/split-variable.md) | ``Split Variable `tax` from `Order.Total.amount` `` |
+| [Unroll Loop](refactorings/unroll-loop.md) | ``Unroll Loop in `Order.Total` `` |
 
 Every subject starts with the prefix `. r` (unless the prefix is turned off, see below).
 The body and trailers are as below.
