@@ -198,7 +198,7 @@ The verifier only checks what names bind to, so it can't see these.
 
 ## Planned features (documented as limitations)
 
-- [ ] Support older language versions, for recovering legacy code.
+- [ ] Support older language versions, for recovering legacy code: Python before 3.9, and older versions of the other languages.
 - [ ] Conditional compilation (`#if`, C++ preprocessor), on request.
 - [ ] Refactorings that remove `return`/`break`/`continue`/`await` from a selection, so Extract IIFE can proceed.
 
