@@ -1,9 +1,7 @@
 # Limitations
 
-The boundary is fixed on purpose.
-No refactoring preserves everything a program can observe about its own source, so what a program learns by inspecting itself is generally documented here instead of refused.
-Everything else is behavior.
-An entry is added here because of what kind of observation it is, never because a test or a fuzzed project failed.
+No refactoring preserves *every* possibly observable behavior, so we must deliberately and carefully identify the limitations of refactoring if it's going to be useful.
+An entry is added here because it's a deliberate, acceptable limitation necessary to make useful refactoring, never because a test or a fuzzed project failed.
 
 ## Not part of "behavior"
 
