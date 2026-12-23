@@ -32,7 +32,6 @@ def invoice(items, rate):
 - `newName`: the name of the new function, chosen by the caller.
   It is required: every name check below depends on it, and a name the tool made up would have to be renamed afterwards.
 - `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../principles.md#caller-information)).
-- `allowDelegateIdentityChanges` (optional, default `false`; see [Delegate identity](../principles.md#delegate-identity)).
 
 ## Generated form
 

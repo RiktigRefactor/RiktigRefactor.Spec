@@ -83,7 +83,7 @@ The write can be in a member that the code does not name, such as a getter calle
 ### H-12: Identity of objects and functions
 
 A new object, function or type is created where one was shared, or the reverse: lambdas and delegates (which can be equal as long as they capture the same object), interned strings, literals, classes created in a function.
-A change only to the reference identity of a delegate that still compares equal can be allowed by [`allowDelegateIdentityChanges`](principles.md#delegate-identity).
+This includes a change that only reference identity shows, where the delegates still compare equal.
 
 ### H-13: Lifetime
 

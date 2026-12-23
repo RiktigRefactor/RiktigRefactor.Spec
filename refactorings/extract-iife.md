@@ -8,7 +8,6 @@ Variables the code would capture from the surrounding scope are passed in as par
 ## Input
 
 - A range selection covering exactly one expression, or a contiguous sequence of whole statements in the same block.
-- `allowDelegateIdentityChanges` (optional, default `false`; see [Delegate identity](../principles.md#delegate-identity)).
 
 ## Generated form
 

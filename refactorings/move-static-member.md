@@ -10,7 +10,6 @@ Together with [Make method static](make-method-static.md) and [Convert static me
 - `target`: the destination, as a qualified name in the language's own syntax (C# `Shop.Pricing`, Java `com.shop.Pricing`, C++ `shop::Pricing`, Python `shop.pricing.Pricing` or a module `shop.pricing`, TypeScript `src/pricing.ts#Pricing` or a module `src/pricing.ts`, Rust `crate::pricing::Pricing` or a module `crate::pricing`, Go an import path `example.com/shop/pricing`).
 - `widenAccessibility` (optional, default `false`): allow the move to widen accessibility where it requires it (see [Widening accessibility](#widening-accessibility)).
 - `createTarget` (optional, default `false`): create the target if it does not exist (see [Creating the target](#creating-the-target)).
-- `allowDelegateIdentityChanges` (optional, default `false`): allow a change that only the reference identity of a delegate could show (see [Delegate identity](../principles.md#delegate-identity)).
 - `allowImportChanges` (optional, default `false`): allow import changes that the tool cannot prove unobservable (see [Imports](#imports)).
 
 The target must be declared in the workspace (unless `createTarget` creates it), and must be a kind of container that can hold the member.
@@ -129,7 +128,7 @@ The member's body is the same code, called with the same arguments.
 - No reference the tool cannot see statically: reflection, string-based lookup, Python `getattr`, TypeScript bracket access with a computed key (see [limitations.md](../limitations.md)).
 - No conditional compilation spanning the member or a reference (see [limitations.md](../limitations.md)).
   C#: nor any elsewhere that depends on more than the target framework, as another configuration could give the source or the target a static constructor, or a moved or rewritten name another meaning.
-- C#: the member makes no delegate that shares its object, or its `Target`, with one made elsewhere in the source or the target, without `allowDelegateIdentityChanges`.
+- C#: the member makes no delegate that shares its object, or its `Target`, with one made elsewhere in the source or the target.
 
 ## Widening accessibility
 

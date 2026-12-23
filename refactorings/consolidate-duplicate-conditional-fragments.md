@@ -107,7 +107,6 @@ No expression is evaluated a different number of times or in another order, so H
 - The statement contains nothing that is a separate function, type, or variable at each place it is written:
   - C#: no lambda, anonymous method, query expression, or local function.
     The delegates of two copies are not equal, and those of one lambda are, so a `HashSet<Action>`, `==`, or unsubscribing an event could tell.
-    The language allows but does not require equal delegates for identical lambdas, so this is not only reference identity, and [`allowDelegateIdentityChanges`](../principles.md#delegate-identity) does not apply.
   - Java: no lambda, method reference, or local or anonymous class.
   - C++: no lambda and no `static` local; Rust: no closure and no `static` or other item.
   - TypeScript, Go, and Python make a new function object each time a function expression runs, so they accept them.
