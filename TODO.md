@@ -132,8 +132,11 @@ TypeScript:
 
 Consolidate duplicate conditional fragments, Move statement into branches, Split and-condition, Join nested ifs, and Chain exclusive ifs.
 
-- [ ] C#: implement the five against their pages in the Spec's `refactorings/`.
-  The C# rules were written without a .NET SDK, so confirm them with the required edge cases, first those for scopes, `using` declarations, and delegate equality.
+- [ ] Spec fixes found while implementing C#:
+  - Join nested ifs: the required case with a later `if` declaring the same name does not compile (CS0136) unless that `if` is one block deeper.
+  - Chain exclusive ifs: `#if` can give two enumeration members the same value in another configuration; C# refuses.
+  - Split, Join and Chain: C# also refuses when code left out by `#if` elsewhere in scope mentions the variable.
+  - Chain exclusive ifs: the `out` argument rule should also cover the call that declares `out var v`.
 - [ ] Python (later): review and merge the open Python PRs [29](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/29) (Consolidate and Move statement), [27](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/27) (Split and Join), and [33](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/33) (Chain), after checking them against the pages.
 
 ## New refactoring: Reorder Parameters
