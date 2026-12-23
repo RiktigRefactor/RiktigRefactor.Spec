@@ -137,7 +137,11 @@ Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split
   - Chain Exclusive Ifs: `#if` can give two enumeration members the same value in another configuration; C# refuses.
   - Split, Join and Chain: C# also refuses when code left out by `#if` elsewhere in scope mentions the variable.
   - Chain Exclusive Ifs: the `out` argument rule should also cover the call that declares `out var v`.
-- [ ] Python (later): review and merge the open Python PRs [29](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/29) (Consolidate and Move Statement), [27](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/27) (Split and Join), and [33](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/33) (Chain), after checking them against the pages.
+- [ ] Spec points found while implementing Python:
+  - Consolidate, Move, Split and Join: refusing recorded source text that spans lines is unnecessary in Python, where lines inside a string are never re-indented.
+  - Move Statement into Branches: refusing a one-line branch that gets no copy, such as `if a: return None`, is unnecessary in Python.
+  - Split And-Condition: say whether a comment inside a single operand, which would survive, is refused; Python refuses it.
+  - Split And-Condition: the safety argument about truth tests holds from CPython 3.7; 3.5 and 3.6 may test an operand twice, and the Python tool refuses there.
 
 ## New refactoring: Reorder Parameters
 
