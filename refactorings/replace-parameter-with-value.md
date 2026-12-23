@@ -62,7 +62,7 @@ The same shape: a local declaration with the parameter's name and type, initiali
 ## The value
 
 The tool accepts only a literal that is the same at every call: the same kind of literal with the same value and type (`1`, `1.0` and `true` differ), after any implicit conversion to the parameter's type.
-A literal of an immutable type is evaluated with no observable effect and cannot throw, so evaluating it in the body, once per call, instead of in the argument list, changes no evaluation order or count (see [Evaluation order](../principles.md#evaluation-order)).
+A literal of an immutable type is evaluated with no observable effect and cannot throw, so evaluating it in the body, once per call, instead of in the argument list, changes no evaluation order or count (see [Evaluation order](../correctness-and-refusal-principles.md#evaluation-order)).
 
 Only immutable literals are accepted: strings, numbers (with a sign), booleans, characters, and null or `None`.
 A literal that creates a new mutable object at each evaluation (a Python list display, a C# collection expression, a JavaScript object literal) is refused, even though it would be fresh in the body too, to keep the rule simple.
@@ -93,7 +93,7 @@ Whether two equal immutable values are the same object (Python `is`, Java `==` o
   A function used as a value (delegates, method references, function pointers, `functools.partial`) is refused, since such a call cannot be updated and could observe the signature.
 - Every call binds exactly: no spread or unpacking (`*args`, `**kwargs`, `...args`), no call that would fail to bind (too many arguments, an unknown keyword), and no call that relies on overload resolution which removing the parameter would change (C#, Java, C++: the new signature must not collide with or change the choice of another overload).
 - No code uses the parameter by its spelling (Python `locals()`, frame inspection) or inspects the function's shape (reflection, `inspect.signature`, `Function.length`).
-- Caller information passed from the call sites is unchanged, unless [`allowCallerInfoChanges`](../principles.md#caller-information) allows the change.
+- Caller information passed from the call sites is unchanged, unless [`allowCallerInfoChanges`](../correctness-and-refusal-principles.md#caller-information) allows the change.
 - No conditional compilation spans the declaration or a call.
 
 When the function is visible outside the workspace, removing a parameter breaks callers the tool cannot see; implementations document this as a limitation or refuse.
@@ -112,4 +112,4 @@ When the function is visible outside the workspace, removing a parameter breaks 
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

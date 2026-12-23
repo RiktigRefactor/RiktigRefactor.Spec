@@ -6,7 +6,7 @@ When every branch of an `if`/`else if`/`else` chain ends with the same statement
 ## Input
 
 - A cursor on the `if` keyword of the chain's first `if` (not an `else if`).
-- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../principles.md#caller-information)): re-indenting changes the text of an argument that spans lines, which C# `[CallerArgumentExpression]` passes.
+- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../correctness-and-refusal-principles.md#caller-information)): re-indenting changes the text of an argument that spans lines, which C# `[CallerArgumentExpression]` passes.
 
 ## Generated form
 
@@ -86,9 +86,9 @@ The statement stays in the same block, inside the same `try`, `finally`, `using`
 Each copy is the same statement, so running the kept copy is running the copy of the branch that ran.
 That needs more than equal text: a construct that is a different function, type, or static variable at each place it is written becomes one where there were several, which is refused.
 
-Assumptions: the compiler gives the kept copy the same meaning as the copies, which the implementation checks by binding it again at its new place, including choices that no name spells ([H-2](../hazards.md#h-2-choices-made-without-a-name)).
+Assumptions: the compiler gives the kept copy the same meaning as the copies, which the implementation checks by binding it again at its new place, including choices that no name spells ([H-2](../behavior-change-hazards.md#h-2-choices-made-without-a-name)).
 
-The hazards that need a check are [H-1](../hazards.md#h-1-capture-hiding-and-overloads) (names at the new place), [H-12](../hazards.md#h-12-identity-of-objects-and-functions) (one lambda or static variable instead of several), [H-13](../hazards.md#h-13-lifetime) (what leaving a branch disposes or destroys), [H-19](../hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration) (directives), and [H-20](../hazards.md#h-20-where-code-runs-seen-from-inside) (caller information and interceptors).
+The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-capture-hiding-and-overloads) (names at the new place), [H-12](../behavior-change-hazards.md#h-12-identity-of-objects-and-functions) (one lambda or static variable instead of several), [H-13](../behavior-change-hazards.md#h-13-lifetime) (what leaving a branch disposes or destroys), [H-19](../behavior-change-hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration) (directives), and [H-20](../behavior-change-hazards.md#h-20-where-code-runs-seen-from-inside) (caller information and interceptors).
 No expression is evaluated a different number of times or in another order, so H-7 and H-8 cannot arise once H-13 is refused.
 
 ## Preconditions (refuse otherwise)
@@ -127,7 +127,7 @@ A statement that every branch ends with may be a jump (`return x`, `break`); it 
 A branch that ends with a different jump has no trailing duplicate and is refused.
 
 Only trailing duplicates are consolidated.
-A statement that every branch starts with would run before the condition instead of after it; moving it before the `if` is a separate refactoring that needs the condition and the statement to be [independent](../principles.md#evaluation-order).
+A statement that every branch starts with would run before the condition instead of after it; moving it before the `if` is a separate refactoring that needs the condition and the statement to be [independent](../correctness-and-refusal-principles.md#evaluation-order).
 
 ## Edge cases that must be handled (tests required)
 
@@ -154,4 +154,4 @@ A statement that every branch starts with would run before the condition instead
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

@@ -133,7 +133,7 @@ A sufficient proof:
 ## Evaluation order
 
 `S.M(a, recv, b)` evaluates `a` before `recv`; `recv.M(a, b)` evaluates `recv` first.
-When the receiver is not the first argument, refuse unless every argument before it is [independent](../principles.md#evaluation-order) of the receiver expression.
+When the receiver is not the first argument, refuse unless every argument before it is [independent](../correctness-and-refusal-principles.md#evaluation-order) of the receiver expression.
 The same applies to the order the arguments are written in, with C# named arguments and Python keyword arguments.
 
 C++ evaluates arguments in an unspecified order but sequences `recv.M` before them, so refuse unless the receiver expression is independent of every other argument.
@@ -208,5 +208,5 @@ Adding a member to `T` can change code that never called the moved method:
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.
 Where another refactoring can remove the obstacle, the suggestion names it (for example [Move static member](move-static-member.md) to bring a Go function into `T`'s package).

@@ -53,13 +53,13 @@ Behavior can therefore change only through something that depends on spelling:
 
 1. *Names in the source.*
    The re-binding check compares every name in the workspace, including those that have the new name already.
-1. *Choices made without a name* ([H-2](../hazards.md#h-2-choices-made-without-a-name)) and *conventional names* ([H-4](../hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention)).
+1. *Choices made without a name* ([H-2](../behavior-change-hazards.md#h-2-choices-made-without-a-name)) and *conventional names* ([H-4](../behavior-change-hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention)).
    Refused when either the old or the new name has such a role for that kind of symbol.
-1. *Overriding and interface slots* ([H-3](../hazards.md#h-3-relationships-that-no-reference-names)).
+1. *Overriding and interface slots* ([H-3](../behavior-change-hazards.md#h-3-relationships-that-no-reference-names)).
    The dispatch check compares every slot of every type in the workspace, including slots that library types and interfaces declare.
-1. *Binding at run time* ([H-5](../hazards.md#h-5-binding-at-run-time)).
+1. *Binding at run time* ([H-5](../behavior-change-hazards.md#h-5-binding-at-run-time)).
    Refused when a run-time lookup spells the old or the new name.
-1. *Strings* ([H-6](../hazards.md#h-6-names-in-strings)).
+1. *Strings* ([H-6](../behavior-change-hazards.md#h-6-names-in-strings)).
    Refused or warned about as that entry says.
 
 *Assumptions:* the workspace is the whole program; nothing inspects names as text in ways that [limitations.md](../limitations.md) excludes; the language implementation's own model of binding is right.
@@ -75,7 +75,7 @@ Behavior can therefore change only through something that depends on spelling:
 - Partial types, multiple files, headers and translation units.
 - Generic/template parameters; dependent names and ADL (C++).
 - Python: `global`/`nonlocal`, class-body scope rules, comprehension scopes, `__all__`, keyword arguments, dynamic attribute access.
-- Swaps and collisions in batch mode (see [protocol.md](../protocol.md)).
+- Swaps and collisions in batch mode (see [request-and-result-protocol.md](../request-and-result-protocol.md)).
 
 ## Language-specific rules
 
@@ -134,4 +134,4 @@ Behavior can therefore change only through something that depends on spelling:
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

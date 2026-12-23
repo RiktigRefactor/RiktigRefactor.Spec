@@ -37,14 +37,14 @@ riktig-cs doctor [--workspace App.sln]
   `--apply` writes files.
 - `--json` emits the protocol result.
 - Selection via `--at` / `--range` or markers in the file, or `--selection-pattern` alone.
-- `--experimental` is needed to run a refactoring that is [experimental](principles.md#experimental-refactorings) in that tool; without it the command refuses with `experimental-refactoring`.
-- `--selection-pattern` checks the location (see [protocol.md](protocol.md#checking-the-location)); without `--at`, `--range`, or markers, it gives the location (see [Locating by pattern](protocol.md#locating-by-pattern)).
-- `--commit-message` prints a generated commit message (see [commits.md](commits.md)).
-- `--commit` implies `--apply` and commits the result with that same generated message (see [Committing](commits.md#committing)).
+- `--experimental` is needed to run a refactoring that is [experimental](correctness-and-refusal-principles.md#experimental-refactorings) in that tool; without it the command refuses with `experimental-refactoring`.
+- `--selection-pattern` checks the location (see [request-and-result-protocol.md](request-and-result-protocol.md#checking-the-location)); without `--at`, `--range`, or markers, it gives the location (see [Locating by pattern](request-and-result-protocol.md#locating-by-pattern)).
+- `--commit-message` prints a generated commit message (see [commit-message-generation.md](commit-message-generation.md)).
+- `--commit` implies `--apply` and commits the result with that same generated message (see [Committing](commit-message-generation.md#committing)).
   It is not supported with `batch`.
-- `skill` prints the tool's `SKILL.md` for AI callers, matching the installed version (see [ai.md](ai.md)).
+- `skill` prints the tool's `SKILL.md` for AI callers, matching the installed version (see [ai-agent-support.md](ai-agent-support.md)).
   `--help` ends by telling AI agents to run it.
-- `install` prints instructions that let an AI agent install a `riktig-cs` skill its own way (see [ai.md](ai.md#installing-the-skill)).
+- `install` prints instructions that let an AI agent install a `riktig-cs` skill its own way (see [ai-agent-support.md](ai-agent-support.md#installing-the-skill)).
   It changes nothing itself.
 - `report-issue` prints a draft issue (see [Reporting an issue](#reporting-an-issue)).
 - `doctor` checks whether the tool can work in a workspace (see [Doctor](#doctor)).
@@ -109,10 +109,10 @@ It reports:
   Unlike that notice, `doctor` waits for the registry, and reports a network or registry error instead of staying silent.
   It skips the check under the same conditions.
 - **Workspace**: whether the workspace was found and loads, and what the tool loaded it with:
-  the SDK for C#, the interpreter and its version for Python, `compile_commands.json` for C++, and the build or project file for the other languages (see [protocol.md](protocol.md#request)).
+  the SDK for C#, the interpreter and its version for Python, `compile_commands.json` for C++, and the build or project file for the other languages (see [request-and-result-protocol.md](request-and-result-protocol.md#request)).
   When a file the language needs is missing, it says so and names the refusal code a refactoring would get.
-- **Refactorings**: each refactoring the tool supports, marked [experimental](principles.md#experimental-refactorings) where it needs `--experimental`.
-- **Git**: whether `git` is on the path and the workspace is in a git repository, which `--commit` needs (see [Committing](commits.md#committing)).
+- **Refactorings**: each refactoring the tool supports, marked [experimental](correctness-and-refusal-principles.md#experimental-refactorings) where it needs `--experimental`.
+- **Git**: whether `git` is on the path and the workspace is in a git repository, which `--commit` needs (see [Committing](commit-message-generation.md#committing)).
 - **Skill**: when it runs under Claude Code, whether Claude Code can find the tool's skill (see [Skill check](#skill-check)).
 
 It does not report compile errors in the workspace's code.
@@ -124,7 +124,7 @@ It does not report compile errors in the workspace's code.
 
 ### Skill check
 
-An agent that has no skill for the tool may not know to use it, or to run `skill` first (see [ai.md](ai.md#installing-the-skill)).
+An agent that has no skill for the tool may not know to use it, or to run `skill` first (see [ai-agent-support.md](ai-agent-support.md#installing-the-skill)).
 
 - `doctor` knows it runs under Claude Code when the `CLAUDECODE` environment variable is `1`.
   Otherwise it skips the check and says so.
@@ -157,7 +157,7 @@ riktig-cs 0.2.0 is available; this is 0.1.1. Update with: npm install --global r
   Tools: one per refactoring (`rename`, `extract_iife`, `extract_method`, `move_static_member`, `make_method_static`, `convert_to_instance_method`, `extract_object_from_arguments`, `replace_duplicate_method`, `return_from_each_branch`, `replace_parameter_with_value`, `unroll_loop`, `simplify_constant_condition`, `extract_constant`, `extract_variable`, `inline_function`, `split_variable`, `consolidate_duplicate_conditional_fragments`, `move_statement_into_branches`, `split_and_condition`, `join_nested_ifs`, `chain_exclusive_ifs`), `batch`, `explain_refusal`, `list_refactorings`.
 - Every location requires `selectionPattern`.
 - Returns edits by default; writing files requires an explicit `apply: true`.
-- Tool descriptions are written for agents (see [ai.md](ai.md)).
+- Tool descriptions are written for agents (see [ai-agent-support.md](ai-agent-support.md)).
 
 ## Language server and VS Code
 

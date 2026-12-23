@@ -133,7 +133,7 @@ Each call site's grouped arguments move into the construction expression, which 
 
 - If the grouped parameters are contiguous at the call site (in written order), nothing is reordered: object creation in C#, Java, Python, TypeScript and Rust evaluates its arguments or fields left to right.
 - If they are not contiguous, the arguments written between them move after the construction.
-  Refuse unless those arguments are [independent](../principles.md#evaluation-order) of the grouped arguments they now follow.
+  Refuse unless those arguments are [independent](../correctness-and-refusal-principles.md#evaluation-order) of the grouped arguments they now follow.
 - C++: function arguments are indeterminately sequenced, while a braced initializer evaluates left to right.
   Refuse unless the grouped arguments are independent of each other and of the other arguments.
 - Go: calls in a composite literal and in an argument list are both evaluated left to right, and other operand reads are unordered relative to them in both.
@@ -171,4 +171,4 @@ Each call site's grouped arguments move into the construction expression, which 
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

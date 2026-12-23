@@ -31,7 +31,7 @@ def invoice(items, rate):
 - A range selection, as for [Extract IIFE](extract-iife.md#input): exactly one expression, or a contiguous sequence of whole statements in the same block.
 - `newName`: the name of the new function, chosen by the caller.
   It is required: every name check below depends on it, and a name the tool made up would have to be renamed afterwards.
-- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../principles.md#caller-information)).
+- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../correctness-and-refusal-principles.md#caller-information)).
 
 ## Generated form
 
@@ -267,4 +267,4 @@ Type parameters the selection mentions, of the enclosing function or of the rece
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

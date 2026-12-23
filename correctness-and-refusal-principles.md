@@ -35,7 +35,7 @@ A list of known-bad constructs is not a precondition: it accepts every construct
 ## Safety arguments
 
 Each refactoring's page has a *Safety argument*: what changes, why each change preserves behavior, and the assumptions that rests on.
-A refactoring answers every entry of the [hazard catalogue](hazards.md), in every language.
+A refactoring answers every entry of the [hazard catalogue](behavior-change-hazards.md), in every language.
 
 ## Experimental refactorings
 
@@ -44,7 +44,7 @@ A refactoring is **experimental** in a language until it has earned its ✅ ther
 1. Its page has a safety argument with its assumptions.
 1. Its preconditions are allow-lists.
 1. The language repo's `docs/hazards.md` answers every hazard for it.
-1. Each of its tests asserts on the code being refactored, so the test fails if the refactoring changes that code's behavior (see [test-format.md](test-format.md#assertions)).
+1. Each of its tests asserts on the code being refactored, so the test fails if the refactoring changes that code's behavior (see [test-case-format.md](test-case-format.md#assertions)).
 1. An adversarial pass by a different model than the one that wrote it finds no behavior change.
 
 Until a refactoring has an agreed place in this process, the CLI refuses it without `--experimental`, and the README does not show it as available.

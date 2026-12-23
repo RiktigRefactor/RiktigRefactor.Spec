@@ -85,12 +85,12 @@ Assumptions:
 
 The hazards that need a check are:
 
-- [H-2](../hazards.md#h-2-choices-made-without-a-name) and [H-5](../hazards.md#h-5-binding-at-run-time): which `==` and which conversions the conditions use.
-- [H-7](../hazards.md#h-7-order-and-count): evaluations that the chain skips, including the initializer of an `if`.
-- [H-9](../hazards.md#h-9-constants) and [H-10](../hazards.md#h-10-arithmetic-context): the values of the constants after conversion, and rounding.
-- [H-11](../hazards.md#h-11-copies-of-values): writes to `v` through an alias or a closure.
-- [H-14](../hazards.md#h-14-initialization-of-the-types-or-modules-involved): a constant whose reading initializes a type.
-- [H-19](../hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration): directives between the statements or in them.
+- [H-2](../behavior-change-hazards.md#h-2-choices-made-without-a-name) and [H-5](../behavior-change-hazards.md#h-5-binding-at-run-time): which `==` and which conversions the conditions use.
+- [H-7](../behavior-change-hazards.md#h-7-order-and-count): evaluations that the chain skips, including the initializer of an `if`.
+- [H-9](../behavior-change-hazards.md#h-9-constants) and [H-10](../behavior-change-hazards.md#h-10-arithmetic-context): the values of the constants after conversion, and rounding.
+- [H-11](../behavior-change-hazards.md#h-11-copies-of-values): writes to `v` through an alias or a closure.
+- [H-14](../behavior-change-hazards.md#h-14-initialization-of-the-types-or-modules-involved): a constant whose reading initializes a type.
+- [H-19](../behavior-change-hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration): directives between the statements or in them.
 
 ## Preconditions (refuse otherwise)
 
@@ -213,4 +213,4 @@ Refuse when it does not parse as the first statement's clauses followed by the s
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

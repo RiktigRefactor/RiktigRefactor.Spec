@@ -68,7 +68,7 @@ A simple sound rule, enough for the common cases:
   Whitespace, closing parentheses, and comments can come between the expression and the `=`.
 - Zero-argument `super()` also reads the first parameter from inside a comprehension, which can run in the function's own frame, and under another name (`parent = super`) where the function uses `__class__`.
   Refusing to split the first parameter of any function that uses the name `super` or `__class__` covers them all.
-- The old variable keeps its earlier value until it is assigned again or the function returns, and the new one keeps its value past the old variable's next assignment, which can delay a finalizer; that is out of scope like memory use (see [principles.md](../principles.md#behavior-preservation)).
+- The old variable keeps its earlier value until it is assigned again or the function returns, and the new one keeps its value past the old variable's next assignment, which can delay a finalizer; that is out of scope like memory use (see [correctness-and-refusal-principles.md](../correctness-and-refusal-principles.md#behavior-preservation)).
 
 ## Edge cases that must be handled (tests required)
 
@@ -86,4 +86,4 @@ A simple sound rule, enough for the common cases:
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

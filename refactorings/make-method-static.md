@@ -119,7 +119,7 @@ The body must use the receiver for nothing else (no calls to other instance meth
 In every language here, a call `recv.M(a, b)` evaluates `recv` before `a` and `b`, so `Type.M(recv, a, b)` keeps the order, except as noted:
 
 - C++: the postfix expression `recv.M` is sequenced before the arguments, but in `Type::M(recv, a, b)` the arguments are indeterminately sequenced.
-  Refuse unless `recv` is [independent](../principles.md#evaluation-order) of every argument.
+  Refuse unless `recv` is [independent](../correctness-and-refusal-principles.md#evaluation-order) of every argument.
 
 A null receiver fails at a different point:
 
@@ -167,4 +167,4 @@ Nullable-reference annotations (C#), `@NonNull` (Java), type hints (Python) and 
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

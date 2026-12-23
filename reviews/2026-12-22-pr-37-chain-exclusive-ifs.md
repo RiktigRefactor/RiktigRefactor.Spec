@@ -125,10 +125,10 @@ Add it, with where the warning is reported.
 
 ### 9. Principles not yet met
 
-- [Safety arguments](../principles.md#safety-arguments): "Why it preserves behavior" has the argument, but does not list its assumptions, and the section has another name.
-- [Allow-lists](../principles.md#allow-lists): "No body of the first statement can change `v`" is a list of known-bad constructs, and finding 2 is what it missed.
+- [Safety arguments](../correctness-and-refusal-principles.md#safety-arguments): "Why it preserves behavior" has the argument, but does not list its assumptions, and the section has another name.
+- [Allow-lists](../correctness-and-refusal-principles.md#allow-lists): "No body of the first statement can change `v`" is a list of known-bad constructs, and finding 2 is what it missed.
   State which uses of `v` are allowed in the function, and refuse the rest.
-- [Hazards](../hazards.md): the page does not mention H-7 (finding 3), H-11 (finding 2) or H-14 (finding 4).
+- [Hazards](../behavior-change-hazards.md): the page does not mention H-7 (finding 3), H-11 (finding 2) or H-14 (finding 4).
 
 Several merged draft pages also lack a "Safety argument" section, so that part need not block this one.
 

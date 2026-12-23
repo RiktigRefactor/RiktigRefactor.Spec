@@ -9,7 +9,7 @@ These tools should work well for people using AI agents like Claude, and for the
   It tells CLI callers to always pass `--selection-pattern`.
 - **Agent-quality MCP tool descriptions.** Often the only documentation an agent reads.
   Include preconditions and the most common refusal codes.
-- **Checked locations.** Agents often miscount lines and columns, so every MCP location requires [`selectionPattern`](protocol.md#checking-the-location).
+- **Checked locations.** Agents often miscount lines and columns, so every MCP location requires [`selectionPattern`](request-and-result-protocol.md#checking-the-location).
   The skill and the tool descriptions explain it in these words:
 
   > It is important to specify accurately the thing to be refactored: serious mistakes have been made by getting this wrong.
@@ -59,6 +59,6 @@ Run `riktig-cs skill` and follow what it prints.
 ## Issue reporting
 
 Opt-in.
-The tool never sends a report itself: `report-issue` prints a draft issue (see [interfaces.md](interfaces.md#reporting-an-issue)).
+The tool never sends a report itself: `report-issue` prints a draft issue (see [library-cli-mcp-and-editor-interfaces.md](library-cli-mcp-and-editor-interfaces.md#reporting-an-issue)).
 The skill tells agents when to report (output that changes behavior or doesn't compile, a crash, a refusal that looks wrong or whose next step didn't help) and how: reduce the failing case to a minimal standalone reproduction without the user's own code, fill in the draft, show the user exactly what would be sent, and file it only with their explicit consent each time.
-Same consent model for telemetry (see [process.md](process.md)).
+Same consent model for telemetry (see [testing-releases-and-telemetry.md](testing-releases-and-telemetry.md)).

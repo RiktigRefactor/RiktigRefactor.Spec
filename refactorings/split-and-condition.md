@@ -8,7 +8,7 @@ The second operand then has a statement boundary before it, so a later refactori
 ## Input
 
 - A cursor on the `if` keyword (Python: or the `elif` keyword; elsewhere, the `if` of an `else if` counts).
-- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../principles.md#caller-information)): re-indenting the body changes the text of an argument that spans lines, which C# `[CallerArgumentExpression]` passes.
+- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../correctness-and-refusal-principles.md#caller-information)): re-indenting the body changes the text of an argument that spans lines, which C# `[CallerArgumentExpression]` passes.
 
 ## Generated form
 
@@ -91,7 +91,7 @@ What remains is how each operand's truth is tested, when temporaries are destroy
 Assumptions: the language evaluates `&&` left to right and short-circuits, as its specification says; for Python, CPython's compilation of conditions, as above.
 Definite assignment and pattern matching treat the body the same in both forms, since it is reached only when both operands are true; the implementation checks the result for new compile errors.
 
-The hazards that need a check are [H-1](../hazards.md#h-1-capture-hiding-and-overloads) and [H-11](../hazards.md#h-11-copies-of-values) (the scope of the variables that `b` declares), [H-2](../hazards.md#h-2-choices-made-without-a-name) and [H-5](../hazards.md#h-5-binding-at-run-time) (the operators and conversions), [H-7](../hazards.md#h-7-order-and-count) (truth tests), [H-13](../hazards.md#h-13-lifetime) (temporaries), [H-19](../hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration) (directives), and [H-20](../hazards.md#h-20-where-code-runs-seen-from-inside) (caller information and interceptors).
+The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-capture-hiding-and-overloads) and [H-11](../behavior-change-hazards.md#h-11-copies-of-values) (the scope of the variables that `b` declares), [H-2](../behavior-change-hazards.md#h-2-choices-made-without-a-name) and [H-5](../behavior-change-hazards.md#h-5-binding-at-run-time) (the operators and conversions), [H-7](../behavior-change-hazards.md#h-7-order-and-count) (truth tests), [H-13](../behavior-change-hazards.md#h-13-lifetime) (temporaries), [H-19](../behavior-change-hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration) (directives), and [H-20](../behavior-change-hazards.md#h-20-where-code-runs-seen-from-inside) (caller information and interceptors).
 
 ## Preconditions (refuse otherwise)
 
@@ -137,4 +137,4 @@ The hazards that need a check are [H-1](../hazards.md#h-1-capture-hiding-and-ove
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

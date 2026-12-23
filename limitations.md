@@ -27,12 +27,12 @@ The tool does not detect these cases:
 - Rust: output of `#[derive(Debug)]`, `std::any::type_name`, and serialization derives such as serde's.
 - Go: `%+v` and `%T` output, `reflect`, and `encoding/json` field names when a field has no tag.
 
-Binding at run time that is part of the language is not reflection, and is not excluded: C# `dynamic`, and Python's own attribute and global lookups, are refused or proven (see [H-5](hazards.md#h-5-binding-at-run-time)).
+Binding at run time that is part of the language is not reflection, and is not excluded: C# `dynamic`, and Python's own attribute and global lookups, are refused or proven (see [H-5](behavior-change-hazards.md#h-5-binding-at-run-time)).
 
 Reflection that lists members (Python `dir`, `inspect.getmembers`, `vars(obj)`; .NET `GetMembers`, `GetFields`) sees members that moved or have another name.
 It also sees members that a refactoring adds, such as the function Extract Method creates: a listing of a module or type (`vars(module)`, `dir`, `help`, `pydoc`, `module.__dict__`, `GetMethods`) has one more entry, also when another process lists it.
 The tool does not account for it.
-A name is protected only where code spells it (see [H-5](hazards.md#h-5-binding-at-run-time) and [H-6](hazards.md#h-6-names-in-strings)); reaching a module or type as a value is not by itself a reason to refuse.
+A name is protected only where code spells it (see [H-5](behavior-change-hazards.md#h-5-binding-at-run-time) and [H-6](behavior-change-hazards.md#h-6-names-in-strings)); reaching a module or type as a value is not by itself a reason to refuse.
 
 Reflection on compiled code is not accounted for either: Python `__code__`, `gi_code` and other code objects run with other globals (`types.FunctionType(f.__code__, other_globals)`), `dis`, `sys.monitoring`, and their equivalents.
 Code moved into a new function calls it by name, which such a copy may not find.
@@ -40,7 +40,7 @@ Code moved into a new function calls it by name, which such a copy may not find.
 ## Line numbers change
 
 Refactorings add, remove and move lines, so line numbers seen at run time can differ: C# `[CallerLineNumber]`, C++ `__LINE__` and `std::source_location`, Python traceback and `inspect` line numbers, and their equivalents in other languages.
-The tool does not account for code that depends on them, and does not refuse or warn, with or without [`allowCallerInfoChanges`](principles.md#caller-information).
+The tool does not account for code that depends on them, and does not refuse or warn, with or without [`allowCallerInfoChanges`](correctness-and-refusal-principles.md#caller-information).
 This includes what is keyed on a line or a frame: Python `warnings` (`stacklevel`, and the filter that shows a warning once per line) and `logging` (`stacklevel`, `funcName`).
 
 ## Threads
@@ -124,7 +124,7 @@ The change is still behavior-preserving, and the build says where the problem is
 ## Language versions
 
 The Python tool supports Python 3.9 and later.
-For now, the other tools target only the latest stable version of their language; support for older versions is planned, see [principles.md](principles.md#language-versions).
+For now, the other tools target only the latest stable version of their language; support for older versions is planned, see [correctness-and-refusal-principles.md](correctness-and-refusal-principles.md#language-versions).
 
 ## Trivia
 

@@ -17,15 +17,15 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 - [ ] README 🟡 legend wording differs per repo ("experimental" in C# and Python, "prototype" in the others); decide whether to unify.
   The C# `docs/` pages and tool help still say "may change behavior" without "of your program".
 
-## `--commit` follow-ups (Spec `commits.md`; done in C# and Python on 2026-12-11)
+## `--commit` follow-ups (Spec `commit-message-generation.md`; done in C# and Python on 2026-12-11)
 
-- [ ] Python: `--commit` must refuse when another source or build file of the workspace has uncommitted changes, as `commits.md` says now and C# does.
+- [ ] Python: `--commit` must refuse when another source or build file of the workspace has uncommitted changes, as `commit-message-generation.md` says now and C# does.
 - [ ] Exit status for `commit-failed`: the spec says only non-zero.
   C# uses 3, Python uses 2.
   Pick one and spec it (also how it sits with `status: success` in the JSON).
 - [ ] Spec the `Refactor:` trailer grammar for every refactoring (only rename has an example) and whether it uses qualified names; settle together with `verify-commit`.
   Decide whether `commit.trailer` holds only `Refactor:` (C# and Python currently put both trailers in it).
-- [ ] Add subject templates to `commits.md` for the refactorings it doesn't list (C#: inline variable, remove dead assignment, remove unused using, introduce guard clause; Python has 14 of its own wording).
+- [ ] Add subject templates to `commit-message-generation.md` for the refactorings it doesn't list (C#: inline variable, remove dead assignment, remove unused using, introduce guard clause; Python has 14 of its own wording).
   Consider a descriptor field so new refactorings must supply one.
 - [ ] Spec: whether the prefix on/off setting needs a mechanism (neither tool has one).
 - [ ] Spec says every successful result includes `commit`; Python only emits it with `--commit-message` or `--commit`.
@@ -48,7 +48,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 - [ ] Decide whether guidance assumes the CLI or the MCP tools (the draft assumes the CLI).
 - [ ] Run the lychee link check on the PR (lychee isn't installed in cloud sessions; only the relative links and fragments were checked by script).
 - [ ] Map the habit-hooks smell catalog to refactorings by name once the catalog is known; the draft tells the reader to pick from the smell.
-- [ ] Add a one-line purpose per refactoring spec to the README index (cheaper to read than the 70 KB of specs).
 - [ ] Spec gaps the guidance exposed, for the roadmap:
   - Extract function or method (Extract IIFE has no follow-up that names the function).
   - Inline Variable and Remove dead assignment (named in specs as follow-ups, not among the 13).
@@ -159,7 +158,7 @@ The verifier only checks what names bind to, so it can't see these.
 - [ ] Missing project: Python 100k (every large project tried has a name refusal in the workspace; see the Python `TODO.md`).
 - [ ] Java: support Unicode escapes in Rename (a single escape anywhere in the workspace refuses every rename) and `module-info.java` (it crashes the analysis), or the Java benchmark has few projects to choose from.
 - [ ] C++: Rename refuses a name that appears in a region that conditional compilation skips (`absl::Duration`), and abseil-cpp needs the 16 GB runner; reduce the memory use.
-- [ ] Decide whether `process.md` should say that FuzzTesting's corpus also holds the performance projects; today they are pinned in each language repo's `perf/config.json`.
+- [ ] Decide whether `testing-releases-and-telemetry.md` should say that FuzzTesting's corpus also holds the performance projects; today they are pinned in each language repo's `perf/config.json`.
 
 ## Not yet implemented (every language unless noted)
 
@@ -172,13 +171,13 @@ The verifier only checks what names bind to, so it can't see these.
 - [ ] Skill (`SKILL.md`) and `llms.txt` for AI agents, per repo; they should carry the content of the Spec's `guidance.md`.
 - [ ] NuGet publishing workflow (needs an API key secret), reserving the `RiktigRefactor.*` prefix on NuGet; equivalent publishing for the other languages.
 - [ ] Release automation: an AI reads the commit history and creates a draft release whose notes list new refusal codes; a person approves or edits it.
-  Documented in the Spec's `process.md`, not built.
+  Documented in the Spec's `testing-releases-and-telemetry.md`, not built.
 - [ ] Opt-in telemetry and AI-assisted issue reporting.
 
 ## Testing infrastructure
 
 - [ ] Fuzzing: pick open-source corpus projects, random selections and names, nightly job, reduce failures to test cases.
-  Fuzz every refactoring; round-trip Make method static and its inverse (Spec `process.md`).
+  Fuzz every refactoring; round-trip Make method static and its inverse (Spec `testing-releases-and-telemetry.md`).
 - [ ] Differential execution against corpus projects' own test suites.
 - [ ] Spec-coverage report: which language-spec sections have no tests.
 - [ ] Batch-mode test cases (overlap, collision, swap, nested selection, order independence).

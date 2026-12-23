@@ -138,4 +138,4 @@ Property: for batches with no interactions, any ordering of lines gives the same
 
 - Hand-written and model-generated edge cases, guided by a systematic review of each language specification.
   No human review is required for model-generated tests; the executable assertion plus the naive-implementation mutation check is the bar.
-- Mechanical fuzzing over open-source GitHub code (see [process.md](process.md)).
+- Mechanical fuzzing over open-source GitHub code (see [testing-releases-and-telemetry.md](testing-releases-and-telemetry.md)).

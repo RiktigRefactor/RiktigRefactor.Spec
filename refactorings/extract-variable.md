@@ -21,7 +21,7 @@ def total_cost(price, qty, shipping):
 - `newName`: the name of the new variable, chosen by the caller.
 - `allowFewerEvaluations` (optional, default `false`): replace additional occurrences even where one evaluation may not give what an evaluation at each occurrence would, such as a call or an operator.
   The result can behave differently, and the tool warns. Still refuse where the tool sees that a variable the expression reads is assigned from the statement on.
-- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../principles.md#caller-information)).
+- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../correctness-and-refusal-principles.md#caller-information)).
 
 - `additionalOccurrences` (optional): a list of locations, each covering exactly one expression, to replace with the variable too, as in [Extract Constant](extract-constant.md#input).
 
@@ -31,7 +31,7 @@ Unless `allowFewerEvaluations`, refuse unless the tool can prove this: for examp
 
 ## Evaluation order and count
 
-The new statement evaluates the expression before everything else in its statement, so the refactoring is a reordering (see [Evaluation order](../principles.md#evaluation-order)).
+The new statement evaluates the expression before everything else in its statement, so the refactoring is a reordering (see [Evaluation order](../correctness-and-refusal-principles.md#evaluation-order)).
 It must keep the order and the number of times every expression is evaluated:
 
 - **Count**: the expression is evaluated exactly once each time its statement runs.
@@ -109,4 +109,4 @@ A language may add reads that it can prove unchanging, such as a `const`, a `rea
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

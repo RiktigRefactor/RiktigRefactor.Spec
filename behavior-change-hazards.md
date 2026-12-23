@@ -22,7 +22,7 @@ There is one list for all languages and refactorings, so a hazard learned in one
 
 A name binds to another declaration, or an overload set gains or loses a candidate.
 A name can also stop being a name: a word that is a keyword only in some places, such as C# `field`, `not` and `_`, is parsed differently there.
-This is what the [re-binding check](principles.md#verification-after-transformation) compares, and it must compare the changed text parsed again, not the tree the tool made.
+This is what the [re-binding check](correctness-and-refusal-principles.md#verification-after-transformation) compares, and it must compare the changed text parsed again, not the tree the tool made.
 
 ### H-2: Choices made without a name
 
@@ -122,5 +122,5 @@ Conditional compilation, other target frameworks, source files that only some bu
 ### H-20: Where code runs, seen from inside
 
 Line numbers, stack frames, stack depth, `__name__`, reflection over members, caller information.
-Almost every edit changes some of these, so they are [limitations](limitations.md), except [caller information](principles.md#caller-information) and the cases the limitations page names.
+Almost every edit changes some of these, so they are [limitations](limitations.md), except [caller information](correctness-and-refusal-principles.md#caller-information) and the cases the limitations page names.
 A position that the compiler resolves to a declaration or a call, such as C# `[InterceptsLocation]`, is not one of them.

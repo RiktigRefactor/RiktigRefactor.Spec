@@ -6,7 +6,7 @@ Turn an `if` whose body is only another `if` into one `if` whose condition is th
 ## Input
 
 - A cursor on the outer `if` keyword (Python: or the `elif` keyword; elsewhere, the `if` of an `else if` counts).
-- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../principles.md#caller-information)): re-indenting the body changes the text of an argument that spans lines, which C# `[CallerArgumentExpression]` passes.
+- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../correctness-and-refusal-principles.md#caller-information)): re-indenting the body changes the text of an argument that spans lines, which C# `[CallerArgumentExpression]` passes.
 
 ## Generated form
 
@@ -106,4 +106,4 @@ There it can clash with another declaration, or capture a name that meant a fiel
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

@@ -51,7 +51,7 @@ Otherwise the tool refuses, and suggests `widenAccessibility`, which widens the 
 - Both are static methods or free functions, or both are instance methods of the same type.
 - Neither takes part in dynamic dispatch or implements a contract (`virtual`, `abstract`, `override`, interface or trait implementation), and neither is required by a naming convention (C# `Main`).
 - Neither body depends on something tied to its own declaration: state local to the method (C++ function-local statics), declaration information (`nameof` the method), or a lock on its container.
-- Caller information passed from the bodies is the same for both, unless [`allowCallerInfoChanges`](../principles.md#caller-information) allows the change.
+- Caller information passed from the bodies is the same for both, unless [`allowCallerInfoChanges`](../correctness-and-refusal-principles.md#caller-information) allows the change.
 - No reference observes which method it is: comparing delegates, method groups, function pointers or function objects, or reading the method's name.
 - Calls that move to another container must not change observable static initialization, as in [Move static member](move-static-member.md#initialization).
 - References through an expression keep that expression's evaluation: the expression must be side-effect free.
@@ -73,4 +73,4 @@ When the duplicate is visible outside the workspace, the tool reports a warning.
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

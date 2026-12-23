@@ -97,7 +97,7 @@ So:
 The member's body is the same code, called with the same arguments.
 
 1. *Same references.*
-   The re-binding check compares every name in the workspace and in the moved declaration, and the [choices made without a name](../hazards.md#h-2-choices-made-without-a-name) in the moved declaration.
+   The re-binding check compares every name in the workspace and in the moved declaration, and the [choices made without a name](../behavior-change-hazards.md#h-2-choices-made-without-a-name) in the moved declaration.
 1. *Same initialization.*
    Using the member may stop initializing the source and start initializing the target, so neither may have initialization that can be observed.
    This covers everything that initializing a type triggers: static constructors, all static initializers, and the same for base types and, where the language initializes them, interfaces.
@@ -107,7 +107,7 @@ The member's body is the same code, called with the same arguments.
    The runtime may run such initializers earlier than the first access, before the move as well as after it.
    This assumes that the runtime does not choose that earlier time by which type a method is declared in; CoreCLR runs them at the access.
 1. *Same role.*
-   In the target, the member does not hide, override or implement anything ([H-3](../hazards.md#h-3-relationships-that-no-reference-names)), and has no conventional role there or in the source ([H-4](../hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention)).
+   In the target, the member does not hide, override or implement anything ([H-3](../behavior-change-hazards.md#h-3-relationships-that-no-reference-names)), and has no conventional role there or in the source ([H-4](../behavior-change-hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention)).
 1. *Same context.*
    The body does not depend on its container: access, type parameters, locks on the type object, run-time binding from the container, and attributes the container gives its members.
 
@@ -242,5 +242,5 @@ If the target already exists, the option has no effect.
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.
 Where another refactoring can remove the obstacle, the suggestion names it (for example [Make method static](make-method-static.md) for an instance method, or [Rename](rename.md) for a name collision in the target).

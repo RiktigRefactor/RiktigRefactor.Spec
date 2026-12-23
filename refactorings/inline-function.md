@@ -53,11 +53,11 @@ An argument that is already a variable of the caller with the parameter's name, 
 - Its body is **simple**: a single `return` of a value, or statements followed by one `return` of a value at the end.
   No early `return`, no `yield` or `await`, and no non-local control flow out of the body.
 - The body creates no closure (lambda, nested function, local class, or lazily evaluated generator) that would capture the caller's variables instead of the function's own.
-- The body does not observe which function it runs in: frame or stack inspection, the function's own name, `this`, `super`, or caller information (unless [`allowCallerInfoChanges`](../principles.md#caller-information) allows it).
+- The body does not observe which function it runs in: frame or stack inspection, the function's own name, `this`, `super`, or caller information (unless [`allowCallerInfoChanges`](../correctness-and-refusal-principles.md#caller-information) allows it).
 - Every local of the body that is not a parameter is assigned before each use on every path.
   A call inlined in a loop, or twice in one caller, would otherwise see the value from earlier where the function would raise or see nothing.
 - With `inlineAll`, deleting the definition has no effect of its own: nothing it evaluates when it is defined (decorators, defaults, annotations) can be observed, and nothing else refers to it.
-- With `inlineAll`, deleting the definition loses no comment or documentation (see [Trivia](../principles.md#trivia)): every comment in it is copied to each call, and there is no doc comment or docstring, and no comment right above it that would then seem to describe the next declaration.
+- With `inlineAll`, deleting the definition loses no comment or documentation (see [Trivia](../correctness-and-refusal-principles.md#trivia)): every comment in it is copied to each call, and there is no doc comment or docstring, and no comment right above it that would then seem to describe the next declaration.
 
 ### The call
 
@@ -79,12 +79,12 @@ An argument that is already a variable of the caller with the parameter's name, 
 
 ### Evaluation order
 
-Arguments are evaluated once each, in their original order (see [principles.md](../principles.md#evaluation-order)).
+Arguments are evaluated once each, in their original order (see [correctness-and-refusal-principles.md](../correctness-and-refusal-principles.md#evaluation-order)).
 Where a language binds parameters only after evaluating every argument, an argument evaluated later must not be able to see the new local of an earlier one; new locals that are unused in the caller guarantee that.
 
 ## Verification
 
-After the edits, besides the usual [verification](../principles.md#verification-after-transformation):
+After the edits, besides the usual [verification](../correctness-and-refusal-principles.md#verification-after-transformation):
 
 - the new statements and the edited statement have the syntax tree of the function's statements and of the call's statement with the returned expression in place of the call (with the new local names);
 - every name in the inlined code binds to the caller's new local where it bound to the function's local, and to the same symbol otherwise.
@@ -124,4 +124,4 @@ After the edits, besides the usual [verification](../principles.md#verification-
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

@@ -141,7 +141,7 @@ A method receiver is an ordinary variable and is passed like any other.
 - The type of the expression and every parameter can be written out explicitly (no anonymous types in C#, etc.).
 - Wrapping does not change the type, conversion, or overload resolution of the expression (target typing: `null`, `default`, lambdas, `new()`, collection expressions, implicit conversions).
 - Evaluation order and evaluation count of every subexpression are unchanged.
-- No variable that is a [constant](../hazards.md#h-9-constants) (a Java `final` local with a constant initializer, a C# `const` local) becomes a parameter, and the selection is not part of an expression the compiler folds or shares as one object (Python tuples and operators over literals, H-12).
+- No variable that is a [constant](../behavior-change-hazards.md#h-9-constants) (a Java `final` local with a constant initializer, a C# `const` local) becomes a parameter, and the selection is not part of an expression the compiler folds or shares as one object (Python tuples and operators over literals, H-12).
 - A closure created in the selection (lambda, local function, anonymous class, nested `def`) that uses an outer variable would capture the new parameter, a copy, instead of the variable.
   Refuse unless that variable is not written, inside or outside the selection, while the closure can still run.
 - C#: no `ref` locals, `ref struct` values, `stackalloc`, pointers or `fixed` across the boundary; no `base.` access; definite-assignment state is preserved.
@@ -170,10 +170,10 @@ Variables from outside are copied in at the call, and the ones that are needed a
 1. *Same operations.*
    Every operation in the selection is on the allow-list of operations that mean the same inside a lambda, with the same conversions, operators and overloads.
 1. *Same use of the result.*
-   The call's type and conversion are those of the selection, and the surrounding code did not depend on the selection being a variable or a [constant](../hazards.md#h-9-constants), or on a variable that becomes a parameter being one.
+   The call's type and conversion are those of the selection, and the surrounding code did not depend on the selection being a variable or a [constant](../behavior-change-hazards.md#h-9-constants), or on a variable that becomes a parameter being one.
 
 *Assumptions:* the stack frame, the line numbers and the generated function's name are [not behavior](../limitations.md); a thread does not race with the selection on a variable it can reach.
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

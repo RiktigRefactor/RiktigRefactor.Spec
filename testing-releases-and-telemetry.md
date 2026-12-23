@@ -3,7 +3,7 @@
 ## Language specification review
 
 Each language repo maintains a checklist of language-spec sections relevant to each refactoring.
-Tests cite sections (see [test-format.md](test-format.md)); CI reports sections with no tests.
+Tests cite sections (see [test-case-format.md](test-case-format.md)); CI reports sections with no tests.
 Models systematically review the spec for edge cases and correctness, section by section.
 
 ## Fuzzing

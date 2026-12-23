@@ -6,7 +6,7 @@ Copy the statement right after an `if`/`else if`/`else` chain to the end of each
 ## Input
 
 - A cursor on the statement; the innermost statement at the cursor must come right after an `if` statement in the same block.
-- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../principles.md#caller-information)): re-indenting changes the text of an argument that spans lines, which C# `[CallerArgumentExpression]` passes.
+- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../correctness-and-refusal-principles.md#caller-information)): re-indenting changes the text of an argument that spans lines, which C# `[CallerArgumentExpression]` passes.
 
 ## Generated form
 
@@ -61,9 +61,9 @@ The copies stay inside the same `try`, `finally`, `using`/`with`, and loop state
 A copy is inside the scope of its branch, though, and the original was not: a local of the branch can capture a name of the copy, and what leaving the branch runs (a C# `using` declaration, a C++ or Rust destructor) would run after the copy instead of before it.
 The preconditions refuse both.
 
-Assumptions: the compiler gives each copy the same meaning as the statement, which the implementation checks by binding each copy again at its new place, including choices that no name spells ([H-2](../hazards.md#h-2-choices-made-without-a-name)); and the language's reachability rules are sound, so a branch without a copy never completes normally.
+Assumptions: the compiler gives each copy the same meaning as the statement, which the implementation checks by binding each copy again at its new place, including choices that no name spells ([H-2](../behavior-change-hazards.md#h-2-choices-made-without-a-name)); and the language's reachability rules are sound, so a branch without a copy never completes normally.
 
-The hazards that need a check are [H-1](../hazards.md#h-1-capture-hiding-and-overloads) (capture by the branch), [H-12](../hazards.md#h-12-identity-of-objects-and-functions) (several lambdas or static variables instead of one), [H-13](../hazards.md#h-13-lifetime) (what leaving a branch disposes or destroys), [H-19](../hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration) (directives), and [H-20](../hazards.md#h-20-where-code-runs-seen-from-inside) (caller information and interceptors).
+The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-capture-hiding-and-overloads) (capture by the branch), [H-12](../behavior-change-hazards.md#h-12-identity-of-objects-and-functions) (several lambdas or static variables instead of one), [H-13](../behavior-change-hazards.md#h-13-lifetime) (what leaving a branch disposes or destroys), [H-19](../behavior-change-hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration) (directives), and [H-20](../behavior-change-hazards.md#h-20-where-code-runs-seen-from-inside) (caller information and interceptors).
 Exactly one copy runs whenever the statement ran, so H-7 and H-8 cannot arise once H-13 is refused.
 
 ## Preconditions (refuse otherwise)
@@ -111,4 +111,4 @@ The implementation then analyzes the result again and refuses when it has a new 
 
 ## Refusal reasons
 
-Each language defines its own refusal codes (see [protocol.md](../protocol.md)); this spec lists none, except `internal-verification-failed`.
+Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.
