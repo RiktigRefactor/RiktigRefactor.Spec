@@ -88,11 +88,6 @@ C# Extract IIFE:
 - [ ] `extract-iife` needs a restored workspace, otherwise types are unknown and it refuses.
   Consider restoring automatically.
 
-C# delegate identity:
-
-- [ ] Remove `--allow-delegate-identity-changes` and the `delegate-identity-changed` warning, which the Spec no longer has, from Extract Method, Extract IIFE and Move static member, their tests and docs, `SKILL.md` and `refusal-codes.md`.
-  The `method-identity-observable` refusals stay.
-
 C++:
 
 - [ ] Extract IIFE refuses anything inside a template, and statements declaring variables used afterwards.
