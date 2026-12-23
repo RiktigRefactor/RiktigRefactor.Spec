@@ -79,6 +79,7 @@ Each call takes the first of these that applies:
 
 Either every call is updated or nothing is.
 `allowEvaluationOrderChanges` never replaces one of the first two forms by the third, and lifts no other refusal.
+A result that relies on it gets the commit prefix `! r` (see [commit-message-generation.md](../commit-message-generation.md#results-that-rely-on-an-allow-option)).
 
 ### Which arguments must be independent
 

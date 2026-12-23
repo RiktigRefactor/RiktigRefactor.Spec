@@ -41,6 +41,7 @@ Needs the owner's decision:
 ## `--commit` follow-ups (Spec `commit-message-generation.md`; done in C# and Python on 2026-12-11)
 
 - [ ] Python: `--commit` must refuse when another source or build file of the workspace has uncommitted changes, as `commit-message-generation.md` says now and C# does.
+- [ ] C# and Python: use the prefix `! r`, and name the options in the body, when a result relies on an `allow…` option, as `commit-message-generation.md` says.
 - [ ] Exit status for `commit-failed`: the spec says only non-zero.
   C# uses 3, Python uses 2.
   Pick one and spec it (also how it sits with `status: success` in the JSON).
@@ -145,7 +146,6 @@ Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split
 
 ## New refactoring: Reorder Parameters
 
-- [ ] Decide the commit prefix when `allowEvaluationOrderChanges` let a call change its order: every subject starts with `. r` (proven safe) today, which is not true of such a result.
 - [ ] Implement [Reorder Parameters](refactorings/reorder-parameters.md) in C# and Python first, then C++, Java and TypeScript; Rust and Go once their repos exist.
 - [ ] Later, if refusals turn out to be common: extract blocking arguments to locals automatically, as an opt-in.
 
