@@ -115,7 +115,7 @@ Anything else that depends on the configuration is not accounted for: references
 A tool does not edit a file that it can recognize as generated: by its name, its header, its directory, or because a build file names it as something the build may write.
 A file that the build overwrites without any of these signs, such as one written by a program that the build runs, is treated as source, so the next build undoes the change in it.
 
-## Analyzers
+## Static Analyzers
 
 A tool checks that the compiler accepts the change, not what analyzers report about it.
 If the build treats an analyzer's diagnostic as an error, such as a style rule or a C# trimming warning, it can fail after a refactoring.
