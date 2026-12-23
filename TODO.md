@@ -156,10 +156,11 @@ Decided: each call site takes the first of these that applies, and either every 
 C++ gets no exemption for its unspecified argument order: real programs depend by accident on the order their compiler chose.
 Dependent arguments are refused there without the option.
 
+For now, two expressions that can both throw are never independent, even if they would throw the same type and message.
+So `M(x.Name, y.Name)` is not reordered unless the tool proves that at least one of the reads cannot throw.
+
 - [ ] Spec: say in the evaluation-order principle that an order the language leaves unspecified (C++ arguments, Go operands that are not calls) is still treated as something the program may depend on, so changing the written order needs independence or the option.
   Its present wording permits any reordering that keeps the set of allowed orders the same.
-- [ ] Spec: decide whether two expressions count as independent when both can throw but have no other effect and would throw the same type and message.
-  Without this, `M(x.Name, y.Name)` is not provable.
 - [ ] Spec: write `refactorings/reorder-parameters.md`, with a safety argument, allow-list preconditions, and required edge cases.
   Cover at least:
   - when named arguments can't be used: expanded C# `params`, Python `*args` and positional-only parameters, overrides whose parameter names differ, C# expression trees;
