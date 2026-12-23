@@ -246,6 +246,7 @@ C++:
 
 TypeScript:
 
+- Outside strict mode, a selection that reads or writes a parameter of a function that uses `arguments` other than to read single members: writing through `arguments` changes the parameter, and the new function has its own copy.
 - An async generator with a `return` that has a value in the selection.
   Such a `return` awaits its value inside the selection's own `try`; `return f(...)` awaits it after the selection's `catch` and `finally`.
   When every `return` has no value, `return f(...)` would still await once more, which is why the call is bare.
@@ -268,6 +269,7 @@ Rust and Go refuse every `return` that leaves the selection: no argument has bee
 
 ## Preconditions (refuse otherwise)
 
+- TypeScript: the selected statements do not start with a string literal. It can be a directive such as `"use strict"`, or become one of the new function (with or without `return`).
 - The selection is a complete expression, or complete statements in a single block.
 - No non-local control flow leaves the selection: `return`, `break`, `continue`, `goto`, `yield`, labels.
   (Future refactorings will help users eliminate these first.)
