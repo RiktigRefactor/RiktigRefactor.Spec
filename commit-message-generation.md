@@ -7,7 +7,7 @@ A refactoring done by a trusted automated tool is a provable refactoring, so the
 ```text
 . r Rename `Order.Totl` -> `Order.Total`
 
-Behavior-preserving rename across 7 files (14 references).
+Behavior-preserving Rename across 7 files (14 references).
 
 Refactor: rename csharp src/Order.cs:12:17 Totl -> Total
 Refactor-Tool: riktig-cs 1.4.0
@@ -47,6 +47,7 @@ The body and trailers are as below.
 
 ## Body and trailers
 
+- The body names the refactoring in Title Case, as in the subject table's first column.
 - The `Refactor:` trailer is machine-readable.
   Reviewers or CI can replay the refactoring on the parent commit and confirm the diff matches exactly (`riktig-cs verify-commit <sha>`).
 - Batch results produce one message with one trailer per action.
