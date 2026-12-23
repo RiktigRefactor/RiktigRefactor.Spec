@@ -1,7 +1,7 @@
-# Consolidate duplicate conditional fragments
+# Consolidate Duplicate Conditional Fragments
 
 When every branch of an `if`/`else if`/`else` chain ends with the same statement, remove it from each branch and put one copy right after the `if` statement.
-[Move statement into branches](move-statement-into-branches.md) is the opposite.
+[Move Statement into Branches](move-statement-into-branches.md) is the opposite.
 
 ## Input
 
@@ -34,7 +34,7 @@ def fill_cost(res, kind, age):
     res["cost"] = cost
 ```
 
-A function that writes its result into an output parameter in every branch can become one that returns it: after Extract Variable in each branch and this refactoring, the `if` only assigns `cost`, so [Extract IIFE](extract-iife.md) of it returns the value and [Return from each branch](return-from-each-branch.md) can follow.
+A function that writes its result into an output parameter in every branch can become one that returns it: after Extract Variable in each branch and this refactoring, the `if` only assigns `cost`, so [Extract IIFE](extract-iife.md) of it returns the value and [Return from Each Branch](return-from-each-branch.md) can follow.
 
 The kept copy is the last branch's, re-indented to the `if` statement's level (lines inside multi-line string literals are not re-indented).
 A branch left with no statements gets the language's empty statement or block (Python `pass`, `{}` elsewhere).

@@ -1,4 +1,4 @@
-# Extract object from arguments
+# Extract Object from Arguments
 
 (Also called *Introduce Parameter Object*.)
 
@@ -153,7 +153,7 @@ Each call site's grouped arguments move into the construction expression, which 
 - Rust: grouped parameters of types whose `Drop` has an observable effect are refused, since bindings from a pattern drop in a different order than parameters.
 - No name collides: `typeName` is new in its namespace, the member names are distinct, and `parameterName` does not capture or shadow a name the body uses.
 - The new signature does not collide with another overload.
-- Every call site can name the new type without a new import that could run code (Python, TypeScript side-effect imports) or change other bindings; see [Move static member](move-static-member.md#imports).
+- Every call site can name the new type without a new import that could run code (Python, TypeScript side-effect imports) or change other bindings; see [Move Static Member](move-static-member.md#imports).
 
 ## Edge cases that must be handled (tests required)
 
@@ -166,7 +166,7 @@ Each call site's grouped arguments move into the construction expression, which 
 - Arguments that need conversions: numeric widening, `null`, lambdas, C++ braced lists, narrowing.
 - Generic parameter types; Rust references needing lifetime parameters.
 - Recursive calls inside the body.
-- Python mutable default; Python caller in another module that would need a new import (refused, see [Move static member](move-static-member.md#imports)).
+- Python mutable default; Python caller in another module that would need a new import (refused, see [Move Static Member](move-static-member.md#imports)).
 - Go caller in another package (exported member names).
 
 ## Refusal reasons

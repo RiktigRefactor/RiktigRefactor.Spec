@@ -1,10 +1,10 @@
-# Convert static method to instance method
+# Convert Static Method to Instance Method
 
 Turn a static method (or free function) into an instance method on the type of one of its parameters.
 That parameter becomes the receiver (`this`, `self`), and every call site passes it as the receiver instead of as an argument.
 
-This is the inverse of [Make method static](make-method-static.md).
-To move a static method to another type first, use [Move static member](move-static-member.md).
+This is the inverse of [Make Method Static](make-method-static.md).
+To move a static method to another type first, use [Move Static Member](move-static-member.md).
 
 ## Input
 
@@ -95,7 +95,7 @@ let t = order.total(3);
 
 ### Go
 
-The function must be in `T`'s package (use [Move static member](move-static-member.md) first).
+The function must be in `T`'s package (use [Move Static Member](move-static-member.md) first).
 
 ```go
 func (o *Order) Total(qty int) float64 { return o.price * float64(qty) }
@@ -148,7 +148,7 @@ After the move, the call fails before the body:
   (A Python receiver proven to be `self` of a method of `T` is never `None`.)
 - C++: a call through a null pointer is undefined behavior.
 
-So every call site's receiver argument must be provably non-null, as defined in [Make method static](make-method-static.md#evaluation-order-and-the-null-receiver).
+So every call site's receiver argument must be provably non-null, as defined in [Make Method Static](make-method-static.md#evaluation-order-and-the-null-receiver).
 Go pointer receivers may be `nil` in both forms; Rust references are never null.
 
 When a C# receiver may be null, a C# extension method keeps the static call's null behavior; the refusal suggests that form.
@@ -209,4 +209,4 @@ Adding a member to `T` can change code that never called the moved method:
 ## Refusal reasons
 
 Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.
-Where another refactoring can remove the obstacle, the suggestion names it (for example [Move static member](move-static-member.md) to bring a Go function into `T`'s package).
+Where another refactoring can remove the obstacle, the suggestion names it (for example [Move Static Member](move-static-member.md) to bring a Go function into `T`'s package).

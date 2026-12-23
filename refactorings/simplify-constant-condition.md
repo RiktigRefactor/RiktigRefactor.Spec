@@ -1,8 +1,8 @@
-# Simplify constant condition
+# Simplify Constant Condition
 
 Replace an `if` statement whose condition is decided by literals alone with the branch that runs.
 
-It is the step after [Unroll loop](unroll-loop.md), which leaves `if (i == 1)` in each copy, once the loop variable's value is inlined into the condition.
+It is the step after [Unroll Loop](unroll-loop.md), which leaves `if (i == 1)` in each copy, once the loop variable's value is inlined into the condition.
 
 ## Input
 

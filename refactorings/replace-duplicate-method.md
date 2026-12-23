@@ -35,7 +35,7 @@ Other forms of equivalence, such as an `if`/`return` pair versus a conditional e
    Refuse if they are the same method, or either is not declared in the workspace.
 1. Prove equivalence (above).
 1. Record the binding of every identifier that could be affected: every reference to either method, every name in the duplicate's body, and every reference to any member with either method's name where overload resolution or hiding could change.
-1. Rewrite every reference to the duplicate to refer to the kept method, adding or updating imports as in [Move static member](move-static-member.md#imports).
+1. Rewrite every reference to the duplicate to refer to the kept method, adding or updating imports as in [Move Static Member](move-static-member.md#imports).
 1. Delete the duplicate.
 1. **Re-binding check**: every reference that bound to the duplicate binds to the kept method, and every other recorded reference binds to the same symbol as before.
    Refuse if any binding changed.
@@ -44,7 +44,7 @@ Other forms of equivalence, such as an `if`/`return` pair versus a conditional e
 ## Accessibility
 
 Every retargeted reference must be able to access the kept method.
-Otherwise the tool refuses, and suggests `widenAccessibility`, which widens the kept method as in [Move static member](move-static-member.md#widening-accessibility).
+Otherwise the tool refuses, and suggests `widenAccessibility`, which widens the kept method as in [Move Static Member](move-static-member.md#widening-accessibility).
 
 ## Preconditions (refuse otherwise)
 
@@ -53,7 +53,7 @@ Otherwise the tool refuses, and suggests `widenAccessibility`, which widens the 
 - Neither body depends on something tied to its own declaration: state local to the method (C++ function-local statics), declaration information (`nameof` the method), or a lock on its container.
 - Caller information passed from the bodies is the same for both, unless [`allowCallerInfoChanges`](../correctness-and-refusal-principles.md#caller-information) allows the change.
 - No reference observes which method it is: comparing delegates, method groups, function pointers or function objects, or reading the method's name.
-- Calls that move to another container must not change observable static initialization, as in [Move static member](move-static-member.md#initialization).
+- Calls that move to another container must not change observable static initialization, as in [Move Static Member](move-static-member.md#initialization).
 - References through an expression keep that expression's evaluation: the expression must be side-effect free.
 - No reference the tool cannot see statically (see [limitations.md](../limitations.md)).
 - No conditional compilation spanning either method or a reference.

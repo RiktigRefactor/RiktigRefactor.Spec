@@ -1,7 +1,7 @@
-# Split and-condition
+# Split And-Condition
 
 Turn an `if` whose condition is a short-circuit `and` into two nested `if` statements, splitting at the first `and`.
-[Join nested ifs](join-nested-ifs.md) is the reverse.
+[Join Nested Ifs](join-nested-ifs.md) is the reverse.
 
 The second operand then has a statement boundary before it, so a later refactoring (such as [Extract Variable](extract-variable.md)) can move it into a statement of its own inside the outer `if` without changing when it is evaluated.
 
@@ -101,7 +101,7 @@ The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-captur
     This refuses a user-defined `&` with `operator true`/`false`, a type that converts to `bool`, and `dynamic`; `bool?` does not compile there.
   - C++: the built-in `&&` (not an overloaded `operator&&`).
   - Java: `&&` on `boolean` or `Boolean`; Rust and Go: `&&` on `bool`.
-- C#: no operand has a constant value (H-9); [Simplify constant condition](simplify-constant-condition.md) is the step for those.
+- C#: no operand has a constant value (H-9); [Simplify Constant Condition](simplify-constant-condition.md) is the step for those.
 - C#: no variable that `b` (every operand after the first) declares is:
   - used, or its name mentioned at all, in the containing scope outside the `if` statement;
   - captured by a lambda, local function, or query expression;

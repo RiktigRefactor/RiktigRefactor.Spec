@@ -66,12 +66,12 @@ Code that depends on the exact text, such as tests that compare error messages, 
 
 ## Moved members: the container is visible
 
-Moving a member (Move static member, Convert static method to instance method) changes the type or module that reflection reports for it: C# `DeclaringType`, Java `getDeclaringClass()`, Python `__module__` and `__qualname__`, and stack traces.
+Moving a member (Move Static Member, Convert Static Method to Instance Method) changes the type or module that reflection reports for it: C# `DeclaringType`, Java `getDeclaringClass()`, Python `__module__` and `__qualname__`, and stack traces.
 Python's `pickle` stores functions and classes by module and qualified name, so pickles written before the move may no longer load.
 
 ## Changed signatures and external callers
 
-Make Method Static, Convert Static Method to Instance method, and Extract Object from Arguments change a method's signature, and Move Static Member changes its location.
+Make Method Static, Convert Static Method to Instance Method, and Extract Object from Arguments change a method's signature, and Move Static Member changes its location.
 The workspace is treated as the whole program: callers outside the workspace (other repositories, compiled binaries that are not rebuilt) are not updated.
 When the method is visible outside the workspace (public in a library, exported from a package), the tool reports a warning.
 
@@ -95,7 +95,7 @@ Static initialization is not: it runs when the program first uses the type, whic
 
 ## Literals moved to another place: object identity
 
-Replace parameter with value moves a literal from every call into the function's body, so whether it is the same object as another equal literal (Python `is` and `id`, Java `==` on strings) can change; languages that do not promise object identity for equal immutable literals leave this out of scope.
+Replace Parameter with Value moves a literal from every call into the function's body, so whether it is the same object as another equal literal (Python `is` and `id`, Java `==` on strings) can change; languages that do not promise object identity for equal immutable literals leave this out of scope.
 
 ## Conditional compilation
 

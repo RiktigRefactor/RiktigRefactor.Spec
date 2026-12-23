@@ -1,10 +1,10 @@
-# Return from each branch
+# Return from Each Branch
 
 When each branch of an `if` statement ends by assigning the same local variable, and the statement right after the `if` returns that variable, return the value from each branch instead.
 The assignments at the ends of the branches become `return` statements, and the `return` after the `if` is deleted.
 
 Other assignments to the variable stay, including earlier ones whose value a branch still reads.
-Follow it with Inline Variable or Remove dead assignment to remove them.
+Follow it with Inline Variable or Remove Dead Assignment to remove them.
 
 ## Input
 

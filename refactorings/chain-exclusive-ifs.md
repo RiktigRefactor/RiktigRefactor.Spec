@@ -1,4 +1,4 @@
-# Chain exclusive ifs
+# Chain Exclusive Ifs
 
 Turn an `if` statement and the `if` statement right after it into one `if` / `else if` chain, when at most one of their conditions can be true.
 
@@ -16,7 +16,7 @@ elif points == 1:
     result = "Fifteen"
 ```
 
-Once the statements are one chain, other refactorings can restructure it, such as [Return from each branch](return-from-each-branch.md).
+Once the statements are one chain, other refactorings can restructure it, such as [Return from Each Branch](return-from-each-branch.md).
 
 ## Input
 
@@ -112,7 +112,7 @@ The hazards that need a check are:
   In JavaScript and TypeScript, the operator is `===`; `==` is refused.
   Parentheses around the condition or an operand are looked through.
 - A constant is a literal, a literal number with a sign, or, in C# and C++, a member of an enumeration.
-  Other named constants (`const`, `static final`), and enumeration members in the other languages, are refused, as for [Simplify constant condition](simplify-constant-condition.md#accepted-conditions): their values can depend on configuration.
+  Other named constants (`const`, `static final`), and enumeration members in the other languages, are refused, as for [Simplify Constant Condition](simplify-constant-condition.md#accepted-conditions): their values can depend on configuration.
 - Every condition binds to a built-in `==` of [the table below](#types-of-the-variable), and evaluates it in the same type `T`, after the language's conversions of `v` and the constant.
 - Each constant of the first statement, converted to `T`, is unequal to each constant of the second statement, converted to `T`.
   Compare values, not names or spellings: two members of an enumeration can have one value, and in Python `1 == True` and `0 == False`.

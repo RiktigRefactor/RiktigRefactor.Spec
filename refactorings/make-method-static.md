@@ -1,11 +1,11 @@
-# Make method static
+# Make Method Static
 
 Turn an instance method into a static method on the same type.
 The receiver (`this`, `self`) becomes an explicit parameter, or, for members that cannot change, the members the method uses become parameters.
 Every call site is updated, across the whole workspace.
 
-Follow it with [Move static member](move-static-member.md) to move the method to another type.
-The inverse is [Convert static method to instance method](convert-to-instance-method.md).
+Follow it with [Move Static Member](move-static-member.md) to move the method to another type.
+The inverse is [Convert Static Method to Instance Method](convert-to-instance-method.md).
 
 ## Input
 

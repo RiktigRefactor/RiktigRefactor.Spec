@@ -1,7 +1,7 @@
-# Move statement into branches
+# Move Statement into Branches
 
 Copy the statement right after an `if`/`else if`/`else` chain to the end of each branch that can reach it, and remove it after the `if`.
-[Consolidate duplicate conditional fragments](consolidate-duplicate-conditional-fragments.md) is the opposite.
+[Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md) is the opposite.
 
 ## Input
 
@@ -36,7 +36,7 @@ def fill_cost(res, kind):
 ```
 
 It is useful before changing a branch on its own.
-[Return from each branch](return-from-each-branch.md) is this refactoring applied to `return name`, followed by inlining the variable in each branch.
+[Return from Each Branch](return-from-each-branch.md) is this refactoring applied to `return name`, followed by inlining the variable in each branch.
 
 A branch that cannot complete normally gets no copy: the copy would be unreachable (a compile error in Java, a warning in C#).
 In Python that is a branch whose last statement is `return`, `raise`, `break`, or `continue`.
@@ -79,7 +79,7 @@ Exactly one copy runs whenever the statement ran, so H-7 and H-8 cannot arise on
   Assigning a field `x` after the `if` would otherwise assign a branch's own `x`.
 - Leaving a branch that gets a copy runs no code: its block does not directly contain a `using` or `await using` declaration (C#, TypeScript), and none of its locals, nor a variable of the `if` header, has a non-trivial destructor (C++) or drop glue (Rust).
 - The statement contains nothing that is a separate function, type, or variable at each place it is written, unless exactly one branch gets a copy.
-  The list is the one of [Consolidate duplicate conditional fragments](consolidate-duplicate-conditional-fragments.md#preconditions-refuse-otherwise): for example, C# refuses lambdas, anonymous methods, query expressions, and local functions, whose delegates would no longer be equal between branches.
+  The list is the one of [Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md#preconditions-refuse-otherwise): for example, C# refuses lambdas, anonymous methods, query expressions, and local functions, whose delegates would no longer be equal between branches.
 - Re-indenting the statement does not change it: refuse when it has text that a language feature records and that spans lines, such as an expression inside a Python template string or an f-string `=` field that continues onto another line.
   Where the text is caller information (C# `[CallerArgumentExpression]`), refuse unless `allowCallerInfoChanges`, and warn at each affected call.
 - No preprocessor directive (C#, C++) is inside the `if` statement, inside the statement, or between them, and in C++ no token of either comes from a macro that expands to part of a statement.

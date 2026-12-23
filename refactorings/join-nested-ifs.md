@@ -1,7 +1,7 @@
-# Join nested ifs
+# Join Nested Ifs
 
 Turn an `if` whose body is only another `if` into one `if` whose condition is the short-circuit `and` of both conditions.
-[Split and-condition](split-and-condition.md) is the reverse, and its [safety argument](split-and-condition.md#safety-argument) applies here, with the additions [below](#safety-argument).
+[Split And-Condition](split-and-condition.md) is the reverse, and its [safety argument](split-and-condition.md#safety-argument) applies here, with the additions [below](#safety-argument).
 
 ## Input
 
@@ -61,19 +61,19 @@ A body on the inner header's line stays on the joined header's line.
 
 ## Safety argument
 
-Both forms evaluate the same operands in the same order, as for [Split and-condition](split-and-condition.md#safety-argument), with the same assumptions and hazards.
+Both forms evaluate the same operands in the same order, as for [Split And-Condition](split-and-condition.md#safety-argument), with the same assumptions and hazards.
 Flattening an inner `b && c` into `a && b && c` groups the operands as `(a && b) && c`, which evaluates the same operands under the same conditions when every `&&` is the built-in one.
-What differs from Split and-condition is the direction in which scopes change: in C#, a variable that the inner condition declares was in scope only in the outer body, and is in scope in the whole block that contains the joined `if` afterwards.
+What differs from Split And-Condition is the direction in which scopes change: in C#, a variable that the inner condition declares was in scope only in the outer body, and is in scope in the whole block that contains the joined `if` afterwards.
 There it can clash with another declaration, or capture a name that meant a field or a member, and a `goto` back to before the `if` reuses it instead of making a new one.
 
 ## Preconditions (refuse otherwise)
 
-- Both statements are a plain `if` on an expression, as for [Split and-condition](split-and-condition.md#preconditions-refuse-otherwise).
+- Both statements are a plain `if` on an expression, as for [Split And-Condition](split-and-condition.md#preconditions-refuse-otherwise).
 - The outer body is only the inner `if` statement, which has no label.
 - The inner `if` has no initializer (C++, Go): it runs between the two conditions, and the joined header has no place for it.
 - Neither `if` has an `else` (Python: an `elif` or `else`).
   In languages with braces, an `else` after `if (a) if (b) ...` belongs to the inner `if`.
-- Every `&&` of the joined condition would be the built-in short-circuit kind, on operands that the language's rule in [Split and-condition](split-and-condition.md#preconditions-refuse-otherwise) accepts.
+- Every `&&` of the joined condition would be the built-in short-circuit kind, on operands that the language's rule in [Split And-Condition](split-and-condition.md#preconditions-refuse-otherwise) accepts.
   In C#, each of the two conditions has the type `bool` before any conversion, so an `if` that calls `operator true` or an implicit conversion, or whose condition is `dynamic`, is refused.
 - C#: neither condition, nor an operand of either, has a constant value (H-9).
 - C#: no variable that the inner condition declares is:
@@ -84,7 +84,7 @@ There it can clash with another declaration, or capture a name that meant a fiel
   Rust: no operand of the joined condition but the last creates a temporary whose type has drop glue.
 - No comment is in the outer header, between the two headers, in the inner condition, or between the inner statement's end and the outer closing brace.
 - No preprocessor directive (C#, C++) is inside the outer `if` statement, and in C++ no token of the headers comes from a macro that expands to part of them.
-- Re-indenting the body does not change it, with the same rule and option as for [Split and-condition](split-and-condition.md#preconditions-refuse-otherwise).
+- Re-indenting the body does not change it, with the same rule and option as for [Split And-Condition](split-and-condition.md#preconditions-refuse-otherwise).
 - Python: no line to re-indent has a form feed in its indentation.
 - After the edit, the syntax tree is the old one with only the outer `if` replaced by one `if` whose condition is the `and` of the operands of both conditions (an `and` chain compared as a flat list); every name binds to the same symbol, and there is no new compile error.
 

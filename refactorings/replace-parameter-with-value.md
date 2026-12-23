@@ -1,4 +1,4 @@
-# Replace parameter with value
+# Replace Parameter with Value
 
 (Fowler's *Remove Parameter*, in the case where every caller passes the same value; also called *Replace Parameter with Constant*.)
 

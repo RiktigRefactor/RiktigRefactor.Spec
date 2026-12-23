@@ -35,7 +35,7 @@ Needs the owner's decision:
 - [ ] D11: warn or refuse for a function visible outside the workspace (also under "Decisions needed").
 - [ ] D15: whether the experimental gate covers MCP and the library, and whether the core set covers every language.
 - [ ] D19: prerelease versions as `-ci.N` or `-main.N`.
-- [ ] D26: limit the Make static round trip, or widen Convert to instance method.
+- [ ] D26: limit the Make Static round trip, or widen Convert to Instance Method.
 - [ ] D27: whether the VS Code extension is planned.
 
 ## `--commit` follow-ups (Spec `commit-message-generation.md`; done in C# and Python on 2026-12-11)
@@ -68,10 +68,10 @@ Needs the owner's decision:
 - [ ] Run the lychee link check on the PR (lychee isn't installed in cloud sessions; only the relative links and fragments were checked by script).
 - [ ] Map the habit-hooks smell catalog to refactorings by name once the catalog is known; the draft tells the reader to pick from the smell.
 - [ ] Spec gaps the guidance exposed, for the roadmap:
-  - Inline Variable and Remove dead assignment (named in specs as follow-ups, but without a page in `refactorings/`).
+  - Inline Variable and Remove Dead Assignment (named in specs as follow-ups, but without a page in `refactorings/`).
   - Globals and mocks: extract interface, dependency injection, replace global with parameter.
   - Modularity: moving types and instance state, extract class or module, forwarding stub for gradual migration, narrowing visibility; the tool edits every file in the workspace, including other teams' files.
-  - Near-duplicates and fragments (Replace duplicate method handles only whole identical methods).
+  - Near-duplicates and fragments (Replace Duplicate Method handles only whole identical methods).
   - Large class, switch statements, primitive obsession, shotgun surgery.
 
 ## Agents stopped 2026-11-23 with uncommitted work (resume from saved transcripts)
@@ -79,14 +79,14 @@ Needs the owner's decision:
 All commits so far are on `main`.
 Unpushed, uncommitted work:
 
-- [ ] C#: Move static member and Extract object from arguments unfinished (edits in `DeclarationMove.cs`, `RefusalCodes.cs`, `CaseCoverageTests.cs`).
-  Done and pushed: Make method static, Move static method to instance method.
-- [ ] C++: check that Make method static and Move static member are done.
-  Done and pushed: Move static method to instance method, Extract object from arguments.
-- [ ] Java: Extract object from arguments is uncommitted (`extractobject/`).
-  Done and pushed: Make method static, Move static member, Move static method to instance method.
-- [ ] TypeScript: Move static method to instance method and Extract object from arguments unfinished (edits in `methodSupport.ts`, `protocol.ts`, `tests/cases.test.ts`).
-  Done and pushed: Make method static, Move static member.
+- [ ] C#: Move Static Member and Extract Object from Arguments unfinished (edits in `DeclarationMove.cs`, `RefusalCodes.cs`, `CaseCoverageTests.cs`).
+  Done and pushed: Make Method Static, Move Static Method to Instance Method.
+- [ ] C++: check that Make Method Static and Move Static Member are done.
+  Done and pushed: Move Static Method to Instance Method, Extract Object from Arguments.
+- [ ] Java: Extract Object from Arguments is uncommitted (`extractobject/`).
+  Done and pushed: Make Method Static, Move Static Member, Move Static Method to Instance Method.
+- [ ] TypeScript: Move Static Method to Instance Method and Extract Object from Arguments unfinished (edits in `methodSupport.ts`, `protocol.ts`, `tests/cases.test.ts`).
+  Done and pushed: Make Method Static, Move Static Member.
 - [ ] Check CI is green on `main` in every repo; the new refactorings were not yet confirmed to pass CI.
   The README legend commits were pushed straight to `main` in CSharp, Python, TypeScript, Java and CPP without a CI run on the final commit.
 
@@ -130,14 +130,14 @@ TypeScript:
 
 ## New refactorings on `if` statements
 
-Consolidate duplicate conditional fragments, Move statement into branches, Split and-condition, Join nested ifs, and Chain exclusive ifs.
+Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs, and Chain Exclusive Ifs.
 
 - [ ] Spec fixes found while implementing C#:
-  - Join nested ifs: the required case with a later `if` declaring the same name does not compile (CS0136) unless that `if` is one block deeper.
-  - Chain exclusive ifs: `#if` can give two enumeration members the same value in another configuration; C# refuses.
+  - Join Nested Ifs: the required case with a later `if` declaring the same name does not compile (CS0136) unless that `if` is one block deeper.
+  - Chain Exclusive Ifs: `#if` can give two enumeration members the same value in another configuration; C# refuses.
   - Split, Join and Chain: C# also refuses when code left out by `#if` elsewhere in scope mentions the variable.
-  - Chain exclusive ifs: the `out` argument rule should also cover the call that declares `out var v`.
-- [ ] Python (later): review and merge the open Python PRs [29](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/29) (Consolidate and Move statement), [27](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/27) (Split and Join), and [33](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/33) (Chain), after checking them against the pages.
+  - Chain Exclusive Ifs: the `out` argument rule should also cover the call that declares `out var v`.
+- [ ] Python (later): review and merge the open Python PRs [29](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/29) (Consolidate and Move Statement), [27](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/27) (Split and Join), and [33](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/33) (Chain), after checking them against the pages.
 
 ## New refactoring: Reorder Parameters
 
@@ -149,7 +149,7 @@ Decided: each call site takes the first of these that applies, and either every 
 1. Keep the arguments in their written order and name them, in languages where named arguments are evaluated in written order (C#, Python).
    `M(A(), B())` becomes `M(a: A(), b: B())`.
 1. Reorder anyway, when the caller passes `allowEvaluationOrderChanges` (default `false`), with a warning at each call whose order may change.
-1. Refuse, reporting every blocking call, and suggest Extract variable and `allowEvaluationOrderChanges`.
+1. Refuse, reporting every blocking call, and suggest Extract Variable and `allowEvaluationOrderChanges`.
 
 C++ gets no exemption for its unspecified argument order: real programs depend by accident on the order their compiler chose.
 Dependent arguments are refused there without the option.
@@ -225,7 +225,7 @@ The verifier only checks what names bind to, so it can't see these.
 ## Testing infrastructure
 
 - [ ] Fuzzing: pick open-source corpus projects, random selections and names, nightly job, reduce failures to test cases.
-  Fuzz every refactoring; round-trip Make method static and its inverse (Spec `testing-releases-and-telemetry.md`).
+  Fuzz every refactoring; round-trip Make Method Static and its inverse (Spec `testing-releases-and-telemetry.md`).
 - [ ] Differential execution against corpus projects' own test suites.
 - [ ] Spec-coverage report: which language-spec sections have no tests.
 - [ ] Batch-mode test cases (overlap, collision, swap, nested selection, order independence).
@@ -237,7 +237,7 @@ The verifier only checks what names bind to, so it can't see these.
 ## Other languages and repos
 
 - [ ] RiktigRefactor.Python (org repo now attaches fine): choose libraries (e.g. LibCST plus a scope analyzer); implement the remaining refactorings.
-- [ ] RiktigRefactor.Rust and .Go: create repos (see decisions); implement Rename, Extract IIFE, Make method static, Move static member, Move static method to instance method, and Extract object from arguments.
+- [ ] RiktigRefactor.Rust and .Go: create repos (see decisions); implement Rename, Extract IIFE, Make Method Static, Move Static Member, Move Static Method to Instance Method, and Extract Object from Arguments.
 - [ ] RiktigRefactor.VSCode: thin client over each language server; code actions, disabled actions with reasons, refactor preview, "Riktig Rename" command.
 - [ ] Add the Dependabot auto-merge workflow (already in CSharp, Spec and TypeScript) to VSCode and Python once each has CI.
   It must merge only after the required checks pass.
