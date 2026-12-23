@@ -17,6 +17,27 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 - [ ] README 🟡 legend wording differs per repo ("experimental" in C# and Python, "prototype" in the others); decide whether to unify.
   The C# `docs/` pages and tool help still say "may change behavior" without "of your program".
 
+## Consistency of the Spec docs
+
+Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/2026-12-22-spec-docs-consistency.md).
+
+- [ ] Correctness, first: D2, D5, D6, D7, D8, and F1 (`unroll-loop.md` is wrong about closures in a C# `for`); D1, D3 and D4 once decided below.
+- [ ] Other rules on the refactoring pages: D12, D13, D14, D16, D17, D24, F2, F3, F4.
+- [ ] Protocol, interfaces and wording: D18, D20, D21, D22, D23, D25, D28, D29.
+- [ ] Give each duplicated rule one home: U1 to U10.
+
+Needs the owner's decision:
+
+- [ ] D1: refuse or warn when a comment would be lost.
+- [ ] D3: refuse or ignore reflection that lists members or parameters.
+- [ ] D4: refuse or warn on access by name without `allowDynamicAccess`, and which refactorings have the option.
+- [ ] D9, D10: whether literal identity and delayed finalizers are limitations everywhere.
+- [ ] D11: warn or refuse for a function visible outside the workspace (also under "Decisions needed").
+- [ ] D15: whether the experimental gate covers MCP and the library, and whether the core set covers every language.
+- [ ] D19: prerelease versions as `-ci.N` or `-main.N`.
+- [ ] D26: limit the Make static round trip, or widen Convert to instance method.
+- [ ] D27: whether the VS Code extension is planned.
+
 ## `--commit` follow-ups (Spec `commit-message-generation.md`; done in C# and Python on 2026-12-11)
 
 - [ ] Python: `--commit` must refuse when another source or build file of the workspace has uncommitted changes, as `commit-message-generation.md` says now and C# does.
@@ -30,8 +51,8 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 - [ ] Spec: whether the prefix on/off setting needs a mechanism (neither tool has one).
 - [ ] Spec says every successful result includes `commit`; Python only emits it with `--commit-message` or `--commit`.
   Decide and align.
-- [ ] Decide the commit prefix case for spec docs: the Spec commits used `.
-  D`; the project convention is unclear.
+- [ ] Decide the commit prefix for doc-only commits: the Spec commits used `. D`, and the guidance draft used `@ D` for guidance.md and `. d` for the README link.
+  The skill suggests `.`.
 - [ ] Python leaves the edited files staged after a failed commit; decide whether to unstage.
 - [ ] Python: names in subjects aren't module-qualified.
 - [ ] C#: `MoveStaticMemberCommandTests.CreateTargetWritesNothingWhenAFileIsReadOnly` failed locally as root (probably root ignoring read-only; passes on CI).
@@ -43,14 +64,11 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 ## Guidance on when and why (Spec `guidance.md`)
 
 - [ ] Review branch `guidance-when-and-why` (2 commits, local only in the cloud session's Spec clone, not pushed), then push and open the PR with `gh api` (`gh pr create` is blocked).
-- [ ] Decide the commit prefix for doc-only commits: the draft used `@ D` for guidance.md and `. d` for the README link, which are inconsistent.
-  The skill suggests `.`.
 - [ ] Decide whether guidance assumes the CLI or the MCP tools (the draft assumes the CLI).
 - [ ] Run the lychee link check on the PR (lychee isn't installed in cloud sessions; only the relative links and fragments were checked by script).
 - [ ] Map the habit-hooks smell catalog to refactorings by name once the catalog is known; the draft tells the reader to pick from the smell.
 - [ ] Spec gaps the guidance exposed, for the roadmap:
-  - Extract function or method (Extract IIFE has no follow-up that names the function).
-  - Inline Variable and Remove dead assignment (named in specs as follow-ups, not among the 13).
+  - Inline Variable and Remove dead assignment (named in specs as follow-ups, but without a page in `refactorings/`).
   - Globals and mocks: extract interface, dependency injection, replace global with parameter.
   - Modularity: moving types and instance state, extract class or module, forwarding stub for gradual migration, narrowing visibility; the tool edits every file in the workspace, including other teams' files.
   - Near-duplicates and fragments (Replace duplicate method handles only whole identical methods).
@@ -99,7 +117,7 @@ Java:
 
 - [ ] Spec's parameter-passing IIFE form with local interfaces and records (see decisions).
 - [ ] Read the classpath from Maven/Gradle (workspace is currently a directory of `.java` files compiled against the JDK).
-- [ ] Unicode escapes, renaming records together, labels.
+- [ ] Renaming records together, labels.
   Move to the latest JDK (currently 21).
 
 TypeScript:
@@ -216,7 +234,7 @@ The verifier only checks what names bind to, so it can't see these.
 ## Other languages and repos
 
 - [ ] RiktigRefactor.Python (org repo now attaches fine): choose libraries (e.g. LibCST plus a scope analyzer); implement the remaining refactorings.
-- [ ] RiktigRefactor.Rust and .Go: create repos (see decisions); implement Rename, Extract IIFE and the four new refactorings.
+- [ ] RiktigRefactor.Rust and .Go: create repos (see decisions); implement Rename, Extract IIFE, Make method static, Move static member, Move static method to instance method, and Extract object from arguments.
 - [ ] RiktigRefactor.VSCode: thin client over each language server; code actions, disabled actions with reasons, refactor preview, "Riktig Rename" command.
 - [ ] Add the Dependabot auto-merge workflow (already in CSharp, Spec and TypeScript) to VSCode and Python once each has CI.
   It must merge only after the required checks pass.
@@ -241,7 +259,6 @@ The verifier only checks what names bind to, so it can't see these.
 - [ ] Java repo: `* -text` plus `*.cmd eol=crlf` causes dirty-file noise; set `mvnw.cmd text eol=crlf`.
   One leftover stash entry in the local clone holds only line endings.
 - [ ] Keep the shared skills in sync across repos (submodule or sync script) instead of copies.
-  The Spec's `.claude/skills` list and the AGENTS.md "After every task" list overlap; one source would do.
 - [ ] Update the arlos-commit-notation skill to list this project's extension intentions and dependency-update prefixes.
 - [ ] Template repo (location unknown): fix `- r` to `^ r` in its Dependabot config, and re-check its AGENTS.md for a repo `todo.md` pointer and a "Cloud sessions" section.
 - [ ] Add an "adopt conventions" skill or script for setting up new repos.
