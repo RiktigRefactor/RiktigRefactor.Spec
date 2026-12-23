@@ -71,8 +71,8 @@ Python's `pickle` stores functions and classes by module and qualified name, so 
 
 ## Changed signatures and external callers
 
-Make method static, Convert static method to instance method, and Extract object from arguments change a method's signature, and Move static member changes its location.
-The workspace is treated as the whole program: callers outside it (other repositories, compiled binaries that are not rebuilt) are not updated.
+Make Method Static, Convert Static Method to Instance method, and Extract Object from Arguments change a method's signature, and Move Static Member changes its location.
+The workspace is treated as the whole program: callers outside the workspace (other repositories, compiled binaries that are not rebuilt) are not updated.
 When the method is visible outside the workspace (public in a library, exported from a package), the tool reports a warning.
 
 The number and names of a function's parameters are also visible at runtime: JavaScript `Function.length`, Python `inspect.signature`, and reflection over parameters.
