@@ -34,6 +34,7 @@ Names are qualified (`Type.member`, a namespace, and so on, in the language's ow
 | [Convert Static Method to Instance Method](refactorings/convert-to-instance-method.md) | ``Make Instance `Pricing.Total` on `Order` `` |
 | [Move Statement into Branches](refactorings/move-statement-into-branches.md) | ``Move Statement into Branches in `Order.Total` `` |
 | [Move Static Member](refactorings/move-static-member.md) | ``Move `Order.Tax` -> `Pricing.Tax` `` |
+| [Reorder Parameters](refactorings/reorder-parameters.md) | ``Reorder Parameters of `Order.Quote` `` |
 | [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md) | ``Replace `Order.Sum` with `Order.Total` `` |
 | [Replace Parameter with Value](refactorings/replace-parameter-with-value.md) | ``Replace Parameter `rate` of `Order.Total` with Value`` |
 | [Return from Each Branch](refactorings/return-from-each-branch.md) | ``Return from Each Branch in `Order.Total` `` |

@@ -88,12 +88,15 @@ Line numbers are not covered: see [limitations.md](limitations.md#line-numbers-c
 Refactorings that move expressions, or change how a value reaches a function, keep the order and the number of times every expression is evaluated.
 Some refactorings can only do that when the expressions involved are independent.
 
-Two expressions are **independent** when evaluating them in either order gives the same behavior: at most one of them has an observable effect (a write that the other or later code can see, I/O, or throwing), and neither reads anything the other writes.
+Two expressions are **independent** when evaluating them in either order gives the same behavior: at most one of them has an observable effect (a write that the other or later code can see, I/O, throwing, or never returning), and neither reads anything the other writes.
 Reading a local variable or parameter that neither expression writes, and a literal, are always independent of anything.
 When the tool cannot prove two expressions independent, it treats them as dependent.
 
 Where a language leaves an order unspecified (for example C++ function arguments, or Go operands that are not calls), the original program may already run in any of the allowed orders.
-A refactoring may not narrow or widen the set of allowed orders unless the expressions whose relative order changes are independent.
+Real programs still depend, by accident, on the order that their current compiler chooses.
+So that the language allows both orders is not a reason why a change is safe: a refactoring may not change the written order of such expressions, or narrow or widen the set of allowed orders, unless the expressions whose relative order could change are independent.
+
+[Reorder Parameters](refactorings/reorder-parameters.md) takes the option `allowEvaluationOrderChanges` (optional, default `false`), which lets the order of arguments change, with a warning at each affected call.
 
 ## Standalone
 
