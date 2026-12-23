@@ -48,7 +48,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 - [ ] Decide whether guidance assumes the CLI or the MCP tools (the draft assumes the CLI).
 - [ ] Run the lychee link check on the PR (lychee isn't installed in cloud sessions; only the relative links and fragments were checked by script).
 - [ ] Map the habit-hooks smell catalog to refactorings by name once the catalog is known; the draft tells the reader to pick from the smell.
-- [ ] `interfaces.md` lists seven refactorings as MCP tools, but 13 are specified: update it.
 - [ ] Add a one-line purpose per refactoring spec to the README index (cheaper to read than the 70 KB of specs).
 - [ ] Spec gaps the guidance exposed, for the roadmap:
   - Extract function or method (Extract IIFE has no follow-up that names the function).
