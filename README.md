@@ -36,6 +36,8 @@ Each language has its own implementation repo.
 - [refactorings/split-variable.md](refactorings/split-variable.md)
 - [refactorings/consolidate-duplicate-conditional-fragments.md](refactorings/consolidate-duplicate-conditional-fragments.md)
 - [refactorings/move-statement-into-branches.md](refactorings/move-statement-into-branches.md)
+- [refactorings/split-and-condition.md](refactorings/split-and-condition.md)
+- [refactorings/join-nested-ifs.md](refactorings/join-nested-ifs.md)
 - [test-format.md](test-format.md) — executable input/expected test cases
 - [protocol.md](protocol.md) — request/result schema, batch mode
 - [interfaces.md](interfaces.md) — library, CLI, MCP, VS Code
