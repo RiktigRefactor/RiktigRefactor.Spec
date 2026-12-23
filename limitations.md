@@ -125,8 +125,8 @@ The change is still behavior-preserving, and the build says where the problem is
 
 ## Language versions
 
-For now, each tool targets the latest stable language version.
-Support for older versions, important for recovering legacy code, is planned.
+The Python tool supports Python 3.9 and later.
+For now, the other tools target only the latest stable version of their language; support for older versions is planned, see [principles.md](principles.md#language-versions).
 
 ## Trivia
 

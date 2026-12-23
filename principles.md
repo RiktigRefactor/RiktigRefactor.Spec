@@ -109,5 +109,12 @@ Any case where trivia cannot be preserved is reported as a warning on the result
 
 ## Language versions
 
-Target: the **latest** stable version of each language for now.
-Supporting older versions (important for recovering legacy code) is a planned future goal; see [limitations.md](limitations.md).
+Each tool targets the **latest** stable version of its language first, and then supports older versions as far back as is practical, including those past their end of life.
+
+A project that is stuck on an old version needs tests before it can upgrade safely, and often needs refactoring before it can have tests.
+That is when a refactoring that can be trusted without tests matters most.
+
+- An older version gets the same guarantees as the latest one.
+  Where its own compiler or parser gives less information, or wrong information, the tool works out what it needs or refuses.
+- CI tests every supported version.
+- Each language repo's README names the oldest supported version; see [limitations.md](limitations.md) for how far this is.
