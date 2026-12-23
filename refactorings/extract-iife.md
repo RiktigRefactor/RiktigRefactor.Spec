@@ -252,7 +252,16 @@ TypeScript:
 - A function without a declared return type whose inferred type would change.
   TypeScript infers a type predicate (`x is string`) only from a `return` in the function itself, and a union from the returned expressions together.
 
-Python has no refusals of its own here; the closure check above is the one that a Python implementation is most likely to have skipped.
+Python:
+
+- A selection that defines a `def` or class and has a `return` that names it other than by calling it, as a decorator returns its wrapper.
+  Its `__qualname__` would name the new function.
+  A definition that leaves through another variable, a container or an instance of it is the [limitation](../limitations.md) on what a program can observe about itself.
+- A selection in which only code after a `return` or `raise`, which never runs, reads a variable from outside, unless the variable is passed all the same.
+  The read makes the variable no input, so in the new function the name would mean another variable.
+  This also applies to a selection without `return`.
+
+The closure check above is the one that a Python implementation is most likely to have skipped.
 
 Rust and Go refuse every `return` that leaves the selection: no argument has been made for them yet (drop order and `defer` with named results).
 
@@ -303,6 +312,7 @@ Variables from outside are copied in at the call, and the ones that are needed a
    The value is converted to the same type at the same `return` statement as before, inside the selection's own `try` blocks, and `return f(...)` passes it on without another conversion, copy or `await`.
    A path that falls through gives no value, `None` or `undefined`, as the enclosing function did.
    The selection's own locals are destroyed or disposed before the enclosing function's, as before, because they were declared later.
+   CPython instead releases locals in the order it first met them, so the finalizers of the two functions' locals can run in another order; that is garbage collection timing, a [limitation](../limitations.md).
 
 *Assumptions:* the stack frame, the line numbers and the generated function's name are [not behavior](../limitations.md); a thread does not race with the selection on a variable it can reach.
 
@@ -323,6 +333,7 @@ For [a selection that returns](#a-selection-that-returns):
 - C++: `main` that falls through, a constructor and a destructor, a function-try-block, a returned move-only outer local, an earlier `return` with a type that prints its moves, a scope guard that reads a selected local, a throwing destructor, a recursive `auto` function, and `musttail`.
 - TypeScript: an inferred type predicate, an inferred union, a constructor, an async function that returns a promise, and an async generator with and without a value, with `catch` and `finally` in the selection.
 - Python: a generator, a coroutine, an async generator, a Python 2 generator, and a generator expression that reads a variable the selection writes (refused).
+- Python: a returned `def` or class of the selection, and a variable that only code after a `return` or `raise` reads.
 
 ## Refusal reasons
 
