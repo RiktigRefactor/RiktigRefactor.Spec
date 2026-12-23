@@ -132,11 +132,136 @@ total := func(price float64, qty int) float64 { return price * float64(qty) }(pr
 Writes use multiple return values: `a, b = func(a, b int) (int, int) { a++; b = a * 2; return a, b }(a, b)`.
 A method receiver is an ordinary variable and is passed like any other.
 
+## A selection that returns
+
+A selection of statements may contain a `return` of the enclosing function when it is the function's tail and every path through it ends the function.
+The call then ends the function too: `return` is part of the generated form, and the moved `return` statements stay as they are.
+
+```csharp
+// Before
+decimal Shipping(Order order)
+{
+    var weight = order.Weight;
+    /*[*/if (weight > 20) return 15m;
+    return 5m;/*]*/
+}
+
+// After
+decimal Shipping(Order order)
+{
+    var weight = order.Weight;
+    return ((Func<decimal, decimal>)(static (weight) =>
+    {
+        if (weight > 20) return 15m;
+        return 5m;
+    }))(weight);
+}
+```
+
+This section applies only when the selection contains a `return` that belongs to the enclosing function.
+A `return` of a function nested in the selection does not count, and a selection whose only exit is a `throw` follows the rules for any other selection.
+
+### The tail
+
+The enclosing function is the innermost function, method, constructor, destructor, accessor, operator or lambda around the selection that has a block as its body.
+The selection is its **tail** when it is one or more consecutive statements directly in that block, and the last one is the block's last statement.
+
+These are not the tail, and are refused:
+
+- Statements in a block nested in the body: a plain block, a branch, a loop, a `switch`, a `try`, `using`, `lock` or `with`, even when nothing follows that statement.
+- A selection that another statement follows, even one that never runs, such as a C# local function declared after the last `return`.
+- The body or a handler of a C++ function-try-block.
+- Top-level code of a file, which is not a function body (C# top-level statements).
+
+### Every path
+
+Every path through the selection returns, throws, or never ends.
+A path that reaches the end of the selection (falls through) is accepted only when falling off the end of the enclosing function and of the new one give the caller the same result:
+
+- The enclosing function returns no value: a `void` function, a constructor, a setter, a C# `async Task`.
+- Python and TypeScript, also when other paths return a value: the new function gives `None` or `undefined`, and so did the enclosing one.
+
+In every other function a path that falls through is refused.
+C# and Java compilers already reject one.
+In C++ it is refused in every function that returns a value, `main` included: `main` returns 0 there, and the new function has undefined behavior.
+The tool proves that a C++ path does not fall through, and refuses when it cannot; a `switch` over all the enumerators of an `enum` without a `default` can fall through.
+
+### The call
+
+The call is `return f(...)`, wherever the language allows it and it does the same as the selection did.
+A bare call `f(...);` as the last statement is used instead in these functions, where `return f(...)` is illegal or differs and falling off the end is the same as `return;`:
+
+| Language | Bare call |
+| --- | --- |
+| C# | `void` functions, constructors, finalizers, accessors without a value (`set`, `init`, `add`, `remove`), and `async` functions without a result (`async Task`, `async ValueTask`, `async void`) |
+| Java | `void` methods and lambdas, and constructors |
+| C++ | constructors and destructors |
+| TypeScript | constructors, setters, and async generators |
+| Python | async generators, and every generator in Python 2 |
+
+A C++ or TypeScript `void` function uses `return f(...)`, which is legal there.
+In TypeScript it is also needed: a `void` function can return a value at run time, which a bare call would drop.
+
+The new function's return type is the enclosing function's declared one, never one inferred from the returned expressions.
+A Java method that returns `Object` and has `return 1;` and `return 2.0;` can return the `Integer` 1, which a new function that returned `double` would turn into 1.0.
+For a C# or TypeScript `async` function it is the type its `return` statements take: the result type, and in TypeScript also a promise of it.
+The new function itself is never `async` or a generator.
+
+No variable is copied back, because nothing in the function runs after the call.
+
+### Refused
+
+`break`, `continue`, `goto`, `yield` and `await` that leave the selection are refused as in any other selection, and so are C# `yield break` and C++ `co_return`.
+
+In every language, refuse:
+
+- A selection that writes or declares a variable that something other than the selection could still use after the call.
+  The write stays in the new function's copy, so the other code would see the old value.
+  Examples are a closure (lambda, local function, nested `def` or class, generator expression) made outside the selection, a reference or pointer to the variable, and the `arguments` object of a TypeScript function that is not in strict mode.
+  A language that otherwise skips this check, because the writes are copied back, needs it here.
+  A C++ variable passed by reference is not a copy, so writes to it are not refused for this.
+- An enclosing function whose return type is inferred (a lambda, a TypeScript function without a return type, C++ `auto`), when its type, or the overload chosen for a call that the lambda is passed to, would not be exactly the same.
+
+C#:
+
+- A function that returns by `ref`.
+- A selection that assigns a `ref` or `out` parameter of the enclosing function: the caller would not see the write.
+
+Java has no refusals of its own here.
+
+C++:
+
+- A `return x;` that returns by value, where `x` is declared outside the selection and passed by reference, unless `x` is trivially copyable and has exactly the return type.
+  In the enclosing function `x` was moved, or built in place as the result; through a reference it is copied, which can call another constructor or not compile.
+- A returned reference or pointer that could refer to a parameter that the new function takes by value.
+- A selection with a local of a class whose moves can be observed, when the enclosing function has an earlier `return` outside the selection.
+  The earlier `return` can stop the compiler from building that local in place as the result, and in the new function nothing stops it.
+- A selected local, or an object the selection returns, whose address or `this` could be kept and read by a destructor of an object declared before the selection.
+  Its storage lasted until the enclosing function ended, and now ends before that destructor runs.
+- A selected local or temporary whose destructor can throw: the result already exists by then, and the order in which it and the outer locals are destroyed can change.
+- Before C++17, a function that returns a class by value: `return f(...)` needs a copy or move constructor there, and a compiler may call it.
+- A function with a deduced return type, when the selection names that function: its type is not yet known where the new function is defined.
+- `[[clang::musttail]]` on a `return` in the selection: it needs the caller to have the signature of the function called.
+
+TypeScript:
+
+- An async generator with a `return` that has a value in the selection.
+  Such a `return` awaits its value inside the selection's own `try`; `return f(...)` awaits it after the selection's `catch` and `finally`.
+  When every `return` has no value, `return f(...)` would still await once more, which is why the call is bare.
+- A constructor with a `return` that has a value in the selection.
+- A function without a declared return type whose inferred type would change.
+  TypeScript infers a type predicate (`x is string`) only from a `return` in the function itself, and a union from the returned expressions together.
+
+Python has no refusals of its own here; the closure check above is the one that a Python implementation is most likely to have skipped.
+
+Rust and Go refuse every `return` that leaves the selection: no argument has been made for them yet (drop order and `defer` with named results).
+
 ## Preconditions (refuse otherwise)
 
 - The selection is a complete expression, or complete statements in a single block.
 - No non-local control flow leaves the selection: `return`, `break`, `continue`, `goto`, `yield`, labels.
   (Future refactorings will help users eliminate these first.)
+  The one exception is `return` in the function's tail, under the rules of [A selection that returns](#a-selection-that-returns).
 - No `await` in the selection.
 - The type of the expression and every parameter can be written out explicitly (no anonymous types in C#, etc.).
 - Wrapping does not change the type, conversion, or overload resolution of the expression (target typing: `null`, `default`, lambdas, `new()`, collection expressions, implicit conversions).
@@ -167,12 +292,37 @@ Variables from outside are copied in at the call, and the ones that are needed a
 1. *Same values after.*
    Each variable that the selection can write and later code can read is returned and assigned.
    If the selection can leave by an exception, no such write can be observed afterwards.
+   After a selection that returns, no code of the enclosing function reads a variable, except C++ destructors, which see the write because the variable is passed by reference; anything else that could read a variable the selection wrote is refused.
 1. *Same operations.*
    Every operation in the selection is on the allow-list of operations that mean the same inside a lambda, with the same conversions, operators and overloads.
 1. *Same use of the result.*
    The call's type and conversion are those of the selection, and the surrounding code did not depend on the selection being a variable or a [constant](../behavior-change-hazards.md#h-9-constants), or on a variable that becomes a parameter being one.
+1. *Same end of the function* (only for [a selection that returns](#a-selection-that-returns)).
+   Every path through the selection ended the enclosing function, and the call is that function's last statement, so it ends there too, and nothing is skipped or added.
+   The selection is not nested in a statement of the enclosing function, so no loop, handler or `finally` is between the moved `return` and the caller.
+   The value is converted to the same type at the same `return` statement as before, inside the selection's own `try` blocks, and `return f(...)` passes it on without another conversion, copy or `await`.
+   A path that falls through gives no value, `None` or `undefined`, as the enclosing function did.
+   The selection's own locals are destroyed or disposed before the enclosing function's, as before, because they were declared later.
 
 *Assumptions:* the stack frame, the line numbers and the generated function's name are [not behavior](../limitations.md); a thread does not race with the selection on a variable it can reach.
+
+## Edge cases that must be handled (tests required)
+
+For [a selection that returns](#a-selection-that-returns):
+
+- The whole body, the last statements of it, and a single `return`.
+- An `if` with a `return` in each branch, a guard clause before the last `return`, and a `return` in a loop, a `try` and a `finally` that are part of the selection.
+- A path that throws and one that never ends.
+- A path that falls through, in a function without a value and in one with a value.
+- A `return` in a nested function only, and a selection that only throws (both keep the form without `return`).
+- A selection that is almost the tail: followed by a statement, or last in a nested block, loop, `try` or `with` (refused).
+- `break`, `continue`, `yield` and `await` next to a `return` (refused).
+- A closure made before the selection that reads a variable the selection writes, and runs after the function returned or in the returned expression (refused).
+- Returned expressions whose own types differ from the declared return type.
+- C# and Java: a `void` method, a constructor, a lambda passed to an overloaded method; C#: `async Task`, `async Task<T>`, a `ref` return, an `out` parameter.
+- C++: `main` that falls through, a constructor and a destructor, a function-try-block, a returned move-only outer local, an earlier `return` with a type that prints its moves, a scope guard that reads a selected local, a throwing destructor, a recursive `auto` function, and `musttail`.
+- TypeScript: an inferred type predicate, an inferred union, a constructor, an async function that returns a promise, and an async generator with and without a value, with `catch` and `finally` in the selection.
+- Python: a generator, a coroutine, an async generator, a Python 2 generator, and a generator expression that reads a variable the selection writes (refused).
 
 ## Refusal reasons
 
