@@ -16,7 +16,8 @@ Refactor-Tool: riktig-cs 1.4.0
 ## Subject
 
 The subject is terse: the refactoring's name, then the names involved in backticks, with `->` between a before and an after.
-Names are qualified (`Type.member`, a namespace, and so on, in the language's own syntax), so they are unambiguous.
+Names are qualified (`Type.member`, in the language's own syntax), so they are unambiguous.
+Each tool chooses whether to include the namespace or package.
 
 | Refactoring | Subject template |
 | --- | --- |
@@ -29,11 +30,13 @@ Names are qualified (`Type.member`, a namespace, and so on, in the language's ow
 | [Extract Method](refactorings/extract-method.md) | ``Extract Method `Order.ComputeTax` from `Order.Total` `` |
 | [Extract Object from Arguments](refactorings/extract-object-from-arguments.md) | ``Extract Object `Money` from Arguments of `Order.Add` `` |
 | [Inline Function](refactorings/inline-function.md) | ``Inline Function `Order.Total` `` |
+| Inline Variable | ``Inline Variable `subtotal` in `Order.Total` `` |
 | [Join Nested Ifs](refactorings/join-nested-ifs.md) | ``Join Nested Ifs in `Order.Total` `` |
 | [Make Method Static](refactorings/make-method-static.md) | ``Make Static `Order.Total` `` |
 | [Convert Static Method to Instance Method](refactorings/convert-to-instance-method.md) | ``Make Instance `Pricing.Total` on `Order` `` |
 | [Move Statement into Branches](refactorings/move-statement-into-branches.md) | ``Move Statement into Branches in `Order.Total` `` |
 | [Move Static Member](refactorings/move-static-member.md) | ``Move `Order.Tax` -> `Pricing.Tax` `` |
+| Remove Dead Assignment | ``Remove Dead Assignment `subtotal` in `Order.Total` `` |
 | [Reorder Parameters](refactorings/reorder-parameters.md) | ``Reorder Parameters of `Order.Quote` `` |
 | [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md) | ``Replace `Order.Sum` with `Order.Total` `` |
 | [Replace Parameter with Value](refactorings/replace-parameter-with-value.md) | ``Replace Parameter `rate` of `Order.Total` with Value`` |
