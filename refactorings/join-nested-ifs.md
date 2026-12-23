@@ -77,7 +77,7 @@ There it can clash with another declaration, or capture a name that meant a fiel
   In C#, each of the two conditions has the type `bool` before any conversion, so an `if` that calls `operator true` or an implicit conversion, or whose condition is `dynamic`, is refused.
 - C#: neither condition, nor an operand of either, has a constant value (H-9).
 - C#: no variable that the inner condition declares is:
-  - named the same as anything declared or mentioned in the block that would contain it, outside the inner `if`, including nested functions and the outer condition;
+  - named the same as anything declared or mentioned in the block that would contain it, outside the inner `if`, including nested functions, the outer condition, and code there that `#if` leaves out in this configuration;
   - captured by a lambda, local function, or query expression;
   - aliased by a `ref` local or a pointer.
 - C++: the outer condition creates no temporary with a non-trivial destructor, which would live until after the inner condition.
@@ -98,7 +98,7 @@ There it can clash with another declaration, or capture a name that meant a fiel
 - A comment between the two headers (refused).
 - A truth test with an observable effect: Python `__bool__` that counts its calls (joined, with the same count); C# `operator true` that logs (refused).
 - C#: a `dynamic` condition, and a condition of a type with an implicit conversion to `bool` (refused).
-- C#: an inner `o is T t` or `out var x` used only in the inner body (joined); the same name declared by a later `if` in the block, or used after the `if` for a field that it assigns (refused).
+- C#: an inner `o is T t` or `out var x` used only in the inner body (joined); the same name declared by a later `if` one block deeper (in the same block, the original does not compile), or used after the `if` for a field that it assigns (refused).
 - C#: a variable of the inner condition captured by a lambda, with a `goto` back to before the `if` (refused).
 - C#: `??`, `?:`, an assignment, and `||` as either condition, which need parentheses.
 - C#: outer and inner bodies without braces; `if (a) if (b) s(); else t();` (refused: the `else` is the inner one's); a joined `if` that is itself followed by the `else` of another, `if (x) { if (a) if (b) s(); } else t();`.

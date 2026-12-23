@@ -103,7 +103,7 @@ The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-captur
   - Java: `&&` on `boolean` or `Boolean`; Rust and Go: `&&` on `bool`.
 - C#: no operand has a constant value (H-9); [Simplify Constant Condition](simplify-constant-condition.md) is the step for those.
 - C#: no variable that `b` (every operand after the first) declares is:
-  - used, or its name mentioned at all, in the containing scope outside the `if` statement;
+  - used, or its name mentioned at all, in the containing scope outside the `if` statement, also in code there that `#if` leaves out in this configuration;
   - captured by a lambda, local function, or query expression;
   - aliased by a `ref` local or a pointer.
 

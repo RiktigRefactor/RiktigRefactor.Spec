@@ -116,6 +116,7 @@ The hazards that need a check are:
 - Every condition binds to a built-in `==` of [the table below](#types-of-the-variable), and evaluates it in the same type `T`, after the language's conversions of `v` and the constant.
 - Each constant of the first statement, converted to `T`, is unequal to each constant of the second statement, converted to `T`.
   Compare values, not names or spellings: two members of an enumeration can have one value, and in Python `1 == True` and `0 == False`.
+  C#, C++: when a constant is a member of an enumeration in the workspace, no `#if` that can differ between configurations is in the project or one that it uses, since it could give two members one value there.
   Constants within one statement need no comparison, since that statement's own conditions do not change.
 
 ### The variable
@@ -125,10 +126,11 @@ The hazards that need a check are:
   In C#, a parameter of a primary constructor is refused, since the compiler can make it a field.
 - `v` is not itself a reference: C# `ref`, `in`, `out`, and `ref readonly` parameters and `ref` locals, and C++ references, are refused.
   C and C++ `volatile` variables are refused: their reads are observable.
+- C#, C++: code of the function that `#if` leaves out in this configuration does not mention `v`.
 - Every use of `v` in the function, including nested functions, is one that this list allows:
   - a read of its value;
   - its declaration or an assignment to it (including compound assignment, increment, and a pattern or loop that binds it), in the function itself and outside the first statement;
-  - C#: an `out` argument, outside the first statement, of a call that returns no reference or `ref struct`, and that has no argument or receiver that is a `ref struct`, so that the reference cannot outlive the call.
+  - C#: an `out` argument, outside the first statement, of a call that returns no reference or `ref struct`, and that has no argument or receiver that is a `ref struct`, so that the reference cannot outlive the call; this rule holds as well for the call that declares `v`, with `out var v`.
 
   Everything else is refused: any assignment in the first statement or in a nested function, any other reference to `v` or its address (C# `ref` and `in`, an extension method with a `ref this` parameter, `&v`; C++ `&v`, binding to a reference, or capture by reference; Go `&v`, or a method with a pointer receiver), and deletion.
   Where the reference is made does not matter: `int& r = v;` before the statements lets a body change `v`.

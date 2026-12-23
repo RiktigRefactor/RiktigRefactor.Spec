@@ -132,11 +132,6 @@ TypeScript:
 
 Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs, and Chain Exclusive Ifs.
 
-- [ ] Spec fixes found while implementing C#:
-  - Join Nested Ifs: the required case with a later `if` declaring the same name does not compile (CS0136) unless that `if` is one block deeper.
-  - Chain Exclusive Ifs: `#if` can give two enumeration members the same value in another configuration; C# refuses.
-  - Split, Join and Chain: C# also refuses when code left out by `#if` elsewhere in scope mentions the variable.
-  - Chain Exclusive Ifs: the `out` argument rule should also cover the call that declares `out var v`.
 - [ ] Spec points found while implementing Python:
   - Consolidate, Move, Split and Join: refusing recorded source text that spans lines is unnecessary in Python, where lines inside a string are never re-indented.
   - Move Statement into Branches: refusing a one-line branch that gets no copy, such as `if a: return None`, is unnecessary in Python.
