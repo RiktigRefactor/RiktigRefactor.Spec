@@ -48,7 +48,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 - [ ] Decide whether guidance assumes the CLI or the MCP tools (the draft assumes the CLI).
 - [ ] Run the lychee link check on the PR (lychee isn't installed in cloud sessions; only the relative links and fragments were checked by script).
 - [ ] Map the habit-hooks smell catalog to refactorings by name once the catalog is known; the draft tells the reader to pick from the smell.
-- [ ] `interfaces.md` lists seven refactorings as MCP tools, but 13 are specified: update it.
 - [ ] Add a one-line purpose per refactoring spec to the README index (cheaper to read than the 70 KB of specs).
 - [ ] Spec gaps the guidance exposed, for the roadmap:
   - Extract function or method (Extract IIFE has no follow-up that names the function).
@@ -111,6 +110,14 @@ TypeScript:
 - [ ] No case reaches the `type-would-change` refusal yet.
   Decorator-metadata selections; `using` untested; `.node-version` 22 vs 24 LTS.
   Values reaching a renamed property through `any` or `as` aren't detected (documented limitation).
+
+## New refactorings on `if` statements
+
+Consolidate duplicate conditional fragments, Move statement into branches, Split and-condition, Join nested ifs, and Chain exclusive ifs.
+
+- [ ] C#: implement the five against their pages in the Spec's `refactorings/`.
+  The C# rules were written without a .NET SDK, so confirm them with the required edge cases, first those for scopes, `using` declarations, and delegate equality.
+- [ ] Python (later): review and merge the open Python PRs [29](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/29) (Consolidate and Move statement), [27](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/27) (Split and Join), and [33](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/33) (Chain), after checking them against the pages.
 
 ## C#: correctness review
 

@@ -21,19 +21,24 @@ Names are qualified (`Type.member`, a namespace, and so on, in the language's ow
 | Refactoring | Subject template |
 | --- | --- |
 | [Rename](refactorings/rename.md) | ``rename `Order.Totl` -> `Order.Total` `` |
+| [Chain exclusive ifs](refactorings/chain-exclusive-ifs.md) | ``chain exclusive ifs in `Order.Total` `` |
+| [Consolidate duplicate conditional fragments](refactorings/consolidate-duplicate-conditional-fragments.md) | ``consolidate duplicate conditional fragments in `Order.Total` `` |
 | [Extract Constant](refactorings/extract-constant.md) | ``extract constant `Pricing.TaxRate` `` |
 | [Extract Variable](refactorings/extract-variable.md) | ``extract variable `subtotal` in `Order.Total` `` |
 | [Extract Non-capturing Lambda / IIFE](refactorings/extract-iife.md) | ``extract iife in `Order.Total` `` |
 | [Extract Method](refactorings/extract-method.md) | ``extract method `Order.ComputeTax` from `Order.Total` `` |
 | [Extract object from arguments](refactorings/extract-object-from-arguments.md) | ``extract object `Money` from arguments of `Order.Add` `` |
 | [Inline Function](refactorings/inline-function.md) | ``inline function `Order.Total` `` |
+| [Join nested ifs](refactorings/join-nested-ifs.md) | ``join nested ifs in `Order.Total` `` |
 | [Make method static](refactorings/make-method-static.md) | ``make static `Order.Total` `` |
 | [Convert static method to instance method](refactorings/convert-to-instance-method.md) | ``make instance `Pricing.Total` on `Order` `` |
+| [Move statement into branches](refactorings/move-statement-into-branches.md) | ``move statement into branches in `Order.Total` `` |
 | [Move static member](refactorings/move-static-member.md) | ``move `Order.Tax` -> `Pricing.Tax` `` |
 | [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md) | ``replace `Order.Sum` with `Order.Total` `` |
 | [Replace parameter with value](refactorings/replace-parameter-with-value.md) | ``replace parameter `rate` of `Order.Total` with value`` |
 | [Return from each branch](refactorings/return-from-each-branch.md) | ``return from each branch in `Order.Total` `` |
 | [Simplify constant condition](refactorings/simplify-constant-condition.md) | ``simplify constant condition in `Order.Total` `` |
+| [Split and-condition](refactorings/split-and-condition.md) | ``split and-condition in `Order.Total` `` |
 | [Split Variable](refactorings/split-variable.md) | ``split variable `tax` from `Order.Total.amount` `` |
 | [Unroll loop](refactorings/unroll-loop.md) | ``unroll loop in `Order.Total` `` |
 
