@@ -111,6 +111,14 @@ TypeScript:
   Decorator-metadata selections; `using` untested; `.node-version` 22 vs 24 LTS.
   Values reaching a renamed property through `any` or `as` aren't detected (documented limitation).
 
+## New refactorings on `if` statements
+
+Consolidate duplicate conditional fragments, Move statement into branches, Split and-condition, Join nested ifs, and Chain exclusive ifs.
+
+- [ ] C#: implement the five against their pages in the Spec's `refactorings/`.
+  The C# rules were written without a .NET SDK, so confirm them with the required edge cases, first those for scopes, `using` declarations, and delegate equality.
+- [ ] Python (later): review and merge the open Python PRs [29](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/29) (Consolidate and Move statement), [27](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/27) (Split and Join), and [33](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/33) (Chain), after checking them against the pages.
+
 ## C#: correctness review
 
 - [ ] Generated code and source generators (beyond the existing refusals and the test that a rename changing generated output is refused).
