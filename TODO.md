@@ -46,7 +46,9 @@ Needs the owner's decision:
   Pick one and spec it (also how it sits with `status: success` in the JSON).
 - [ ] Spec the `Refactor:` trailer grammar for every refactoring (only rename has an example) and whether it uses qualified names; settle together with `verify-commit`.
   Decide whether `commit.trailer` holds only `Refactor:` (C# and Python currently put both trailers in it).
-- [ ] Add subject templates to `commit-message-generation.md` for the refactorings it doesn't list (C#: inline variable, remove dead assignment, remove unused using, introduce guard clause; Python has 14 of its own wording).
+- [ ] Add subject templates to `commit-message-generation.md` for the refactorings it doesn't list, such as Inline Variable, Remove Dead Assignment, Remove Unused Import / Using and Introduce Guard Clause.
+  Python, Java and TypeScript name the variable or import (``Inline Variable `Order.total.x` ``); C# names only the member (``Inline Variable in `Order.Total` ``).
+  Also say whether names include the namespace or package: C# includes it, Java leaves it out.
   Consider a descriptor field so new refactorings must supply one.
 - [ ] Spec: whether the prefix on/off setting needs a mechanism (neither tool has one).
 - [ ] Spec says every successful result includes `commit`; Python only emits it with `--commit-message` or `--commit`.
