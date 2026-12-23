@@ -4,10 +4,14 @@
 
 A refactoring is correct if, for every input, the refactored program has the same **observable behavior** as the original: the same return values, outputs, side effects in the same order, and the same exceptions (by type and message) raised at the same points in the effect sequence.
 
+It is critical that **tests** not be required nor expected.
+These refactorings must be reliable even when the code being refactored lacks test coverage.
+
 Out of scope (see [limitations.md](limitations.md)): performance, memory/allocations, stack depth, stack-trace contents, and compiler warnings.
 
 A warning that a refactoring adds or removes is not a change of behavior, even where a build setting turns warnings into errors.
 When the refactoring can be written in a form that adds no warning, the tool writes that form; when it cannot, it still proceeds rather than refusing.
+
 
 ## Soundness over completeness
 
