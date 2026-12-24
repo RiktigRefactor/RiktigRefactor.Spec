@@ -95,6 +95,8 @@ Parameters are passed by value or by reference following the same rules as Extra
 - A non-static member has the cv-qualifiers of the enclosing function, so `this` has the same type; it has no ref-qualifier.
 - The new function is never `noexcept`: an exception leaving a `noexcept` function ends the program at once, where before a handler in the enclosing function could catch it.
 - The new function is `constexpr` when the enclosing function is `constexpr` or a lambda, and `consteval` when it is `consteval`; otherwise a constant initialization could silently become a dynamic one.
+  It is left out only when every path through the selection reaches something that is never evaluated at compile time, such as a `throw` or a call of a function that is not `constexpr`; when only some paths do, the enclosing function can still be a constant on the others.
+  Refuse when the selection could be part of a constant evaluation and a compiler could reject the new function as `constexpr`.
 - Templates: template parameters of the enclosing function that the selection mentions become template parameters of the new function, named explicitly at the call; a member of a class template is a member of the template, defined with the same template header.
 - The return type is written out, or deduced as Extract IIFE's lambda deduces it; the definition comes before the call, so a deduced type is known there.
   For a selection that returns it is always written out.
