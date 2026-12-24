@@ -5,6 +5,7 @@ These tools should work well for people using AI agents like Claude, and for the
 ## Mechanisms
 
 - **Skill per repo.** Each language repo ships a skill (`SKILL.md`) explaining: what each refactoring does and when to use it; how to express selections; how to read refusals and adjust; when to batch; that refactoring commits should be kept separate from behavior changes.
+  For when to use what, it has the table [By goal](refactorings/when-and-why.md#by-goal), cut to what the tool supports, and a link to the page.
   The tool embeds it, and `skill` on the CLI prints it to stdout.
   It tells CLI callers to always pass `--selection-pattern`.
 - **Agent-quality MCP tool descriptions.** Often the only documentation an agent reads.
@@ -37,7 +38,7 @@ It holds:
 
 1. The tool's name as the heading, and one sentence, in a block quote, on what the tool does and that it refuses when it cannot prove a change safe.
 1. How to install it, how to run `skill`, and how to start the MCP server.
-1. A section `Docs`, a list of links with a few words on each: the `SKILL.md`, the command line, the refactorings with their status, the refusal codes, the limitations, and the Spec's guidance on when and why to refactor.
+1. A section `Docs`, a list of links with a few words on each: the `SKILL.md`, the command line, the refactorings with their status, the refusal codes, the limitations, and the Spec's guidance on [when and why to refactor](refactorings/when-and-why.md).
 
 Links are absolute, and to the raw text of the files.
 It repeats nothing else from the pages that it links to, so it seldom needs a change.

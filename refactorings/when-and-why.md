@@ -1,0 +1,234 @@
+# When and why to refactor
+
+Which refactoring to use, what it gains, and when to leave the code alone, for people and for AI agents.
+What each one does exactly, and what it refuses, is on its [page](README.md).
+
+## Why use the tool
+
+A refactoring changes how code is written, and not what it does.
+Done by hand, it needs tests to show that nothing broke.
+The tool needs none: it proves the change safe, or refuses.
+So it also works on the code that needs it most, which has no tests.
+Only an experimental refactoring still needs a review and tests, as it has not earned that trust yet.
+
+- Use the tool for every change that one of these refactorings covers, also when the edit looks easy.
+- Refactor for a reason: to make the next change easy, to make code testable, or to understand it.
+  Do not improve code that nobody has to read or change.
+- Refactor first, then change behavior, in separate commits.
+  A reviewer can then skip the first and read the second.
+- Take small steps.
+  Several refactorings in a row, each committed, are easier to follow and to undo than one big change.
+- When the user asked only for a fix or a feature, make only the refactorings that it needs, and say which.
+
+## With the CLI or with MCP
+
+The two do the same, and the names map to each other: `extract-method` is the MCP tool `extract_method`, and `--new-name` is `newName` in its `options`.
+
+1. Choose the refactoring below, and check that the language's tool has it, and whether it is [experimental](../correctness-and-refusal-principles.md#experimental-refactorings): CLI `--help`, MCP `list_refactorings`.
+   Do not opt in to an experimental one without telling the user, and review its result.
+1. Point at the code with a [`selectionPattern`](../request-and-result-protocol.md#locating-by-pattern).
+1. Read the preview, or apply at once (`--apply`, `apply: true`) and read the diff.
+   The tool shows that behavior is the same, not that the new name is good or that you chose the right code.
+1. Read the warnings.
+   [`visible-outside-workspace`](../correctness-and-refusal-principles.md#visible-outside-the-workspace) means that callers in other repositories may need the same change.
+1. When you commit, commit it alone, with the message that the tool suggests.
+
+When the tool refuses:
+
+- Do what its suggestion says: often another selection, or a refactoring to do first.
+  `explain-refusal` and `explain_refusal` say more.
+- An `allow…` option gives up a guarantee, so ask the user first.
+- Do not make the same change by hand without telling the user that nothing has checked it.
+- A refusal is a fact about the code: something there may depend on what you want to change.
+
+## By goal
+
+| You want to | Use |
+| --- | --- |
+| Say what something is | [Rename](rename.md), [Extract Variable](extract-variable.md), [Extract Constant](extract-constant.md) |
+| Shorten a long function | [Extract Method](extract-method.md), after [Split Variable](split-variable.md) or [Extract IIFE](extract-iife.md) where it is refused |
+| Test one part of a function | [Extract Method](extract-method.md), then [Make Method Static](make-method-static.md) if it needs no object |
+| Put behavior where its data is | [Make Method Static](make-method-static.md), [Move Static Member](move-static-member.md), [Convert Static Method to Instance Method](convert-to-instance-method.md) |
+| Remove duplication | [Replace Duplicate Method with Call](replace-duplicate-method.md), [Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md), [Extract Constant](extract-constant.md) |
+| Simplify a signature | [Extract Object from Arguments](extract-object-from-arguments.md), [Replace Parameter with Value](replace-parameter-with-value.md), [Reorder Parameters](reorder-parameters.md) |
+| Untangle conditions | [Split And-Condition](split-and-condition.md), [Join Nested Ifs](join-nested-ifs.md), [Chain Exclusive Ifs](chain-exclusive-ifs.md), [Return from Each Branch](return-from-each-branch.md) |
+| Specialize code for one case, then simplify it | [Inline Function](inline-function.md), [Unroll Loop](unroll-loop.md), [Simplify Constant Condition](simplify-constant-condition.md) |
+| Remove a needless layer | [Inline Function](inline-function.md) |
+
+## Names
+
+### [Rename](rename.md)
+
+- **When**: a name is wrong, vague or abbreviated, or no longer fits after a change; or you had to read the code to learn what a name means.
+- **Why**: names are what readers see first, and a search and replace also changes strings and other symbols with that name, and misses overrides.
+- **Not when**: you do not know yet what the thing does.
+  Read or extract first, or take an honest name such as `parseAndSave`, which shows what to split next.
+
+### [Extract Variable](extract-variable.md)
+
+- **When**: an expression takes thought to read, or a part of a long statement deserves a name; also before [Reorder Parameters](reorder-parameters.md), when the order of the arguments matters.
+- **Why**: the name explains the expression without a comment, and a debugger can show the value.
+- **Not when**: the best name only repeats the expression.
+
+### [Extract Constant](extract-constant.md)
+
+- **When**: a literal has a meaning that its value does not tell, or the same fact is written in several places.
+- **Why**: the fact has a name, and one place to change.
+- **Not when**: equal literals mean different things.
+  Give `additionalOccurrences` only for the same fact.
+
+### [Split Variable](split-variable.md)
+
+- **When**: one variable holds different things one after another, such as `temp` or `result`.
+- **Why**: each value gets a name of its own, and an extraction that was refused for the shared variable becomes possible.
+- **Not when**: the variable collects one result over several assignments, such as a sum.
+
+## Functions
+
+### [Extract Method](extract-method.md)
+
+- **When**: a part of a function does one thing that you can name, a comment introduces a block, or you want to test or reuse a part.
+- **Why**: the function reads as a list of steps, and the part's parameters show what it depends on.
+- **Not when**: you can find no good name, or the part would need most of the function's variables.
+  Select another part, or [split variables](split-variable.md) first.
+
+### [Extract Non-capturing Lambda / IIFE](extract-iife.md)
+
+- **When**: you want to see what a block of a long function reads and writes before deciding where it belongs, or the function around it has to keep it for now.
+- **Why**: the block gets a boundary with explicit inputs and outputs, while the code stays in its place.
+- **Not when**: you already have a name for it: use [Extract Method](extract-method.md).
+  An IIFE is a step on the way, and seldom a good end.
+
+### [Inline Function](inline-function.md)
+
+- **When**: the body says as much as the name, a function was cut at the wrong place, or one call needs its own version of the code.
+- **Why**: the code can be read, and divided again, in one place.
+- **Not when**: the function names a concept, or many callers would each get a long body.
+
+### [Return from Each Branch](return-from-each-branch.md)
+
+- **When**: each branch only sets a variable that is returned right after.
+- **Why**: a reader of one branch is done at its `return`.
+- **Not when**: more code will have to run after the branches.
+
+## Signatures
+
+### [Extract Object from Arguments](extract-object-from-arguments.md)
+
+- **When**: the same parameters travel together, or a list of parameters is too long to read.
+- **Why**: the group gets a name, and a type to which behavior can move.
+- **Not when**: the parameters have nothing in common but the function.
+
+### [Replace Parameter with Value](replace-parameter-with-value.md)
+
+- **When**: every call passes the same literal.
+- **Why**: the parameter offers a choice that nobody makes, and branches on it may now be [constant](simplify-constant-condition.md).
+- **Not when**: callers outside the workspace pass something else.
+
+### [Reorder Parameters](reorder-parameters.md)
+
+- **When**: the order surprises callers, differs from similar functions, or must change before another step, such as making the first parameter the receiver.
+- **Why**: calls are easier to read, and harder to get wrong.
+- **Not when**: outside callers exist and the parameters have the same type, since their calls would still compile, with the values swapped.
+
+## Where code lives
+
+### [Make Method Static](make-method-static.md)
+
+- **When**: a method uses little of its object, is to move to another type, or is hard to test because the object is hard to create.
+- **Why**: its dependencies become parameters, and a static method can move.
+- **Not when**: the method belongs to its object and stays there.
+
+### [Move Static Member](move-static-member.md)
+
+- **When**: a function or constant is used more by another type or module than by its own, or a file holds unrelated things.
+- **Why**: things that change together are together, and a change touches fewer files.
+- **Not when**: the new place would have to depend on the old one.
+
+### [Convert Static Method to Instance Method](convert-to-instance-method.md)
+
+- **When**: a static method works mostly on one of its parameters, whose type is yours to change.
+- **Why**: behavior is next to its data, and is found on the object.
+- **Not when**: the type should not know about this concern, such as a data type and a report about it.
+
+### [Replace Duplicate Method with Call](replace-duplicate-method.md)
+
+- **When**: two methods are the same but for names, comments and layout.
+- **Why**: a fix is made once.
+- **Not when**: they are equal by accident, and will change for different reasons.
+
+## Conditions and loops
+
+### [Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md)
+
+- **When**: every branch ends with the same statement.
+- **Why**: it shows that the statement does not depend on the condition, and the branches keep only what differs.
+- **Not when**: the branches are about to go different ways.
+
+### [Move Statement into Branches](move-statement-into-branches.md)
+
+- **When**: a statement after an `if` is to differ between the branches, or could be simplified in each.
+- **Why**: each branch then holds the whole case, and can change alone.
+- **Not when**: the statement is the same for every case and will stay so: this is the opposite of the refactoring above.
+
+### [Split And-Condition](split-and-condition.md)
+
+- **When**: one part of the condition needs a branch, a message or a comment of its own, or a test should show which part failed.
+- **Why**: code can go between the two tests.
+- **Not when**: you only want it shorter; the nested form is longer.
+
+### [Join Nested Ifs](join-nested-ifs.md)
+
+- **When**: an `if` holds only another `if`.
+- **Why**: one level less, and one condition that can get a name with [Extract Variable](extract-variable.md).
+- **Not when**: something will go between the two.
+
+### [Chain Exclusive Ifs](chain-exclusive-ifs.md)
+
+- **When**: ifs in a row compare one variable with different values.
+- **Why**: a chain shows that at most one body runs.
+- **Not when**: the bodies are meant to be independent rules that only happen to exclude each other today.
+
+### [Simplify Constant Condition](simplify-constant-condition.md)
+
+- **When**: a condition is made of literals, mostly after another refactoring wrote a value in place of a name.
+- **Why**: the code that can never run goes away.
+- **Not when**: the condition is a switch that someone edits by hand; ask first.
+
+### [Unroll Loop](unroll-loop.md)
+
+- **When**: a loop with a few fixed values treats some of them differently, or its body is hard to follow because of an index.
+- **Why**: each copy can be simplified for its value, and the copies show what really repeats.
+- **Not when**: the passes are alike: the loop says that better.
+
+## Common sequences
+
+Move behavior to its data:
+
+1. [Extract Method](extract-method.md) on the part that uses another object.
+1. [Make Method Static](make-method-static.md), if the tool made an instance method.
+1. [Convert Static Method to Instance Method](convert-to-instance-method.md), with the other object as the receiver.
+1. [Rename](rename.md), as the type's name need not be in the method's name any more.
+
+Get a part of a long function under test:
+
+1. [Split Variable](split-variable.md) where a variable has several meanings.
+1. [Extract Method](extract-method.md) on the calculation, leaving input and output outside.
+1. [Make Method Static](make-method-static.md), so that a test needs no object.
+
+Remove a flag parameter that every call sets the same way:
+
+1. [Replace Parameter with Value](replace-parameter-with-value.md).
+1. Inline Variable, where the language's tool has it.
+1. [Simplify Constant Condition](simplify-constant-condition.md).
+
+Turn repeated code into data:
+
+1. [Unroll Loop](unroll-loop.md) or [Inline Function](inline-function.md), so that the copies are next to each other.
+1. Simplify each copy, and [rename](rename.md) until equal things look equal.
+1. [Extract Method](extract-method.md) on one copy, with what differs as parameters.
+
+## What the tools cannot do yet
+
+Do these by hand, and say so: near-duplicates, extracting a class or an interface, moving instance state or types, replacing a global with a parameter, and replacing a conditional with polymorphism.
+Do the steps before and after them with the tool, so that the part without a proof is small.

@@ -11,7 +11,7 @@ When Riktig cannot prove a transformation is safe, it refuses with a clear reaso
 
 A conservative tool that is always right beats a clever one that is right 99.9% of the time.
 
-This repo holds the cross-language specification, with a page for each [refactoring](refactorings/README.md).
+This repo holds the cross-language specification, with a page for each [refactoring](refactorings/README.md) and guidance on [when and why](refactorings/when-and-why.md) to use it.
 Each language has its own implementation repo.
 
 ## Performance
