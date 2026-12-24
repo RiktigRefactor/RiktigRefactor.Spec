@@ -181,7 +181,7 @@ This includes code elsewhere that `#if` compiles differently there, such as a `u
 ## Files that the build writes
 
 A tool does not edit a file that it can recognize as generated: by its name, its header, its directory, or because a build file names it as something the build may write.
-It refuses a refactoring that would have to.
+It refuses a refactoring that would have to, with `generated-code`.
 A file that the build overwrites without any of these signs, such as one written by a program that the build runs, is treated as source, so the next build undoes the change in it.
 
 ## Static Analyzers

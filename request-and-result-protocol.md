@@ -145,6 +145,8 @@ Only these are common to all languages:
 - `internal-verification-failed` (see [correctness-and-refusal-principles.md](correctness-and-refusal-principles.md)).
 - `selection-pattern-mismatch`, `invalid-selection-pattern`, `pattern-not-found` and `pattern-ambiguous`, because [Checking the location](#checking-the-location) and [Locating by pattern](#locating-by-pattern) work the same in every language.
 - `input-has-errors`: the code has errors, or something that it needs is missing (see [A workspace that compiles](correctness-and-refusal-principles.md#a-workspace-that-compiles), also for the Python tools, which use a code of their own).
+- `generated-code`: the change would edit code that the tool recognizes as generated (see [Files that the build writes](limitations.md#files-that-the-build-writes)).
+- `several-file-names`: a file to edit has several names on disk (hard links), and the tool can't check the change under each (see [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files)).
 - `experimental-refactoring`: the refactoring needs the option `experimental` (see [Experimental refactorings](correctness-and-refusal-principles.md#experimental-refactorings)).
 - The warning `comment-lost`: a comment or documentation is dropped (see [Trivia](correctness-and-refusal-principles.md#trivia)).
 - The warning `visible-outside-workspace`: code outside the workspace could be using a declaration that is renamed, removed, moved, or given another signature (see [Visible outside the workspace](correctness-and-refusal-principles.md#visible-outside-the-workspace)).
