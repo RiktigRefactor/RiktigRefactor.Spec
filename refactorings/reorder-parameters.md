@@ -9,6 +9,7 @@ Change the order of a function's parameters, and update every call in the worksp
 - A cursor on the declaration of the function, or on any reference to it.
 - `parameters`: the names of all the parameters, in the new order.
   A receiver (`self`, `cls`, the `this` parameter of a C# extension method or a TypeScript function, a Rust `self`, a Go receiver) is not listed and stays where it is.
+  Python's `*args` and `**kwargs` are listed too, without their stars.
   Refuse if a name is missing, unknown or repeated, or if the order does not change.
   The names are those in the declaration that the cursor resolves to; other declarations of the same function may name their parameters differently, and are matched by position.
 - `allowEvaluationOrderChanges` (optional, default `false`): see [Evaluation order](#evaluation-order).
@@ -53,6 +54,7 @@ q = quote(sku(), price=price(), qty=qty())
 
 Leading arguments that still fill the same positions stay positional.
 From the first one that does not, every argument is named.
+An argument that the call already names keeps its name and its place in both forms, as long as the call stays valid, since its name decides which parameter it fills.
 
 ### Dependent arguments, other languages
 
@@ -111,6 +113,7 @@ The parts that belong to two parameters whose relative order changes must be ind
 - C++ and Rust: parameters are destroyed in an order that depends on their position.
   Refuse unless at least one of the two types has no destructor with an observable effect.
   Freeing memory is not an observable effect.
+- Python: when a call returns, CPython lets go of the arguments in the order of the parameters, which is a [limitation](../limitations.md#when-the-runtime-frees-an-object).
 
 ## Algorithm (normative outline)
 
@@ -141,6 +144,7 @@ The parts that belong to two parameters whose relative order changes must be ind
   Ones that do include GCC's `format` and `nonnull`, which count parameters, and C# `[InterpolatedStringHandlerArgument]`, which passes earlier arguments to a later one.
 - Its body does not observe the order of its parameters: Python `locals()`, `vars()` and `dir()` without an argument, `eval`, `exec` and frame inspection; JavaScript `arguments` and `eval`.
 - It is not overloaded by TypeScript overload signatures or Python `typing.overload`.
+- Python: it has no type comment for its signature (`# type: (int, str) -> None`), which gives the types by position.
 
 ### The new order
 
@@ -183,6 +187,7 @@ The second form, and naming after an omitted argument, need every argument from 
 These are not:
 
 - C#: a call that passes `params` elements one by one, and a call in an expression tree where the compiler does not allow named arguments.
+- C#: a call with a `ref`, `out` or `in` parameter whose arguments contain an `await` or a `ref` assignment, since the compiler cannot keep a reference across an `await`, and the assignment can make it refer to something else.
 - Python: an argument for a positional-only parameter, or one that `*args` collects.
 - Python: a method with overrides that name the parameter differently, since the override that runs decides which names are accepted.
   In C#, the names are those of the declaration that the call binds to.
@@ -216,6 +221,7 @@ Tests of calls record the trace of the evaluation.
 - Go: a variable, and a call that changes it.
 - Rust: an argument that moves a variable which another reads.
 - Parameters of the same type, in every kind of call.
+- A local that may be unassigned, beside an argument with a side effect.
 - Calls that already name some arguments, in and out of order; an omitted optional argument that moves before a given one.
 - C# `params`, called with elements and with an array; Python positional-only and keyword-only parameters.
 - A recursive call; a call nested in an argument of another call to the same function.

@@ -157,7 +157,10 @@ The statement has no label in it or on it.
 
 ### Re-indenting
 
-Re-indenting a statement does not change it: refuse when it has text that a language feature records and that spans lines, such as an expression inside a Python template string or an f-string `=` field that continues onto another line.
+Lines that begin inside a string literal are not re-indented.
+This includes the expressions inside a Python f-string or template string, so the text that an f-string `=` field or a template string records does not change, and Python has nothing to refuse.
+
+In the other languages, refuse when the statement has text that a language feature records, that spans lines, and that re-indenting would change.
 Where the text is [caller information](#caller-information) (C# `[CallerArgumentExpression]`), its option applies.
 
 ### Directives and macros
@@ -203,7 +206,8 @@ Refactorings that move expressions, or change how a value reaches a function, ke
 Some refactorings can only do that when the expressions involved are independent.
 
 Two expressions are **independent** when evaluating them in either order gives the same behavior: at most one of them has an observable effect (a write that the other or later code can see, I/O, throwing, or never returning), and neither reads anything the other writes.
-Reading a local variable or parameter that neither expression writes, and a literal, are always independent of anything.
+Reading a local variable or parameter that is certainly assigned and that neither expression writes, and a literal, are always independent of anything.
+Reading a local that may be unassigned, such as an unbound one in Python or a `let` before its declaration in JavaScript, can throw.
 When the tool cannot prove two expressions independent, it treats them as dependent.
 
 Where a language leaves an order unspecified (for example C++ function arguments, or Go operands that are not calls), the original program may already run in any of the allowed orders.

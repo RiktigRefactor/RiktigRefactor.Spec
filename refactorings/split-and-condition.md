@@ -73,7 +73,8 @@ Both forms evaluate `a`; evaluate `b` only when `a` is true; and run the body on
 What remains is how each operand's truth is tested, when temporaries are destroyed, and which scope holds the variables that `b` declares:
 
 - Python: the Language Reference describes `a and b` as returning `a` when `a` is false, and `if` as then testing the truth of that value, which would call a false `a`'s `__bool__` twice where the nested form calls it once.
-  CPython compiles a boolean operator in a condition to conditional jumps instead, testing each operand's truth once and releasing its value right after, in both forms; this was checked on CPython 3.12 to 3.15 with `__bool__`, `__len__`, and `__del__` that log their calls.
+  CPython compiles a boolean operator in a condition to conditional jumps instead, testing each operand's truth once and releasing its value right after, in both forms; this holds from CPython 3.7, and was checked up to 3.15 with `__bool__`, `__len__`, and `__del__` that log their calls.
+  CPython 3.5 and 3.6 can make the value of `a and b` and test it again, so refuse there where an operand may be tested twice, unless testing it has no observable effect.
   An implementation must have a test that fails if its interpreter stops doing this.
 - C#: with a user-defined `&` and `operator true`/`operator false`, `a && b` calls `operator false` on `a` and `operator &`, and the `if` then calls `operator true` on the result; the nested form calls `operator true` on each operand.
   With a `dynamic` operand, the runtime chooses among these calls, and the nested form converts each operand on its own instead.

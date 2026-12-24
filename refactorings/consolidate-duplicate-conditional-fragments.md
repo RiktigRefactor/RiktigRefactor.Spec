@@ -130,7 +130,7 @@ A statement that every branch starts with would run before the condition instead
 - Copies that differ only in a comment (consolidated; a lost comment gives `comment-lost`).
 - One-line branches (`if a: x`) and statements after a semicolon (refused or handled).
 - A `global` declaration and an annotated assignment in a class body (refused).
-- An expression that continues onto another line inside a Python template string (refused), and C# `[CallerArgumentExpression]` with an argument that spans lines, with and without `allowCallerInfoChanges`.
+- An expression that continues onto another line inside a Python template string or f-string `=` field (accepted, with that line not re-indented), and C# `[CallerArgumentExpression]` with an argument that spans lines, with and without `allowCallerInfoChanges`.
 - C#: a branch with a `using` declaration, where the trace shows the disposal and the statement in order, also with labels before the declaration (refused).
 - C#: a statement with a lambda, added to a `HashSet<Action>` in a loop that takes both branches (refused).
 - C#: a statement that uses a local of its branch with the same name in every branch (refused).

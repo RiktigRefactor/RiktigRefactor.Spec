@@ -77,7 +77,7 @@ Exactly one copy runs whenever the statement ran, so H-7 and H-8 cannot arise on
 - In each branch that gets a copy, every name of the statement binds to the same symbol as after the `if`: no local, local function, pattern variable, or `if`-header variable of the branch has that name.
   Assigning a field `x` after the `if` would otherwise assign a branch's own `x`.
 - C#, C++: in every configuration, the `if`, the statement and the code around them are the same (see [Conditional code around a statement](../correctness-and-refusal-principles.md#conditional-code-around-a-statement)).
-- The layout lets the copies go at the ends of the branches (Python: the statement and the last statement of each branch do not share a line with another statement, and no branch is on its header's line).
+- The layout lets the copies go at the ends of the branches (Python: the statement does not share a line with another one, and, in each branch that gets a copy, neither does the last statement, and the branch is not on its header's line).
 
 The implementation then analyzes the result again and refuses when it has a new compile error.
 
@@ -91,10 +91,10 @@ The implementation then analyzes the result again and refuses when it has a new 
 - Branches indented differently.
 - Line continuation inside the statement, and comment lines around it.
 - A statement after a loop or a `match` statement (refused).
-- One-line branches, and a statement that shares its line (refused).
+- A one-line branch that gets a copy, and a statement that shares its line (refused); a one-line branch that gets none, such as `if a: return None` (accepted).
 - A `global` declaration and an annotated assignment at module level (refused).
 - A `global` declaration in a later branch of a name that the statement uses (refused).
-- An expression that continues onto another line inside a Python template string (refused), and C# `[CallerArgumentExpression]` with an argument that spans lines, with and without `allowCallerInfoChanges`.
+- An expression that continues onto another line inside a Python template string or f-string `=` field (accepted, with that line not re-indented), and C# `[CallerArgumentExpression]` with an argument that spans lines, with and without `allowCallerInfoChanges`.
 - C#: a branch with a local that has the name of a field that the statement assigns (refused).
 - C#: a branch with a `using` declaration, where the trace shows the disposal and the statement in order, also with a label before the declaration (refused); the same in a branch that ends with `return`, which gets no copy (accepted).
 - C#: a statement with a lambda, added to a `HashSet<Action>` in a loop that takes both branches (refused).
