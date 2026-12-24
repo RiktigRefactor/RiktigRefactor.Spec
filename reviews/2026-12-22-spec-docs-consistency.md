@@ -8,17 +8,8 @@ Goal: find places where the docs say incompatible things, and rules that are sta
 
 - Line numbers refer to commit `8973b97`.
   Paths are relative to the root of the repo, and `R/` means `refactorings/`.
-- **Real**: the two texts can't both be followed.
-- **Likely**: they conflict on a natural reading.
-- **Possible**: an ambiguity, or a gap between docs.
-- **Raised**: already in another file in `reviews/`, and still unfixed in the spec.
-- D is a disagreement, and F a factual error about a language.
-- Both sides of each finding were read again before it was recorded.
-- A script checked every relative link and `#anchor` and found none broken, so the link problems below are about content only.
-
-## Disagreements: unsafe, or implementations would differ
-
-## Disagreements: protocol, interfaces and process
+- Every finding was resolved in the spec and removed from here; the commits that did it name the finding.
+- A script checked every relative link and `#anchor` and found none broken, so the link problems were about content only.
 
 ## Harmless restatement
 
@@ -31,11 +22,6 @@ Leave these as they are.
 - Language versions in `correctness-and-refusal-principles.md:113-123` and `limitations.md:124-127`: linked and consistent.
 - "Independent" expressions: defined once and linked, which is the model to copy.
 - Extract Method referring to Extract IIFE instead of copying it.
-
-## Factual errors noticed on the way
-
-These are not one doc against another.
-They come from knowledge of the languages; no code was run.
 
 ## Coverage
 
@@ -54,4 +40,3 @@ Not checked:
 - External links.
 - `perf/collect.py` (searched only), `dependabot-auto-merge.yml`, and `.claude/skills` (out of scope).
 - Whether every finding in `2026-12-03.md` is now covered by the spec.
-  "Raised" marks only the overlaps that were noticed.
