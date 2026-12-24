@@ -37,7 +37,8 @@ GitHub Actions on every commit: build, full test suite, naive-implementation mut
   A breaking change is a major version; an additive feature is a minor version; a fix is a patch.
 - A new refusal code is not a breaking change: clients must handle codes they don't recognize.
   It is usually a patch version, and the release notes list each new code with a one-line meaning.
-- Every commit to `main` produces a prerelease, versioned `<next version>-ci.<run number>` everywhere: the tool's own `--version`, git tags, and package registries.
+- Every commit to `main` builds the packages and keeps them as workflow artifacts, but publishes nothing.
+- A prerelease is made on request, by running the publishing workflow by hand, and is versioned `<next version>-ci.<run number>` everywhere: the tool's own `--version`, git tags, and package registries.
   PyPI does not allow that form, so there it is `<next version>a<run number>`.
   On npm it gets the dist-tag `next`.
 - `<next version>` is worked out from the [commit notation](CONTRIBUTING.md) since the last release:

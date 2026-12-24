@@ -140,7 +140,7 @@ TypeScript:
 ## Testing infrastructure
 
 - [ ] VSCode: run the extension in VS Code against a real server (not done since `vscode-languageclient` 12), add `npm run package` to CI, and add the LICENSE file that `package.json` implies.
-- [ ] C#: give `npm-publish.yml` a `concurrency` group; overlapping runs can leave the npm `next` tag on an older prerelease.
+- [ ] C#: give `npm-publish.yml` a `concurrency` group; overlapping publishing runs can leave the npm `next` tag on an older prerelease.
 - [ ] Check that CI is green on `main` in every language repo.
 - [ ] Fuzzing: the nightly run covers riktig-py over the Python corpus, and local runs cover C# and Python.
   Check that the nightly run passes; it needs the `CORPUS_TOKEN` secret.
@@ -166,7 +166,7 @@ Measured 2026-12-24.
 - [ ] C++: key the static LLVM cache on the LLVM version and fetch script, not all of `.mise.toml`.
 - [ ] C++: run `clang-tidy` in parallel (`run-clang-tidy`), and try a compiler cache.
 - [ ] Every repo: set `timeout-minutes` on the jobs that lack it.
-- [ ] C#, Java and TypeScript: publish without running `build-and-test` again after Build and Test passed on the same commit.
+- [ ] C#, Java and TypeScript: build the packages without running `build-and-test` again after Build and Test passed on the same commit.
 - [ ] Fix the flaky TypeScript update-check tests.
 
 ## Releases
