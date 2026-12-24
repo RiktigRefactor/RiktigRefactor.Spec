@@ -40,8 +40,8 @@ C# examples:
 - A `[DllImport]` method with no `EntryPoint`: renaming `strlen` writes `[DllImport("c", EntryPoint = "strlen")]`, so the native function called stays the same.
   The attribute can be on another part of a partial method than the cursor, or on an accessor, whose name comes from the property: refuse where the entry point can't be written.
 
-An inferred `.name` of a JavaScript function or class is not kept this way: it changes, which is a limitation (see [TypeScript](#typescript)).
 This differs from names captured as strings (`nameof` and similar), which change on purpose (see [limitations.md](../limitations.md)).
+An inferred `.name` of a JavaScript function or class changes too, which is a limitation (see [TypeScript](#typescript)).
 
 Conflict repairs that insert casts are never accepted: the tool refuses instead.
 For example, renaming `G(short)` to `F` next to an existing `F(int)` would make `G(1)` call `F(int)`; Roslyn's repair, `F((short)1)`, is not accepted.

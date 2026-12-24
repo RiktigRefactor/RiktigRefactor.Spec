@@ -123,7 +123,6 @@ Suggested fix: decide whether it is planned, and make all three say so.
 Leave these as they are.
 
 - `selectionPattern` in the protocol, the interfaces doc and the agent guidance: different audiences, and linked.
-  Only D28 needs a fix.
 - `report-issue` and consent in the interfaces doc and `ai-agent-support.md:59-64`.
 - The `--commit` refusal codes in the protocol and commit docs: they match.
 - The adversarial pass in `correctness-and-refusal-principles.md:48` and `testing-releases-and-telemetry.md:20-25`: a summary and the detail.
