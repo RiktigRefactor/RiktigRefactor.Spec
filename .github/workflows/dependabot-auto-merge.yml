@@ -6,6 +6,7 @@ on:
   workflow_run:
     workflows:
       - "Check links"
+      - "Tidy Code"
     types: [completed]
 
 permissions:
