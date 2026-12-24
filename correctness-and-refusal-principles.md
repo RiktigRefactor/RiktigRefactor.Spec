@@ -99,11 +99,19 @@ Refusing a directive inside the code to change is not enough:
 - A loop, an `if` without braces or a `try` around a statement in another configuration decides how often a statement that is moved out of it runs, or what runs after it.
 - A call around a statement in another configuration, such as one that takes it in a lambda, can receive its text as [caller information](#caller-information).
 
-So refuse unless, in every configuration that the directives around the statement allow, each statement that the refactoring changes, moves or gives another place is left out, or is the same statement: it begins and ends at the same places, and has the same constructs around it.
+So refuse unless, in every configuration that the directives of the file allow, each statement that the refactoring changes, moves or gives another place is left out, or is the same statement: it begins and ends at the same places, and has the same constructs around it.
 A statement that the refactoring needs to be the last of its block is the last one there too.
 Conditional code that makes no such difference, such as a statement for debugging before the `if`, is no reason to refuse.
 
-An implementation can parse the file once for each combination of the symbols that these directives test, compare what is at and around the statement, and leave out combinations that do not parse.
+An implementation can parse the file once for each combination of the symbols that its directives test, compare what is at and around the statement, and leave out combinations that do not parse or that `#error` rejects.
+It must not leave one out when it combined only the symbols that are tested near the statement:
+
+- Another symbol, tested elsewhere in the file, can make the combination valid, such as `BAR` where the file has `#if FOO && !BAR` and an `#error` in it.
+- A `#define` or `#undef` that depends on another symbol can decide whether one near the statement is defined.
+- A comment or string that begins in the conditional code of another symbol can hide directives and code near the statement.
+- A symbol that is defined in the configuration that the tool loads can be undefined in another.
+
+For a file with too many symbols to combine, vary the ones near the statement and those that decide their `#define` or `#undef`, and refuse for a difference in any combination, also in one that does not parse.
 Languages without a preprocessor have nothing to check.
 
 ## Moving and copying statements
