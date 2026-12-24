@@ -280,15 +280,6 @@ Suggested fix: recommend it in the agent guidance.
 - Four pages recommend Inline Variable, and one of them also recommends Remove dead assignment: `R/return-from-each-branch.md:7`, `R/replace-parameter-with-value.md:14`, `R/split-variable.md:30` and `R/inline-function.md:43`.
   Neither has a page.
 
-## Stale items in TODO.md
-
-- `:198` refers to the Spec's `guidance.md`, which isn't in the repo.
-  `:45` says that it exists only on an unpushed branch.
-- `:96` asks whether C++ `__func__` changing on rename is intended.
-  `correctness-and-refusal-principles.md:77-80` already exempts Rename, so it looks answered.
-  `limitations.md:58` names only C# features and could say so.
-- `:59-73` ("Agents stopped 2026-11-23") looks stale, but that can't be confirmed without the other repos.
-
 ## Harmful duplication: rules that can drift, or already have
 
 ### U1. "Refusal reasons" boilerplate
