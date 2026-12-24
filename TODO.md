@@ -19,14 +19,15 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/2026-12-22-spec-docs-consistency.md).
 
-- [ ] Protocol, interfaces and wording: D22, D23.
-
 Needs the owner's decision:
 
 - [ ] D9, D10: whether literal identity and delayed finalizers are limitations everywhere.
 - [ ] D11: warn or refuse for a function visible outside the workspace (also under "Decisions needed").
 - [ ] D15: whether the experimental gate covers MCP and the library, and whether the core set covers every language.
 - [ ] D19: prerelease versions as `-ci.N` or `-main.N`.
+- [ ] D22: how a request gives several locations, in JSON, on the command line and as test markers.
+  The tools differ: Python has `--also` and `--keep NAME`, C# `--also` and `--keep-at`, TypeScript `--keep NAME`, Java and C++ `--duplicate-at`.
+- [ ] D23: rename Extract Constant's `name` to `newName`, which breaks callers of all five tools, or keep it.
 - [ ] D26: limit the Make Static round trip, or widen Convert to Instance Method.
 - [ ] D27: whether the VS Code extension is planned.
 
@@ -164,7 +165,7 @@ The verifier only checks what names bind to, so it can't see these.
   Java shares one object for a lambda that captures nothing, so `list.get(0) == list.get(1)` goes from true to false.
 - [ ] Java Convert Static Method to Instance Method and Inline Function: refuse when the call no longer starts an observable static initializer of the method's class.
   Both drop a `static { ... }` that prints.
-- [ ] C# Convert Static Method to Instance Method (static constructors) and both C# conversions between static and instance (`MethodImplOptions.Synchronized`): check that they refuse; the planners have no check for either.
+- [ ] C# Make Method Static and Convert Static Method to Instance Method: check that a method with `MethodImplOptions.Synchronized` is refused, and in the latter also an old container with a static constructor; the planners have no check for them.
 - [ ] C++ Inline Function: check that a `noexcept` function whose expression can throw is refused; the code has no check for it.
 - [ ] C++ Move Static Member: refuse a value built through a user-defined conversion, or a constructor run as a conversion, even at compile time.
   The tool accepts any `constexpr`.
