@@ -31,6 +31,15 @@ Needs the owner's decision:
 - [ ] D26: limit the Make Static round trip, or widen Convert to Instance Method.
 - [ ] D27: whether the VS Code extension is planned.
 
+## Dependabot auto-merge
+
+- [ ] Check that the first Dependabot pull request in Spec, Python, Python2, FuzzTesting and `.github` since auto-merge was added or changed merges by itself.
+- [ ] Owner: decide whether to give auto-merge a GitHub App or personal token with the `workflows` permission.
+  `GITHUB_TOKEN` cannot merge a pull request that changes a workflow file that `main` has changed since the branch was made.
+- [ ] Auto-merge skips a Dependabot branch that someone else has pushed to, or had rebased by comment, because the checks then run as that person.
+  Merge such a pull request by hand, or comment `@dependabot recreate`.
+- [ ] A Dependabot update of the .NET SDK in `global.json` fails in CI until `.mise.toml` and `mise.lock` have the same version (C#, C++, FuzzTesting); update both by hand, or stop Dependabot from proposing it.
+
 ## `--commit` follow-ups (Spec `commit-message-generation.md`; done in C# and Python on 2026-12-11)
 
 - [ ] Exit status for `commit-failed`: the spec says only non-zero.
@@ -199,8 +208,6 @@ The verifier only checks what names bind to, so it can't see these.
 
 - [ ] RiktigRefactor.Rust and .Go: create repos (see decisions); implement Rename, Extract IIFE, Make Method Static, Move Static Member, Convert Static Method to Instance Method, and Extract Object from Arguments.
 - [ ] RiktigRefactor.VSCode: thin client over each language server; code actions, disabled actions with reasons, refactor preview, "Riktig Rename" command.
-- [ ] Add the Dependabot auto-merge workflow to Python, and to VSCode once it has CI.
-  It must merge only after the required checks pass.
 - [ ] Cloud-session network access: `github.com` file downloads through the proxy are untested.
 
 ## Planned features (documented as limitations)
