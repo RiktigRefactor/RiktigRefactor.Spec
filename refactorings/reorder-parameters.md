@@ -135,7 +135,7 @@ The parts that belong to two parameters whose relative order changes must be ind
 
 - It is an ordinary function, method or constructor whose calls are written as calls.
   Refused: lambdas, operators, indexers, delegate types, and the primary constructor of a class, struct or record (the order of a record's components is also that of its deconstruction, its patterns and its `ToString`).
-- Nothing outside the source depends on its parameter order: not an entry point, not a member that the language calls by convention (Python special methods other than `__init__`, C# `Deconstruct`), not foreign or exported to other languages (`extern`, `[DllImport]`, `[UnmanagedCallersOnly]`, `extern "C"`, Java `native`, cgo, a Go function implemented in assembly).
+- Nothing outside the source depends on its parameter order: not an entry point, not a member that the language calls by convention, such as C# `Deconstruct` (see [Members with a role](../correctness-and-refusal-principles.md#members-with-a-role) and [Constructors](../correctness-and-refusal-principles.md#constructors)), not foreign or exported to other languages (`extern`, `[DllImport]`, `[UnmanagedCallersOnly]`, `extern "C"`, Java `native`, cgo, a Go function implemented in assembly).
 - No lambda or method reference implements it, or a member of its hierarchy: a Java lambda for a functional interface takes its parameters by position, and with parameters of the same type it still compiles.
 - It has no attribute, annotation or decorator, on itself or a parameter, unless the implementation knows that it does not depend on parameter positions.
   Ones that do include GCC's `format` and `nonnull`, which count parameters, and C# `[InterpolatedStringHandlerArgument]`, which passes earlier arguments to a later one.
@@ -159,8 +159,7 @@ The parts that belong to two parameters whose relative order changes must be ind
   A function used as a value (method groups, delegates, method references, function pointers, callbacks, `functools.partial`) is refused: its calls cannot be updated.
 - No call reaches the function without the compiler or the tool binding it there:
   - C# `dynamic`, a call that an `[InterceptsLocation]` method intercepts, and a target of `[UnsafeAccessor]`;
-  - Python calls through an attribute, unless the tool proves which function they reach;
-    calls of a class and of `super().__init__` count as calls of `__init__` where the tool proves that they reach it;
+  - Python calls through an attribute, unless the tool proves which function they reach (for `__init__`, see [Constructors](../correctness-and-refusal-principles.md#constructors));
   - TypeScript and JavaScript calls through `any`, an untyped receiver, or a computed member name, unless the tool proves that they reach something else;
   - C++ calls in a template that depend on a template parameter;
   - TypeScript and Go types that the function's container is converted to and that match by structure: their member of the same name is part of the function's hierarchy, and must change with it.

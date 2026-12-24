@@ -86,6 +86,8 @@ Whether two equal immutable values are the same object (Python `is`, Java `==` o
 ## Preconditions (refuse otherwise)
 
 - The parameter is an ordinary value parameter: not `ref`, `out` or `in` (C#), not a reference or pointer whose callers can observe writes through it, not `params`/varargs/rest/`*args`/`**kwargs`, not a caller-information parameter.
+  It does not also declare a member (a TypeScript parameter property, a parameter of a record or primary constructor).
+- In a [constructor](../correctness-and-refusal-principles.md#constructors), the parameter is used only in the body: not in a member initializer list, or in the arguments of a call of another constructor.
 - The parameter has no default value, so every call passes it.
   (Supporting a default that equals the literal, or that every call omits, is a possible extension.)
 - Removing the parameter leaves a valid declaration (Python: not a lone `*` or `/`) and changes no annotation or attribute that is evaluated or stored (Python: the parameter has no annotation).

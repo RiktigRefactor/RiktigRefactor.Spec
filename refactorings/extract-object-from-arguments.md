@@ -142,6 +142,7 @@ Each call site's grouped arguments move into the construction expression, which 
 ## Preconditions (refuse otherwise)
 
 - Every grouped parameter is an ordinary value parameter: not `ref`/`out`/`in` (C#), not `params`/varargs/rest/`*args`/`**kwargs`, not a C# `ref struct` or `scoped` parameter, not a caller-information parameter (`[CallerMemberName]`, `[CallerArgumentExpression]` and similar).
+  It does not also declare a member (a TypeScript parameter property, a parameter of a record or primary constructor).
 - Every default value can move to the new type with the same meaning: C# and C++ constant defaults; Python defaults that are immutable literals (a default is evaluated once, at `def` time, and a mutable default object is shared); TypeScript defaults that do not refer to other parameters or have side effects.
   C++ defaults that are not constants are refused, since a default member initializer looks names up in a different scope.
 - No call site passes grouped arguments through unpacking (`*args`, `**kwargs`, spread) or relies on `arguments` (TypeScript).

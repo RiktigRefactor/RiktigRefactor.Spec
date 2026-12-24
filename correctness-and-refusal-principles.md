@@ -158,6 +158,16 @@ A member can run, or matter, without a reference that names it:
 A refactoring that adds or deletes a member, or gives one another name, signature or container, refuses when the member has such a role before, or would have one after.
 A page says where it differs, such as a refactoring that changes a whole hierarchy together.
 
+### Constructors
+
+Being a constructor is not a role.
+A change of the parameters of a constructor that stays a constructor, such as a Python `__init__` or a TypeScript `constructor`, is judged like one of an ordinary function: its name, and overriding or being overridden by another constructor, are no reason to refuse, and those other constructors do not change with it.
+A role that it has for another reason still is, such as a C++ copy or converting constructor, or one that a framework calls by its signature.
+
+The calls of a constructor include every object creation that runs it, also of a subtype that inherits it, and calls from other constructors, written or implicit, such as `super().__init__(...)`, `super(...)`, `this(...)` and `base(...)`.
+The tool refuses unless it finds all of them and proves which constructor each reaches: a Python cooperative `super()`, `cls(...)`, or a class passed as a value can reach another `__init__`, or this one, at run time.
+It also refuses when something else uses the arguments of a creation, such as a Python `__new__`, a metaclass's `__call__`, or an exception's `args`.
+
 ## New names
 
 A page that links here says in which scope the tool looks for the name.

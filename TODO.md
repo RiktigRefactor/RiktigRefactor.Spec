@@ -27,7 +27,6 @@ Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/20
 
 Needs the owner's decision:
 
-- [ ] Constructors: [members with a role](correctness-and-refusal-principles.md#members-with-a-role) now refuses changing the signature of a Python `__init__` or TypeScript `constructor` (Replace Parameter with Value, Extract Object from Arguments); allow it or keep refusing.
 - [ ] D3: refuse or ignore reflection that lists members or parameters.
 - [ ] D9, D10: whether literal identity and delayed finalizers are limitations everywhere.
 - [ ] D11: warn or refuse for a function visible outside the workspace (also under "Decisions needed").
