@@ -19,7 +19,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/2026-12-22-spec-docs-consistency.md).
 
-- [ ] Other rules on the refactoring pages: D16, D17, D24.
+- [ ] Other rules on the refactoring pages: D16, D24.
 - [ ] Protocol, interfaces and wording: D12, D20, D21, D22, D23, D25, D28, D29.
 
 Needs the owner's decision:
@@ -82,7 +82,7 @@ C# Extract IIFE:
 C++:
 
 - [ ] Extract IIFE refuses anything inside a template, and statements declaring variables used afterwards.
-  The spec doesn't say how C++ returns them; decide and spec it.
+  The spec refuses the latter in C++, Rust and Go for now; decide how to return them, and spec it.
 - [ ] Spec-coverage report.
 
 Java:

@@ -81,15 +81,6 @@ Raised: MA-3 in [2026-12-03.md](2026-12-03.md), and finding 9 in [2026-12-22-pr-
 
 Suggested fix: write them, or list them as pending in `TODO.md`, which doesn't mention them.
 
-### D17. A variable declared in the selection and used after it (Possible)
-
-- `R/extract-method.md:41`: "handled as that language's Extract IIFE handles it".
-- `R/extract-iife.md` says how only for Java (`:150`) and TypeScript (`:151`, refuse).
-  C#, C++, Rust and Go have no explicit rule.
-- `TODO.md:93-94` records this for C++ only.
-
-Suggested fix: add the rule for each language to Extract IIFE.
-
 ## Disagreements: protocol, interfaces and process
 
 ### D19. Prerelease version format (Real)

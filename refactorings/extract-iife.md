@@ -132,6 +132,18 @@ total := func(price float64, qty int) float64 { return price * float64(qty) }(pr
 Writes use multiple return values: `a, b = func(a, b int) (int, int) { a++; b = a * 2; return a, b }(a, b)`.
 A method receiver is an ordinary variable and is passed like any other.
 
+## A variable declared in the selection and used after it
+
+Such a variable must still exist after the call, with the same type and value:
+
+- C# and Python: it is returned like a variable that the selection writes.
+  In C# the declaration moves to the call, with the same type; in Python the assignment at the call binds it.
+- Java: it is declared before the call and assigned from the result.
+- TypeScript: refused (see [Preconditions](#preconditions-refuse-otherwise)).
+- C++, Rust and Go: refused, because no form has been given for them yet.
+
+Anything else that the selection declares and later code uses, such as a function or a type, is refused, except a Python `def`, `class` or import, which binds a variable.
+
 ## A selection that returns
 
 A selection of statements may contain a `return` of the enclosing function when it is the function's tail and every path through it ends the function.
