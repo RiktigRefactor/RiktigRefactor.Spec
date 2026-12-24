@@ -70,7 +70,9 @@ These checks are a backstop, not a proof.
 They compare what names and calls refer to; they cannot see evaluation order, timing, identity, or copies.
 Those are the job of the preconditions, so a passing check is never a reason to leave a hazard unanswered.
 
-If any check fails, the refactoring is refused (reason code `internal-verification-failed`) and the failure is reported as a bug.
+If any check fails, the refactoring is refused.
+A failure that the refactoring's page predicts, such as capture or a name conflict found by the re-binding check, is an ordinary refusal: it has a reason code of the language's own, and is not reported as a bug.
+Only a failure that no precondition explains is refused with `internal-verification-failed` and reported as a bug.
 
 ## Caller information
 

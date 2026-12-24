@@ -21,7 +21,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/2026-12-22-spec-docs-consistency.md).
 
-- [ ] Correctness, first: D2, D5, D6, D7, D8, and F1 (`unroll-loop.md` is wrong about closures in a C# `for`); D3 and D4 once decided below.
+- [ ] Correctness, first: D5, D6, D7, D8, and F1 (`unroll-loop.md` is wrong about closures in a C# `for`); D3 and D4 once decided below.
 - [ ] Other rules on the refactoring pages: D12, D13, D14, D16, D17, D24, F2, F3, F4.
 - [ ] Protocol, interfaces and wording: D18, D20, D21, D22, D23, D25, D28, D29.
 - [ ] Give each duplicated rule one home: U1 to U10.
@@ -181,6 +181,7 @@ The verifier only checks what names bind to, so it can't see these.
 
 ## Not yet implemented (every language unless noted)
 
+- [ ] Language repos: refuse a conflict a page predicts with a code of the language's own, not `internal-verification-failed` (audit every refactoring).
 - [ ] Language repos: succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost.
 - [ ] Batch mode (`batch`, JSONL, snapshot semantics, conflict detection, combined re-binding check).
 - [ ] MCP server (`riktig-cs mcp`, and the same per language).
