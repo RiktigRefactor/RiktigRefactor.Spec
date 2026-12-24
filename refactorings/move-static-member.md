@@ -92,6 +92,8 @@ So:
   A method has no storage, and neither does a property or event whose accessors are written out and do not use `field`.
   A field, an automatically implemented property, a property that uses `field`, and an event without accessors have storage, and follow the rule above.
 
+When code outside the workspace could be using the member, the tool reports the warning [`visible-outside-workspace`](../correctness-and-refusal-principles.md#visible-outside-the-workspace).
+
 ## Safety argument
 
 *What changes:* the container that declares one static member, how references spell it, and possibly imports.

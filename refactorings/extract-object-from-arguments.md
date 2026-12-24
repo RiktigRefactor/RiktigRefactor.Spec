@@ -161,6 +161,8 @@ Each call site's grouped arguments move into the construction expression, which 
 - Every call site can name the new type without a new import that could run code (Python, TypeScript side-effect imports) or change other bindings; see [Move Static Member](move-static-member.md#imports).
   This refactoring has no option `allowImportChanges`, so the refusal does not suggest it.
 
+When code outside the workspace could be calling the function, the tool reports the warning [`visible-outside-workspace`](../correctness-and-refusal-principles.md#visible-outside-the-workspace).
+
 ## Safety argument
 
 *What changes:* at each call, some arguments go through a new object, and the body reads them from it, or from locals that are copied from it at its start.

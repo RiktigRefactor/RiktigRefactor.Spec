@@ -222,6 +222,32 @@ It may call the repo's own build tool to learn about the code.
 Refactorings operate on a workspace, not a single file.
 Cross-file correctness (renames across files, partial classes, imports, headers) is required, not optional.
 
+## Visible outside the workspace
+
+The workspace is treated as the whole program: callers outside it (other repositories, compiled binaries that are not rebuilt) are not updated.
+So a refactoring that renames, removes or moves a declaration, or changes its signature, reports the warning `visible-outside-workspace` when code outside the workspace could be using that declaration.
+It never refuses for that reason, and no option turns the warning off.
+
+- There is one warning for each such declaration, at its location, whose message names it and says what outside code would see.
+- It does not change the commit prefix.
+- The tool does not guess whether the project is a library: a public method of an application gets the warning too.
+  When the tool cannot tell whether outside code can use the declaration, it warns.
+- Each page of a refactoring that can cause it links here.
+  A refactoring that only adds a declaration, or only changes bodies, never does.
+
+Code outside the workspace could use:
+
+- C#: what is `public`, or `protected` in a type that is not sealed, with every type around it, and `internal` too in an assembly with `[InternalsVisibleTo]`.
+- Java: the same for `public` and `protected`, in a package that the module exports, or in any package when there is no `module-info.java`.
+- C++: what is declared in a header and has external linkage, except private members.
+- Python: what a module's `__all__` lists, and what has no name on its path (package, module, class, own name) that starts with an underscore, not counting dunder names.
+- TypeScript: what a module exports, or a script declares globally, with the members of an exported class that are neither `private` nor `#` names.
+- Rust: what is `pub` with every module around it, or is re-exported by one that is.
+- Go: an exported name, in a package that is not `main`.
+
+A parameter counts like its function in the languages where a call can name it (C#, Python).
+A local variable never counts.
+
 ## Trivia
 
 Whitespace and comments are preserved exactly outside the edited region and as faithfully as possible inside it.

@@ -185,6 +185,8 @@ Adding a member to `T` can change code that never called the moved method:
 - C#: method groups and delegates over the method (`Func<Order, int, decimal> f = Pricing.Total;`) are refused; there is no unbound instance method group.
 - TypeScript: references to the function as a value are refused, since `Order.prototype.total` needs `this`.
 
+When code outside the workspace could be calling the method, the tool reports the warning [`visible-outside-workspace`](../correctness-and-refusal-principles.md#visible-outside-the-workspace).
+
 ## Safety argument
 
 *What changes:* the type that declares the method, and how each call passes one argument: as the receiver instead of in the argument list.

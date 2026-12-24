@@ -46,6 +46,8 @@ An inferred `.name` of a JavaScript function or class changes too, which is a li
 Conflict repairs that insert casts are never accepted: the tool refuses instead.
 For example, renaming `G(short)` to `F` next to an existing `F(int)` would make `G(1)` call `F(int)`; Roslyn's repair, `F((short)1)`, is not accepted.
 
+When code outside the workspace could be using the renamed declaration, the tool reports the warning [`visible-outside-workspace`](../correctness-and-refusal-principles.md#visible-outside-the-workspace).
+
 ## Safety argument
 
 *What changes:* the spelling of one symbol, at its declaration and at every reference.

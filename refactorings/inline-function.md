@@ -118,6 +118,8 @@ After the edits, besides the usual [verification](../correctness-and-refusal-pri
 - Comment lines above and between the statements before the `return`, and comments inside the returned expression, are copied; a comment on the `return` line or the `def` line is not, so with `inlineAll` it is dropped, with `comment-lost`.
 - With `inlineAll`, defaults must be literals and annotations must not be evaluated when the `def` runs (Python 3.14 and later, or `from __future__ import annotations`); a module with `__all__` is refused.
 
+With `inlineAll`, when code outside the workspace could be calling the deleted function, the tool reports the warning [`visible-outside-workspace`](../correctness-and-refusal-principles.md#visible-outside-the-workspace).
+
 ## Safety argument
 
 *What changes:* the function's statements run in the caller, on new locals, just before the statement that held the call.

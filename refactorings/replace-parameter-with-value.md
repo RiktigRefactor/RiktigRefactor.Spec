@@ -102,7 +102,7 @@ Whether two equal immutable values are the same object (Python `is`, Java `==` o
 - No code uses the parameter by its spelling (Python `locals()`, frame inspection).
 - No conditional compilation spans the declaration or a call.
 
-When the function is visible outside the workspace, removing a parameter breaks callers the tool cannot see; implementations document this as a limitation or refuse.
+When code outside the workspace could be calling the function, the tool reports the warning [`visible-outside-workspace`](../correctness-and-refusal-principles.md#visible-outside-the-workspace).
 
 ## Safety argument
 

@@ -80,9 +80,8 @@ The name shows in `repr` and in the messages of exceptions; `functools.wraps` re
 
 ## Changed signatures and external callers
 
-Make Method Static, Convert Static Method to Instance Method, Extract Object from Arguments, and Reorder Parameters change a method's signature, and Move Static Member changes its location.
-The workspace is treated as the whole program: callers outside the workspace (other repositories, compiled binaries that are not rebuilt) are not updated.
-When the method is visible outside the workspace (public in a library, exported from a package), the tool reports a warning.
+The workspace is treated as the whole program, so callers outside it are not updated when a refactoring renames, removes or moves a declaration or changes its signature.
+When code outside the workspace could be using the declaration, the tool reports a warning (see [Visible outside the workspace](correctness-and-refusal-principles.md#visible-outside-the-workspace)).
 
 The number and names of a function's parameters are also visible at runtime: JavaScript `Function.length`, Python `inspect.signature`, and reflection over parameters.
 The tool does not account for code that inspects them.

@@ -197,7 +197,7 @@ These are not:
   The third gives up this guarantee, at the caller's request, and only for the calls that have a warning.
 - **Assumptions**: the workspace is the whole program, and no code inspects the signature by reflection (see [Changed signatures and external callers](../limitations.md#changed-signatures-and-external-callers)).
 
-When the function is visible outside the workspace, the tool reports a warning.
+When code outside the workspace could be calling the function, the tool reports the warning [`visible-outside-workspace`](../correctness-and-refusal-principles.md#visible-outside-the-workspace).
 The warning matters more here than for other changes of a signature: when the parameters have the same type, an outside caller still compiles and passes the wrong values.
 
 ## Edge cases that must be handled (tests required)

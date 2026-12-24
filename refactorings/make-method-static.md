@@ -153,6 +153,8 @@ Nullable-reference annotations (C#), `@NonNull` (Java), type hints (Python) and 
 - Go: no promoted call through an embedding struct is ambiguous to rewrite (`outer.Total()` becomes `Total(&outer.Order)` only through a unique path).
 - No new name collides: the static method's new signature does not clash with another overload, and Go's new package-level function name is not already declared in the package.
 
+When code outside the workspace could be calling the method, the tool reports the warning [`visible-outside-workspace`](../correctness-and-refusal-principles.md#visible-outside-the-workspace).
+
 ## Safety argument
 
 *What changes:* the method no longer belongs to an object: each call passes the receiver, or the members that the method uses, as arguments.

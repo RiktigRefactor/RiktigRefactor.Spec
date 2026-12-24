@@ -58,7 +58,7 @@ Otherwise the tool refuses, and suggests `widenAccessibility`, which widens the 
 - No reference the tool cannot see statically (see [limitations.md](../limitations.md)).
 - No conditional compilation spanning either method or a reference.
 
-When the duplicate is visible outside the workspace, the tool reports a warning.
+When code outside the workspace could be calling the duplicate, the tool reports the warning [`visible-outside-workspace`](../correctness-and-refusal-principles.md#visible-outside-the-workspace).
 
 ## Safety argument
 
