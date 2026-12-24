@@ -12,8 +12,16 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 - [ ] Brand images: review them, then upload `avatar.png` as the org profile picture and `social-preview.png` as repo social previews; decide where to commit the files and `banner.png`.
 - [ ] Subagent push/PR was denied by the permission check on 2026-12-02 ("Undermining Oversight"); a draft-only subagent was allowed.
   Pushing to main from subagents worked on 2026-12-11 (C#, Python); find out what triggered the earlier denial.
+  On 2026-12-23 it denied spawning the C# and Python agents with push rights, while C++, TypeScript, Java and Spec agents started.
+- [ ] Java: static initialization that only creates empty JDK collections or small arrays is treated as free of effects; confirm, or require a constant as Move Static Member's safety argument says.
+- [ ] TypeScript: types are trusted for primitives even when a value passes through `any` (documented limitation); confirm.
 - [ ] README 🟡 legend wording differs per repo ("experimental" in C# and Python, "prototype" in the others); decide whether to unify.
   The C# `docs/` pages and tool help still say "may change behavior" without "of your program".
+
+## Review of 2026-12-03
+
+- [ ] Check which of the unticked findings in [reviews/2026-12-03.md](reviews/2026-12-03.md) are still open, such as PY-1, PY-2, PY-4, PY-6, CS-3, CS-4, CS-12 and the C++ ones.
+- [ ] `make-method-static.md` counts `this` as provably non-null, which is false in TypeScript when the enclosing method is used detached (TS2-9).
 
 ## Consistency of the Spec docs
 
@@ -156,7 +164,7 @@ The verifier only checks what names bind to, so it can't see these.
 
 - [ ] Fork these projects into `RiktigRefactor-Corpus` (cloud sessions can't fork) and change `repo` in each `perf/config.json`: `jbogard/MediatR` and `Radarr/Radarr` (C#), `cheeriojs/cheerio` and `date-fns/date-fns` (TypeScript), `jbeder/yaml-cpp` and `abseil/abseil-cpp` (C++), `hamcrest/JavaHamcrest` and `apache/lucene-solr` (Java), `python-pendulum/pendulum` (Python).
 - [ ] Missing project: Python 100k (every large project tried has a name refusal in the workspace; see the Python `TODO.md`).
-- [ ] Java: support Unicode escapes in Rename (a single escape anywhere in the workspace refuses every rename) and `module-info.java` (it crashes the analysis), or the Java benchmark has few projects to choose from.
+- [ ] Java: support several `module-info.java` files in one workspace (they give `input-has-errors`), or the Java benchmark has fewer projects to choose from.
 - [ ] C++: Rename refuses a name that appears in a region that conditional compilation skips (`absl::Duration`), and abseil-cpp needs the 16 GB runner; reduce the memory use.
 - [ ] Decide whether `testing-releases-and-telemetry.md` should say that FuzzTesting's corpus also holds the performance projects; today they are pinned in each language repo's `perf/config.json`.
 
@@ -169,12 +177,8 @@ The verifier only checks what names bind to, so it can't see these.
 - [ ] Python: stop refusing code that only lists members (`dir`, `vars`, `globals()`, `inspect.getmembers`) in Extract Constant and Extract Object from Arguments, and `dir` in Convert to Instance Method.
 - [ ] Python and TypeScript: stop refusing `inspect.signature(f)` and `f.length` in Replace Parameter with Value and Extract Object from Arguments.
 - [ ] Move Static Member: refuse a member's own initializer that is not a constant.
-  Java accepts `new` of a `java.*` class and arrays; Python accepts list, set and dict displays.
-- [ ] Java and C++ Unroll Loop: refuse a body with a lambda (Java also a method reference or a local or anonymous class).
-  Java shares one object for a lambda that captures nothing, so `list.get(0) == list.get(1)` goes from true to false.
-- [ ] Java Convert Static Method to Instance Method and Inline Function: refuse when the call no longer starts an observable static initializer of the method's class.
-  Both drop a `static { ... }` that prints.
-- [ ] C# Make Method Static and Convert Static Method to Instance Method: check that a method with `MethodImplOptions.Synchronized` is refused, and in the latter also an old container with a static constructor; the planners have no check for them.
+  Python accepts list, set and dict displays.
+- [ ] C++ Unroll Loop: refuse a body with a lambda.
 - [ ] C++ Inline Function: check that a `noexcept` function whose expression can throw is refused; the code has no check for it.
 - [ ] C++ Move Static Member: refuse a value built through a user-defined conversion, or a constructor run as a conversion, even at compile time.
   The tool accepts any `constexpr`.
