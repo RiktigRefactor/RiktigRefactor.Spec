@@ -82,6 +82,7 @@ Assumptions:
 - No other thread writes `v` (see [Threads](../limitations.md#threads)).
 - Nothing outside the workspace's source, such as an installed package or a debugger, assigns the locals of a running function (see [Reflection and dynamic access](../limitations.md#reflection-and-dynamic-access)).
 - Unsafe code does not use a pointer or reference to `v` that it kept from a call that got `v` as an `out` argument, which is not valid once that call has returned, and nothing overwrites the characters of a string (see [Values that the language does not allow](../limitations.md#values-that-the-language-does-not-allow)).
+- C#: no code takes an expression tree over `v` apart and rewrites it into an assignment (see [Expression trees rewritten into assignments](../limitations.md#expression-trees-rewritten-into-assignments)).
 - With `allowCustomEquality`, `v` has the built-in equality.
 
 The hazards that need a check are:
@@ -131,6 +132,7 @@ The hazards that need a check are:
 - C#, C++: code of the function that `#if` leaves out in this configuration does not mention `v`.
 - Every use of `v` in the function, including nested functions, is one that this list allows.
   In C#, the clauses of a query expression are nested functions too, since each is a lambda that can assign `v`, and runs when the query is enumerated.
+  A lambda or a query clause is judged the same whether it becomes a delegate or an expression tree, so one that only reads `v`, such as `db.Users.Where(u => u.Id == id)`, is accepted.
   - a read of its value;
   - its declaration or an assignment to it (including compound assignment, increment, and a pattern or loop that binds it), in the function itself and outside the first statement;
   - C#: an `out` argument, outside the first statement, of a call that returns no reference or `ref struct`, and that has no argument or receiver that is a `ref struct`, so that the reference cannot outlive the call; this rule holds as well for the call that declares `v`, with `out var v`, and for the `Deconstruct` of a positional pattern that declares `v`, such as `is (var v, var w)`, which gets the variable itself as an `out` argument.
@@ -139,8 +141,6 @@ The hazards that need a check are:
   In C#, these uses also pass a reference to `v`, though nothing at the use says so, and are refused:
   - an operand of a user-defined operator, compound assignment operator or conversion whose parameter is `in`;
   - a pattern (also in a `switch`, and on an element of a tuple literal), a deconstruction or a `foreach` that uses `Deconstruct`, `GetEnumerator` or a property of an extension whose receiver is `ref`, `in` or `ref readonly`.
-
-  A use inside a C# expression tree is refused, since code can take `v` out of the tree and build an assignment to it.
 
   Where the reference is made does not matter: `int& r = v;` before the statements lets a body change `v`.
 - `v` has a type in the table.
@@ -216,7 +216,8 @@ Refuse when it does not parse as the first statement's clauses followed by the s
 - C#: a local function or lambda that returns `ref v`, called in a body as the target of an assignment (refused).
 - C#: `v` declared by a positional pattern whose `Deconstruct` also returns a `ref struct` that keeps the reference (refused), and by one that has only plain `out` parameters (chained).
 - C#: a query whose `select` clause assigns `v`, enumerated in a body (refused), and one that only reads it (chained).
-- C#: an expression tree that reads `v`, from a lambda and from a query (refused).
+- C#: an expression tree that reads `v`, from a lambda, such as a predicate of `IQueryable.Where`, and from a query (chained).
+- C#: an expression tree that passes `v` by reference, compiled and run in a body (refused).
 - C#: `v` assigned by `int.TryParse(s, out v)` or `out var v` before the statements (chained).
 - C#: a `byte`, a `string` with `null`, an `int?` with `null`, and an enumeration (chained); two members of an enumeration with one value, and `'A'` and `65` (refused).
 - C#: `uint v` compared with `-1`, which compares in `long`, and with `1`, which compares in `uint` (refused).

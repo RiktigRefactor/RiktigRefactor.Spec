@@ -115,6 +115,13 @@ So the tool does not account for:
   Strings are immutable: the runtime and the compiler share them, and .NET does not support changing one.
 - A pointer or reference that is used after what it points to may have moved or ended, such as a C# pointer kept after its `fixed` statement ends.
 
+## Expression trees rewritten into assignments
+
+A C# expression tree that reads a local variable or parameter holds the variable itself, so code can take the tree apart, build an assignment to the variable, such as with `Expression.Assign`, compile it, and run it.
+Refusing every read in an expression tree would refuse ordinary queries, such as `db.Users.Where(u => u.Id == id)`.
+So the tool does not account for code that rewrites a tree into an assignment.
+This matters to [Chain Exclusive Ifs](refactorings/chain-exclusive-ifs.md), where such an assignment in the first body changes what the second condition gives.
+
 ## Literals moved to another place: object identity
 
 Replace Parameter with Value moves a literal from every call into the function's body, so whether it is the same object as another equal literal (Python `is` and `id`, Java `==` on strings) can change; languages that do not promise object identity for equal immutable literals leave this out of scope.

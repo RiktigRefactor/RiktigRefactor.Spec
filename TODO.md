@@ -19,7 +19,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/2026-12-22-spec-docs-consistency.md).
 
-- [ ] Correctness, first: D6.
 - [ ] Other rules on the refactoring pages: D14, D16, D17, D24, F1, F2, F3, F4.
 - [ ] Protocol, interfaces and wording: D12, D20, D21, D22, D23, D25, D28, D29.
 - [ ] `unroll-loop.md`: check that a counting `for` whose variable is declared before the loop leaves the right value (after `i < 3` it is 3, the unrolled form leaves 2).
@@ -36,7 +35,6 @@ Needs the owner's decision:
 
 ## `--commit` follow-ups (Spec `commit-message-generation.md`; done in C# and Python on 2026-12-11)
 
-- [ ] Python: `--commit` must refuse when another source or build file of the workspace has uncommitted changes, as `commit-message-generation.md` says now and C# does.
 - [ ] Exit status for `commit-failed`: the spec says only non-zero.
   C# uses 3, Python uses 2.
   Pick one and spec it (also how it sits with `status: success` in the JSON).
@@ -113,10 +111,8 @@ Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split
 
 ## New refactoring: Reorder Parameters
 
-- [ ] Review and merge [Reorder Parameters](refactorings/reorder-parameters.md) for C# ([pull request 43](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/43)).
-- [ ] Implement it in Python next, then C++, Java and TypeScript; Rust and Go once their repos exist.
+- [ ] Implement [Reorder Parameters](refactorings/reorder-parameters.md) in Python next, then C++, Java and TypeScript; Rust and Go once their repos exist.
 - [ ] Spec: say what happens to arguments that are already named (C# leaves them in place when the call stays valid), and to by-reference arguments beside an `await` (C# does not name them, and refuses without `allowEvaluationOrderChanges`).
-- [ ] C#: check whether Convert Static Method to Instance Method is unsound, since its older `Independence` class takes struct `this`, primary constructor parameters and variables behind a `ref` or a span as unchanging (found by reading, not reproduced).
 - [ ] Later, if refusals turn out to be common: extract blocking arguments to locals automatically, as an opt-in.
 
 ## C#: correctness review
@@ -168,6 +164,7 @@ The verifier only checks what names bind to, so it can't see these.
   Java accepts `new` of a `java.*` class and arrays; Python accepts list, set and dict displays.
 - [ ] C++ Move Static Member: refuse a value built through a user-defined conversion, or a constructor run as a conversion, even at compile time.
   The tool accepts any `constexpr`.
+- [ ] Language repos: Extract Constant accepts a slice of a mutable literal only in the forms that copy.
 - [ ] Batch mode, in every language but Python (`batch`, JSONL, snapshot semantics, conflict detection, combined re-binding check).
 - [ ] MCP server (`riktig-cs mcp`, and the same per language).
 - [ ] Language server, for the VS Code extension.
