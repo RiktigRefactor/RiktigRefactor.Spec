@@ -14,6 +14,8 @@ Each repo's own `TODO.md` holds that repo's remaining work.
   Pushing to main from subagents worked on 2026-12-11 (C#, Python); find out what triggered the earlier denial.
 - [ ] README 🟡 legend wording differs per repo ("experimental" in C# and Python, "prototype" in the others); decide whether to unify.
   The C# `docs/` pages and tool help still say "may change behavior" without "of your program".
+- [ ] C++ Move Static Member: does a `constexpr` value built through a user-defined conversion count as a constant of the declared type?
+  The tool accepts any `constexpr`.
 
 ## Consistency of the Spec docs
 
