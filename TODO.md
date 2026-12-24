@@ -39,7 +39,6 @@ Needs the owner's decision:
 ## `--commit` follow-ups (Spec `commit-message-generation.md`; done in C# and Python on 2026-12-11)
 
 - [ ] Python: `--commit` must refuse when another source or build file of the workspace has uncommitted changes, as `commit-message-generation.md` says now and C# does.
-- [ ] Review and merge the pull requests for the prefix `! r`: [C# 42](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/42) and [Python 54](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/54).
 - [ ] Exit status for `commit-failed`: the spec says only non-zero.
   C# uses 3, Python uses 2.
   Pick one and spec it (also how it sits with `status: success` in the JSON).
@@ -54,9 +53,6 @@ Needs the owner's decision:
   The skill suggests `.`.
 - [ ] Python leaves the edited files staged after a failed commit; decide whether to unstage.
 - [ ] Python: names in subjects aren't module-qualified.
-- [ ] C#: `MoveStaticMemberCommandTests.CreateTargetWritesNothingWhenAFileIsReadOnly` failed locally as root (probably root ignoring read-only; passes on CI).
-  Confirm.
-  C# link-check fails with 403 from npmjs.com in README (was failing before).
 - [ ] `Refactor-Tool` version reads `0.0.0-ci.N` on untagged C# builds (MinVer).
 - [ ] C# command classes take a `describe` delegate across 17 commands; consider a table-driven registry.
 
