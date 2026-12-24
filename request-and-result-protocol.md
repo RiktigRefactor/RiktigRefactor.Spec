@@ -1,6 +1,6 @@
 # Protocol
 
-One JSON schema is shared by every language and every interface (library, CLI, MCP, language server).
+One JSON schema is shared by every language and every interface (library, CLI, MCP).
 
 ## Request
 
@@ -39,7 +39,7 @@ The tool checks `selectionPattern` before anything else.
 On a mismatch it refuses with `selection-pattern-mismatch`, and the message shows the text actually at the location and the places in the file where `selectionPattern` does match.
 It never moves the selection to one of them itself.
 
-`selectionPattern` is optional in the protocol, because editors compute positions reliably.
+`selectionPattern` is optional in the protocol, because a program that takes positions from a parser computes them reliably.
 MCP tools require it.
 
 ## Locating by pattern

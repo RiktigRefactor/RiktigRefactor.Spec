@@ -5,7 +5,7 @@ The receiver (`this`, `self`) becomes an explicit parameter, or, for members tha
 Every call site is updated, across the whole workspace.
 
 Follow it with [Move Static Member](move-static-member.md) to move the method to another type.
-The inverse is [Convert Static Method to Instance Method](convert-to-instance-method.md).
+The inverse is [Convert Static Method to Instance Method](convert-to-instance-method.md), which does not accept every form that this refactoring gives.
 
 ## Input
 

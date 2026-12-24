@@ -10,7 +10,10 @@ Models systematically review the spec for edge cases and correctness, section by
 
 - Corpus: open-source code from GitHub, with license recorded per project.
 - Random inputs over the corpus for each [refactoring](refactorings/README.md): locations, and values for its other inputs, such as new names, destinations and groups of parameters; for Replace Duplicate Method with Call, pairs of identical methods.
-- Signature-changing refactorings are also checked by applying them followed by their inverse (Make Method Static, then Convert Static Method to Instance Method); the round trip must pass the same oracle and, where the inverse can restore the original text, reproduce it.
+- Signature-changing refactorings are also checked by applying them followed by their inverse (Make Method Static, then Convert Static Method to Instance Method).
+  This covers only the forms that the inverse [accepts](refactorings/convert-to-instance-method.md#preconditions-refuse-otherwise), so not a Python `@staticmethod` or a C# receiver passed by `ref` or `in`.
+  For those forms, the round trip must pass the same oracle and, where the inverse can restore the original text, reproduce it.
+  A refusal by the inverse is not a failure.
 - Oracle: compile, re-binding check, and where the project has tests, run them before and after.
 - Runs nightly, not on every commit.
 - Any failure is reduced to a minimal test case and added to the suite.
@@ -34,7 +37,9 @@ GitHub Actions on every commit: build, full test suite, naive-implementation mut
   A breaking change is a major version; an additive feature is a minor version; a fix is a patch.
 - A new refusal code is not a breaking change: clients must handle codes they don't recognize.
   It is usually a patch version, and the release notes list each new code with a one-line meaning.
-- Every commit to `main` produces a prerelease, versioned `<next version>-ci.<run number>`.
+- Every commit to `main` produces a prerelease, versioned `<next version>-ci.<run number>` everywhere: the tool's own `--version`, git tags, and package registries.
+  PyPI does not allow that form, so there it is `<next version>a<run number>`.
+  On npm it gets the dist-tag `next`.
 - `<next version>` is worked out from the [commit notation](CONTRIBUTING.md) since the last release:
   a breaking change means a major version, an additive feature (an uppercase `F` commit) means a minor version, any other uppercase commit means a patch, and lowercase commits alone mean no release.
   The AI proposes a major version only when it sees a breaking change, and the person approving the draft confirms or changes it.
@@ -43,7 +48,7 @@ GitHub Actions on every commit: build, full test suite, naive-implementation mut
   It flags commits whose prefix doesn't match the change, and anything that looks like an incompatible protocol change.
   A person reviews the draft, edits it if needed, and approves it; only then is it published.
 - A release is promoted when it passes the full edge-case suite plus a fuzzing threshold on the corpus with zero correctness failures (threshold defined per language once fuzzing is running).
-- Packaging uses each ecosystem's native tooling (NuGet/dotnet tool, npm, PyPI, vcpkg/Conan/Homebrew, VS Code Marketplace); [Naming](library-cli-mcp-and-editor-interfaces.md#naming) has the package names.
+- Packaging uses each ecosystem's native tooling (NuGet/dotnet tool, npm, PyPI, vcpkg/Conan/Homebrew); [Naming](library-cli-mcp-and-editor-interfaces.md#naming) has the package names.
 
 ## Telemetry
 

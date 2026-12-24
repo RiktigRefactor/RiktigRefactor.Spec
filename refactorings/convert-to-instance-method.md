@@ -3,8 +3,9 @@
 Turn a static method (or free function) into an instance method on the type of one of its parameters.
 That parameter becomes the receiver (`this`, `self`), and every call site passes it as the receiver instead of as an argument.
 
-This is the inverse of [Make Method Static](make-method-static.md).
-To move a static method to another type first, use [Move Static Member](move-static-member.md).
+This is the inverse of [Make Method Static](make-method-static.md), except for the forms that the [preconditions](#preconditions-refuse-otherwise) refuse, such as a Python `@staticmethod` and a C# receiver passed by `ref` or `in`.
+A static method on another type converts directly.
+In Python, a function in another module has to go to the module of the class first, and a `@staticmethod` out of its class, with [Move Static Member](move-static-member.md).
 
 ## Input
 

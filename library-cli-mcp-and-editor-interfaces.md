@@ -1,7 +1,8 @@
 # Interfaces
 
 The **library** is the implementation.
-The CLI, MCP server, and language server are thin wrappers that behave identically.
+The CLI and the MCP server are thin wrappers that behave identically.
+There is no language server and no editor extension.
 The test suite runs through the library; a small set of integration tests covers each wrapper.
 
 ## Naming
@@ -171,7 +172,7 @@ It asks the registry for the package's dist-tags while the tool runs, and after 
 riktig-cs 0.2.0 is available; this is 0.1.1. Update with: npm install --global riktig-cs@latest
 ```
 
-- An installed `X.Y.Z` compares with the `latest` tag; an installed `X.Y.Z-main.N` compares with `latest` and `next`, and names the newer.
+- An installed `X.Y.Z` compares with the `latest` tag; an installed `X.Y.Z-ci.N` compares with `latest` and `next`, and names the newer.
 - The notice never touches stdout or the exit code, so `--json` output and scripts that read it are unchanged.
 - It never slows the tool: the launcher stops waiting for the registry when the tool exits, and stays silent on any network or registry error.
 - The answer is cached for a day, in `riktigrefactor/` under the user's cache directory (`XDG_CACHE_HOME`, else `LOCALAPPDATA` on Windows, else `~/.cache`).
@@ -264,15 +265,3 @@ On the command line, `riktig-cs explain-refusal CODE` prints the same, and `--js
 ### Descriptions
 
 Tool descriptions and the server's `instructions` are written for agents (see [ai-agent-support.md](ai-agent-support.md)).
-
-## Language server and VS Code
-
-- Each language tool runs as a long-lived language server so the workspace stays loaded.
-- A VS Code extension (`RiktigRefactor.VSCode`, a thin client) is not planned for now; the rest of this section describes its intended design.
-- Refactorings appear as code actions (lightbulb, Ctrl+.).
-  Refactorings that would refuse appear **disabled with the reason**, so the user sees why without trying.
-- Edits go through VS Code's refactor preview.
-  Warnings appear there.
-- Each refactoring is one workspace edit, undone with one Ctrl+Z.
-- Rename is a separate command, "Riktig Rename".
-  A setting lets it take over F2; off by default.

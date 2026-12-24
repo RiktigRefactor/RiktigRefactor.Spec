@@ -20,32 +20,6 @@ Goal: find places where the docs say incompatible things, and rules that are sta
 
 ## Disagreements: protocol, interfaces and process
 
-### D19. Prerelease version format (Real)
-
-- `testing-releases-and-telemetry.md:37`: `<next version>-ci.<run number>`.
-  `TODO.md:40` also uses `-ci.N`.
-- `library-cli-mcp-and-editor-interfaces.md:146`: `X.Y.Z-main.N`.
-
-Why it matters: the update check wouldn't recognize a `-ci` build.
-
-Suggested fix: choose one format, and use it in both.
-
-### D26. Make method static and Convert to instance method as inverses (Likely)
-
-- `testing-releases-and-telemetry.md:13` fuzzes the round trip, and "the round trip must pass".
-- Make method static produces a Python `@staticmethod` inside the class (`R/make-method-static.md:55-57`) and a C# `ref` or `in` struct parameter (`:31`).
-- Convert refuses both: Python functions must be "at module level" (`R/convert-to-instance-method.md:185`), and the receiver can't be `ref`, `out` or `in` (`:175`).
-- For the same reason, Convert's advice to use Move static member first (`:7`) fails in Python when the target is a class.
-
-Suggested fix: limit the round trip to supported forms, or widen Convert.
-
-### D27. VS Code extension (Real, minor)
-
-- `library-cli-mcp-and-editor-interfaces.md:165`: "not planned for now".
-- `TODO.md:194,220` lists it as remaining work, and `testing-releases-and-telemetry.md:46` packages it for the Marketplace.
-
-Suggested fix: decide whether it is planned, and make all three say so.
-
 ## Harmless restatement
 
 Leave these as they are.
