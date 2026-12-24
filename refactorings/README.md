@@ -21,7 +21,7 @@ The CLI command has the name in the table, and the MCP tool has the same name wi
 | [Move Static Member](move-static-member.md) | `move-static-member` | cursor |
 | [Rename](rename.md) | `rename` | cursor |
 | [Reorder Parameters](reorder-parameters.md) | `reorder-parameters` | cursor |
-| [Replace Duplicate Method with Call](replace-duplicate-method.md) | `replace-duplicate-method` | two cursors |
+| [Replace Duplicate Method with Call](replace-duplicate-method.md) | `replace-duplicate-method` | cursor on the duplicate, and `keep`: a cursor on the method to keep |
 | [Replace Parameter with Value](replace-parameter-with-value.md) | `replace-parameter-with-value` | cursor |
 | [Return from Each Branch](return-from-each-branch.md) | `return-from-each-branch` | cursor |
 | [Simplify Constant Condition](simplify-constant-condition.md) | `simplify-constant-condition` | cursor |

@@ -17,6 +17,8 @@ One JSON schema is shared by every language and every interface (library, CLI, M
   A cursor has `start == end`.
 - `selectionPattern` guards against a miscounted line or column (see [Checking the location](#checking-the-location)).
 - A location may leave out `start` and `end` and give only `file` and `selectionPattern`; the tool then finds it (see [Locating by pattern](#locating-by-pattern)).
+- `options` holds the refactoring's options, which its page lists, and the ones that every refactoring takes.
+  A further location is an option too (see [Several locations](#several-locations)).
 - `location` may be omitted when the file contains selection markers (the CLI and test runner accept this).
 - Workspace: C# `.sln`/`.csproj`; C++ `compile_commands.json` (required: without it, macros and includes cannot be resolved soundly, so the tool refuses); Python project root plus interpreter path; Java Maven or Gradle build; TypeScript `tsconfig.json`; Rust `Cargo.toml` (a package or a Cargo workspace); Go `go.mod` or `go.work`.
 
@@ -58,6 +60,38 @@ Positions are the most common mistake when an agent writes a request, and a patt
 ```json
 { "refactoring": "rename", "location": { "file": "src/Foo.cs", "selectionPattern": "var (count) = 0;" }, "options": { "newName": "total" } }
 ```
+
+## Several locations
+
+A refactoring acts on `location`.
+When it needs further places, each is an option whose value is a location, or a list of locations:
+
+| Option | Refactoring | Value |
+| --- | --- | --- |
+| `keep` | [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md) | one location: the method to keep; `location` is the duplicate, which is deleted |
+| `additionalOccurrences` | [Extract Constant](refactorings/extract-constant.md), [Extract Variable](refactorings/extract-variable.md) | a list of locations: more occurrences to replace |
+
+```json
+{
+  "refactoring": "replace-duplicate-method",
+  "location": { "file": "src/Order.cs", "selectionPattern": "decimal (Sum)\\(" },
+  "options": { "keep": { "file": "src/Pricing.cs", "selectionPattern": "decimal (Total)\\(" } }
+}
+```
+
+```json
+{
+  "refactoring": "extract-constant",
+  "location": { "file": "src/Order.cs", "selectionPattern": "price \\* (0\\.2);" },
+  "options": { "newName": "TaxRate", "additionalOccurrences": [ { "selectionPattern": "shipping \\* (0\\.2);" } ] }
+}
+```
+
+- Each has the same form as `location`, with its own `selectionPattern`, and follows [Checking the location](#checking-the-location) and [Locating by pattern](#locating-by-pattern).
+- `file` may be left out, and is then the file of `location`.
+- The order of a list means nothing, and a location that is given twice is refused.
+
+On the command line the same locations are given by [flags](library-cli-mcp-and-editor-interfaces.md#several-locations), and in a test by [labeled markers](test-case-format.md#labeled-markers).
 
 ## Result
 

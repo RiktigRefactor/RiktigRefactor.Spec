@@ -7,8 +7,8 @@ Replacing inline fragments may be a later extension.
 
 ## Input
 
-- `keep`: the method to keep, as a cursor on its declaration or on any reference to it.
-- `duplicate`: the method to remove, given the same way.
+- A cursor on the duplicate, the method to remove: on its declaration, or on any reference to it.
+- `keep` (required): the method to keep, as a location of the same kind (see [Several locations](../request-and-result-protocol.md#several-locations)).
 - `widenAccessibility` (optional, default `false`): allow widening the kept method (see [Accessibility](#accessibility)).
 
 ## Equivalence

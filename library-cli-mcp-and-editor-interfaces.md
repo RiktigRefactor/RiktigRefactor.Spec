@@ -41,6 +41,7 @@ riktig-cs doctor [--workspace App.sln]
 - Selection via `--at` / `--range` or markers in the file, or `--selection-pattern` alone.
 - `--experimental` is needed to run a refactoring that is [experimental](correctness-and-refusal-principles.md#experimental-refactorings) in that tool; without it the command refuses with `experimental-refactoring`.
 - `--selection-pattern` checks the location (see [request-and-result-protocol.md](request-and-result-protocol.md#checking-the-location)); without `--at`, `--range`, or markers, it gives the location (see [Locating by pattern](request-and-result-protocol.md#locating-by-pattern)).
+- Further locations have flags of their own (see [Several locations](#several-locations)).
 - `--commit-message` prints a generated commit message (see [commit-message-generation.md](commit-message-generation.md)).
 - `--commit` implies `--apply` and commits the result with that same generated message (see [Committing](commit-message-generation.md#committing)).
   It is not supported with `batch`.
@@ -51,6 +52,28 @@ riktig-cs doctor [--workspace App.sln]
 - `report-issue` prints a draft issue (see [Reporting an issue](#reporting-an-issue)).
 - `doctor` checks whether the tool can work in a workspace (see [Doctor](#doctor)).
 - When installed from npm, the tool says on stderr when a newer version exists (see [Newer versions](#newer-versions)).
+
+### Several locations
+
+These flags give the [further locations](request-and-result-protocol.md#several-locations) of a request:
+
+```
+riktig-cs replace-duplicate-method --workspace App.sln --file src/Order.cs --at 12:23 --keep-file src/Pricing.cs --keep-at 5:23
+riktig-cs extract-constant --workspace App.sln --file src/Order.cs --range 12:19-12:22 --new-name TaxRate --also 20:30-20:33 --also 31:8-31:11
+riktig-cs extract-constant --workspace App.sln --file src/Order.cs --selection-pattern 'price \* (0\.2);' --new-name TaxRate --also-selection-pattern 'shipping \* (0\.2);'
+```
+
+| Flag | Meaning |
+| --- | --- |
+| `--keep-at LINE:COLUMN` | the position of `keep` |
+| `--keep-file FILE` | the file of `keep`; the default is `--file` |
+| `--keep-selection-pattern REGEX` | checks `keep`, or gives it when `--keep-at` is left out, as `--selection-pattern` does for the main location |
+| `--also LINE:COLUMN-LINE:COLUMN` | one of `additionalOccurrences`, in `--file`; may be repeated |
+| `--also-selection-pattern REGEX` | one of `additionalOccurrences`, in `--file`, given by its pattern alone; may be repeated, and does not check an `--also` |
+
+To give an additional occurrence both a range and a pattern, or another file, use JSON input.
+
+A tool that already took another form for these keeps accepting it, on the command line and in JSON, but documents only the ones above: `--keep NAME` (Python, TypeScript), and `--duplicate-at` with `--duplicate-file`, where `--at` is the method to keep (Java, C++).
 
 ## Reporting an issue
 

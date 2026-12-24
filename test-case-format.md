@@ -93,11 +93,31 @@ b = g(a)
 
 Multi-line selections start and end on line boundaries.
 
+### Labeled markers
+
+A marker with a label gives one of the [further locations](request-and-result-protocol.md#several-locations) of the request.
+The label is the name of the option, followed by a colon.
+
+- With block comments: `/*keep:|*/` for a cursor, and `/*additionalOccurrences:[*/` … `/*additionalOccurrences:]*/` for a range.
+- With line comments: the label comes after the `#`.
+
+  ```python
+  def area(w, h):  # keep: |area
+  a = 60 * rate    # [60]
+  b = 60 * count   # additionalOccurrences: [60]
+  ```
+
+  Several trailing markers on one line follow each other: `# [x]#1 # additionalOccurrences: [x]#2`.
+  A multi-line selection is between `# additionalOccurrences: [` and `# additionalOccurrences: ]`.
+
+Repeating the label of an option that takes a list adds to the list.
+Any file in `input/` can have labeled markers, not only the one with the main selection.
+
 ### Handling
 
 The runner removes markers before invoking the refactoring.
 Expected output contains no markers.
-Only one selection per test file (batch tests use a JSONL file instead; see below).
+A case has one selection without a label (batch tests use a JSONL file instead; see below).
 
 ## Assertions
 
