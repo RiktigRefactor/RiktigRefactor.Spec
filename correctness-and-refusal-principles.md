@@ -195,7 +195,8 @@ A member can run, or matter, without a reference that names it:
 
 - **Dispatch** ([H-3](behavior-change-hazards.md#h-3-relationships-that-no-reference-names)): it is `virtual`, `abstract`, an override, or an implementation of an interface or trait member (also `static`); or, where methods are virtual by default (Java, TypeScript, Python), a type in the workspace overrides it or it overrides something.
 - **Convention** ([H-4](behavior-change-hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention)): the language, its runtime or its standard library looks it up by its name, signature or container.
-  Examples are `Main`, `init`, C# `Dispose`, `GetEnumerator`, `GetAwaiter`, `Deconstruct` and `Add`, Java `finalize` and `readObject`, the members of Java `Object` and C# `object`, JavaScript `toString`, `valueOf`, `toJSON`, `then` (which makes an object awaitable), `constructor` and symbol-keyed members, Python dunder names, and test-framework prefixes.
+  Examples are `Main`, `init`, C# `Dispose`, `GetEnumerator`, `GetAwaiter`, `Deconstruct` and `Add`, Java `finalize` and `readObject`, the members of Java `Object` and C# `object`, JavaScript `toString`, `valueOf`, `toJSON`, `then` (which makes an object awaitable), `constructor` and symbol-keyed members, Python dunder names, and the `test` prefix of Python's `unittest`.
+  Names that only a framework or library outside the standard one expects are a [limitation](limitations.md#reflection-and-dynamic-access).
   Each language keeps the list.
   In Java, a change to a class that is serializable and declares no `serialVersionUID` is refused when it would alter the value that is computed for it, because data serialized before could no longer be read; the refusal suggests declaring the present value.
   In Python it includes every name that packaging metadata of the workspace gives, such as an entry point in `[project.scripts]`, in Poetry's script table, or in `setup.cfg`.
@@ -207,7 +208,7 @@ A page says where it differs, such as a refactoring that changes a whole hierarc
 
 Being a constructor is not a role.
 A change of the parameters of a constructor that stays a constructor, such as a Python `__init__` or a TypeScript `constructor`, is judged like one of an ordinary function: its name, and overriding or being overridden by another constructor, are no reason to refuse, and those other constructors do not change with it.
-A role that it has for another reason still is, such as a C++ copy or converting constructor, or one that a framework calls by its signature.
+A role that it has for another reason still is, such as a C++ copy or converting constructor, or one that the language, its runtime or its standard library calls by its signature.
 
 The calls of a constructor include every object creation that runs it, also of a subtype that inherits it, and calls from other constructors, written or implicit, such as `super().__init__(...)`, `super(...)`, `this(...)` and `base(...)`.
 The tool refuses unless it finds all of them and proves which constructor each reaches: a Python cooperative `super()`, `cls(...)`, or a class passed as a value can reach another `__init__`, or this one, at run time.
