@@ -48,6 +48,9 @@ Each tool chooses whether to include the namespace or package.
 | [Split Variable](refactorings/split-variable.md) | ``Split Variable `tax` from `Order.Total.amount` `` |
 | [Unroll Loop](refactorings/unroll-loop.md) | ``Unroll Loop in `Order.Total` `` |
 
+The message of a [batch](request-and-result-protocol.md#batch-mode) that applies more than one action has as subject their number, then the name of each refactoring that was applied, once, in the order of the input: ``3 refactorings: Rename, Extract IIFE``.
+With one applied action, the subject is that action's own.
+
 Every subject starts with the prefix `. r`, or `! r` when the result relies on an `allow…` option.
 The body and trailers are as below.
 
