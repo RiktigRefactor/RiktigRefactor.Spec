@@ -33,7 +33,6 @@ Language repos:
 - [ ] Python 2: whether `sys.exc_info` should refuse Extract Method and Extract Variable in the whole workspace, as in the Python tool; Python 2.7 code uses it much more.
 - [ ] C#: how a standalone tool loads a solution: `MSBuildLocator` with the repo's SDK, or `dotnet msbuild` for sources, references and defines.
 - [ ] Java: move from JDK 25 to JDK 27, which raises the Java that users need; Microsoft, whose build `.mise.toml` uses, ships no JDK 27.
-- [ ] C++: macOS arm64 jobs often get no runner, so `main` stays red and releases are cancelled; whether to run that job only on pull requests and nightly (proposed).
 
 Organization:
 
