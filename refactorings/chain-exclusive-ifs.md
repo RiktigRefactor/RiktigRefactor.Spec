@@ -133,9 +133,9 @@ The hazards that need a check are:
   In C#, the clauses of a query expression are nested functions too, since each is a lambda that can assign `v`, and runs when the query is enumerated.
   - a read of its value;
   - its declaration or an assignment to it (including compound assignment, increment, and a pattern or loop that binds it), in the function itself and outside the first statement;
-  - C#: an `out` argument, outside the first statement, of a call that returns no reference or `ref struct`, and that has no argument or receiver that is a `ref struct`, so that the reference cannot outlive the call; this rule holds as well for the call that declares `v`, with `out var v`.
+  - C#: an `out` argument, outside the first statement, of a call that returns no reference or `ref struct`, and that has no argument or receiver that is a `ref struct`, so that the reference cannot outlive the call; this rule holds as well for the call that declares `v`, with `out var v`, and for the `Deconstruct` of a positional pattern that declares `v`, such as `is (var v, var w)`, which gets the variable itself as an `out` argument.
 
-  Everything else is refused: any assignment in the first statement or in a nested function, any other reference to `v` or its address (C# `ref` and `in`, an extension method with a `ref this` or `in this` parameter, `&v`, and the uses below that do not say so; C++ `&v`, binding to a reference, or capture by reference; Go `&v`, or a method with a pointer receiver), and deletion.
+  Everything else is refused: any assignment in the first statement or in a nested function, any other reference to `v` or its address (C# `ref`, also in `return ref v` or `() => ref v`, and `in`, an extension method with a `ref this` or `in this` parameter, `&v`, and the uses below that do not say so; C++ `&v`, binding to a reference, or capture by reference; Go `&v`, or a method with a pointer receiver), and deletion.
   In C#, these uses also pass a reference to `v`, though nothing at the use says so, and are refused:
   - an operand of a user-defined operator, compound assignment operator or conversion whose parameter is `in`;
   - a pattern (also in a `switch`, and on an element of a tuple literal), a deconstruction or a `foreach` that uses `Deconstruct`, `GetEnumerator` or a property of an extension whose receiver is `ref`, `in` or `ref readonly`.
@@ -213,6 +213,8 @@ Refuse when it does not parse as the first statement's clauses followed by the s
 - Python: a `v` whose value is an object with a custom `__eq__` (refused, and changed by the option, with the warning); a parameter (refused without `allowCustomEquality`, chained with it).
 - C#: `ref int r = ref v;` before the statements, with a body that assigns `r`; `v` as a `ref` or `out` parameter that aliases a field that a body assigns; an extension method with `ref this` called on `v` in a body (all refused).
 - C#: in a body, a user-defined conversion, a binary operator and a compound assignment operator with an `in` parameter that get `v`, and a positional pattern, a property pattern, a pattern on a tuple literal with `v` in it, and a `foreach` that call an extension with a by-reference receiver (all refused); the same with by-value parameters (chained).
+- C#: a local function or lambda that returns `ref v`, called in a body as the target of an assignment (refused).
+- C#: `v` declared by a positional pattern whose `Deconstruct` also returns a `ref struct` that keeps the reference (refused), and by one that has only plain `out` parameters (chained).
 - C#: a query whose `select` clause assigns `v`, enumerated in a body (refused), and one that only reads it (chained).
 - C#: an expression tree that reads `v`, from a lambda and from a query (refused).
 - C#: `v` assigned by `int.TryParse(s, out v)` or `out var v` before the statements (chained).
