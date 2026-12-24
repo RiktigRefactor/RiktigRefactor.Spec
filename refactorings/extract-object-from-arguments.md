@@ -159,6 +159,7 @@ Each call site's grouped arguments move into the construction expression, which 
   The member names are distinct.
 - The new signature does not collide with another overload.
 - Every call site can name the new type without a new import that could run code (Python, TypeScript side-effect imports) or change other bindings; see [Move Static Member](move-static-member.md#imports).
+  This refactoring has no option `allowImportChanges`, so the refusal does not suggest it.
 
 ## Edge cases that must be handled (tests required)
 

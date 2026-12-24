@@ -127,13 +127,6 @@ Suggested fix: define the JSON and CLI form in the protocol, and labeled markers
 
 Suggested fix: use `newName`.
 
-### D24. Import option missing where the rule is borrowed (Likely)
-
-- `R/replace-duplicate-method.md:38` and `R/extract-object-from-arguments.md:156,169` use the import rules of Move static member, whose refusals suggest `allowImportChanges` (`R/move-static-member.md:61`).
-- Neither page offers that option.
-
-Suggested fix: add the option, or say that these refactorings always refuse.
-
 ### D25. Commit message in batch results (Likely)
 
 - `commit-message-generation.md:52`: "Batch results produce one message with one trailer per action".

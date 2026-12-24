@@ -36,6 +36,7 @@ Other forms of equivalence, such as an `if`/`return` pair versus a conditional e
 1. Prove equivalence (above).
 1. Record the binding of every identifier that could be affected: every reference to either method, every name in the duplicate's body, and every reference to any member with either method's name where overload resolution or hiding could change.
 1. Rewrite every reference to the duplicate to refer to the kept method, adding or updating imports as in [Move Static Member](move-static-member.md#imports).
+   This refactoring has no option `allowImportChanges`, so an import change that cannot be proved unobservable is refused, and the refusal does not suggest the option.
 1. Delete the duplicate.
 1. **Re-binding check**: every reference that bound to the duplicate binds to the kept method, and every other recorded reference binds to the same symbol as before.
    Refuse if any binding changed.
