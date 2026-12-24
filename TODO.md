@@ -62,7 +62,6 @@ Shared rules, to audit in every refactoring:
 Features:
 
 - [ ] Batch mode, and with it the MCP `batch` tool, in every language but Python.
-- [ ] The prefix `! r`, and the option in the body, for a result that [relies on an `allow…` option](commit-message-generation.md#results-that-rely-on-an-allow-option): Java, TypeScript.
 - [ ] The [commit message](commit-message-generation.md), with `--commit-message`, in C++ and Python 2, and always in the results of the C++ MCP server.
 - [ ] `--commit` in C++, Java and TypeScript; `verify-commit` everywhere; batch commits.
 - [ ] Reorder Parameters in C++, Java and TypeScript.
