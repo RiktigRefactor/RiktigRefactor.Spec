@@ -141,8 +141,7 @@ TypeScript:
 Measured 2026-12-24.
 
 - [ ] Every repo: stop running Build and Test twice for one commit (`push` and `pull_request`).
-- [ ] C++: cancel superseded runs on branches other than `main`.
-- [ ] C++: key the static LLVM cache on the LLVM version and fetch script, not all of `.mise.toml`.
+- [ ] C++: check that the Release run on `main` saves the macOS static LLVM cache under its new key; pull request #17 found no cache under either key, so its macOS job skipped the build and tests.
 - [ ] C++: run `clang-tidy` in parallel (`run-clang-tidy`), and try a compiler cache.
 - [ ] Every repo: set `timeout-minutes` on the jobs that lack it.
 - [ ] C#, Java and TypeScript: build the packages without running `build-and-test` again after Build and Test passed on the same commit.
