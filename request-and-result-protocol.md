@@ -138,7 +138,7 @@ Only these are common to all languages:
 
 - `internal-verification-failed` (see [correctness-and-refusal-principles.md](correctness-and-refusal-principles.md)).
 - `selection-pattern-mismatch`, `invalid-selection-pattern`, `pattern-not-found` and `pattern-ambiguous`, because [Checking the location](#checking-the-location) and [Locating by pattern](#locating-by-pattern) work the same in every language.
-- `experimental-refactoring`: the refactoring needs `--experimental` (see [CLI](library-cli-mcp-and-editor-interfaces.md#cli)).
+- `experimental-refactoring`: the refactoring needs the option `experimental` (see [Experimental refactorings](correctness-and-refusal-principles.md#experimental-refactorings)).
 - The warning `comment-lost`: a comment or documentation is dropped (see [Trivia](correctness-and-refusal-principles.md#trivia)).
 - The codes of `--commit` (see [commit-message-generation.md](commit-message-generation.md#committing)): `not-a-git-repository`, `uncommitted-changes` and `commit-unsupported-for-batch`; the warning `commit-failed` goes with them.
 

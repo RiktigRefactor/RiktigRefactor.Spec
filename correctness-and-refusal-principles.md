@@ -44,9 +44,19 @@ A refactoring is **experimental** in a language until it has earned its ✅ ther
 1. Each of its tests asserts on the code being refactored, so the test fails if the refactoring changes that code's behavior (see [test-case-format.md](test-case-format.md#assertions)).
 1. An adversarial pass by a different model than the one that wrote it finds no behavior change.
 
-Until a refactoring has an agreed place in this process, the CLI refuses it without `--experimental`, and the README does not show it as available.
-The **core set** comes first: Rename, Extract Non-capturing Lambda / IIFE, and Move Static Member, in C# and Python.
-They can be used without the flag while they earn their ✅; the README marks them as in development.
+An experimental refactoring runs only when the caller opts in, and the README does not show it as available.
+The opt-in is the option `experimental` (optional, default `false`), which every refactoring takes, though its page does not list it:
+
+- on the command line, `--experimental`; `batch --experimental` gives it to every action;
+- in a request, through the library, a batch or the MCP server, `"experimental": true` in `options`.
+
+Without it, every interface refuses with `experimental-refactoring`, before looking at the workspace, and the refusal suggests the option as that interface spells it.
+The check is in the library, so no interface can leave it out.
+The option lifts no other refusal, and changes nothing for a refactoring that is not experimental.
+The result does not count as one that [relies on an `allow…` option](commit-message-generation.md#results-that-rely-on-an-allow-option), since the preconditions still hold.
+
+The **core set** needs no opt-in while it earns its ✅: Rename, Extract Non-capturing Lambda / IIFE, Extract Method, and Move Static Member, in C# and Python only.
+In every other tool, including the one for Python 2, those are experimental like the rest until they earn their ✅.
 
 ## Semantic, not textual
 

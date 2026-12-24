@@ -34,6 +34,7 @@ The refactoring is the one named by the case's directory (e.g. `rename/`).
 ```
 
 - `options`: the refactoring's options.
+  The runner adds `experimental` itself, so a case does not say whether its refactoring is still [experimental](correctness-and-refusal-principles.md#experimental-refactorings).
 - `refuse` (optional): the refusal code the refactoring must return, e.g. `"refuse": "binding-would-change"`.
   Without `refuse`, the case expects success and has an `expected/` directory; with it, there is no `expected/` directory.
 - `naiveShouldFail` (optional, default `false`): set on edge cases; the runner checks that the naive implementation fails this case (see [Assertions](#assertions)).

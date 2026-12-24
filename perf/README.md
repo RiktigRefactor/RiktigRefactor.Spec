@@ -25,6 +25,7 @@ The table is in the [README](../README.md#performance).
 | --- | --- |
 | `language`, `toolName`, `repository` | Names for the results. |
 | `extensions` | File extensions that count as source in this language. |
+| `experimental` | `true` where Rename is still [experimental](../correctness-and-refusal-principles.md#experimental-refactorings), so it needs `--experimental`. |
 | `runs` | Timed runs per project; a project may set its own. |
 | `projects[].id` | `1-line`, `10k` or `100k`, which is the table column. |
 | `projects[].files` | The files of a project that lives in the config, such as the one-line project. |

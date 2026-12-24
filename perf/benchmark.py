@@ -87,6 +87,8 @@ def measure(project, config, tool, work_directory, runs_override):
         "--new-name", rename["newName"],
         "--json",
     ]
+    if config.get("experimental"):
+        command.append("--experimental")
     runs = runs_override or project.get("runs", config.get("runs", 5))
     timeout = project.get("timeoutSeconds", config.get("timeoutSeconds", 3600))
     seconds = []
