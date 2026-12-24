@@ -5,6 +5,10 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 ## Decisions needed
 
+To land:
+
+- [ ] Approve merging what is pushed but not on `main`, after a denied push: Java's agent support (`agent/java-agent-support`) and C++'s fixes and decisions (`agent/cpp-wrong-output`); recommended: yes.
+
 Specification:
 
 - [ ] Exit status when `--commit` applies the edits but makes no commit (`commit-failed`): the spec says only non-zero; C# uses 3, Python 2.
@@ -20,7 +24,11 @@ Specification:
 Language repos:
 
 - [ ] Python: whether to keep assuming that a name computed at run time does not reach a module global through a module object ([its limitations](https://github.com/RiktigRefactor/RiktigRefactor.Python/blob/main/docs/limitations.md#module-objects-from-strings)).
-- [ ] Python: whether to refuse names that frameworks other than unittest and pytest look up in a module, such as `setup`, `includeme`, `upgrade` and `load_ipython_extension`.
+- [ ] Python: whether to refuse names that frameworks other than unittest and pytest look up in a module, such as `setup`, `includeme`, `upgrade` and `load_ipython_extension`; recommended: yes.
+- [ ] Python: whether a name in `setup.cfg` entry points or Poetry's script table is refused, as one in `[project.scripts]` is, instead of documented as outside the program; recommended: refuse.
+- [ ] TypeScript: whether `visible-outside-workspace` stays as broad as anything that outside code reaches by type from an export; recommended: yes, it only warns.
+- [ ] Java: whether changing a computed `serialVersionUID` stays a refusal or becomes a documented limitation; recommended: stay a refusal, since it changes what can be deserialized.
+- [ ] Threshold for promoting a release: per language, each refactoring that is not experimental applied at least 100 times over at least 5 corpus projects on the release commit, with no behavior change, broken build or crash, counted over as many nights as needed; recommended: yes.
 - [ ] Python 2: whether to support selections at module level; `execfile` with separate locals is the obstacle.
 - [ ] Python 2: whether `sys.exc_info` should refuse Extract Method and Extract Variable in the whole workspace, as in the Python tool; Python 2.7 code uses it much more.
 - [ ] C#: how a standalone tool loads a solution: `MSBuildLocator` with the repo's SDK, or `dotnet msbuild` for sources, references and defines.
@@ -43,45 +51,54 @@ Organization:
 - [ ] Commit subject templates for the refactorings without a page, such as Remove Unused Import / Using and Introduce Guard Clause, and one for a batch.
 - [ ] Pages for the refactorings that tools have and the spec does not: Inline Variable, Remove Dead Assignment, Introduce Guard Clause, Remove Unused Import / Using / Include, Move to Module, Move to Module Level, Extract Generator.
 - [ ] Map the habit-hooks smells to refactorings in [when-and-why.md](refactorings/when-and-why.md), once their catalog is known.
-- [ ] Check which unticked findings in [reviews/2026-12-03.md](reviews/2026-12-03.md) are still open, such as PY-1, PY-2, PY-4, PY-6, CS-3, CS-4, CS-12 and the C++ ones.
+- [ ] Check which unticked findings in [reviews/2026-12-03.md](reviews/2026-12-03.md) are still open, such as CS-3, CS-4, CS-12 and the C++ ones.
 
 ## Implement in the language repos
 
 Every language unless noted.
+What is named is what is missing on `main`; Java's agent support and C++'s work are [not there yet](#decisions-needed).
 
-From recent decisions:
+Writing files and the MCP server:
 
-- [ ] The [`experimental` option](correctness-and-refusal-principles.md#experimental-refactorings), checked in the library.
-  C# and Python check it only in the command line and, in Python, batches.
-  Java, TypeScript, C++ and Python 2 have no gate; there it covers every refactoring, Rename too.
+- [ ] [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files): never write through a link out of the workspace.
+  C#, Java and TypeScript do, and C++ on `main`; Python does for a linked file and for a new file below a linked directory.
+- [ ] [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files): check every file before writing any.
+  Python and Python 2 do not check that the files are unchanged; Java and C++ check neither that nor, on `main`, that they can be written.
+- [ ] [MCP server](library-cli-mcp-and-editor-interfaces.md#mcp), with `explain_refusal`, and `explain-refusal` on the command line: C#, Java, C++, Python 2.
+- [ ] Python MCP: tool names in `list_refactorings`; `allowCallerInfoChanges` in every tool but `rename`; refuse without `experimental` before looking for the workspace.
+- [ ] Java MCP: tool names in `list_refactorings`.
+- [ ] TypeScript: match a lone `\r` as `\n` in `selectionPattern`.
+- [ ] C++: match a lone `\r` as `\n` in `selectionPattern`; take `allowCallerInfoChanges`; report a position outside its file as a [mistake in the request](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request).
+- [ ] Python and Python 2: report a file outside the workspace, or a position outside its file, as a [mistake in the request](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request), not as `file-not-found` or `invalid-selection`.
+
+From the decisions:
+
+- [ ] The [`experimental` option](correctness-and-refusal-principles.md#experimental-refactorings), checked in the library: Java (only the command line checks it), C++, Python 2.
+  There it covers every refactoring, Rename too.
   Set `"experimental": true` in `perf/config.json` in the same commit, or the nightly benchmark fails.
-- [ ] The warning [`visible-outside-workspace`](correctness-and-refusal-principles.md#visible-outside-the-workspace) in every refactoring whose page names it.
-  C# has it in two of them; Python has `function-may-be-used-outside-workspace` and `duplicate-may-be-used-outside-workspace`, which it replaces.
-- [ ] [Several locations](request-and-result-protocol.md#several-locations): `keep` and `additionalOccurrences` in JSON, their [flags](library-cli-mcp-and-editor-interfaces.md#several-locations), and [labeled markers](test-case-format.md#labeled-markers).
-- [ ] Extract Constant: `newName` and `--new-name` instead of `name` and `--name`, with no alias.
-- [ ] [MCP server](library-cli-mcp-and-editor-interfaces.md#mcp), with `explain_refusal`, and `explain-refusal` on the command line.
-- [ ] [`llms.txt`](ai-agent-support.md#llmstxt), and the table of [when-and-why.md](refactorings/when-and-why.md#by-goal) in each `SKILL.md`.
+- [ ] The warning [`visible-outside-workspace`](correctness-and-refusal-principles.md#visible-outside-the-workspace) in every refactoring whose page names it: C++, Python 2.
+- [ ] [Several locations](request-and-result-protocol.md#several-locations): `keep` and `additionalOccurrences` in JSON, their [flags](library-cli-mcp-and-editor-interfaces.md#several-locations), and [labeled markers](test-case-format.md#labeled-markers): C#, Java, TypeScript, C++, Python 2.
+- [ ] Extract Constant: `newName` and `--new-name` instead of `name` and `--name`, with no alias: C++.
+- [ ] [`llms.txt`](ai-agent-support.md#llmstxt), and the table of [when-and-why.md](refactorings/when-and-why.md#by-goal) in each `SKILL.md`: C#, Java, C++, Python 2.
 - [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks that still use `-main.N` (C#, Python, TypeScript, C++).
   Switch right after a version bump, because `-ci.9` sorts before `-main.8` of the same version.
-- [ ] Stop refusing for the [identity of equal literals](limitations.md#object-identity-of-equal-literals) or for [when the runtime frees an object](limitations.md#when-the-runtime-frees-an-object): integers outside -5 to 256 in Unroll Loop and Inline Function, and a literal inside an expression of literals in Extract Constant.
+- [ ] Python: stop refusing for the [identity of equal literals](limitations.md#object-identity-of-equal-literals) or for [when the runtime frees an object](limitations.md#when-the-runtime-frees-an-object): integers outside -5 to 256 in Unroll Loop and Inline Function, and a literal inside an expression of literals in Extract Constant.
 - [ ] Python: accept recorded text that spans lines inside a string (Consolidate, Move Statement into Branches, Split, Join), and a one-line branch that gets no copy (Move Statement into Branches).
-- [ ] Python: check that Make Method Static refuses a call through `self` in a method that is also called as `Order.describe(None)`.
 
 Shared rules, to audit in every refactoring:
 
-- [ ] Refuse a conflict that a page predicts with a code of the language's own, not `internal-verification-failed`.
-- [ ] All but C#: succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost.
-- [ ] Refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`.
-- [ ] Follow the rules on [caller information](correctness-and-refusal-principles.md#caller-information), [moving and copying statements](correctness-and-refusal-principles.md#moving-and-copying-statements), [members with a role](correctness-and-refusal-principles.md#members-with-a-role) and [new names](correctness-and-refusal-principles.md#new-names).
-- [ ] Extract Constant accepts a slice of a mutable literal only in the forms that copy.
-- [ ] Move Static Member refuses a member's own initializer that is not a constant (Python accepts list, set and dict displays).
+- [ ] Refuse a conflict that a page predicts with a code of the language's own, not `internal-verification-failed`: C#, C++, Python 2.
+- [ ] Succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost: C++, Python 2.
+- [ ] Refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`: C++, Python 2.
+- [ ] Follow the rules on [caller information](correctness-and-refusal-principles.md#caller-information), [moving and copying statements](correctness-and-refusal-principles.md#moving-and-copying-statements), [members with a role](correctness-and-refusal-principles.md#members-with-a-role) and [new names](correctness-and-refusal-principles.md#new-names): C#, C++, Python 2.
 - [ ] C++ Move Static Member refuses a value built through a user-defined conversion, or a constructor run as a conversion, even at compile time (the tool accepts any `constexpr`).
 - [ ] Python: stop refusing code that only lists members (`dir`, `vars`, `globals()`, `inspect.getmembers`) in Extract Constant and Extract Object from Arguments, and `dir` in Convert to Instance Method.
-- [ ] Python and TypeScript: stop refusing `inspect.signature(f)` and `f.length` in Replace Parameter with Value and Extract Object from Arguments.
+- [ ] Python: stop refusing `inspect.signature(f)` in Replace Parameter with Value and Extract Object from Arguments.
 
 Features:
 
-- [ ] Batch mode, in every language but Python.
+- [ ] Batch mode, and with it the MCP `batch` tool, in every language but Python.
+- [ ] Python: the [`commit` of a batch result](request-and-result-protocol.md#output).
 - [ ] `--commit-message` in C++ and TypeScript; `--commit` in C++, Java and TypeScript; `verify-commit` everywhere; batch commits.
 - [ ] `--range` selection and JSON request input in the C# CLI.
 - [ ] Reorder Parameters in C++, Java and TypeScript.
@@ -98,6 +115,8 @@ C#:
 - [ ] `extract-iife` refuses in a workspace that is not restored, because types are unknown; consider restoring automatically.
 - [ ] The implicit-name check refuses spread, query, indexing, `await using`, `await foreach`, deconstruction, interpolation and `fixed` anywhere in the workspace.
   A precise one compares `GetForEachStatementInfo`, `GetAwaitExpressionInfo`, deconstruction and query info before and after, in `BindingVerifier`.
+- [ ] Convert Static Method to Instance Method refuses `nameof(order.Price)` with `receiver-written`.
+- [ ] `riktig-cs` cannot load a project whose build only warns.
 - [ ] `Refactor-Tool` reads `0.0.0-ci.N` on untagged builds (MinVer).
 - [ ] The command classes take a `describe` delegate across 17 commands; consider a table-driven registry.
 
@@ -112,11 +131,13 @@ Java:
 
 - [ ] Read the classpath from Maven or Gradle; the workspace is a directory of `.java` files compiled against the JDK.
 - [ ] Support several `module-info.java` files in one workspace, which give `input-has-errors`.
+- [ ] Extract Object from Arguments still requires `parameterName`, which the spec makes optional; `explain_refusal` gives no `example` (optional).
 - [ ] Rename records together, and labels.
 
 TypeScript:
 
 - [ ] TypeScript is pinned to 6.0.3 because 7.x has no classic compiler API, and Dependabot ignores majors; revisit when 7.x has one.
+- [ ] `workspaceRoot` in a result uses `/` on Windows; the protocol asks for the OS's native form.
 - [ ] Decorator-metadata selections; `using` is untested; Node 22 or 26 LTS (`engines` says 22 or later).
 
 ## C#: correctness review
@@ -135,11 +156,13 @@ TypeScript:
 - [ ] VSCode: run the extension in VS Code against a real server (not done since `vscode-languageclient` 12), add `npm run package` to CI, and add the LICENSE file that `package.json` implies.
 - [ ] C#: give `npm-publish.yml` a `concurrency` group; overlapping runs can leave the npm `next` tag on an older prerelease.
 - [ ] Check that CI is green on `main` in every language repo.
-- [ ] Fuzz every refactoring nightly over corpus projects, with random selections and names, and reduce failures to test cases; round-trip Make Method Static and its inverse for [the forms that the inverse accepts](testing-releases-and-telemetry.md#fuzzing).
+- [ ] Fuzzing: the nightly run covers riktig-py over the Python corpus, and local runs cover C# and Python.
+  Check that the nightly run passes; it needs the `CORPUS_TOKEN` secret.
+  Add the other languages, with TypeScript and Java local runs and C# corpus entries, and reduce failures to test cases.
+  Round-trip Make Method Static and its inverse for [the forms that the inverse accepts](testing-releases-and-telemetry.md#fuzzing).
 - [ ] Differential execution against the corpus projects' own test suites.
 - [ ] Spec-coverage report: which sections of the language specification have no tests, from a shared list of section numbers per language so that citations can be checked.
 - [ ] Batch-mode test cases (overlap, collision, swap, nested selection, order independence).
-- [ ] Define the fuzzing threshold for promoting a release.
 - [ ] Document filtered test runs in the TypeScript, Java and C++ AGENTS.md, and a recipe without `mise` in each repo.
 
 ## Performance dashboard (`perf/`)
@@ -174,6 +197,7 @@ TypeScript:
 
 - [ ] Delete the leftover branch `tmp-dotnet-windows` in RiktigRefactor.Python (cloud sessions get HTTP 403).
 - [ ] Skills to write: the test-case format, with `RIKTIG_WRITE_EXPECTED=1` and what `./tidy-code` deletes; cloud .NET setup without `mise`; `cpp-libtooling`; `maven-projects`; `node-projects`; `spec-authoring`, with a link check; `cloud-session-pr`; testing code that calls git; adding a CLI flag to many refactorings; adopting the conventions in a new repo.
+- [ ] TypeScript: the `ubuntu-slim` CI job takes 8.5 to 11 minutes of its 15-minute limit.
 - [ ] Put the link-check command, and how to read CI logs without signing in, in the AGENTS.md files.
 - [ ] A default license (MIT) for the project, so that new-repo-setup doesn't ask.
 - [ ] Keep the shared skills in sync across repos with a submodule or a script, instead of copies.
