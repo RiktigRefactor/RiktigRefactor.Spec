@@ -47,7 +47,8 @@ GitHub Actions on every commit: build, full test suite, naive-implementation mut
   It reads the commit history since the last release, works out the version, and writes the release notes.
   It flags commits whose prefix doesn't match the change, and anything that looks like an incompatible protocol change.
   A person reviews the draft, edits it if needed, and approves it; only then is it published.
-- A release is promoted when it passes the full edge-case suite plus a fuzzing threshold on the corpus with zero correctness failures (threshold defined per language once fuzzing is running).
+- A release is promoted when it passes the full edge-case suite and the fuzzing threshold: on the release commit, each refactoring that is not [experimental](correctness-and-refusal-principles.md#experimental-refactorings) has been applied at least 100 times over at least 5 corpus projects, with no behavior change, broken build or crash.
+  The threshold is for each language, and the applications can accumulate over several nights.
 - Packaging uses each ecosystem's native tooling (NuGet/dotnet tool, npm, PyPI, vcpkg/Conan/Homebrew); [Naming](library-cli-mcp-and-editor-interfaces.md#naming) has the package names.
 
 ## Telemetry
