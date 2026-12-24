@@ -3,15 +3,10 @@
 The only cross-repo to-do list: open decisions and remaining work, across all repos.
 Each repo's own `TODO.md` holds that repo's remaining work.
 
-## Decisions needed
+## Waiting for the owner
 
 - [ ] Create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos).
-- [ ] Brand images: review them, upload `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews, and decide where the files and `banner.png` go.
-- [ ] The 🟡 legend differs per repo ("experimental" in C# and Python, "prototype" in the others); whether to unify it.
-  The C# `docs/` pages and tool help say "may change behavior" without "of your program".
-- [ ] Whether to give auto-merge a GitHub App or personal token with the `workflows` permission.
-  `GITHUB_TOKEN` cannot merge a pull request that changes a workflow file that `main` has changed since the branch was made.
-- [ ] Where the template repo is; it isn't in the org, and its Dependabot config, AGENTS.md and link checking need updates.
+- [ ] Brand images: put them in `brand/` of the `.github` repo, with `banner.png` at the top of the org's profile page, once the owner attaches the files; then the owner uploads `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews.
 
 ## Spec work
 
@@ -171,6 +166,7 @@ Measured 2026-12-24.
 
 - [ ] Check that a Dependabot pull request in Spec, Python, Python2, FuzzTesting and `.github` merges by itself.
 - [ ] A Dependabot pull request that someone else pushed to, or had rebased by comment, is not merged automatically, because the checks run as that person: merge it by hand, or comment `@dependabot recreate`.
+- [ ] Auto-merge cannot merge a Dependabot pull request that changes a workflow file that `main` has changed since the branch was made, because `GITHUB_TOKEN` may not: merge it by hand, or comment `@dependabot recreate`.
 - [ ] An update of the .NET SDK in `global.json` fails in CI until `.mise.toml` and `mise.lock` have the same version (C#, C++, FuzzTesting); update them by hand, or stop Dependabot from proposing it.
 
 ## Planned features (documented as limitations)
