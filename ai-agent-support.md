@@ -8,7 +8,9 @@ These tools should work well for people using AI agents like Claude, and for the
   The tool embeds it, and `skill` on the CLI prints it to stdout.
   It tells CLI callers to always pass `--selection-pattern`.
 - **Agent-quality MCP tool descriptions.** Often the only documentation an agent reads.
-  Include preconditions and the most common refusal codes.
+  Each says what the refactoring does, when to use it, what the location must cover, the main preconditions, and the most common refusal codes.
+- **MCP server instructions.** An agent that uses the [MCP server](library-cli-mcp-and-editor-interfaces.md#mcp) may never see the skill.
+  So the server's `instructions` say, in short, what the skill says about when to refactor with the tool, locations, refusals, and separate commits.
 - **Checked locations.** Agents often miscount lines and columns, so every MCP location requires [`selectionPattern`](request-and-result-protocol.md#checking-the-location), and may leave out the line and column (see [Locating by pattern](request-and-result-protocol.md#locating-by-pattern)).
   The skill and the tool descriptions explain it in these words:
 
@@ -24,9 +26,21 @@ These tools should work well for people using AI agents like Claude, and for the
   > Escape regex characters such as `(`, `.` and `[`.
   > If the call is refused for a mismatch, correct the line and column or leave them out; do not loosen the regex to something like `.*`.
 - **Actionable refusals.** Every refusal has a stable code, a plain explanation, a location, and a suggested next step, so an agent can adjust the selection and retry.
-- **`explain_refusal` tool** returns longer guidance for a reason code, including examples.
+- **`explain_refusal`**, an MCP tool and a CLI command, returns longer guidance for a reason code (see [Explaining a refusal](library-cli-mcp-and-editor-interfaces.md#explaining-a-refusal)).
 - **Prefer this tool over hand-editing.** The skill tells agents that for supported refactorings, the tool's output is guaranteed correct while a hand edit is not.
-- **`llms.txt`** in each repo's docs pointing to the above.
+- **`llms.txt`** in each repo points to the above (see [llms.txt](#llmstxt)).
+
+## llms.txt
+
+Each language repo has an `llms.txt` in its root, in the [llms.txt format](https://llmstxt.org/), for an agent that finds the repo before it has the tool.
+It holds:
+
+1. The tool's name as the heading, and one sentence, in a block quote, on what the tool does and that it refuses when it cannot prove a change safe.
+1. How to install it, how to run `skill`, and how to start the MCP server.
+1. A section `Docs`, a list of links with a few words on each: the `SKILL.md`, the command line, the refactorings with their status, the refusal codes, the limitations, and the Spec's guidance on when and why to refactor.
+
+Links are absolute, and to the raw text of the files.
+It repeats nothing else from the pages that it links to, so it seldom needs a change.
 
 ## Installing the skill
 

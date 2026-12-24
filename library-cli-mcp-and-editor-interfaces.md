@@ -28,6 +28,7 @@ riktig-cs rename --workspace App.sln --file src/Foo.cs --at 12:5 --selection-pat
 riktig-cs extract-iife --workspace App.sln --file src/Foo.cs --range 12:5-14:20 --selection-pattern 'var total.*return total;'
 riktig-cs extract-method --workspace App.sln --file src/Foo.cs --range 12:5-14:20 --selection-pattern 'var total.*return total;' --new-name ComputeTotal
 riktig-cs batch --workspace App.sln actions.jsonl [--best-effort]
+riktig-cs explain-refusal CODE
 riktig-cs mcp
 riktig-cs skill
 riktig-cs install
@@ -45,6 +46,8 @@ riktig-cs doctor [--workspace App.sln]
 - `--commit-message` prints a generated commit message (see [commit-message-generation.md](commit-message-generation.md)).
 - `--commit` implies `--apply` and commits the result with that same generated message (see [Committing](commit-message-generation.md#committing)).
   It is not supported with `batch`.
+- `explain-refusal` prints longer guidance for a refusal or warning code (see [Explaining a refusal](#explaining-a-refusal)).
+- `mcp` runs the [MCP server](#mcp).
 - `skill` prints the tool's `SKILL.md` for AI callers, matching the installed version (see [ai-agent-support.md](ai-agent-support.md)).
   `--help` ends by telling AI agents to run it.
 - `install` prints instructions that let an AI agent install a `riktig-cs` skill its own way (see [ai-agent-support.md](ai-agent-support.md#installing-the-skill)).
@@ -178,11 +181,89 @@ riktig-cs 0.2.0 is available; this is 0.1.1. Update with: npm install --global r
 
 ## MCP
 
-- One MCP server per language tool.
-  Tools: one per [refactoring](refactorings/README.md), `batch`, `explain_refusal`, `list_refactorings`.
-- Every location requires `selectionPattern`.
-- Returns edits by default; writing files requires an explicit `apply: true`.
-- Tool descriptions are written for agents (see [ai-agent-support.md](ai-agent-support.md)).
+`riktig-cs mcp` runs an [MCP](https://modelcontextprotocol.io/) server until its input ends.
+Each language tool has its own server, and all of them work as this section says.
+
+### Transport
+
+- The server uses the stdio transport only, and writes nothing but MCP messages to stdout.
+- It works with clients of protocol version 2026-07-28, and with those of 2025-11-25, which start with an `initialize` handshake.
+- It offers tools, and no resources or prompts.
+- It keeps no state that a client can notice.
+  It may keep a workspace loaded between calls, but every call works on the files as they are on disk at that moment.
+- Calls that write files run one at a time.
+
+### Tools
+
+| Tool | Arguments | Structured result |
+| --- | --- | --- |
+| one for each refactoring that the language tool has, named as in the [list](refactorings/README.md) with `_` for `-`, such as `extract_method` | `workspace`, `location`, `options`, `apply` | the protocol [result](request-and-result-protocol.md#result) |
+| `batch` | `workspace`, `actions`, `bestEffort`, `apply` | the [batch output](request-and-result-protocol.md#output) |
+| `explain_refusal` | `code` | see [Explaining a refusal](#explaining-a-refusal) |
+| `list_refactorings` | none | `refactorings`: a list of `name`, `summary`, `location` (`cursor` or `range`) and `experimental` |
+
+`batch` is there once the language tool has [batch mode](request-and-result-protocol.md#batch-mode).
+
+A call of `rename` has these arguments:
+
+```json
+{
+  "workspace": "/home/ana/shop/Shop.sln",
+  "location": { "file": "src/Order.cs", "selectionPattern": "decimal (Totl)\\(" },
+  "options": { "newName": "Total" },
+  "apply": true
+}
+```
+
+- `workspace`, `location` and `options` are those of the [request](request-and-result-protocol.md#request).
+  The tool's name takes the place of `refactoring`.
+- `workspace` is required, and should be absolute, because an agent does not know the directory that the server runs in.
+- `location` requires `file` and `selectionPattern`; `start` and `end` may be left out.
+  A further location, such as `keep`, requires `selectionPattern` too.
+- A `file` is relative to the `workspaceRoot` that results give, so one from a result can be passed back; an absolute path works too.
+- `options` holds the refactoring's own options and the ones that every refactoring takes, such as [`experimental`](correctness-and-refusal-principles.md#experimental-refactorings).
+  It may be left out when none is required.
+- `actions` is a list of objects with `refactoring`, `location` and `options`, in place of the JSON Lines of the CLI, and the `line` of a result is the 1-based position in it.
+- `bestEffort` (default `false`) is the CLI's `--best-effort`.
+
+The input schema lists every property with its type and a description, marks the required ones, and forbids others at every level, so a misspelled option is an error instead of being ignored.
+
+### Preview and apply
+
+`apply` is `false` by default: the call writes nothing, and the result has the edits that it would make.
+With `apply: true`, the call works everything out again from the files on disk and writes the edits if it succeeds; a refused call writes nothing.
+An agent does not have to preview first.
+There is no way to commit through MCP: the result's `commit` has the message for a commit that the agent makes.
+
+### Results and errors
+
+- `structuredContent` is the structured result, and one text block in `content` has the same JSON.
+- A result whose `status` is `refused` has `isError: true`, so that clients show the agent the reasons and what to do next.
+  Every other `status` has `isError: false`, also when there are warnings.
+- Arguments that do not fit the schema, a workspace that cannot be found, and files that cannot be written give `isError: true` with a text that says what to correct, and no `structuredContent`.
+- A crash gives `isError: true` with the text that the CLI prints (see [Reporting an issue](#reporting-an-issue)), and the server keeps running.
+
+### Experimental refactorings
+
+`tools/list` includes [experimental](correctness-and-refusal-principles.md#experimental-refactorings) refactorings.
+Their descriptions start with `Experimental, needs options.experimental: true.`, and without that option the call is refused with `experimental-refactoring`.
+
+### Explaining a refusal
+
+`explain_refusal` takes the `code` of a refusal or a warning, and returns:
+
+- `code`;
+- `meaning`: what the tool found, and why going on could change behavior;
+- `nextSteps`: a list of what the caller can do, most useful first, such as another selection, an option, or a refactoring to do before this one;
+- `example` (optional): code that gives the refusal, and a change that avoids it.
+
+A code that the tool does not have gives `isError: true` and a list of the codes that it has.
+The texts come from the same source as the list of codes in the language repo, and a test checks that every code has one.
+On the command line, `riktig-cs explain-refusal CODE` prints the same, and `--json` gives it as JSON.
+
+### Descriptions
+
+Tool descriptions and the server's `instructions` are written for agents (see [ai-agent-support.md](ai-agent-support.md)).
 
 ## Language server and VS Code
 
