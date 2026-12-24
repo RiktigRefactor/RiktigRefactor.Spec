@@ -111,6 +111,8 @@ Success:
 }
 ```
 
+`commit` is there on the command line only with `--commit-message` or `--commit`, and always in a result from the MCP server (see [Commit messages](commit-message-generation.md)).
+
 Refusal:
 
 ```json

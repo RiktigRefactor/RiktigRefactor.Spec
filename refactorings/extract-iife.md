@@ -141,7 +141,13 @@ Such a variable must still exist after the call, with the same type and value:
   In C# the declaration moves to the call, with the same type; in Python the assignment at the call binds it.
 - Java: it is declared before the call and assigned from the result.
 - TypeScript: refused (see [Preconditions](#preconditions-refuse-otherwise)).
-- C++, Rust and Go: refused, because no form has been given for them yet.
+- Rust: it is returned, in a tuple when there are several, and declared by a `let` at the call, with the same type and `mut` where it was: `let (a, mut b) = (|...| { ...; (a, b) })(...);`.
+- Go: it is returned, and declared at the call with `:=`.
+  When the selection also writes other variables, or `:=` would give another type, it is declared before the call with `var` and assigned from the result, so that `:=` cannot declare a second variable.
+- C++: a single variable is returned by value, and declared at the call with the same type and `const` as in the selection: `int total = [](double price) -> int { int total = ...; return total; }(price);`.
+  Its type must be trivially copyable and not an array, a reference or `volatile`, so that no copy or destructor can be observed.
+  It is refused when the variable is `static`, when it is used in a constant expression, and when there are several such variables: with structured bindings, `decltype` and lambda captures could behave differently.
+- C++, Rust and Go: refused when the selection takes the variable's address or a reference to it that lives on, or a closure that lives on captures it by reference, because the variable after the call is another one.
 
 Anything else that the selection declares and later code uses, such as a function or a type, is refused, except a Python `def`, `class` or import, which binds a variable.
 

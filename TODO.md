@@ -5,14 +5,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 ## Decisions needed
 
-Specification:
-
-- [ ] Whether turning off the commit prefix needs a setting (no tool has one).
-- [ ] Whether Python must include `commit` in every successful result, as the spec says, or only with `--commit-message` or `--commit`, as it does.
-- [ ] How C++ Extract IIFE returns variables that are declared in the selection and used after it, which the spec refuses for now in C++, Rust and Go.
-- [ ] Whether [testing-releases-and-telemetry.md](testing-releases-and-telemetry.md) should say that FuzzTesting's corpus also holds the performance projects, which each language repo's `perf/config.json` pins today.
-- [ ] A move destination is a qualified name in the language's own syntax, not a location: confirm.
-
 Language repos:
 
 - [ ] Python: whether to keep assuming that a name computed at run time does not reach a module global through a module object ([its limitations](https://github.com/RiktigRefactor/RiktigRefactor.Python/blob/main/docs/limitations.md#module-objects-from-strings)).
@@ -59,6 +51,9 @@ Writing files, requests and the MCP server:
 From the decisions:
 
 - [ ] Python: exit with status 3 when [`--commit` applies the edits but the commit fails](commit-message-generation.md#committing), not 2.
+- [ ] Results have [`commit`](commit-message-generation.md) on the command line only with `--commit-message` or `--commit`: Python (`batch`), and check C++, Java, TypeScript and Python 2.
+  Check that the MCP servers of C++, Java and TypeScript always give it.
+- [ ] C++: Extract IIFE and Extract Method return [a variable declared in the selection and used after it](refactorings/extract-iife.md#a-variable-declared-in-the-selection-and-used-after-it), when there is one and its type is trivially copyable.
 - [ ] The options in the [`Refactor:` trailer](commit-message-generation.md#body-and-trailers) as JSON: C#, Java, TypeScript.
 - [ ] Python: refuse [names that frameworks look up](correctness-and-refusal-principles.md#members-with-a-role), such as `setup`, `upgrade` and `includeme`, and names in `setup.cfg` entry points and Poetry's script table.
 - [ ] The [`experimental` option](correctness-and-refusal-principles.md#experimental-refactorings), checked in the library, and the warning [`visible-outside-workspace`](correctness-and-refusal-principles.md#visible-outside-the-workspace): Python 2.
@@ -154,6 +149,7 @@ TypeScript:
 
 ## Performance dashboard (`perf/`)
 
+- [ ] Pin the performance projects in FuzzTesting's corpus, and make each `perf/config.json` [name a project there](testing-releases-and-telemetry.md#fuzzing).
 - [ ] Fork these projects into `RiktigRefactor-Corpus` (cloud sessions can't fork) and change `repo` in each `perf/config.json`: `jbogard/MediatR` and `Radarr/Radarr` (C#), `cheeriojs/cheerio` and `date-fns/date-fns` (TypeScript), `jbeder/yaml-cpp` and `abseil/abseil-cpp` (C++), `hamcrest/JavaHamcrest` and `apache/lucene-solr` (Java), `python-pendulum/pendulum` (Python).
 - [ ] Python: a project of 100,000 lines; every one tried refuses the rename (see the Python `TODO.md`).
 

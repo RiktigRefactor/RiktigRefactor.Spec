@@ -9,6 +9,8 @@ Models systematically review the spec for edge cases and correctness, section by
 ## Fuzzing
 
 - Corpus: open-source code from GitHub, with license recorded per project.
+  It is one list, in RiktigRefactor.FuzzTesting, and also holds the projects that the performance tests use.
+  Each language repo's `perf/config.json` names a project in that list instead of pinning its own commit.
 - Random inputs over the corpus for each [refactoring](refactorings/README.md): locations, and values for its other inputs, such as new names, destinations and groups of parameters; for Replace Duplicate Method with Call, pairs of identical methods.
 - Signature-changing refactorings are also checked by applying them followed by their inverse (Make Method Static, then Convert Static Method to Instance Method).
   This covers only the forms that the inverse [accepts](refactorings/convert-to-instance-method.md#preconditions-refuse-otherwise), so not a Python `@staticmethod` or a C# receiver passed by `ref` or `in`.

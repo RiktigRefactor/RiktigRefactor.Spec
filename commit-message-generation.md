@@ -1,6 +1,8 @@
 # Commit messages
 
-Every successful result includes a suggested commit message in [Arlo's Commit Notation](https://github.com/RefactoringCombos/ArlosCommitNotation).
+Every successful refactoring has a suggested commit message in [Arlo's Commit Notation](https://github.com/RefactoringCombos/ArlosCommitNotation).
+On the command line, a result includes it only with `--commit-message` or `--commit`, because working it out can mean running the refactoring again.
+A result from the [MCP server](library-cli-mcp-and-editor-interfaces.md#mcp) always includes it, because the agent makes the commit.
 
 A refactoring done by a trusted automated tool is a provable refactoring, so the risk level is `.` and the intention is `r`, unless the result [relies on an `allow…` option](#results-that-rely-on-an-allow-option):
 
@@ -46,7 +48,7 @@ Each tool chooses whether to include the namespace or package.
 | [Split Variable](refactorings/split-variable.md) | ``Split Variable `tax` from `Order.Total.amount` `` |
 | [Unroll Loop](refactorings/unroll-loop.md) | ``Unroll Loop in `Order.Total` `` |
 
-Every subject starts with the prefix `. r`, or `! r` when the result relies on an `allow…` option (unless the prefix is turned off, see below).
+Every subject starts with the prefix `. r`, or `! r` when the result relies on an `allow…` option.
 The body and trailers are as below.
 
 ## Results that rely on an `allow…` option
@@ -64,7 +66,6 @@ Behavior may change: relied on allowEvaluationOrderChanges.
 - This holds for every option whose name starts with `allow`, in every refactoring.
 - An option that was given but not needed changes nothing: the prefix stays `. r`.
 - The body names each option that the result relied on, and does not say "Behavior-preserving".
-- The body says so even when the prefix is turned off.
 
 ## Body and trailers
 
@@ -79,11 +80,10 @@ Behavior may change: relied on allowEvaluationOrderChanges.
 - A [batch result](request-and-result-protocol.md#output) has one message for the whole batch, with one `Refactor:` trailer per applied action.
 - Tools warn when a working tree mixes a refactoring with other changes, and suggest committing them separately.
   A commit that mixes them is no longer `. r`.
-- Projects that don't use Arlo's Commit Notation can turn off the prefix.
 
 ## Committing
 
-`--commit` implies `--apply`, then commits the result with the same message as `--commit-message`, including whatever prefix setting applies.
+`--commit` implies `--apply`, then commits the result with the same message as `--commit-message`.
 The message always includes the `Refactor-Tool:` trailer, which is how the commit shows that Riktig made it.
 There is no extra line in the body, and the git author stays whoever runs the tool.
 
