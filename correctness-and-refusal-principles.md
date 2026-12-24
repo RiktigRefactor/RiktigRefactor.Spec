@@ -244,6 +244,18 @@ So that the language allows both orders is not a reason why a change is safe: a 
 Each tool runs without anything else installed and without depending on the runtime or SDK of the repo being refactored.
 It may call the repo's own build tool to learn about the code.
 
+## Opening a workspace may run its build
+
+In every language, a tool may run the repo's build to open a workspace, when that is what tells which files, references and settings make up the program.
+Running the real build is the only way to be correct about them.
+
+- The C# tool runs part of the build through MSBuild.
+- The Java tool runs the project's Maven or Gradle build to learn its class path.
+
+The tool does this by itself, with no separate command or opt-in, for every call that loads the workspace, a preview and `doctor` too.
+A build runs code that the repo and its dependencies choose: it can do whatever the user who runs the tool can, use the network, and write files.
+So open a workspace only where you would build it.
+
 ## Whole-workspace
 
 Refactorings operate on a workspace, not a single file.

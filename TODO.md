@@ -24,8 +24,6 @@ Language repos:
 - [ ] Java: whether changing a computed `serialVersionUID` stays a refusal or becomes a documented limitation; recommended: stay a refusal, since it changes what can be deserialized.
 - [ ] Python 2: whether to support selections at module level; `execfile` with separate locals is the obstacle.
 - [ ] Python 2: whether `sys.exc_info` should refuse Extract Method and Extract Variable in the whole workspace, as in the Python tool; Python 2.7 code uses it much more.
-- [ ] Java: how to learn a project's Maven or Gradle dependencies; a recommendation is to be written first.
-  Until then, code that imports any library, even JUnit, is refused.
 - [ ] C#: whether the *Mutations* workflow runs on a schedule or stays manual.
 - [ ] C#: how a standalone tool loads a solution: `MSBuildLocator` with the repo's SDK, or `dotnet msbuild` for sources, references and defines.
 - [ ] Java: move from JDK 25 to JDK 27, which raises the Java that users need; Microsoft, whose build `.mise.toml` uses, ships no JDK 27.
@@ -58,6 +56,7 @@ Writing files, requests and the MCP server:
 - [ ] [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files): refuse to edit a file with several names on disk (hard links): Java, TypeScript, C++, Python, Python 2.
 - [ ] Projects that [share a file through links](library-cli-mcp-and-editor-interfaces.md#writing-files): check that Java, C++, Python and Python 2 treat it as one file.
 - [ ] [MCP server](library-cli-mcp-and-editor-interfaces.md#mcp), with `explain_refusal`, and `explain-refusal` on the command line: Python 2.
+- [ ] Say in the MCP tool descriptions that a call [may run the workspace's build](library-cli-mcp-and-editor-interfaces.md#descriptions): C#, Java.
 - [ ] The [`request` command](library-cli-mcp-and-editor-interfaces.md#cli), which takes a JSON request: Java, TypeScript, C++, Python, Python 2.
 - [ ] Report a file outside the workspace, or a position outside its file, as a [mistake in the request](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request): C++ (positions, `invalid-location`), Python 2.
 
@@ -118,7 +117,8 @@ C++:
 
 Java:
 
-- [ ] Read the classpath from Maven or Gradle; the workspace is a directory of `.java` files compiled against the JDK.
+- [ ] Learn the class path by [running the project's Maven or Gradle build](correctness-and-refusal-principles.md#opening-a-workspace-may-run-its-build) (in progress on `agent/java-build`).
+  Until it lands, the workspace is a directory of `.java` files compiled against the JDK, and code that imports any library, even JUnit, is refused.
 - [ ] Support several `module-info.java` files in one workspace, which give `input-has-errors`.
 - [ ] Support the option `allowFewerEvaluations` of Extract Variable.
 - [ ] Rename records together, and labels.

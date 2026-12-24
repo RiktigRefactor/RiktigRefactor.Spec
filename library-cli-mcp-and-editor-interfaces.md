@@ -154,7 +154,7 @@ When the tool crashes, it ends its error output with `This is a bug in riktig-cs
 ## Doctor
 
 `doctor` reports whether the tool can refactor in a workspace, so a person or an AI agent can find a problem before a refactoring is refused for it.
-It changes nothing.
+It applies no change, though loading the workspace [may run its build](correctness-and-refusal-principles.md#opening-a-workspace-may-run-its-build).
 
 ```text
 riktig-cs doctor --workspace App.sln
@@ -264,7 +264,8 @@ The input schema lists every property with its type and a description, marks the
 
 ### Preview and apply
 
-`apply` is `false` by default: the call writes nothing, and the result has the edits that it would make.
+`apply` is `false` by default: the call applies nothing, and the result has the edits that it would make.
+It can still [run the workspace's build](correctness-and-refusal-principles.md#opening-a-workspace-may-run-its-build), which may write files of its own.
 With `apply: true`, the call works everything out again from the files on disk and writes the edits if it succeeds, as [Writing files](#writing-files) says; a refused call writes nothing.
 An agent does not have to preview first.
 There is no way to commit through MCP: the result's `commit` has the message for a commit that the agent makes.
@@ -302,5 +303,7 @@ On the command line, `riktig-cs explain-refusal CODE` prints the same, and `--js
 ### Descriptions
 
 Tool descriptions and the server's `instructions` are written for agents (see [ai-agent-support.md](ai-agent-support.md)).
+Where a tool can [run the workspace's build](correctness-and-refusal-principles.md#opening-a-workspace-may-run-its-build), the description of every tool that loads a workspace says so, also for a preview.
+Saying it once in `instructions` is not enough, for the same reason as below.
 The words there that explain [`selectionPattern`](ai-agent-support.md#mechanisms) are the `description` of every `selectionPattern` property, those of further locations too, followed if useful by a note on the language's regular expressions.
 Saying them once in `instructions` is not enough, because not every client gives the instructions to the model, and a wrong location changes the wrong code.
