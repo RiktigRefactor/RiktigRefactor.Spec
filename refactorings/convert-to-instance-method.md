@@ -128,7 +128,7 @@ A sufficient proof:
 - The receiver argument is the first parameter (`self`) of a method of `T`, never rebound or deleted, where that method is undecorated, is not `__new__`, `__init_subclass__` or `__class_getitem__` (which receive the class), and is not used as a value in the class body (as in `alias = staticmethod(method)`).
 - `T` is closed: it is a module-level class bound once, with no bases (other than `object`), keywords, or decorators, no `__getattribute__`, and it is used only by calling it, so no code can subclass it or call its functions with another first argument.
   An implementation may offer `allowOpenClass` to accept a class used in other ways, with a warning at each use, since the proof then fails.
-- No code in the workspace can reach a class or a method's function from an instance, or change an instance's class or attributes by spelling: `type`, `__class__`, `__func__`, `__dict__`, `vars`, `dir`, `eval`, `exec`, and `getattr` and its relatives with a name that is not a literal.
+- No code in the workspace can reach a class or a method's function from an instance, or change an instance's class or attributes by spelling: `type`, `__class__`, `__func__`, `__dict__`, `vars`, `eval`, `exec`, and `getattr` and its relatives with a name that is not a literal.
 
 ## Evaluation order
 

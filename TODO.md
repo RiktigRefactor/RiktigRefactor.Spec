@@ -19,7 +19,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/2026-12-22-spec-docs-consistency.md).
 
-- [ ] Correctness, first: D6; D3 once decided below.
+- [ ] Correctness, first: D6.
 - [ ] Other rules on the refactoring pages: D14, D16, D17, D24, F1, F2, F3, F4.
 - [ ] Protocol, interfaces and wording: D12, D20, D21, D22, D23, D25, D28, D29.
 - [ ] `unroll-loop.md`: check that a counting `for` whose variable is declared before the loop leaves the right value (after `i < 3` it is 3, the unrolled form leaves 2).
@@ -27,7 +27,6 @@ Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/20
 
 Needs the owner's decision:
 
-- [ ] D3: refuse or ignore reflection that lists members or parameters.
 - [ ] D9, D10: whether literal identity and delayed finalizers are limitations everywhere.
 - [ ] D11: warn or refuse for a function visible outside the workspace (also under "Decisions needed").
 - [ ] D15: whether the experimental gate covers MCP and the library, and whether the core set covers every language.
@@ -160,6 +159,8 @@ The verifier only checks what names bind to, so it can't see these.
 - [ ] Language repos: succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost.
 - [ ] Language repos: refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`.
 - [ ] Language repos: follow the shared rules on [caller information](correctness-and-refusal-principles.md#caller-information), [moving and copying statements](correctness-and-refusal-principles.md#moving-and-copying-statements), [members with a role](correctness-and-refusal-principles.md#members-with-a-role) and [new names](correctness-and-refusal-principles.md#new-names), which refuse more than some pages did (audit every refactoring).
+- [ ] Python: stop refusing code that only lists members (`dir`, `vars`, `globals()`, `inspect.getmembers`) in Extract Constant and Extract Object from Arguments, and `dir` in Convert to Instance Method.
+- [ ] Python and TypeScript: stop refusing `inspect.signature(f)` and `f.length` in Replace Parameter with Value and Extract Object from Arguments.
 - [ ] Move Static Member: refuse a member's own initializer that is not a constant.
   Java accepts `new` of a `java.*` class and arrays; Python accepts list, set and dict displays.
 - [ ] Batch mode, in every language but Python (`batch`, JSONL, snapshot semantics, conflict detection, combined re-binding check).

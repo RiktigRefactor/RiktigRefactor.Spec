@@ -18,24 +18,10 @@ Goal: find places where the docs say incompatible things, and rules that are sta
 
 ## Summary
 
-Fix first: D3 and D6, where implementations would behave differently or a result could be unsafe.
+Fix first: D6, where implementations would behave differently or a result could be unsafe.
 Then D16, the "Safety argument" sections that 12 pages lack.
 
 ## Disagreements: unsafe, or implementations would differ
-
-### D3. Reflection that lists members or signatures: refused or ignored? (Real)
-
-- `limitations.md:32-35`: for `dir`, `vars(module)` and `GetFields`, "The tool does not account for it", and reaching a module as a value "is not by itself a reason to refuse".
-- `limitations.md:78-79` says the same for `inspect.signature` and `Function.length`.
-- `R/extract-constant.md:79` refuses `globals()`, `dir()`, `vars()` and "reflection over fields in C# and Java".
-  Line 104 requires a test for it.
-- `R/replace-parameter-with-value.md:95` refuses "reflection, `inspect.signature`, `Function.length`".
-- `R/extract-object-from-arguments.md:148` allows either: "refused or listed in limitations.md".
-- `R/extract-method.md:250` follows limitations.
-
-Why it matters: Extract Constant and Extract Method both add a module member, but treat the same `dir()` call oppositely.
-
-Suggested fix: decide once in limitations, and have the pages link to it.
 
 ### D6. Extract Constant: slicing a mutable literal (Real, within one page)
 

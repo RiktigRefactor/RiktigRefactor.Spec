@@ -30,8 +30,8 @@ The tool does not detect these cases:
 
 Binding at run time that is part of the language is not reflection, and is not excluded: C# `dynamic`, and Python's own attribute and global lookups, are refused or proven (see [H-5](behavior-change-hazards.md#h-5-binding-at-run-time)).
 
-Reflection that lists members (Python `dir`, `inspect.getmembers`, `vars(obj)`; .NET `GetMembers`, `GetFields`) sees members that moved or have another name.
-It also sees members that a refactoring adds, such as the function Extract Method creates: a listing of a module or type (`vars(module)`, `dir`, `help`, `pydoc`, `module.__dict__`, `GetMethods`) has one more entry, also when another process lists it.
+Reflection that lists members (Python `dir`, `inspect.getmembers`, `vars(obj)`; .NET `GetMembers`, `GetFields`; Java `getDeclaredFields`) sees members that moved or have another name.
+It also sees members that a refactoring adds, such as the function Extract Method creates or the constant Extract Constant creates: a listing of a module or type (`vars(module)`, `globals()`, `dir`, `help`, `pydoc`, `module.__dict__`, `GetMethods`) has one more entry, also when another process lists it.
 The tool does not account for it.
 A name is protected only where code spells it (see [H-5](behavior-change-hazards.md#h-5-binding-at-run-time) and [H-6](behavior-change-hazards.md#h-6-names-in-strings)); reaching a module or type as a value is not by itself a reason to refuse.
 

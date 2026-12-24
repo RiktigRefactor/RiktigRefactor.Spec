@@ -146,7 +146,8 @@ Each call site's grouped arguments move into the construction expression, which 
 - Every default value can move to the new type with the same meaning: C# and C++ constant defaults; Python defaults that are immutable literals (a default is evaluated once, at `def` time, and a mutable default object is shared); TypeScript defaults that do not refer to other parameters or have side effects.
   C++ defaults that are not constants are refused, since a default member initializer looks names up in a different scope.
 - No call site passes grouped arguments through unpacking (`*args`, `**kwargs`, spread) or relies on `arguments` (TypeScript).
-- No reference uses the method's shape: method groups and delegates, method references, function values, function pointers, and `Function.length` or `inspect.signature` are refused or listed in [limitations.md](../limitations.md).
+- No reference uses the method's shape: method groups and delegates, method references, function values, and function pointers are refused.
+  Code that only inspects the signature, such as `inspect.signature(f)`, `f.length` or reflection over parameters, is not a reason to refuse (see [limitations.md](../limitations.md#changed-signatures-and-external-callers)).
 - Each argument converts to the member's type exactly as it converted to the parameter's type.
   C#: target-typed arguments (`null`, `default`, `new()`, lambdas, collection expressions) are fine, since the constructor parameter has the same type, but grouped parameters whose types depend on a generic method's inferred type arguments are refused.
   C++: a narrowing conversion is ill-formed in aggregate initialization; the type check refuses it.
