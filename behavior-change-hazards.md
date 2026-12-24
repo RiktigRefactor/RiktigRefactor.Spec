@@ -53,12 +53,14 @@ This is the language's own name lookup, not reflection, so it is refused or prov
 A string that a library resolves to a declaration: `getattr(x, "name")`, `mock.patch("module.name")`, `nameof`-like attributes.
 A string literal that spells an affected name in a form the language's common libraries resolve is refused (see [Dynamic access by name](correctness-and-refusal-principles.md#dynamic-access-by-name)).
 Names computed at run time are a [limitation](limitations.md#reflection-and-dynamic-access).
+Files that are not source can give names too, such as packaging metadata, `META-INF` entries, configuration files and code of another language that is compiled with the program (see [Files that are not source](limitations.md#files-that-are-not-source)).
 
 ## What is evaluated
 
 ### H-7: Order and count
 
 An expression runs earlier, later, twice, or not at all, including conversions and property reads that look like plain values.
+Something that no expression shows can run before the first argument or operand, such as the initialization of the class whose static method is called, or the check that a receiver is not null, so code that is moved in front of it changes the order.
 
 ### H-8: Arguments that are not always evaluated
 
@@ -115,6 +117,7 @@ An `await` can also be added without being written: `return` with a value in a T
 ### H-17: Access, linkage and scope of the new place
 
 Private and protected access, nullable and `unsafe` contexts, `checked` options, pragmas, file-local types, and type parameters of the old container.
+Code can also depend on the class or module that it is in without naming it, such as Java's `MethodHandles.lookup()` or a reflective call, whose access checks use the calling class.
 
 ### H-18: Attributes and markers tied to a declaration
 

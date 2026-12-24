@@ -24,6 +24,7 @@ The tool does not detect these cases:
 - `typeof(T).Name`: it returns the new type name, and so do the names that libraries take from it, such as the default name of a C# `EventSource`.
 - Member and parameter names seen through expression trees: for `b => b.Count`, code that prints or inspects the tree sees the new names after the rename.
 - Java: `getClass().getName()`, `Enum.name()`, a record's `toString()`, and Java serialization's field names.
+  Also what code compares with `Method.getName()`, as a `Proxy` handler or a `switch` does, where a string that equals the old name gets a warning.
 - TypeScript and JavaScript: a function's or class's `.name`, including names inferred from the variable a function is assigned to.
 - Rust: output of `#[derive(Debug)]`, `std::any::type_name`, and serialization derives such as serde's.
 - Go: `%+v` and `%T` output, `reflect`, and `encoding/json` field names when a field has no tag.
@@ -34,6 +35,8 @@ Reflection that lists members (Python `dir`, `inspect.getmembers`, `vars(obj)`; 
 It also sees members that a refactoring adds, such as the function Extract Method creates or the constant Extract Constant creates: a listing of a module or type (`vars(module)`, `globals()`, `dir`, `help`, `pydoc`, `module.__dict__`, `GetMethods`) has one more entry, also when another process lists it.
 The tool does not account for it.
 A name is protected only where code spells it (see [H-5](behavior-change-hazards.md#h-5-binding-at-run-time) and [H-6](behavior-change-hazards.md#h-6-names-in-strings)); reaching a module or type as a value is not by itself a reason to refuse.
+
+So is code that walks the stack to find its caller's class or method, which finds another one in code that was moved.
 
 Reflection on compiled code is not accounted for either: Python `__code__`, `gi_code` and other code objects run with other globals (`types.FunctionType(f.__code__, other_globals)`), `dis`, `sys.monitoring`, and their equivalents.
 Code moved into a new function calls it by name, which such a copy may not find.
@@ -88,6 +91,8 @@ This includes one that the selection returns, as a decorator returns its wrapper
 The name shows in `repr` and in the messages of exceptions; `functools.wraps` replaces it, before and after.
 `pickle` cannot find a name that holds `<locals>`, before or after.
 
+Java numbers anonymous and local classes in the order of the file, as in `Main$1` and `Main$2`, so a refactoring that moves, copies or deletes one can change the name that `getClass().getName()` gives it, or another.
+
 ## Changed signatures and external callers
 
 The workspace is treated as the whole program, so callers outside it are not updated when a refactoring renames, removes or moves a declaration or changes its signature.
@@ -102,6 +107,10 @@ A tool reads the files that its language's build or import system takes as the p
 Code in other files under the workspace is outside the program, like code in other repositories: installed packages and virtual environments, caches and compiled output, the data of version control, and files that the program runs by their path at run time, such as a file of another suffix given to `exec`.
 A refactoring can change what such code does.
 Each language repo lists the files and directories that it does not read.
+
+A file that is not source can still name the program's symbols, as packaging metadata, `META-INF` entries, configuration and build files, and code of another language that is compiled with the program do.
+A tool refuses a change that takes away a name that it finds there in use.
+Each language repo lists which files it looks in, and what it takes for a use; a name that such a file gives in another way, such as a method's name alone, is not noticed.
 
 ## When the runtime prepares code
 
