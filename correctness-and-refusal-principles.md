@@ -58,6 +58,28 @@ The result does not count as one that [relies on an `allow…` option](commit-me
 The **core set** needs no opt-in while it earns its ✅: Rename, Extract Non-capturing Lambda / IIFE, Extract Method, and Move Static Member, in C# and Python only.
 In every other tool, including the one for Python 2, those are experimental like the rest until they earn their ✅.
 
+## A workspace that compiles
+
+In code with errors, a reference can bind to nothing, or to another declaration than in the build, and the errors there would hide those that a change adds.
+So every refactoring first checks the code that it relies on, and refuses with `input-has-errors` when that code has errors.
+
+- The errors that count are those of every project connected to the file: a project that declares or compiles the code, one that it uses or that uses it, directly or not, and one that compiles one of the same files.
+  Errors in other projects don't matter.
+  A tool that compiles the workspace as one counts all of it.
+- A missing package or dependency counts, also when the code compiles without it, because a call could then bind to something else.
+  So does a source file that is still to be generated.
+  The message says how to get what is missing, such as `dotnet restore` in C#.
+
+What counts in each language:
+
+- C#: compile errors, and packages that are not restored; not a warning that the project treats as an error.
+- Java, Rust, Go: compile errors, including those of a library that is not found.
+- C++: a compile error in any translation unit of `compile_commands.json`.
+- TypeScript: a file that does not parse.
+  A type error does not stop the program from running, so the tool goes on, and refuses when the change adds or alters an error, also one that the workspace hides (such as with `// @ts-ignore`).
+- Python, including Python 2: a file that does not parse or compile.
+  These tools refuse with their own code, `file-not-parseable`.
+
 ## Semantic, not textual
 
 Every implementation uses a real semantic model of its language (binding, types, scopes, data flow, control flow).
@@ -226,6 +248,13 @@ It may call the repo's own build tool to learn about the code.
 Refactorings operate on a workspace, not a single file.
 Cross-file correctness (renames across files, partial classes, imports, headers) is required, not optional.
 
+## Code that is compiled more than once
+
+One file can be compiled in several contexts: a C++ header by each translation unit that includes it, a C# file by each project that links it and once for each target framework.
+Names, types, overloads, macros, and whether a piece of code is compiled at all can differ between them.
+An edit must be right in every context of the workspace: the preconditions and the verification hold for each, and the refactoring refuses when one fails them, or when the tool can't check one.
+A file that projects reach by different paths, through links, is one such file (see [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files)).
+
 ## Visible outside the workspace
 
 The workspace is treated as the whole program: callers outside it (other repositories, compiled binaries that are not rebuilt) are not updated.
@@ -243,7 +272,9 @@ Code outside the workspace could use:
 
 - C#: what is `public`, or `protected` in a type that is not sealed, with every type around it, and `internal` too in an assembly with `[InternalsVisibleTo]`.
 - Java: the same for `public` and `protected`, in a package that the module exports, or in any package when there is no `module-info.java`.
+  Package-private counts too when Java files of the same package are outside the workspace, such as in `src/test/java` beside a workspace of `src/main/java`.
 - C++: what is declared in a header and has external linkage, except private members.
+  A function that no header declares does not count, although another program could declare it itself.
 - Python: what a module's `__all__` lists, and what has no name on its path (package, module, class, own name) that starts with an underscore, not counting dunder names.
 - TypeScript: what a module exports, or a script declares globally, with the members of an exported class that are neither `private` nor `#` names.
 - Rust: what is `pub` with every module around it, or is re-exported by one that is.

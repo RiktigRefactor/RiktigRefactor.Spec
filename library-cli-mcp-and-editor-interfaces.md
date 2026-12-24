@@ -29,6 +29,7 @@ riktig-cs rename --workspace App.sln --file src/Foo.cs --at 12:5 --selection-pat
 riktig-cs extract-iife --workspace App.sln --file src/Foo.cs --range 12:5-14:20 --selection-pattern 'var total.*return total;'
 riktig-cs extract-method --workspace App.sln --file src/Foo.cs --range 12:5-14:20 --selection-pattern 'var total.*return total;' --new-name ComputeTotal
 riktig-cs batch --workspace App.sln actions.jsonl [--best-effort]
+riktig-cs request FILE|- [--apply] [--json]
 riktig-cs explain-refusal CODE
 riktig-cs mcp
 riktig-cs skill
@@ -40,6 +41,11 @@ riktig-cs doctor [--workspace App.sln]
 - Default is preview: prints a unified diff.
   `--apply` writes files.
 - `--json` emits the protocol result.
+- An option of a refactoring is the flag with its name in kebab case, such as `--new-name` for `newName`, in every refactoring that takes it.
+- `request` runs one [request](request-and-result-protocol.md#request) given as JSON, read from `FILE`, or from stdin for `-`, so a caller can give what flags can't.
+  `workspace` is relative to the current directory, and the files of the locations to the workspace's directory.
+  `location` is required, because markers in files are not read, and the options, `experimental` too, are those of the request.
+  `--apply`, `--json`, `--commit-message` and `--commit` work as on the other commands.
 - Selection via `--at` / `--range` or markers in the file, or `--selection-pattern` alone.
 - `--experimental` is needed to run a refactoring that is [experimental](correctness-and-refusal-principles.md#experimental-refactorings) in that tool; without it the command refuses with `experimental-refactoring`.
 - `--selection-pattern` checks the location (see [request-and-result-protocol.md](request-and-result-protocol.md#checking-the-location)); without `--at`, `--range`, or markers, it gives the location (see [Locating by pattern](request-and-result-protocol.md#locating-by-pattern)).
@@ -75,7 +81,7 @@ riktig-cs extract-constant --workspace App.sln --file src/Order.cs --selection-p
 | `--also LINE:COLUMN-LINE:COLUMN` | one of `additionalOccurrences`, in `--file`; may be repeated |
 | `--also-selection-pattern REGEX` | one of `additionalOccurrences`, in `--file`, given by its pattern alone; may be repeated, and does not check an `--also` |
 
-To give an additional occurrence both a range and a pattern, or another file, use JSON input.
+To give an additional occurrence both a range and a pattern, or another file, use `request`.
 
 A tool that already took another form for these keeps accepting it, on the command line and in JSON, but documents only the ones above: `--keep NAME` (Python, TypeScript), and `--duplicate-at` with `--duplicate-file`, where `--at` is the method to keep (Java, C++).
 
@@ -97,6 +103,10 @@ This holds for `--apply`, `--commit`, `apply: true` in MCP, and the library's ap
   A link that stays inside the workspace is fine, and so is a workspace that is itself reached through a link.
 - Either failure is a [mistake in the request](#mistakes-in-a-request), not a refusal, and its message names the file.
   A preview writes nothing, so it need not check this.
+- A file with several names on disk (hard links) changes under each of them when it is written, and nothing tells which projects use the other names.
+  The tool refuses to edit such a file, in a preview too, with a refusal code of the language's own, unless it knows every name and has checked the change for each.
+- A file that projects reach by different paths, through a link to it or to a directory around it, is one file.
+  The tool checks the change for [each context that compiles it](correctness-and-refusal-principles.md#code-that-is-compiled-more-than-once) and writes it once, or refuses.
 
 ## Reporting an issue
 
