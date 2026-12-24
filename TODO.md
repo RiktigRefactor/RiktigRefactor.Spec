@@ -143,8 +143,8 @@ TypeScript:
 
 Measured 2026-12-24.
 
-- [ ] Every repo: stop running Build and Test twice for one commit (`push` and `pull_request`), and cancel superseded runs on branches other than `main`.
-  A cancelled check does not count as passed in Dependabot auto-merge.
+- [ ] Every repo: stop running Build and Test twice for one commit (`push` and `pull_request`).
+- [ ] C++: cancel superseded runs on branches other than `main`.
 - [ ] C++: key the static LLVM cache on the LLVM version and fetch script, not all of `.mise.toml`.
 - [ ] C++: run `clang-tidy` in parallel (`run-clang-tidy`), and try a compiler cache.
 - [ ] Every repo: set `timeout-minutes` on the jobs that lack it.
