@@ -110,8 +110,6 @@ C#:
 
 C++:
 
-- [ ] Check that the Release workflow passes with LLVM 23.1.7 (`50de6d0` or later); until it has cached LLVM, the macOS pull request and Build and Test jobs skip the build and tests.
-  If a macOS arm64 job gets no runner, re-run the failed jobs.
 - [ ] Extract IIFE refuses anything inside a template.
 - [ ] Rename refuses a name that appears in a region that conditional compilation skips (`absl::Duration`), and abseil-cpp needs the 16 GB runner; reduce the memory use.
 
