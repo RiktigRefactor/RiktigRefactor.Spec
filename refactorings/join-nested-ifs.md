@@ -24,8 +24,8 @@ An operand is wrapped in parentheses where `and` would otherwise take it apart: 
 An operand that is itself an `and` is not wrapped: `if a and b` around `if c and d` becomes `if a and b and c and d`, which evaluates and tests the same operands in the same order.
 The inner body is indented one level less; lines that begin inside a string literal, or inside an operand, are not re-indented.
 A comment after the inner header goes with the joined header, right before the body as it was.
-A comment inside an operand stays with it.
-Any other comment in the outer header, between the two headers, in the inner condition, or between the inner statement's end and the outer closing brace is dropped, with the warning `comment-lost` (see [Trivia](../correctness-and-refusal-principles.md#trivia)).
+A comment inside an operand stays with it, and so does one before the first operand of the outer condition or after the last operand of the inner one, inside the parentheses.
+Any other comment in the outer header, between the two headers, or between the inner statement's end and the outer closing brace is dropped, with the warning `comment-lost` (see [Trivia](../correctness-and-refusal-principles.md#trivia)).
 
 ### C#, Java, C++, TypeScript, Go
 
