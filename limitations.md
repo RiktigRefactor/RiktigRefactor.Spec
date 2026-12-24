@@ -44,6 +44,16 @@ Refactorings add, remove and move lines, so line numbers seen at run time can di
 The tool does not account for code that depends on them, and does not refuse or warn, with or without [`allowCallerInfoChanges`](correctness-and-refusal-principles.md#caller-information).
 This includes what is keyed on a line or a frame: Python `warnings` (`stacklevel`, and the filter that shows a warning once per line) and `logging` (`stacklevel`, `funcName`).
 
+## TypeScript types that the program does not keep
+
+TypeScript checks types when it compiles, and nothing checks them when the program runs.
+The TypeScript tool trusts the type of an expression to tell a primitive (a number, string, boolean, `null` or `undefined`) from an object, because every other rule would refuse nearly all code.
+So it does not account for a value that has another type at run time, because it came through `any`, a type assertion, or unchecked data such as the result of `JSON.parse`.
+An object in the place of a number, for example, can run its `valueOf` in arithmetic that the tool takes to have no effect.
+
+Where the program visibly asserts that an object is a primitive, the tool does not trust the type.
+Types are never proof that a value is not `null` or `undefined` where a page asks for a proof, as [Make Method Static](refactorings/make-method-static.md#evaluation-order-and-the-null-receiver) does for a receiver.
+
 ## Threads
 
 The tool assumes that a local variable is not written by another thread unless a closure or a reference makes that possible, and that the program has no data races on the state a refactoring touches.

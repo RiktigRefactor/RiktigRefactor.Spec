@@ -131,8 +131,16 @@ A null receiver fails at a different point:
   A value-receiver method called through a pointer dereferences it at the call; refuse such call sites unless the pointer is provably non-nil.
 - Rust references are never null.
 
-So, in C#, Java, Python and TypeScript, every call site's receiver must be **provably non-null**: `this`/`self`, an object creation, a literal, a value of a non-nullable value type (struct), or a variable that flow analysis proves non-null at the call.
+So, in C#, Java, Python and TypeScript, every call site's receiver must be **provably non-null**: `this`/`self` (with the exceptions below), an object creation, a literal, a value of a non-nullable value type (struct), or a variable that flow analysis proves non-null at the call.
 Nullable-reference annotations (C#), `@NonNull` (Java), type hints (Python) and `strictNullChecks` (TypeScript) are not proof, because they are not enforced at runtime.
+
+`this` and `self` are not always an instance of the class where a method can be called without one:
+
+- TypeScript: after `const d = order.describe`, the call `d()` runs `describe` with `this` undefined, or the global object, so `this.total(2)` in it fails, while `Order.total(this, 2)` would run the body.
+  `this` counts as proven only in a constructor or a field initializer, or in a method or accessor whose every reference in the workspace is a plain call or access on an object (`order.describe()`), not a value, `call`, `apply` or `bind`.
+  An arrow function has the `this` of the code around it.
+- Python: `Order.describe(None)` runs `describe` with `self` as `None`.
+  `self` counts as proven only when the method is called through an instance everywhere, and the parameter is not assigned.
 
 ## Preconditions (refuse otherwise)
 
@@ -189,4 +197,6 @@ When code outside the workspace could be calling the method, the tool reports th
 - Generic methods and methods of generic types (type arguments now inferred from the receiver argument).
 - `pass: "members"` with a mutable member (refused), and with a member assigned in the constructor before a call from the constructor.
 - Go: a type that stops satisfying an interface used in a type switch; promoted methods through embedding.
+- TypeScript: a call through `this` in a method that is used detached (`const d = o.describe; d()`), and in one that is only called (refused, and accepted).
+- Python: a call through `self` in a method that is called as `Order.describe(None)` (refused).
 - Python and TypeScript: a subclass defining the same name; access through `getattr` or a computed key.

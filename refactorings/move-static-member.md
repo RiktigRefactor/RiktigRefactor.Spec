@@ -88,6 +88,7 @@ So:
   An initializer that is only free of observable effects is not enough.
 - The source's and the target's static initialization must both be free of observable effects.
   Otherwise, using the member could stop triggering the source's initialization or start triggering the target's.
+  In Java, these initializers are free of effects too: creating an empty collection, or another object of the JDK whose constructor is known to do nothing that can be observed, without arguments (`new ArrayList<>()`, `new Object()`); and creating an array of a small constant length, or one whose elements are constants or such objects.
 - C#: when the member has no storage, only a static constructor in the source or the target is refused, and their static initializers may have any effects.
   A method has no storage, and neither does a property or event whose accessors are written out and do not use `field`.
   A field, an automatically implemented property, a property that uses `field`, and an event without accessors have storage, and follow the rule above.
