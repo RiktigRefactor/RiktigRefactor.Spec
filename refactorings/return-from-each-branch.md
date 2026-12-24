@@ -84,7 +84,3 @@ The preconditions rule out every way to observe the variable after the assignmen
 - C#: a branch that has another assignment after the last one, and a `finally` that reads the variable, in another configuration only (refused).
 - A `yield` value (Python), which needs parentheses.
 - The `if` inside a loop, where the `return` leaves the loop.
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

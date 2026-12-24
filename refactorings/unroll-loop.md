@@ -70,7 +70,7 @@ result += NAMES[points]
 - The loop is a `for` (not `async for`) over the builtin `range` with 1 to 3 int literals, or over a tuple or list display of literals (and tuples of literals).
 - A `for` binds its target exactly like an assignment in the same scope (a function local, a global, or a class attribute in a class body), so the assignment form preserves name binding, `global` declarations, and private-name mangling.
 - `range` must be the builtin: refuse when the program binds the name, when the loop is in a class body (a metaclass's `__prepare__` can fill the namespace), when the module has a star import, when a submodule of the package is named `range`, when code may set the module's globals by spelling, or when the workspace uses the `builtins` module or `__builtins__`.
-- A value from `range` becomes a literal, so its object identity could change: accept only values that CPython shares (-5 to 256).
+- A value from `range` becomes a literal, so its object identity could change: accept only values that [CPython shares](../behavior-change-hazards.md#h-12-identity-of-objects-and-functions).
 - Refuse a `global` or `nonlocal` declaration in the body (repeating one after the name is used does not compile), and an annotated assignment outside a function (its annotation is recorded in `__annotations__`).
 - The header and `else:` lines go away; a comment on them is dropped, with the warning `comment-lost` (see [Trivia](../correctness-and-refusal-principles.md#trivia)).
   Comments in the body are repeated with each copy.
@@ -83,9 +83,7 @@ result += NAMES[points]
 - The iteration count is between 1 and the cap.
 - No `break` or `continue` (including labeled ones, and Go's `goto` to a label in the loop) targets the loop; `break` and `continue` of a loop nested in the body are fine.
 - The body does not assign the variable of a counting loop whose update reads it (for `for (i = 0; i < 3; i++)`, the next value depends on the body).
-- Repeating the body is valid: declarations that may appear only once in a scope (Python `global`/`nonlocal`, C# and Java local functions or local types with the same name in one block, Go labels, C++ `static` locals whose single initialization would become several) are refused or put in per-copy blocks where the language allows it.
+- Repeating the body is valid: it contains nothing that is [separate at each place](../correctness-and-refusal-principles.md#separate-at-each-place), such as a C# lambda or a C++ `static` local.
+  Other declarations that may appear only once in a scope (Python `global`/`nonlocal`, Go labels) are refused or put in per-copy blocks where the language allows it.
+- Re-indenting the body does not change it (see [Re-indenting](../correctness-and-refusal-principles.md#re-indenting)).
 - Trivia on lines that are removed (the loop header, `else`) can be kept, or is dropped with the warning `comment-lost`.
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

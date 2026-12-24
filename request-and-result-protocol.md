@@ -95,7 +95,7 @@ Every `file` in a result is relative to `workspaceRoot` and uses `/` as the sepa
 
 Reason codes are stable.
 Messages may change.
-New codes may be added in any minor version, so clients must handle codes they don't recognize (see [Releases](testing-releases-and-telemetry.md#releases)).
+New codes may be added in any version (see [Releases](testing-releases-and-telemetry.md#releases)).
 
 Each language defines its own reason codes, because the hazards differ by language.
 The spec does not list or require any code other than `internal-verification-failed`, `pattern-not-found`, `pattern-ambiguous`, `comment-lost`, and those of `--commit`; codes in examples, such as the one above, are illustrative.

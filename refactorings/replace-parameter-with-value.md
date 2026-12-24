@@ -89,11 +89,11 @@ Whether two equal immutable values are the same object (Python `is`, Java `==` o
 - The parameter has no default value, so every call passes it.
   (Supporting a default that equals the literal, or that every call omits, is a possible extension.)
 - Removing the parameter leaves a valid declaration (Python: not a lone `*` or `/`) and changes no annotation or attribute that is evaluated or stored (Python: the parameter has no annotation).
-- Every call can be found: the function is not virtual, abstract, an override or an interface implementation; it is not a method whose calls go through an object the tool cannot follow; it is not a lambda or decorated; and it is used only by calling it.
+- The function has no [role](../correctness-and-refusal-principles.md#members-with-a-role) before or after, by dispatch or by convention (such as `toString(int)`, which would become `toString()`).
+- Every call can be found: the function is not a method whose calls go through an object the tool cannot follow; it is not a lambda or decorated; and it is used only by calling it.
   A function used as a value (delegates, method references, function pointers, `functools.partial`) is refused, since such a call cannot be updated and could observe the signature.
 - Every call binds exactly: no spread or unpacking (`*args`, `**kwargs`, `...args`), no call that would fail to bind (too many arguments, an unknown keyword), and no call that relies on overload resolution which removing the parameter would change (C#, Java, C++: the new signature must not collide with or change the choice of another overload).
 - No code uses the parameter by its spelling (Python `locals()`, frame inspection) or inspects the function's shape (reflection, `inspect.signature`, `Function.length`).
-- Caller information passed from the call sites is unchanged, unless [`allowCallerInfoChanges`](../correctness-and-refusal-principles.md#caller-information) allows the change.
 - No conditional compilation spans the declaration or a call.
 
 When the function is visible outside the workspace, removing a parameter breaks callers the tool cannot see; implementations document this as a limitation or refuse.
@@ -109,7 +109,3 @@ When the function is visible outside the workspace, removing a parameter breaks 
 - A parameter with a default; Python `*args`, `**kwargs`, and the lone `*` or `/` that removing the last keyword-only or positional-only parameter would leave.
 - Code that reads the parameter by spelling, or the argument count through reflection or frames.
 - A docstring (Python) that must stay first in the body.
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

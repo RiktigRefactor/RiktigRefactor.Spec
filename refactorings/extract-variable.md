@@ -21,7 +21,6 @@ def total_cost(price, qty, shipping):
 - `newName`: the name of the new variable, chosen by the caller.
 - `allowFewerEvaluations` (optional, default `false`): replace additional occurrences even where one evaluation may not give what an evaluation at each occurrence would, such as a call or an operator.
   The result can behave differently, and the tool warns. Still refuse where the tool sees that a variable the expression reads is assigned from the statement on.
-- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../correctness-and-refusal-principles.md#caller-information)).
 
 - `additionalOccurrences` (optional): a list of locations, each covering exactly one expression, to replace with the variable too, as in [Extract Constant](extract-constant.md#input).
 
@@ -46,8 +45,8 @@ A language may add reads that it can prove unchanging, such as a `const`, a `rea
 
 ## Name
 
-- The name must be a valid identifier that is not a keyword.
-- The new variable must not change what any name refers to: refuse when the name is already declared, or used, in the scope where it is declared or in any scope that can see it (nested functions, lambdas, local classes), including names that would now be shadowed (a field, a global, a builtin, a type) and names that a nested scope would now capture.
+- The name follows the rules of [New names](../correctness-and-refusal-principles.md#new-names).
+  Refuse when it is already declared, or used, in the scope where it is declared or in any scope that can see it (nested functions, lambdas, local classes), including names that would now be shadowed (a field, a global, a builtin, a type) and names that a nested scope would now capture.
 - Refuse when code can observe the set of local variables by spelling (Python `locals()`, `eval`; JavaScript `eval` and `with`).
 
 ## Type and value
@@ -71,8 +70,7 @@ A language may add reads that it can prove unchanging, such as a `const`, a `rea
 - The selection is one complete expression that is a value: not an assignment target, an `out` / `ref` argument, a statement expression whose value is discarded where the language forbids declaring it, a pattern, a type, or a partial expression (`a + b` out of `a + b + c` is not a node).
 - Evaluation order and count are kept, as above.
 - The name changes no binding, as above.
-- The expression is not in a context that observes its source text: Python f-string `=`, C# `[CallerArgumentExpression]`, C/C++ macros that stringize their argument.
-  For `[CallerArgumentExpression]` and the like, refuse unless `allowCallerInfoChanges`, and warn at each affected call.
+- The expression is not in a context that observes its source text: Python f-string `=`, C/C++ macros that stringize their argument.
 - C#: not in an expression tree (`Expression<...>` lambdas), a query expression, or a `ref` / `stackalloc` / `fixed` context; definite assignment is preserved; a `ref` local is not introduced implicitly.
 - C++: value category, lifetime extension of temporaries bound to references, copy elision, and `decltype` of the expression are unchanged; not in a constant expression unless the new variable is `constexpr` with the same value.
 - Java: a lambda that later captures the variable needs it effectively final (it is, being assigned once); boxing does not change.
@@ -106,7 +104,3 @@ A language may add reads that it can prove unchanging, such as a `const`, a `rea
 - A name that shadows a global used in the function, and a name that a nested function would capture.
 - A self-documenting f-string, and `[CallerArgumentExpression]` with and without `allowCallerInfoChanges`.
 - An expression that spans lines and has a comment inside it.
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

@@ -55,7 +55,7 @@ An argument that is already a variable of the caller with the parameter's name, 
 - Its body is **simple**: a single `return` of a value, or statements followed by one `return` of a value at the end.
   No early `return`, no `yield` or `await`, and no non-local control flow out of the body.
 - The body creates no closure (lambda, nested function, local class, or lazily evaluated generator) that would capture the caller's variables instead of the function's own.
-- The body does not observe which function it runs in: frame or stack inspection, the function's own name, `this`, `super`, or caller information (unless [`allowCallerInfoChanges`](../correctness-and-refusal-principles.md#caller-information) allows it).
+- The body does not observe which function it runs in: frame or stack inspection, the function's own name, `this`, or `super`.
 - Every local of the body that is not a parameter is assigned before each use on every path.
   A call inlined in a loop, or twice in one caller, would otherwise see the value from earlier where the function would raise or see nothing.
 - With `inlineAll`, deleting the definition has no effect of its own: nothing it evaluates when it is defined (decorators, defaults, annotations) can be observed, and nothing else refers to it.
@@ -72,7 +72,7 @@ An argument that is already a variable of the caller with the parameter's name, 
 
 ### Names
 
-- Every new local (a parameter or a local of the body, under its name in `newLocalNames` if given) is unused in the caller, including in functions nested in it.
+- Every new local (a parameter or a local of the body, under its name in `newLocalNames` if given) follows the rules of [New names](../correctness-and-refusal-principles.md#new-names), in the caller and in functions nested in it.
   Otherwise refuse, and suggest `newLocalNames`.
 - Every name the body looks up outside itself (a global, a builtin, an import) finds the same thing at the call: no enclosing scope of the call binds it, and, when the call is in another module, that module's globals give the same thing.
 - Every name the arguments use keeps its meaning after it moves into an assignment.
@@ -102,7 +102,7 @@ After the edits, besides the usual [verification](../correctness-and-refusal-pri
 - Inside a class, private names (`__x`) in the body would be mangled, so they are refused.
 - A local first bound by an assignment or import (used only later in the same block, or anywhere later for one directly in the body), a `for` target, a `with` target, or an `except` name (used only in its body) counts as assigned before use; anything else is refused.
 - An argument is used as it is when it is the caller's own parameter of the same name, which is never deleted, never bound by `except`, and never assigned by a nested function, by another argument (`:=`), or by the body.
-- Only defaults that are the same object wherever they are written are copied: `None`, `True`, `False`, `...`, and the integers from -5 to 256, which CPython caches.
+- Only defaults that are the same object wherever they are written are copied: `None`, `True`, `False`, `...`, and the integers that [CPython shares](../behavior-change-hazards.md#h-12-identity-of-objects-and-functions).
   A mutable default is one object shared by every call, so a copy would be a new one.
 - A string that would become the caller's first statement would become its docstring; refuse.
 - Comment lines above and between the statements before the `return`, and comments inside the returned expression, are copied; a comment on the `return` line or the `def` line is not, so with `inlineAll` it is dropped, with `comment-lost`.
@@ -122,7 +122,3 @@ After the edits, besides the usual [verification](../correctness-and-refusal-pri
 - An argument that assigns a variable another argument uses (`:=`).
 - Recursive functions: one level is inlined.
 - With `inlineAll`: a use that is not a call (refused); a docstring, and a comment that would not be copied (inlined, with `comment-lost`).
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

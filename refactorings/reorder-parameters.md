@@ -12,7 +12,6 @@ Change the order of a function's parameters, and update every call in the worksp
   Refuse if a name is missing, unknown or repeated, or if the order does not change.
   The names are those in the declaration that the cursor resolves to; other declarations of the same function may name their parameters differently, and are matched by position.
 - `allowEvaluationOrderChanges` (optional, default `false`): see [Evaluation order](#evaluation-order).
-- `allowCallerInfoChanges` (optional, default `false`): see [Caller information](../correctness-and-refusal-principles.md#caller-information).
 
 ## Generated form
 
@@ -171,7 +170,6 @@ The parts that belong to two parameters whose relative order changes must be ind
 - No call is one that would fail to bind, such as a Python call with a missing argument: the tool must not make it succeed or change its message.
 - No call or declaration is in a macro or a region of conditional compilation.
 - No text of a call is observed, since the call's text changes: a Python f-string with `=`, C++ macros that stringize, Rust `assert!`, `dbg!` and `stringify!`.
-  An enclosing call that receives the text through C# `[CallerArgumentExpression]` is refused unless `allowCallerInfoChanges`, with a warning.
 
 ### Omitted optional arguments
 
@@ -229,7 +227,3 @@ Tests of calls record the trace of the evaluation.
 - The function used as a value.
 - Python defaults with side effects; TypeScript defaults that refer to another parameter.
 - Comments beside the arguments and parameters that move.
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

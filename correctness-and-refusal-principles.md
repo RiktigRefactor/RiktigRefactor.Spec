@@ -7,10 +7,7 @@ A refactoring is correct if, for every input, the refactored program has the sam
 It is critical that **tests** not be required nor expected.
 These refactorings must be reliable even when the code being refactored lacks test coverage.
 
-Out of scope (see [limitations.md](limitations.md)): performance, memory/allocations, stack depth, stack-trace contents, and compiler warnings.
-
-A warning that a refactoring adds or removes is not a change of behavior, even where a build setting turns warnings into errors.
-When the refactoring can be written in a form that adds no warning, the tool writes that form; when it cannot, it still proceeds rather than refusing.
+What does not count as behavior, such as performance and compiler warnings, is in [limitations.md](limitations.md#not-part-of-behavior).
 
 ## Soundness over completeness
 
@@ -20,7 +17,7 @@ When the refactoring can be written in a form that adds no warning, the tool wri
   It never guesses.
 - Every refusal carries a stable reason code, a human-readable explanation, the source location responsible, and where possible a suggested next step (e.g. "shrink the selection to exclude line 42").
 - When an option can lift a refusal, the refusal message includes that option, spelled as the caller passes it (for example `--allow-caller-info-changes` in the CLI, `allowCallerInfoChanges` elsewhere).
-- When future refactorings can get users out of a refusal (e.g. a transformation that removes a `return` from the selection), refusal messages should point to them.
+- When another refactoring can get the user out of a refusal, the suggestion names it (e.g. [Make Method Static](refactorings/make-method-static.md) for an instance method that is to move, or [Rename](refactorings/rename.md) for a name that collides).
 
 ## Allow-lists
 
@@ -79,9 +76,10 @@ Only a failure that no precondition explains is refused with `internal-verificat
 Some features pass a value taken from the source text at a call site: C# `[CallerFilePath]`, `[CallerMemberName]` and `[CallerArgumentExpression]`, C++ `__FILE__`, `__func__` and `std::source_location`, and their equivalents.
 A refactoring that moves or rewrites code can change those values.
 
-Every refactoring except [Rename](refactorings/rename.md), which changes names by design (see [limitations.md](limitations.md)), takes the option `allowCallerInfoChanges` (optional, default `false`).
+Every refactoring except [Rename](refactorings/rename.md), which changes names by design (see [limitations.md](limitations.md)), takes the option `allowCallerInfoChanges` (optional, default `false`), though its page does not list it.
 Without it, the tool refuses when such a value would change, and the refusal suggests the option.
 With it, the tool proceeds and reports a warning at each affected call.
+A page mentions the option only for an exception.
 
 Line numbers are not covered: see [limitations.md](limitations.md#line-numbers-change).
 
@@ -107,6 +105,69 @@ Conditional code that makes no such difference, such as a statement for debuggin
 
 An implementation can parse the file once for each combination of the symbols that these directives test, compare what is at and around the statement, and leave out combinations that do not parse.
 Languages without a preprocessor have nothing to check.
+
+## Moving and copying statements
+
+These rules hold for a refactoring whose page links here; the page says which statements it moves, copies or re-indents.
+
+### Leaving a block
+
+When a statement moves into or out of the end of a block, leaving that block must run no code.
+Refuse when the block directly contains a `using` or `await using` declaration (C#, TypeScript), with or without a label before it (`L: using var d = ...;`), or when a local of the block, or a variable of the header of its `if`, has a non-trivial destructor (C++) or drop glue (Rust).
+Otherwise the statement would run on the other side of the disposal, and of the handling of its exceptions.
+
+### Separate at each place
+
+When one statement becomes several, or several become one, it contains nothing that is a separate function, type, or variable at each place it is written:
+
+- C#: no lambda, anonymous method, query expression, or local function.
+  The delegates of two copies are not equal, and those of one lambda are, so a `HashSet<Action>`, `==`, or unsubscribing an event could tell.
+- Java: no lambda, method reference, or local or anonymous class.
+- C++: no lambda, local class, or `static` local; Rust: no closure and no `static` or other item.
+- TypeScript, Go, and Python make a new function object each time a function expression runs, so they accept them.
+
+### Declarations and labels
+
+A statement that moves into or out of a block is not a declaration whose meaning depends on where it is written, even when no other code uses the name:
+
+- Python: `global`, `nonlocal`, and annotated assignments outside a function (recorded differently inside an `if`).
+- A declaration whose scope is the block that directly contains it: C# and Java locals, C++ declarations, TypeScript `let`, `const`, `class`, and functions, Go `:=`, Rust `let`.
+  In C# this includes a `using` declaration, a local function, and a variable that an expression of the statement declares into the enclosing block (`TryGet(key, out var x);`, `_ = o is T t;`).
+
+A declaration in a block nested in the statement, such as the variable of a `foreach`, moves with it.
+The statement has no label in it or on it.
+
+### Re-indenting
+
+Re-indenting a statement does not change it: refuse when it has text that a language feature records and that spans lines, such as an expression inside a Python template string or an f-string `=` field that continues onto another line.
+Where the text is [caller information](#caller-information) (C# `[CallerArgumentExpression]`), its option applies.
+
+### Directives and macros
+
+No preprocessor directive (C#, C++) is inside the code that the page names, and in C++ no token of it comes from a macro that expands to part of a statement or condition.
+
+## Members with a role
+
+A member can run, or matter, without a reference that names it:
+
+- **Dispatch** ([H-3](behavior-change-hazards.md#h-3-relationships-that-no-reference-names)): it is `virtual`, `abstract`, an override, or an implementation of an interface or trait member (also `static`); or, where methods are virtual by default (Java, TypeScript, Python), a type in the workspace overrides it or it overrides something.
+- **Convention** ([H-4](behavior-change-hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention)): the language, its runtime, its standard library or a common framework looks it up by its name, signature or container.
+  Examples are `Main`, `init`, C# `Dispose`, `GetEnumerator`, `GetAwaiter`, `Deconstruct` and `Add`, Java `finalize` and `readObject`, the members of Java `Object` and C# `object`, JavaScript `toString`, `valueOf`, `toJSON`, `then` (which makes an object awaitable), `constructor` and symbol-keyed members, Python dunder names, and test-framework prefixes.
+  Each language keeps the list.
+
+A refactoring that adds or deletes a member, or gives one another name, signature or container, refuses when the member has such a role before, or would have one after.
+A page says where it differs, such as a refactoring that changes a whole hierarchy together.
+
+## New names
+
+A page that links here says in which scope the tool looks for the name.
+[Rename](refactorings/rename.md) has its own rules.
+
+- The name is a valid identifier that is not a keyword.
+- Adding it does not change what any existing name refers to, or which overload any existing call chooses, and the references that the refactoring writes reach the new declaration ([H-1](behavior-change-hazards.md#h-1-capture-hiding-and-overloads)).
+  Refuse when the name is declared or used in the scope that the page gives.
+- Code that the configuration leaves out is checked as text ([H-19](behavior-change-hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration)): refuse when the name appears as a token in a conditionally excluded region of that scope.
+- The name takes no role by convention for its kind of declaration (see [Members with a role](#members-with-a-role)).
 
 ## Evaluation order
 
@@ -137,7 +198,7 @@ Cross-file correctness (renames across files, partial classes, imports, headers)
 
 Whitespace and comments are preserved exactly outside the edited region and as faithfully as possible inside it.
 A refactoring never refuses because a comment or documentation (a doc comment or a docstring) would be lost: it succeeds, drops it, and reports the warning `comment-lost`.
-Any other case where trivia cannot be preserved is reported as a warning on the result, and documented as a limitation.
+Any other case where trivia cannot be preserved (e.g. comments inside a selection that moves into a generated lambda header) is reported as a warning on the result, and listed in each language repo.
 
 ## Language versions
 

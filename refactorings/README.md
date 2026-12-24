@@ -1,0 +1,30 @@
+# Refactorings
+
+The one list of the refactorings in this spec.
+Each page has the options and the rules.
+The CLI command has the name in the table, and the MCP tool has the same name with `_` for `-`.
+
+| Refactoring | Name | Location |
+| --- | --- | --- |
+| [Chain Exclusive Ifs](chain-exclusive-ifs.md) | `chain-exclusive-ifs` | cursor |
+| [Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md) | `consolidate-duplicate-conditional-fragments` | cursor |
+| [Convert Static Method to Instance Method](convert-to-instance-method.md) | `convert-to-instance-method` | cursor |
+| [Extract Constant](extract-constant.md) | `extract-constant` | range |
+| [Extract Non-capturing Lambda / IIFE](extract-iife.md) | `extract-iife` | range |
+| [Extract Method](extract-method.md) | `extract-method` | range |
+| [Extract Object from Arguments](extract-object-from-arguments.md) | `extract-object-from-arguments` | cursor |
+| [Extract Variable](extract-variable.md) | `extract-variable` | range |
+| [Inline Function](inline-function.md) | `inline-function` | cursor |
+| [Join Nested Ifs](join-nested-ifs.md) | `join-nested-ifs` | cursor |
+| [Make Method Static](make-method-static.md) | `make-method-static` | cursor |
+| [Move Statement into Branches](move-statement-into-branches.md) | `move-statement-into-branches` | cursor |
+| [Move Static Member](move-static-member.md) | `move-static-member` | cursor |
+| [Rename](rename.md) | `rename` | cursor |
+| [Reorder Parameters](reorder-parameters.md) | `reorder-parameters` | cursor |
+| [Replace Duplicate Method with Call](replace-duplicate-method.md) | `replace-duplicate-method` | two cursors |
+| [Replace Parameter with Value](replace-parameter-with-value.md) | `replace-parameter-with-value` | cursor |
+| [Return from Each Branch](return-from-each-branch.md) | `return-from-each-branch` | cursor |
+| [Simplify Constant Condition](simplify-constant-condition.md) | `simplify-constant-condition` | cursor |
+| [Split And-Condition](split-and-condition.md) | `split-and-condition` | cursor |
+| [Split Variable](split-variable.md) | `split-variable` | cursor |
+| [Unroll Loop](unroll-loop.md) | `unroll-loop` | cursor |

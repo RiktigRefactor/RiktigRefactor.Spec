@@ -31,7 +31,6 @@ def invoice(items, rate):
 - A range selection, as for [Extract IIFE](extract-iife.md#input): exactly one expression, or a contiguous sequence of whole statements in the same block.
 - `newName`: the name of the new function, chosen by the caller.
   It is required: every name check below depends on it, and a name the tool made up would have to be renamed afterwards.
-- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../correctness-and-refusal-principles.md#caller-information)).
 
 ## Generated form
 
@@ -212,7 +211,7 @@ Type parameters the selection mentions, of the enclosing function or of the rece
   A local type (a local class, record or type alias declared in the enclosing function) cannot be; refuse.
 - Every name the selection uses that is not passed in (members, globals, imports, types) binds to the same declaration from the new place, with the same access.
   A local function, a label, or a local type of the enclosing function does not; refuse.
-- The selection does not need the enclosing function's context: refuse `yield`, `await`, `arguments`, `new.target`, TypeScript `super`, Python's zero-argument `super()` and `__class__`, and caller information that would change (unless `allowCallerInfoChanges`).
+- The selection does not need the enclosing function's context: refuse `yield`, `await`, `arguments`, `new.target`, TypeScript `super`, and Python's zero-argument `super()` and `__class__`.
 - Compiler state set by directives (`#pragma`, `#nullable`, `#line`) is the same at the new place as at the selection (H-17).
 - When the new function has fewer type or template parameters than the code around the selection, the selection holds nothing that exists once per instantiation: a C++ `static` or `thread_local` local, or a C# lambda or method group whose delegate the compiler caches.
   Otherwise the new function takes all of those parameters.
@@ -221,16 +220,12 @@ Type parameters the selection mentions, of the enclosing function or of the rece
 
 ### Name
 
-- `newName` must be a valid identifier that is not a keyword.
-- Adding the function must not change what any existing name refers to, or which overload any existing call chooses, and the new call must reach the new function (H-1).
-  Refuse when the name is declared, or used as a simple name or a member name, anywhere the new function is visible: the containing type with all its parts and nested types for a private method, the module or translation unit for a function, the package for Go.
-  Refuse when the name is declared in a scope that is visible from there or from the call: base types, enclosing types and namespaces, imports, globals, and locals around the call.
+- `newName` follows the rules of [New names](../correctness-and-refusal-principles.md#new-names).
+  Refuse when it is declared, or used as a simple name or a member name, anywhere the new function is visible: the containing type with all its parts and nested types for a private method, the module or translation unit for a function, the package for Go.
+  Refuse when it is declared in a scope that is visible from there or from the call: base types, enclosing types and namespaces, imports, globals, and locals around the call.
   Overloading an existing method is therefore refused.
-- The check reads code the configuration leaves out as text (H-19): refuse when the name appears as a token in a conditionally excluded region of the scope it searches.
 - C++: a member name is also found from derived classes, before access is checked, and a name at class scope turns off argument-dependent lookup.
   Refuse a new member when the name is declared or used in a derived class or in any member of the class.
-- The new name must not take a role by convention (H-4): no `Main`, `Dispose`, `GetEnumerator`, `toString`, `finalize`, `readObject`, dunder names, `init`, test-framework prefixes, and the like that the language's runtime or common frameworks look up.
-  Each language keeps the list.
 - The new function must not override or implement anything (H-3): it is private, non-virtual, and its name is in no base type.
   In C++ a member with a base's virtual function's name and signature would override it, private or not.
 
@@ -252,7 +247,7 @@ Type parameters the selection mentions, of the enclosing function or of the rece
 1. *Failure.*
    An exception leaves the new function to the same handlers as before, because the function adds none and promises none (no `noexcept`).
 
-*Assumptions:* as for Extract IIFE; also the new function's name is [not behavior](../limitations.md), and no reflection enumerates the containing type's or module's members or reads a function's code (see [limitations.md](../limitations.md#reflection-and-dynamic-access)).
+*Assumptions:* as for Extract IIFE; also no reflection enumerates the containing type's or module's members or reads a function's code (see [limitations.md](../limitations.md#reflection-and-dynamic-access)).
 
 ## Edge cases that must be handled (tests required)
 
@@ -270,7 +265,3 @@ Type parameters the selection mentions, of the enclosing function or of the rece
 - C++: a `noexcept` enclosing function with a handler around the selection, a `constexpr` one used in a constant initializer, a `const` member, a member defined in a header, and a base class that declares the name.
 - A selection that returns, where only the return type mentions a type parameter or a local type.
 - Every edge case of [Extract IIFE](extract-iife.md#edge-cases-that-must-be-handled-tests-required), and every refusal case of it that this page does not lift, run through Extract Method too.
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

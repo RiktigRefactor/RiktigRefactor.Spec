@@ -6,7 +6,6 @@ Turn an `if` whose body is only another `if` into one `if` whose condition is th
 ## Input
 
 - A cursor on the outer `if` keyword (Python: or the `elif` keyword; elsewhere, the `if` of an `else if` counts).
-- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../correctness-and-refusal-principles.md#caller-information)): re-indenting the body changes the text of an argument that spans lines, which C# `[CallerArgumentExpression]` passes.
 
 ## Generated form
 
@@ -84,9 +83,9 @@ There it can clash with another declaration, or capture a name that meant a fiel
   - aliased by a `ref` local or a pointer.
 - C++: the outer condition creates no temporary with a non-trivial destructor, which would live until after the inner condition.
   Rust: no operand of the joined condition but the last creates a temporary whose type has drop glue.
-- No preprocessor directive (C#, C++) is inside the outer `if` statement, and in C++ no token of the headers comes from a macro that expands to part of them.
+- No preprocessor directive is inside the outer `if` statement, and no part of a macro in the headers (see [Directives and macros](../correctness-and-refusal-principles.md#directives-and-macros)).
 - C#, C++: in every configuration, the outer `if` statement and the code around it are the same (see [Conditional code around a statement](../correctness-and-refusal-principles.md#conditional-code-around-a-statement)).
-- Re-indenting the body does not change it, with the same rule and option as for [Split And-Condition](split-and-condition.md#preconditions-refuse-otherwise).
+- Re-indenting the body does not change it (see [Re-indenting](../correctness-and-refusal-principles.md#re-indenting)).
 - Python: no line to re-indent has a form feed in its indentation.
 - After the edit, the syntax tree is the old one with only the outer `if` replaced by one `if` whose condition is the `and` of the operands of both conditions (an `and` chain compared as a flat list); every name binds to the same symbol, and there is no new compile error.
 
@@ -106,7 +105,3 @@ There it can clash with another declaration, or capture a name that meant a fiel
 - C#: outer and inner bodies without braces; `if (a) if (b) s(); else t();` (refused: the `else` is the inner one's); a joined `if` that is itself followed by the `else` of another, `if (x) { if (a) if (b) s(); } else t();`.
 - C#: after the outer `if`, an `else` inside an `#if` that is not compiled (refused).
 - C#: a body with a multi-line raw or verbatim string, an `#if` or `#pragma` (refused), and a `[CallerArgumentExpression]` argument that spans lines, with and without `allowCallerInfoChanges`.
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

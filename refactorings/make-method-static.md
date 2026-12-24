@@ -136,7 +136,7 @@ Nullable-reference annotations (C#), `@NonNull` (Java), type hints (Python) and 
 
 ## Preconditions (refuse otherwise)
 
-- The method does not take part in dynamic dispatch: it is not `virtual`, `abstract`, `override`, an interface implementation, or a Rust trait method; in Java, TypeScript and Python (where methods are virtual by default) no type in the workspace overrides it and it overrides nothing.
+- The method has no [role](../correctness-and-refusal-principles.md#members-with-a-role), by dispatch or by convention.
   Go: no interface type in the program (workspace and dependencies, including the standard library and anonymous interfaces in type assertions) has a method with the same name, since removing the method changes the type's method set, which runtime type assertions observe.
 - No reference that keeps the receiver bound: C# method groups and delegate creation (`Func<int> f = order.Total;`), Java bound method references (`order::total`), Python bound methods used as values (`f = order.total`), TypeScript method references (`const f = order.total`), Go method values (`order.Total`).
   Converting them to lambdas would move when the receiver is evaluated and when a null receiver fails.
@@ -164,7 +164,3 @@ Nullable-reference annotations (C#), `@NonNull` (Java), type hints (Python) and 
 - `pass: "members"` with a mutable member (refused), and with a member assigned in the constructor before a call from the constructor.
 - Go: a type that stops satisfying an interface used in a type switch; promoted methods through embedding.
 - Python and TypeScript: a subclass defining the same name; access through `getattr` or a computed key.
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

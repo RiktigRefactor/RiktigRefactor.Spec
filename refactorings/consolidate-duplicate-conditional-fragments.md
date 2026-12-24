@@ -6,7 +6,6 @@ When every branch of an `if`/`else if`/`else` chain ends with the same statement
 ## Input
 
 - A cursor on the `if` keyword of the chain's first `if` (not an `else if`).
-- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../correctness-and-refusal-principles.md#caller-information)): re-indenting changes the text of an argument that spans lines, which C# `[CallerArgumentExpression]` passes.
 
 ## Generated form
 
@@ -103,22 +102,9 @@ No expression is evaluated a different number of times or in another order, so H
   A copy that uses a variable declared in its branch binds to a different symbol in each branch, so it is refused.
 - At its new place, every name in the statement still binds to that symbol.
   A variable declared in the header of the `if` (C++ and Go initializers, C++ condition declarations) is not in scope after it.
-- Leaving a branch runs no code: no branch block directly contains a `using` or `await using` declaration (C#, TypeScript), with or without a label before it (`L: using var d = ...;`), and no local of a branch, or variable of the `if` header, has a non-trivial destructor (C++) or drop glue (Rust).
-  Otherwise the statement would run after the disposal instead of before it, and outside the handling of its exceptions.
-- The statement contains nothing that is a separate function, type, or variable at each place it is written:
-  - C#: no lambda, anonymous method, query expression, or local function.
-    The delegates of two copies are not equal, and those of one lambda are, so a `HashSet<Action>`, `==`, or unsubscribing an event could tell.
-  - Java: no lambda, method reference, or local or anonymous class.
-  - C++: no lambda and no `static` local; Rust: no closure and no `static` or other item.
-  - TypeScript, Go, and Python make a new function object each time a function expression runs, so they accept them.
-- Re-indenting the kept copy does not change it: refuse when the statement has text that a language feature records and that spans lines, such as an expression inside a Python template string or an f-string `=` field that continues onto another line.
-  Where the text is caller information (C# `[CallerArgumentExpression]`), refuse unless `allowCallerInfoChanges`, and warn at each affected call.
-- The statement is not a declaration whose meaning depends on where it is written: Python `global`, `nonlocal`, and annotated assignments outside a function (recorded differently inside an `if`); C# and Java local declarations whose scope is the branch (`var cost = ...` declares a variable that does not exist after the `if`), C++ declarations, Go `:=`, Rust `let`.
-  In C# this includes a `using` declaration, a local function, and a variable that an expression of the statement declares into the enclosing block (`TryGet(key, out var x);`, `_ = o is T t;`).
-  A declaration in a block nested in the statement, such as the variable of a `foreach`, moves with it.
+- The rules of [Moving and copying statements](../correctness-and-refusal-principles.md#moving-and-copying-statements) hold: the statement moves out of its branch, its copies become one, and the kept copy is re-indented.
   A declaration that only the moved copy needs could be hoisted, but that is a separate step.
-- The statement has no label, and is not labeled.
-- No preprocessor directive (C#, C++) is inside the `if` statement, and in C++ no token of it comes from a macro that expands to part of a statement.
+  The rule on directives and macros applies to the whole `if` statement.
 - C#, C++: in every configuration, the `if` statement and the code around it are the same (see [Conditional code around a statement](../correctness-and-refusal-principles.md#conditional-code-around-a-statement)).
 - The layout lets the statement move without changing what else is on its lines (Python: no statement shares a line with a copy, and no branch is on its header's line).
 
@@ -152,7 +138,3 @@ A statement that every branch starts with would run before the condition instead
 - C#: an unbraced branch, an `if` that is the unbraced body of a loop, an `#if` in a branch, and a loop around the `if` that only another configuration has (refused).
 - C#: a `switch` section whose `if` branches all end with `break`.
 - C#: a multi-line raw or verbatim string in the statement, whose value stays the same.
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

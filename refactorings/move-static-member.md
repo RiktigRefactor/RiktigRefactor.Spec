@@ -41,7 +41,6 @@ Types, operators, constructors, and instance members do not move with this refac
 1. Move the declaration.
    Rewrite names in the signature and body that resolved through the source's scope so they still resolve to the same symbols from the target: qualify the source's other members (`Source.Rate`), and replace self-type references (`Self` in Rust, the class name used unqualified) with the source type.
 1. Rewrite every reference: `Source.M` becomes `Target.M`, an unqualified use inside the source becomes `Target.M`, and imports are added or updated.
-   A reference through an expression (`order.M()` in Java or C++, where `M` is static) keeps the expression's evaluation, so it is allowed only when the expression is side-effect free.
 1. **Re-binding check**: re-bind the result.
    Every recorded reference to the member binds to the moved member; every other recorded reference binds to the same symbol as before, including names in the moved body and calls elsewhere that now see the moved member in an overload set.
    Refuse if any binding changed.
@@ -121,10 +120,11 @@ The member's body is the same code, called with the same arguments.
   Widening accessibility is a design change, so the tool refuses unless asked to with [`widenAccessibility`](#widening-accessibility), and the refusal suggests that option.
 - The member does not use the source's type parameters (C#, Java, C++ templates, Rust generic `impl`s).
   C#: no field moves out of or into a generic type, since each constructed generic type has its own copy of its static fields.
-- The member is not partial (C# partial methods), not an interface implementation or `abstract`/`virtual` static (C# static abstract interface members), not an `override`, and not required by a convention that names its container (C# `Main`, Java `main`, Python `__init_subclass__`).
+- The member is not partial (C# partial methods), and has no [role](../correctness-and-refusal-principles.md#members-with-a-role) in the source or the target (such as C# static abstract interface members, Java `main`, or Python `__init_subclass__`).
 - No lock is tied to the container: Java `static synchronized`, C# `[MethodImpl(MethodImplOptions.Synchronized)]` on a static method, and `lock (typeof(Source))` in the body all lock the class object, which would change.
 - Thread-local storage moves only with its attribute (`[ThreadStatic]`, `thread_local`) intact.
-- References through an expression keep that expression's evaluation: the expression must be side-effect free (a local, a parameter, `this`).
+- A reference through an expression (`order.M()` in Java or C++, where `M` is static) evaluates the expression and discards it (in Java, without throwing when it is `null`).
+  The rewrite drops the expression, so it must be side-effect free (a local, a parameter, `this`).
 - No reference the tool cannot see statically: reflection, string-based lookup, Python `getattr`, TypeScript bracket access with a computed key (see [limitations.md](../limitations.md)).
 - No conditional compilation spanning the member or a reference (see [limitations.md](../limitations.md)).
   C#: nor any elsewhere that depends on more than the target framework, as another configuration could give the source or the target a static constructor, or a moved or rewritten name another meaning.
@@ -172,8 +172,6 @@ If the target already exists, the option has no effect.
 
 - Interfaces hold only `public static final` fields; a non-final or non-public field cannot move to an interface.
   Static interface methods cannot be called through an implementing class, so references must be written `Target.m()`.
-- A reference `expr.m()` to a static method evaluates `expr` and discards it, and does not throw even when `expr` is `null`.
-  The rewrite drops `expr`, so it must be side-effect free.
 - Static imports (`import static Source.m;`) are updated; on-demand static imports (`import static Source.*;`) gain an explicit `import static Target.m;` only if no other binding in the file changes.
 
 ### C++
@@ -239,8 +237,3 @@ If the target already exists, the option has no effect.
 - TypeScript: a module that is only imported for the moved binding, an import cycle, a static method using `this`.
 - Rust: `Self` in the body; a trait method with the same name; glob imports.
 - Go: package initialization order; unexported identifiers; an import cycle.
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.
-Where another refactoring can remove the obstacle, the suggestion names it (for example [Make Method Static](make-method-static.md) for an instance method, or [Rename](rename.md) for a name collision in the target).

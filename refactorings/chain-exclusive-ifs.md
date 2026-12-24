@@ -224,7 +224,3 @@ Refuse when it does not parse as the first statement's clauses followed by the s
 - Java: a `float` variable, and an enumeration compared after `null` (refused).
 - JavaScript: `==` with `""` and `"0"` (refused).
 - Go: a comment between the statements (dropped, with `comment-lost`), and an initializer in the second statement (refused).
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

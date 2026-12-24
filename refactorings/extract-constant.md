@@ -77,8 +77,8 @@ A literal evaluated at each use may give a new object each time; a constant give
 ## Preconditions (refuse otherwise)
 
 - The selection, and every additional occurrence, is exactly one accepted literal, and every additional occurrence is written the same as the selection.
-- The name is a valid identifier that does not need mangling or special lookup (Python: no leading `__`), and nothing in the workspace already uses it where the constant would be visible: no binding, parameter, import, field, or member of that name in the module, file, or type, no builtin or global of that name, and no attribute of that name used on the module.
-  Adding the constant must not shadow anything, or be shadowed at any occurrence (re-binding check).
+- The name follows the rules of [New names](../correctness-and-refusal-principles.md#new-names), and does not need mangling or special lookup (Python: no leading `__`).
+  Nothing in the workspace already uses it where the constant would be visible: no binding, parameter, import, field, or member of that name in the module, file, or type, no builtin or global of that name, and no attribute of that name used on the module.
 - No code may list or use the module's or type's names by spelling: Python `globals()`, `dir()`, `vars()`, `eval`, `exec`, `getattr` with the name, `from m import *` of the module; reflection over fields in C# and Java.
 - Each occurrence is in a position where a name means the same as the literal:
   - not a whole expression statement (a Python docstring or a JavaScript directive such as `"use strict"`);
@@ -103,7 +103,3 @@ A literal evaluated at each use may give a new object each time; a constant give
 - A module-level occurrence that runs at load time (the constant is defined before it).
 - A literal next to a keyword with no space, `return"x"` (the name gets a space).
 - A module that lists its globals, and a star import of the module from another module (refused).
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

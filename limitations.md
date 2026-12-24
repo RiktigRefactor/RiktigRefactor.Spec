@@ -6,7 +6,8 @@ An entry is added here because it's a deliberate, acceptable limitation necessar
 ## Not part of "behavior"
 
 Performance, memory and allocations, stack depth, the contents of exception stack traces, and compiler warnings are **out of scope**.
-A refactoring may add or remove a compiler warning (a C# nullable warning, a Python `SyntaxWarning`), which a build that treats warnings as errors could observe; the tool avoids adding one where it can.
+A refactoring may add or remove a compiler warning (a C# nullable warning, a Python `SyntaxWarning`), which a build that treats warnings as errors could observe.
+When the refactoring can be written in a form that adds no warning, the tool writes that form; when it cannot, it still proceeds rather than refusing.
 For example, Extract Non-capturing Lambda / IIFE adds a stack frame and may allocate a delegate; code that inspects stack traces could observe that.
 We do not consider this a behavior change.
 
@@ -150,6 +151,4 @@ For now, the other tools target only the latest stable version of their language
 
 ## Trivia
 
-Whitespace and comments are preserved where possible.
-Cases where they cannot be (e.g. comments inside a selection that moves into a generated lambda header) are reported as result warnings and listed in each language repo.
-A comment or documentation that would be lost is dropped, with the warning `comment-lost`, and is never a reason to refuse (see [Trivia](correctness-and-refusal-principles.md#trivia)).
+Whitespace and comments inside the edited region cannot always be preserved (see [Trivia](correctness-and-refusal-principles.md#trivia)).

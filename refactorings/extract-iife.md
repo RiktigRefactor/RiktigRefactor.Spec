@@ -320,7 +320,7 @@ Variables from outside are copied in at the call, and the ones that are needed a
    The selection's own locals are destroyed or disposed before the enclosing function's, as before, because they were declared later.
    CPython instead releases locals in the order it first met them, so the finalizers of the two functions' locals can run in another order; that is garbage collection timing, a [limitation](../limitations.md).
 
-*Assumptions:* the stack frame, the line numbers and the generated function's name are [not behavior](../limitations.md); a thread does not race with the selection on a variable it can reach.
+*Assumptions:* the stack frame, with the generated function's name in it, and the line numbers are [not behavior](../limitations.md), while the name as [caller information](../correctness-and-refusal-principles.md#caller-information), such as C++ `__func__`, is; a thread does not race with the selection on a variable it can reach.
 
 ## Edge cases that must be handled (tests required)
 
@@ -342,7 +342,3 @@ For [a selection that returns](#a-selection-that-returns):
 - Python: a returned `def` or class of the selection: a decorator's wrapper, a recursive function, and a class with private names.
 - Python: a returned `def` or class that uses a variable which a closure made before the selection, or the function around the enclosing one, assigns later (refused).
 - Python: a variable that only code after a `return` or `raise` reads (refused).
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

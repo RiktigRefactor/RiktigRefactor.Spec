@@ -151,7 +151,8 @@ Each call site's grouped arguments move into the construction expression, which 
   C++: a narrowing conversion is ill-formed in aggregate initialization; the type check refuses it.
 - C++: grouped parameters of types with non-trivial destructors are refused, since parameter and member destruction happen at different points.
 - Rust: grouped parameters of types whose `Drop` has an observable effect are refused, since bindings from a pattern drop in a different order than parameters.
-- No name collides: `typeName` is new in its namespace, the member names are distinct, and `parameterName` does not capture or shadow a name the body uses.
+- `typeName` and `parameterName` follow the rules of [New names](../correctness-and-refusal-principles.md#new-names): `typeName` in its namespace, and `parameterName` in the function.
+  The member names are distinct.
 - The new signature does not collide with another overload.
 - Every call site can name the new type without a new import that could run code (Python, TypeScript side-effect imports) or change other bindings; see [Move Static Member](move-static-member.md#imports).
 
@@ -168,7 +169,3 @@ Each call site's grouped arguments move into the construction expression, which 
 - Recursive calls inside the body.
 - Python mutable default; Python caller in another module that would need a new import (refused, see [Move Static Member](move-static-member.md#imports)).
 - Go caller in another package (exported member names).
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

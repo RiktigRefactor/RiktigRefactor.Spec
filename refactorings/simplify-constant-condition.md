@@ -70,10 +70,6 @@ A block left empty gets the language's empty statement (Python `pass`), and a br
   Labels in the dropped branch (C, C++, C#, Go) must not be the target of a jump from outside it.
   In C++, refuse inside templates, where a branch of `if constexpr` is not instantiated and the rules differ.
 - The result still compiles: where unreachable code is an error (Java), a kept body that cannot complete normally (it ends in `return`, `throw`, `break`, or `continue`) followed by more statements makes them unreachable; refuse, or remove them only as a separate step.
-  Where it is only a warning (C#), proceed (see [correctness-and-refusal-principles.md](../correctness-and-refusal-principles.md#behavior-preservation)).
+  Where it is only a warning (C#), proceed (see [limitations.md](../limitations.md#not-part-of-behavior)).
 - No declaration in the kept body would clash with, or start shadowing, one in the enclosing block once its braces are removed (keep the braces otherwise).
 - A string would not become a docstring (Python).
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

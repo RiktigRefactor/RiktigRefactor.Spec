@@ -131,7 +131,3 @@ Behavior can therefore change only through something that depends on spelling:
 - Package names: renaming a package updates every import's default name; an import with an explicit name keeps it.
 - `init`, `main`, and the blank identifier `_` cannot be renamed.
 - Struct field names are visible to `encoding/json`, `%+v`, and reflection; see [limitations.md](../limitations.md).
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

@@ -8,7 +8,6 @@ The second operand then has a statement boundary before it, so a later refactori
 ## Input
 
 - A cursor on the `if` keyword (Python: or the `elif` keyword; elsewhere, the `if` of an `else if` counts).
-- `allowCallerInfoChanges` (optional, default `false`; see [Caller information](../correctness-and-refusal-principles.md#caller-information)): re-indenting the body changes the text of an argument that spans lines, which C# `[CallerArgumentExpression]` passes.
 
 ## Generated form
 
@@ -113,10 +112,9 @@ The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-captur
 - C++: the first operand creates no temporary with a non-trivial destructor.
   Rust: no operand but the last creates a temporary whose type has drop glue.
 - The `if` has no `else` (Python: no `elif` or `else`), which both ifs would need.
-- No preprocessor directive (C#, C++) is inside the `if` statement, and in C++ no token of its header comes from a macro that expands to part of the condition.
+- No preprocessor directive is inside the `if` statement, and no part of a macro in its header (see [Directives and macros](../correctness-and-refusal-principles.md#directives-and-macros)).
 - C#, C++: in every configuration, the `if` statement and the code around it are the same (see [Conditional code around a statement](../correctness-and-refusal-principles.md#conditional-code-around-a-statement)).
-- Re-indenting the body does not change it: refuse when it has text that a language feature records and that spans lines, such as an expression inside a Python template string or an f-string `=` field that continues onto another line.
-  Where the text is caller information (C# `[CallerArgumentExpression]`), refuse unless `allowCallerInfoChanges`, and warn at each affected call.
+- Re-indenting the body does not change it (see [Re-indenting](../correctness-and-refusal-principles.md#re-indenting)).
 - The body's indentation can be extended (Python: refuse a form feed in its indentation, which resets the indentation that Python counts).
 - After the edit, the syntax tree is the old one with only the `if` replaced by the nested ifs, every name binds to the same symbol, and there is no new compile error.
 
@@ -138,7 +136,3 @@ The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-captur
 - C#: an `if` in a lambda in the base arguments of a primary constructor.
 - Rust: a middle operand with a temporary that has drop glue (refused).
 - Python: `:=` in an operand; an `elif`; a body on the header's line; an operand that spans lines; a multi-line string in the body; a class body.
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

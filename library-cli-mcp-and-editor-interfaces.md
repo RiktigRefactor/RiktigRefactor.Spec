@@ -154,7 +154,7 @@ riktig-cs 0.2.0 is available; this is 0.1.1. Update with: npm install --global r
 ## MCP
 
 - One MCP server per language tool.
-  Tools: one per refactoring (`rename`, `extract_iife`, `extract_method`, `move_static_member`, `make_method_static`, `convert_to_instance_method`, `extract_object_from_arguments`, `replace_duplicate_method`, `return_from_each_branch`, `replace_parameter_with_value`, `reorder_parameters`, `unroll_loop`, `simplify_constant_condition`, `extract_constant`, `extract_variable`, `inline_function`, `split_variable`, `consolidate_duplicate_conditional_fragments`, `move_statement_into_branches`, `split_and_condition`, `join_nested_ifs`, `chain_exclusive_ifs`), `batch`, `explain_refusal`, `list_refactorings`.
+  Tools: one per [refactoring](refactorings/README.md), `batch`, `explain_refusal`, `list_refactorings`.
 - Every location requires `selectionPattern`.
 - Returns edits by default; writing files requires an explicit `apply: true`.
 - Tool descriptions are written for agents (see [ai-agent-support.md](ai-agent-support.md)).

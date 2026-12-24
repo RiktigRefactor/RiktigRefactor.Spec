@@ -55,8 +55,8 @@ A simple sound rule, enough for the common cases:
 - When it has one, a read after it is accepted only if no exception can skip it to a place that reads the variable: no `try`, `using`/`with`, or other construct around the assignment can catch or observe the exception, or suppress it.
 - No closure, lambda, local function, local class, or comprehension uses the variable, and nothing takes its address or a reference to it: they could read or write it at any time.
 - The variable stays a local of the function after the split (in Python, the assignment is not its only binding while it has other uses).
-- `newName` is a valid identifier, and is not used in the function or in code nested in it, so the new variable captures, shadows, and merges with nothing.
-- No code reads the variable by its spelling or its source text: `eval`, `locals()`, reflection over the frame, and source-text features such as Python's f-string `=` fields, C# `nameof` and `[CallerArgumentExpression]`.
+- `newName` follows the rules of [New names](../correctness-and-refusal-principles.md#new-names), in the function and in code nested in it.
+- No code reads the variable by its spelling or its source text: `eval`, `locals()`, reflection over the frame, and source-text features such as Python's f-string `=` fields, C# `nameof` and `[CallerArgumentExpression]` (refused also with `allowCallerInfoChanges`).
 - The language must not read the variable implicitly: in Python, zero-argument `super()` reads the function's first parameter, so splitting that parameter is refused where `super()` could run in the function (see [Python](#python)).
 - The split must not create an unused-variable error (Go: both variables must still be read).
 
@@ -83,7 +83,3 @@ A simple sound rule, enough for the common cases:
 - An assignment that is the variable's only binding, with a read before it.
 - Reads of the variable by spelling or source text.
 - Python: a first parameter with `super()` called directly, in a comprehension, and under another name.
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.

@@ -12,14 +12,14 @@ Goal: find places where the docs say incompatible things, and rules that are sta
 - **Likely**: they conflict on a natural reading.
 - **Possible**: an ambiguity, or a gap between docs.
 - **Raised**: already in another file in `reviews/`, and still unfixed in the spec.
-- D is a disagreement, U a duplication, and F a factual error about a language.
+- D is a disagreement, and F a factual error about a language.
 - Both sides of each finding were read again before it was recorded.
 - A script checked every relative link and `#anchor` and found none broken, so the link problems below are about content only.
 
 ## Summary
 
-Fix first: D3, D5 to D8 and F1, where implementations would behave differently or a result could be unsafe.
-Then D12, a sentence on all 22 refactoring pages that is out of date, and D16, the "Safety argument" sections that 12 pages lack.
+Fix first: D3, D5 and D6, where implementations would behave differently or a result could be unsafe.
+Then D16, the "Safety argument" sections that 12 pages lack.
 
 ## Disagreements: unsafe, or implementations would differ
 
@@ -54,29 +54,6 @@ Suggested fix: make the precondition match line 104, or extend the argument.
 
 Suggested fix: add slicing to the safe uses, for languages where a slice copies, or change the edge case.
 
-### D7. Copying a lambda: refused on two pages, not mentioned in Unroll loop (Real omission)
-
-Raised: CS-10 and CPP-7 in [2026-12-03.md](2026-12-03.md).
-
-- `R/move-statement-into-branches.md:81-82` refuses C# lambdas when more than one copy is made, because the "delegates would no longer be equal".
-- `R/consolidate-duplicate-conditional-fragments.md:107-111` does the same for merging copies.
-- `R/unroll-loop.md:79-87` also copies code but has no such rule.
-  Lines 28-29 discuss closures only for variable capture.
-
-Suggested fix: give the "separate function, type, or variable at each place it is written" list one home (H-12), and make Unroll loop follow it.
-
-### D8. Names used by convention: Make method static doesn't check them (Real omission)
-
-Raised: BS-9 and TS2-3 in [2026-12-03.md](2026-12-03.md); JV-2 and JV-8 for Replace parameter with value.
-
-- Refused in `R/rename.md:56-57`, `R/extract-method.md:227`, `R/convert-to-instance-method.md:163-164` and `R/move-static-member.md:110,124`.
-- `R/make-method-static.md:137-152` has no H-4 precondition, so a TypeScript `toString` or `toJSON`, or a Python `__len__`, can be made static.
-- `R/replace-parameter-with-value.md:86-97` checks only overload clashes.
-  Reducing `toString(int)` to `toString()`, or changing `main`, isn't covered.
-- Possible: `R/convert-to-instance-method.md:165` accepts C# `Dispose` and `GetEnumerator` through the re-binding check, while Extract Method refuses them.
-
-Suggested fix: one shared rule for any refactoring that gives a member a new name, signature or container.
-
 ### D9. Literal identity: refused in three places, a limitation in one (Likely)
 
 - `R/unroll-loop.md:73` and `R/inline-function.md:104` accept only integers from -5 to 256, for identity.
@@ -107,34 +84,12 @@ Suggested fix: add a limitations entry that covers Python reference counting, li
 
 Suggested fix: state the warning once, for every refactoring that renames, removes, moves or re-signs a visible symbol.
 
-### D12. "Codes the spec defines" is out of date in 23 places (Real)
+### D12. The protocol's list of common codes is incomplete (Real)
 
-- All 22 refactoring pages end with "this spec lists none, except `internal-verification-failed`".
-- `request-and-result-protocol.md:101-107` also defines `pattern-not-found`, `pattern-ambiguous`, `not-a-git-repository`, `uncommitted-changes`, `commit-unsupported-for-batch` and the warning `commit-failed`.
-  It now lists the warning `comment-lost` too.
-- That list says "Only these are common", yet `library-cli-mcp-and-editor-interfaces.md:40` requires `experimental-refactoring` in every CLI.
+- The list in `request-and-result-protocol.md:101-107` says "Only these are common", yet `library-cli-mcp-and-editor-interfaces.md:40` requires `experimental-refactoring` in every CLI.
 - A `selectionPattern` mismatch, a malformed pattern, and a pattern with more than one group have no common code (`request-and-result-protocol.md:31,37,49`), though they work the same in every language.
 
-Suggested fix: complete the protocol's list, and delete the sentence from the pages (see U1).
-
-### D13. `allowCallerInfoChanges` is required everywhere but mostly missing (Real omission)
-
-`correctness-and-refusal-principles.md:80`: "Every refactoring except Rename … takes the option".
-
-| How the page treats it | Pages |
-| --- | --- |
-| Listed under Input | consolidate-duplicate-conditional-fragments, move-statement-into-branches, split-and-condition, join-nested-ifs, extract-method, extract-variable, reorder-parameters |
-| Only in preconditions | inline-function, replace-duplicate-method, replace-parameter-with-value |
-| Explicitly not needed | chain-exclusive-ifs (`:34`) |
-| Never mentioned | convert-to-instance-method, extract-constant, extract-iife, extract-object-from-arguments, make-method-static, move-static-member, return-from-each-branch, simplify-constant-condition, split-variable, unroll-loop |
-
-- Extract Constant replaces an argument's text, which changes `[CallerArgumentExpression]`, and says nothing.
-- `R/split-variable.md:59` refuses `[CallerArgumentExpression]` outright, with no option.
-- `R/extract-iife.md:175` and `R/extract-method.md:250` say that the generated function's name is "not behavior", linking to limitations, which never says that.
-  The principle (`correctness-and-refusal-principles.md:77-81`) treats C++ `__func__` as caller information.
-
-Suggested fix: say in the principle that the option is implicit on every page, and list only exceptions.
-Correct the two assumptions.
+Suggested fix: complete the protocol's list.
 
 ### D14. C++ argument order in Inline Function (Likely)
 
@@ -179,13 +134,6 @@ Suggested fix: write them, or list them as pending in `TODO.md`, which doesn't m
 Suggested fix: add the rule for each language to Extract IIFE.
 
 ## Disagreements: protocol, interfaces and process
-
-### D18. Is a new refusal code a minor or a patch version? (Real)
-
-- `request-and-result-protocol.md:98`: "in any minor version", with a link to Releases.
-- The linked section, `testing-releases-and-telemetry.md:34-36`, says patch.
-
-Suggested fix: the protocol should say "any version".
 
 ### D19. Prerelease version format (Real)
 
@@ -280,82 +228,6 @@ Suggested fix: recommend it in the agent guidance.
 - Four pages recommend Inline Variable, and one of them also recommends Remove dead assignment: `R/return-from-each-branch.md:7`, `R/replace-parameter-with-value.md:14`, `R/split-variable.md:30` and `R/inline-function.md:43`.
   Neither has a page.
 
-## Harmful duplication: rules that can drift, or already have
-
-### U1. "Refusal reasons" boilerplate
-
-It is on all 22 pages, word for word, and already wrong (D12).
-`R/move-static-member.md:246` and `R/convert-to-instance-method.md:212` add a line on suggestions, which restates `correctness-and-refusal-principles.md:23`.
-
-Single home: `request-and-result-protocol.md`.
-Delete the section from the pages, keeping those two examples if wanted.
-
-### U2. Rules shared by the `if` refactorings
-
-- Re-indenting and recorded source text: nearly identical in consolidate-duplicate-conditional-fragments `:114-115`, move-statement-into-branches `:83-84` and split-and-condition `:116-117`.
-  Join nested ifs (`:87`) links instead, which is the better pattern.
-- Statements that can't be moved or copied: already drifted.
-  Move statement into branches (`:74`) includes TypeScript `let`, `const`, `class` and functions; Consolidate (`:116`) omits TypeScript.
-- Leaving a branch runs code: consolidate-duplicate-conditional-fragments `:105` and move-statement-into-branches `:80`, with no conflict found.
-- Directives and macros: consolidate-duplicate-conditional-fragments `:121`, move-statement-into-branches `:85`, split-and-condition `:115`, join-nested-ifs `:86` and chain-exclusive-ifs `:106-107`, with no conflict found.
-
-Single home: a shared "Moving and copying statements" section, which Unroll loop would also use (D7).
-
-### U3. New-name checks
-
-They are written separately on seven pages: extract-method `:217-230`, extract-variable `:47-51`, extract-constant `:77`, split-variable `:58`, inline-function `:72-78`, extract-object-from-arguments `:154`, and rename.
-Drift: only Extract Method checks for the new name in conditionally excluded code, and states a list of names used by convention for a new function.
-
-Single home: a "New names" section in the principles.
-The pages keep only their scope rules.
-
-### U4. "Not virtual, not an override, not an interface implementation"
-
-It is in move-static-member `:124`, make-method-static `:139`, replace-duplicate-method `:52` and replace-parameter-with-value `:92`.
-Drift: names used by convention are covered in only some of them (D8).
-
-Single home: the principles, or H-3 and H-4.
-
-### U5. The caller-information option
-
-It is restated on ten pages and missing on ten (D13).
-
-Single home: the "Caller information" section of `correctness-and-refusal-principles.md`.
-
-### U6. Version rules for refusal codes
-
-They are in `request-and-result-protocol.md:98`, and three times in `testing-releases-and-telemetry.md` (`:34`, `:35-36`, `:39`).
-They have drifted (D18).
-
-Single home: the Releases section.
-
-### U7. Lists of refactorings, with no master index
-
-- The MCP tools (`library-cli-mcp-and-editor-interfaces.md:157`) and the commit subjects (`commit-message-generation.md:23-43`) both cover all 22 pages today; the commit subjects also list Inline Variable and Remove Dead Assignment, which have no page.
-- The fuzzing list (`testing-releases-and-telemetry.md:12`) says "each refactoring" but names 7 of 22.
-- `README.md` lists none.
-
-Single home: one index table with the name, the MCP and CLI name, cursor or range, and the options.
-
-### U8. What is out of scope as behavior
-
-`correctness-and-refusal-principles.md:10-13` and `limitations.md:8-9` give the same list and the same compiler-warning rule.
-There is no drift yet.
-
-Single home: `limitations.md`.
-
-### U9. Trivia
-
-`correctness-and-refusal-principles.md:110-111` and `limitations.md:131-132` say the same.
-
-Single home: the principles.
-
-### U10. Small repeats that agree
-
-- The CPython integer range -5 to 256: unroll-loop `:73` and inline-function `:104`.
-- The null-receiver rules: make-method-static `:124-135` and convert-to-instance-method `:141-152`, which links to the first for the definition.
-- The rule for `expr.m()` on a static member, four times in `R/move-static-member.md` (`:44`, `:127`, `:175`, `:233`).
-
 ## Harmless restatement
 
 Leave these as they are.
@@ -374,10 +246,11 @@ Leave these as they are.
 These are not one doc against another.
 They come from knowledge of the languages; no code was run.
 
-### F1. C# `for` and closures (high confidence, unsafe as written)
+### F1. C# `for` and closures (high confidence)
 
 `R/unroll-loop.md:29` says that a C# `for` that declares its variable has a new variable per iteration.
-Only `foreach` does; a C# `for` shares one variable, so closures in the body would change behavior.
+Only `foreach` does; a C# `for` shares one variable.
+No result is unsafe, since closures in a C# body are refused.
 
 ### F2. Rust module cycles (high confidence)
 

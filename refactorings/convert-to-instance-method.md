@@ -141,15 +141,9 @@ C++ evaluates arguments in an unspecified order but sequences `recv.M` before th
 ## The null receiver
 
 `S.M(null, f())` runs `f()` and then the body; the body may never use the parameter.
-After the move, the call fails before the body:
-
-- C# and Java throw after evaluating the arguments, before the body.
-- Python and TypeScript fail on looking up `M`, before evaluating the arguments.
-  (A Python receiver proven to be `self` of a method of `T` is never `None`.)
-- C++: a call through a null pointer is undefined behavior.
-
-So every call site's receiver argument must be provably non-null, as defined in [Make Method Static](make-method-static.md#evaluation-order-and-the-null-receiver).
-Go pointer receivers may be `nil` in both forms; Rust references are never null.
+After the move, the call fails before the body, or before the arguments, as [Make Method Static](make-method-static.md#evaluation-order-and-the-null-receiver) lists for each language.
+So, except in Go and Rust, every call site's receiver argument must be provably non-null, as defined there.
+(A Python receiver proven to be `self` of a method of `T` is never `None`.)
 
 When a C# receiver may be null, a C# extension method keeps the static call's null behavior; the refusal suggests that form.
 
@@ -160,9 +154,7 @@ Adding a member to `T` can change code that never called the moved method:
 - **Overriding.** In Java, TypeScript and Python, a subtype member with the same name and a compatible signature would override the new method; a supertype member with the same name would be overridden by it.
   In C#, the new member would hide a base member.
   Refuse if any type in `T`'s hierarchy declares a member with the method's name (Python: also any assignment of that attribute on any object, since an instance attribute hides a method, and any string with the name, since `getattr` and `hasattr` would see the new method).
-- **Protocols.** Some names are looked up implicitly.
-  Refuse names the runtime or the standard library looks up on objects: Python special (`__dunder__`) names; JavaScript `toString`, `valueOf`, `toJSON`, `then` (which makes an object awaitable), `constructor`, and symbol-keyed members; Java and C# members of `Object`/`object`.
-  C# pattern-based lookups (`GetEnumerator`, `GetAwaiter`, `Dispose`, `Deconstruct`, `Add`) are compile-time bindings and are covered by the re-binding check.
+- **Conventions.** Refuse a name that would give the method a [role](../correctness-and-refusal-principles.md#members-with-a-role) by convention.
 - **Go method sets.** Adding a method can make `T` satisfy an interface it did not before, which runtime type assertions and type switches observe (a `String() string` method changes what `fmt` prints).
   Refuse if any interface type in the program (workspace and dependencies, including the standard library and anonymous interfaces) has a method with the same name, or if `T` has a field or promoted member with that name.
 - **Rust method resolution.** An inherent method takes priority over a trait method of the same name at the same auto-reference step; the re-binding check catches calls that would change.
@@ -205,8 +197,3 @@ Adding a member to `T` can change code that never called the moved method:
 - Generic method over a generic `T`.
 - Function references in Java, Python, Go (rewritten) and C#, TypeScript (refused).
 - Recursive calls in the body (`Total(order.Next, qty)` becomes `order.Next.Total(qty)`, under the same null rule).
-
-## Refusal reasons
-
-Each language defines its own refusal codes (see [request-and-result-protocol.md](../request-and-result-protocol.md)); this spec lists none, except `internal-verification-failed`.
-Where another refactoring can remove the obstacle, the suggestion names it (for example [Move Static Member](move-static-member.md) to bring a Go function into `T`'s package).

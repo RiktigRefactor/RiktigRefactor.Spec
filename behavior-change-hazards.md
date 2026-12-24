@@ -86,6 +86,7 @@ A closure can be written without looking like one: the clauses of a C# query are
 
 A new object, function or type is created where one was shared, or the reverse: lambdas and delegates (which can be equal as long as they capture the same object), interned strings, literals, classes created in a function.
 This includes a change that only reference identity shows, where the delegates still compare equal.
+CPython shares one object for each integer from -5 to 256.
 
 ### H-13: Lifetime
 
