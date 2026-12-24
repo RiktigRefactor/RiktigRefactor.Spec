@@ -50,7 +50,7 @@ riktig-cs doctor [--workspace App.sln]
 - `--experimental` is needed to run a refactoring that is [experimental](correctness-and-refusal-principles.md#experimental-refactorings) in that tool; without it the command refuses with `experimental-refactoring`.
 - `--selection-pattern` checks the location (see [request-and-result-protocol.md](request-and-result-protocol.md#checking-the-location)); without `--at`, `--range`, or markers, it gives the location (see [Locating by pattern](request-and-result-protocol.md#locating-by-pattern)).
 - Further locations have flags of their own (see [Several locations](#several-locations)).
-- `--commit-message` prints a generated commit message (see [commit-message-generation.md](commit-message-generation.md)).
+- `--commit-message` also prints a generated commit message, after the diff, or in the result with `--json` (see [commit-message-generation.md](commit-message-generation.md)).
 - `--commit` implies `--apply` and commits the result with that same generated message (see [Committing](commit-message-generation.md#committing)).
   It is not supported with `batch`.
 - `explain-refusal` prints longer guidance for a refusal or warning code (see [Explaining a refusal](#explaining-a-refusal)).

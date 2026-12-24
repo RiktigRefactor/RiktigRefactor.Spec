@@ -33,12 +33,12 @@ Writing files, requests and the MCP server:
 From the decisions:
 
 - [ ] Python: exit with status 3 when [`--commit` applies the edits but the commit fails](commit-message-generation.md#committing), not 2.
-- [ ] Results have [`commit`](commit-message-generation.md) on the command line only with `--commit-message` or `--commit`: Python (`batch`), and check C++, Java, TypeScript and Python 2.
-  Check that the MCP servers of C++, Java and TypeScript always give it.
+- [ ] Results have [`commit`](commit-message-generation.md) on the command line only with `--commit-message` or `--commit`: Python (`batch`), Java, and check C++ and Python 2.
+  Check that the MCP server of C++ always gives it.
 - [ ] C++: Extract IIFE and Extract Method return [a variable declared in the selection and used after it](refactorings/extract-iife.md#a-variable-declared-in-the-selection-and-used-after-it), when there is one and its type is trivially copyable.
 - [ ] Python 2: accept selections at module level, and refuse them when a file of the workspace calls `execfile` or `exec` with separate locals.
 - [ ] Python 2: stop refusing Extract Method and Extract Variable for [`sys.exc_info` alone](limitations.md#reflection-and-dynamic-access).
-- [ ] The options in the [`Refactor:` trailer](commit-message-generation.md#body-and-trailers) as JSON: C#, Java, TypeScript.
+- [ ] The options in the [`Refactor:` trailer](commit-message-generation.md#body-and-trailers) as JSON: C#, Java.
 - [ ] Python: refuse [names that frameworks look up](correctness-and-refusal-principles.md#members-with-a-role), such as `setup`, `upgrade` and `includeme`, and names in `setup.cfg` entry points and Poetry's script table.
 - [ ] The [`experimental` option](correctness-and-refusal-principles.md#experimental-refactorings), checked in the library, and the warning [`visible-outside-workspace`](correctness-and-refusal-principles.md#visible-outside-the-workspace): Python 2.
   The opt-in covers every refactoring there, Rename too.
@@ -67,7 +67,8 @@ Shared rules, to audit in every refactoring:
 Features:
 
 - [ ] Batch mode, and with it the MCP `batch` tool, in every language but Python.
-- [ ] `--commit-message` in C++ and TypeScript; `--commit` in C++, Java and TypeScript; `verify-commit` everywhere; batch commits.
+- [ ] The prefix `! r`, and the option in the body, for a result that [relies on an `allow…` option](commit-message-generation.md#results-that-rely-on-an-allow-option): Java, TypeScript.
+- [ ] `--commit-message` in C++; `--commit` in C++, Java and TypeScript; `verify-commit` everywhere; batch commits.
 - [ ] Reorder Parameters in C++, Java and TypeScript.
 - [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
 - [ ] Python: module-qualified names in commit subjects.
