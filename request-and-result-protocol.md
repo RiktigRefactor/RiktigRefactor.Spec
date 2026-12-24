@@ -25,7 +25,7 @@ One JSON schema is shared by every language and every interface (library, CLI, M
 Every location, including each of several in one request, takes `selectionPattern`: a regular expression describing the code the caller means to act on.
 
 - For a range, it must match the whole selected text, from `start` to `end`.
-- For a cursor, it must match the whole identifier at the cursor, such as the name of the symbol or method.
+- For a cursor, it must match the whole token at the cursor (the one that the cursor is in or at the start of): an identifier, such as the name of the symbol or method, or a keyword, such as the `for` of the loop to unroll.
 - If it has a capturing group, the group is the thing acted on, and the two rules above apply to the group.
   The rest of the pattern is context that must surround it: `var (count) = 0;` matches only that `count`.
   A pattern with more than one capturing group is refused with `invalid-selection-pattern`, like one that is not a valid regular expression; use non-capturing `(?:…)` groups for anything else.
@@ -52,7 +52,7 @@ Positions are the most common mistake when an agent writes a request, and a patt
   It never picks one of several matches.
 - A refactoring that takes a cursor puts it at the start of the group; one that takes a range takes the whole group.
   Each refactoring's page says which it takes.
-- The location found is then checked as in [Checking the location](#checking-the-location), so for a cursor the group must be the whole identifier.
+- The location found is then checked as in [Checking the location](#checking-the-location), so for a cursor the group must be the whole token.
 - In a [batch](#batch-mode), the pattern is matched in the original files, like every other location.
 
 ```json

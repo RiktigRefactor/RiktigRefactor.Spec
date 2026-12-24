@@ -94,16 +94,6 @@ Suggested fix: choose one format, and use it in both.
 
 Suggested fix: complete the table, and have the packaging list link to it.
 
-### D21. Checking a cursor that isn't on an identifier (Likely)
-
-- `request-and-result-protocol.md:28,55`: for a cursor, the pattern "must match the whole identifier at the cursor".
-- Six pages put the cursor on a keyword or a statement header: unroll-loop `:10`, simplify-constant-condition `:9`, split-and-condition `:10`, join-nested-ifs `:8`, consolidate-duplicate-conditional-fragments `:8`, chain-exclusive-ifs `:23`.
-  Move statement into branches (`:8`) takes any statement.
-
-Why it matters: MCP requires `selectionPattern`, and what it must match here is undefined.
-
-Suggested fix: define it as the whole token at the cursor, or per page.
-
 ### D22. Several locations in one request (Possible)
 
 - `request-and-result-protocol.md:25` mentions "each of several in one request" but shows only a single `location`.
