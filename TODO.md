@@ -14,8 +14,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
   Pushing to main from subagents worked on 2026-12-11 (C#, Python); find out what triggered the earlier denial.
 - [ ] README 🟡 legend wording differs per repo ("experimental" in C# and Python, "prototype" in the others); decide whether to unify.
   The C# `docs/` pages and tool help still say "may change behavior" without "of your program".
-- [ ] C++ Move Static Member: does a `constexpr` value built through a user-defined conversion count as a constant of the declared type?
-  The tool accepts any `constexpr`.
 
 ## Consistency of the Spec docs
 
@@ -165,6 +163,8 @@ The verifier only checks what names bind to, so it can't see these.
 - [ ] Python and TypeScript: stop refusing `inspect.signature(f)` and `f.length` in Replace Parameter with Value and Extract Object from Arguments.
 - [ ] Move Static Member: refuse a member's own initializer that is not a constant.
   Java accepts `new` of a `java.*` class and arrays; Python accepts list, set and dict displays.
+- [ ] C++ Move Static Member: refuse a value built through a user-defined conversion, or a constructor run as a conversion, even at compile time.
+  The tool accepts any `constexpr`.
 - [ ] Batch mode, in every language but Python (`batch`, JSONL, snapshot semantics, conflict detection, combined re-binding check).
 - [ ] MCP server (`riktig-cs mcp`, and the same per language).
 - [ ] Language server, for the VS Code extension.

@@ -179,7 +179,9 @@ If the target already exists, the option has no effect.
 
 - A namespace-scope function found by argument-dependent lookup may lose that lookup when it moves to another namespace.
   Unqualified calls become qualified calls only if the re-binding check passes.
-- Moving a static data member or variable with dynamic initialization is refused (initialization order, see above); `constexpr`, `constinit`, and constant-initialized variables move.
+- Moving a static data member or variable with dynamic initialization is refused (initialization order, see above).
+  A `constexpr`, `constinit`, or other constant-initialized variable moves only if its initializer also meets the [rule for the member's own initializer](#initialization).
+  Refuse one whose value is built through a user-defined conversion, or a constructor run as a conversion, even when that happens at compile time: it is not a constant of the declared type.
 - `inline`, `static` (internal linkage), anonymous namespaces, and the one-definition rule: a function with internal linkage moves only within its translation unit.
 
 ### Python
@@ -234,6 +236,7 @@ If the target already exists, the option has no effect.
 - C# extension method calls after the move, with and without the target namespace imported.
 - C# static field of a generic type.
 - C++ declaration in a header with an out-of-line definition; ADL-only calls.
+- C++ `constexpr`, `constinit`, or constant-initialized member or variable whose value is built through a user-defined conversion, or a constructor run as a conversion (refused).
 - Python: a reference through `self`, a subclass that defines the same name, a module that would need a new import, a moved function whose body uses a global of the source module.
 - Python: a body that uses a name the source imports, from a module with no import effects and from one with them, with and without `allowImportChanges`; a target module that `createTarget` creates, and one whose name would shadow a standard module.
 - TypeScript: a module that is only imported for the moved binding, an import cycle, a static method using `this`.
