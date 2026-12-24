@@ -35,7 +35,7 @@ Every location, including each of several in one request, takes `selectionPatter
 - `^` and `$` match at the start and end of each line, and `\A` and `\z` (or the language's equivalents) at the start and end of the file.
 - Each language uses its own regex engine.
 
-The tool checks `selectionPattern` before anything else.
+The tool checks `selectionPattern` before anything else, except whether the refactoring needs [`experimental`](correctness-and-refusal-principles.md#experimental-refactorings).
 On a mismatch it refuses with `selection-pattern-mismatch`, and the message shows the text actually at the location and the places in the file where `selectionPattern` does match.
 It never moves the selection to one of them itself.
 
