@@ -40,6 +40,8 @@ def room(w, h):
 1. The body's statements before its `return` follow, re-indented.
 1. The returned expression replaces the call, in parentheses where precedence needs them.
 
+With `inlineAll`, deleting the definition also drops its doc comment or docstring, the comment right above it (which would then seem to describe the next declaration), and any comment in it that is not copied to the calls, with the warning `comment-lost` (see [Trivia](../correctness-and-refusal-principles.md#trivia)).
+
 The result is meant to compose with other refactorings: Inline Variable removes the parameter assignments the reader does not want, and Rename renames the new locals.
 Inlining is one level only: a recursive call in the body stays a call.
 
@@ -57,7 +59,6 @@ An argument that is already a variable of the caller with the parameter's name, 
 - Every local of the body that is not a parameter is assigned before each use on every path.
   A call inlined in a loop, or twice in one caller, would otherwise see the value from earlier where the function would raise or see nothing.
 - With `inlineAll`, deleting the definition has no effect of its own: nothing it evaluates when it is defined (decorators, defaults, annotations) can be observed, and nothing else refers to it.
-- With `inlineAll`, deleting the definition loses no comment or documentation (see [Trivia](../correctness-and-refusal-principles.md#trivia)): every comment in it is copied to each call, and there is no doc comment or docstring, and no comment right above it that would then seem to describe the next declaration.
 
 ### The call
 
@@ -104,7 +105,7 @@ After the edits, besides the usual [verification](../correctness-and-refusal-pri
 - Only defaults that are the same object wherever they are written are copied: `None`, `True`, `False`, `...`, and the integers from -5 to 256, which CPython caches.
   A mutable default is one object shared by every call, so a copy would be a new one.
 - A string that would become the caller's first statement would become its docstring; refuse.
-- Comment lines above and between the statements before the `return`, and comments inside the returned expression, are copied; a comment on the `return` line or the `def` line is not, so with `inlineAll` it is refused.
+- Comment lines above and between the statements before the `return`, and comments inside the returned expression, are copied; a comment on the `return` line or the `def` line is not, so with `inlineAll` it is dropped, with `comment-lost`.
 - With `inlineAll`, defaults must be literals and annotations must not be evaluated when the `def` runs (Python 3.14 and later, or `from __future__ import annotations`); a module with `__all__` is refused.
 
 ## Edge cases that must be handled (tests required)
@@ -120,7 +121,7 @@ After the edits, besides the usual [verification](../correctness-and-refusal-pri
 - A call at module level, and in a class body.
 - An argument that assigns a variable another argument uses (`:=`).
 - Recursive functions: one level is inlined.
-- With `inlineAll`: a use that is not a call, a docstring, and a comment that would not be copied.
+- With `inlineAll`: a use that is not a call (refused); a docstring, and a comment that would not be copied (inlined, with `comment-lost`).
 
 ## Refusal reasons
 

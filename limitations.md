@@ -151,3 +151,4 @@ For now, the other tools target only the latest stable version of their language
 
 Whitespace and comments are preserved where possible.
 Cases where they cannot be (e.g. comments inside a selection that moves into a generated lambda header) are reported as result warnings and listed in each language repo.
+A comment or documentation that would be lost is dropped, with the warning `comment-lost`, and is never a reason to refuse (see [Trivia](correctness-and-refusal-principles.md#trivia)).

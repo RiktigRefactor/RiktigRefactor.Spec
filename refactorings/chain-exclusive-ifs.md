@@ -58,7 +58,7 @@ else if (points == 1)
 ```
 
 Go requires `else` on the line of the closing brace, so there the result is `} else if`, on one line.
-Blank lines between the statements go away, and a comment between them is refused, since it has no place that keeps its meaning.
+Blank lines between the statements go away, and a comment between them is dropped, with the warning `comment-lost` (see [Trivia](../correctness-and-refusal-principles.md#trivia)), since it has no place that keeps its meaning.
 
 ## Safety argument
 
@@ -104,7 +104,7 @@ The hazards that need a check are:
   After an unbraced body, `else` could bind to an inner `if`: `if (v == 0) if (w) a();` followed by `if (v == 1) b();`.
 - Neither statement has a label.
   In C and C++, no `case` or other label is inside a body of the first statement either: a jump to it runs the body although its condition is false.
-- Between the statements there are only whitespace and comments (Go: only whitespace), and no preprocessor directive.
+- Between the statements there are only whitespace and comments, and no preprocessor directive.
   No conditional directive (`#if` and the like) is inside either statement, and in C++ no token of a header comes from a macro that expands to part of the statement.
 - C#, C++: in every configuration, both statements and the code around them are the same (see [Conditional code around a statement](../correctness-and-refusal-principles.md#conditional-code-around-a-statement)).
 
@@ -223,7 +223,7 @@ Refuse when it does not parse as the first statement's clauses followed by the s
 - C++: `float v` with `16777216` and `16777217`, and `unsigned v` with `-1` and `4294967295` (refused); an initializer in the second statement (refused); a `volatile` variable; a `case` label in the first body (refused).
 - Java: a `float` variable, and an enumeration compared after `null` (refused).
 - JavaScript: `==` with `""` and `"0"` (refused).
-- Go: a comment between the statements, and an initializer in the second statement (refused).
+- Go: a comment between the statements (dropped, with `comment-lost`), and an initializer in the second statement (refused).
 
 ## Refusal reasons
 

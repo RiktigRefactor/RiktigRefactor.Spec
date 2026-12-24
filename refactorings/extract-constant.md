@@ -50,6 +50,9 @@ The constant is a module global, defined after the module docstring, `from __fut
 - Rust: a `const` item in the module.
 - Go: a package-level `const`, or `var` for a composite literal.
 
+Comments inside the selection move with the literal into the constant.
+Comments inside an additional occurrence are dropped, with the warning `comment-lost` (see [Trivia](../correctness-and-refusal-principles.md#trivia)).
+
 ## Where the constant goes
 
 The constant must be initialized before any occurrence can run, and its initialization must not be observable:
@@ -84,8 +87,6 @@ A literal evaluated at each use may give a new object each time; a constant give
   - not in an interpolated string whose source text is observable (Python `f"{'x'=}"`);
   - not where the name would be looked up somewhere else first (Python class bodies, whose namespace a metaclass's `__prepare__` controls);
   - not part of a larger expression made only of literals (see above).
-- Comments inside an additional occurrence would be deleted: refuse.
-  Comments inside the selection move with the literal into the constant.
 - The re-binding check passes, and the new constant is read exactly at the replaced positions and bound once, to the same literal.
 
 ## Edge cases that must be handled (tests required)

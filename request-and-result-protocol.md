@@ -98,12 +98,13 @@ Messages may change.
 New codes may be added in any minor version, so clients must handle codes they don't recognize (see [Releases](testing-releases-and-telemetry.md#releases)).
 
 Each language defines its own reason codes, because the hazards differ by language.
-The spec does not list or require any code other than `internal-verification-failed`, `pattern-not-found`, `pattern-ambiguous`, and those of `--commit`; codes in examples, such as the one above, are illustrative.
+The spec does not list or require any code other than `internal-verification-failed`, `pattern-not-found`, `pattern-ambiguous`, `comment-lost`, and those of `--commit`; codes in examples, such as the one above, are illustrative.
 Each language repo is the source of truth for its codes, and documents them where agents and `explain_refusal` can find them.
 Only these are common to all languages:
 
 - `internal-verification-failed` (see [correctness-and-refusal-principles.md](correctness-and-refusal-principles.md)).
 - `pattern-not-found` and `pattern-ambiguous`, because [Locating by pattern](#locating-by-pattern) works the same in every language.
+- The warning `comment-lost`: a comment or documentation is dropped (see [Trivia](correctness-and-refusal-principles.md#trivia)).
 - The codes of `--commit` (see [commit-message-generation.md](commit-message-generation.md#committing)): `not-a-git-repository`, `uncommitted-changes` and `commit-unsupported-for-batch`; the warning `commit-failed` goes with them.
 
 ## Batch mode

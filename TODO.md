@@ -21,14 +21,13 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/2026-12-22-spec-docs-consistency.md).
 
-- [ ] Correctness, first: D2, D5, D6, D7, D8, and F1 (`unroll-loop.md` is wrong about closures in a C# `for`); D1, D3 and D4 once decided below.
+- [ ] Correctness, first: D2, D5, D6, D7, D8, and F1 (`unroll-loop.md` is wrong about closures in a C# `for`); D3 and D4 once decided below.
 - [ ] Other rules on the refactoring pages: D12, D13, D14, D16, D17, D24, F2, F3, F4.
 - [ ] Protocol, interfaces and wording: D18, D20, D21, D22, D23, D25, D28, D29.
 - [ ] Give each duplicated rule one home: U1 to U10.
 
 Needs the owner's decision:
 
-- [ ] D1: refuse or warn when a comment would be lost.
 - [ ] D3: refuse or ignore reflection that lists members or parameters.
 - [ ] D4: refuse or warn on access by name without `allowDynamicAccess`, and which refactorings have the option.
 - [ ] D9, D10: whether literal identity and delayed finalizers are limitations everywhere.
@@ -41,7 +40,7 @@ Needs the owner's decision:
 ## `--commit` follow-ups (Spec `commit-message-generation.md`; done in C# and Python on 2026-12-11)
 
 - [ ] Python: `--commit` must refuse when another source or build file of the workspace has uncommitted changes, as `commit-message-generation.md` says now and C# does.
-- [ ] C# and Python: use the prefix `! r`, and name the options in the body, when a result relies on an `allow…` option, as `commit-message-generation.md` says.
+- [ ] Review and merge the pull requests for the prefix `! r`: [C# 42](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/42) and [Python 54](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/54).
 - [ ] Exit status for `commit-failed`: the spec says only non-zero.
   C# uses 3, Python uses 2.
   Pick one and spec it (also how it sits with `status: success` in the JSON).
@@ -136,7 +135,6 @@ Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split
 - [ ] Spec points found while implementing Python:
   - Consolidate, Move, Split and Join: refusing recorded source text that spans lines is unnecessary in Python, where lines inside a string are never re-indented.
   - Move Statement into Branches: refusing a one-line branch that gets no copy, such as `if a: return None`, is unnecessary in Python.
-  - Split And-Condition: say whether a comment inside a single operand, which would survive, is refused; Python refuses it.
   - Split And-Condition: the safety argument about truth tests holds from CPython 3.7; 3.5 and 3.6 may test an operand twice, and the Python tool refuses there.
 
 ## New refactoring: Reorder Parameters
@@ -183,6 +181,7 @@ The verifier only checks what names bind to, so it can't see these.
 
 ## Not yet implemented (every language unless noted)
 
+- [ ] Language repos: succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost.
 - [ ] Batch mode (`batch`, JSONL, snapshot semantics, conflict detection, combined re-binding check).
 - [ ] MCP server (`riktig-cs mcp`, and the same per language).
 - [ ] Language server, for the VS Code extension.

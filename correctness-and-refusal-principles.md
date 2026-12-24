@@ -128,7 +128,8 @@ Cross-file correctness (renames across files, partial classes, imports, headers)
 ## Trivia
 
 Whitespace and comments are preserved exactly outside the edited region and as faithfully as possible inside it.
-Any case where trivia cannot be preserved is reported as a warning on the result, and documented as a limitation.
+A refactoring never refuses because a comment or documentation (a doc comment or a docstring) would be lost: it succeeds, drops it, and reports the warning `comment-lost`.
+Any other case where trivia cannot be preserved is reported as a warning on the result, and documented as a limitation.
 
 ## Language versions
 

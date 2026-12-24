@@ -25,6 +25,8 @@ An operand is wrapped in parentheses where `and` would otherwise take it apart: 
 An operand that is itself an `and` is not wrapped: `if a and b` around `if c and d` becomes `if a and b and c and d`, which evaluates and tests the same operands in the same order.
 The inner body is indented one level less; lines that begin inside a string literal, or inside an operand, are not re-indented.
 A comment after the inner header goes with the joined header, right before the body as it was.
+A comment inside an operand stays with it.
+Any other comment in the outer header, between the two headers, in the inner condition, or between the inner statement's end and the outer closing brace is dropped, with the warning `comment-lost` (see [Trivia](../correctness-and-refusal-principles.md#trivia)).
 
 ### C#, Java, C++, TypeScript, Go
 
@@ -82,7 +84,6 @@ There it can clash with another declaration, or capture a name that meant a fiel
   - aliased by a `ref` local or a pointer.
 - C++: the outer condition creates no temporary with a non-trivial destructor, which would live until after the inner condition.
   Rust: no operand of the joined condition but the last creates a temporary whose type has drop glue.
-- No comment is in the outer header, between the two headers, in the inner condition, or between the inner statement's end and the outer closing brace.
 - No preprocessor directive (C#, C++) is inside the outer `if` statement, and in C++ no token of the headers comes from a macro that expands to part of them.
 - C#, C++: in every configuration, the outer `if` statement and the code around it are the same (see [Conditional code around a statement](../correctness-and-refusal-principles.md#conditional-code-around-a-statement)).
 - Re-indenting the body does not change it, with the same rule and option as for [Split And-Condition](split-and-condition.md#preconditions-refuse-otherwise).
@@ -96,7 +97,7 @@ There it can clash with another declaration, or capture a name that meant a fiel
 - `and` chains in both conditions, joined into one chain.
 - An `else` on the inner `if` (refused: it would belong to the joined `if`).
 - More statements in the outer body after the inner `if` (refused).
-- A comment between the two headers (refused).
+- A comment between the two headers (dropped, with `comment-lost`).
 - A truth test with an observable effect: Python `__bool__` that counts its calls (joined, with the same count); C# `operator true` that logs (refused).
 - C#: a `dynamic` condition, and a condition of a type with an implicit conversion to `bool` (refused).
 - C#: an inner `o is T t` or `out var x` used only in the inner body (joined); the same name declared by a later `if` one block deeper (in the same block, the original does not compile), or used after the `if` for a field that it assigns (refused).
