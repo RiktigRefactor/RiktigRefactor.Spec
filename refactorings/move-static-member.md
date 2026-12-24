@@ -83,7 +83,8 @@ When static state is initialized is observable, and it is tied to the container:
 
 So:
 
-- The member's own initializer (field, constant, variable, Python default arguments) must be a constant expression, or provably free of observable effects.
+- The member's own initializer (field, constant, variable, Python default arguments) must be a constant of the declared type, or a constant where the language or the place has no declared type.
+  An initializer that is only free of observable effects is not enough.
 - The source's and the target's static initialization must both be free of observable effects.
   Otherwise, using the member could stop triggering the source's initialization or start triggering the target's.
 - C#: when the member has no storage, only a static constructor in the source or the target is refused, and their static initializers may have any effects.
@@ -227,6 +228,7 @@ If the target already exists, the option has no effect.
 - A missing target with and without `createTarget`; a new type name that would change what an existing reference binds to; an existing file at the new file's path.
 - References through subclasses (`Derived.M()`), through `using static` / static imports / `from m import f` / `use` paths, and through method groups or function references.
 - Static initialization with observable effects in the source, the target, and the member's initializer; tests record the trace of initializers.
+- A member's initializer that has no observable effects but is not a constant, such as C# `new List<int>()` or Python `[]`, and a constant that a user-defined conversion converts to the declared type (refused).
 - C#: static initializers with observable effects in the source and the target, for members with and without storage, and for a method that reads a field of the source.
 - Java `expr.m()` with a side-effecting `expr`, and with `expr` evaluating to `null`.
 - C# extension method calls after the move, with and without the target namespace imported.

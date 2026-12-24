@@ -18,7 +18,7 @@ Goal: find places where the docs say incompatible things, and rules that are sta
 
 ## Summary
 
-Fix first: D3, D5 and D6, where implementations would behave differently or a result could be unsafe.
+Fix first: D3 and D6, where implementations would behave differently or a result could be unsafe.
 Then D16, the "Safety argument" sections that 12 pages lack.
 
 ## Disagreements: unsafe, or implementations would differ
@@ -36,16 +36,6 @@ Then D16, the "Safety argument" sections that 12 pages lack.
 Why it matters: Extract Constant and Extract Method both add a module member, but treat the same `dir()` call oppositely.
 
 Suggested fix: decide once in limitations, and have the pages link to it.
-
-### D5. Move static member: which initializers are allowed? (Real, within one page)
-
-- `R/move-static-member.md:87`: "a constant expression, or provably free of observable effects".
-- `R/move-static-member.md:104`: "allowed only when it is a constant *of the declared type*".
-- `R/replace-duplicate-method.md:56` inherits the ambiguity by link.
-
-Why it matters: `= new List<int>()` passes one rule and fails the other, and the safety argument covers only the stricter rule.
-
-Suggested fix: make the precondition match line 104, or extend the argument.
 
 ### D6. Extract Constant: slicing a mutable literal (Real, within one page)
 
