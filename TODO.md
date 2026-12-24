@@ -155,7 +155,7 @@ The verifier only checks what names bind to, so it can't see these.
 ## Not yet implemented (every language unless noted)
 
 - [ ] Language repos: refuse a conflict a page predicts with a code of the language's own, not `internal-verification-failed` (audit every refactoring).
-- [ ] Language repos: succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost.
+- [ ] Language repos but C#: succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost.
 - [ ] Language repos: refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`.
 - [ ] Language repos: follow the shared rules on [caller information](correctness-and-refusal-principles.md#caller-information), [moving and copying statements](correctness-and-refusal-principles.md#moving-and-copying-statements), [members with a role](correctness-and-refusal-principles.md#members-with-a-role) and [new names](correctness-and-refusal-principles.md#new-names), which refuse more than some pages did (audit every refactoring).
 - [ ] Python: stop refusing code that only lists members (`dir`, `vars`, `globals()`, `inspect.getmembers`) in Extract Constant and Extract Object from Arguments, and `dir` in Convert to Instance Method.
