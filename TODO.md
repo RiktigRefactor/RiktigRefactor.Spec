@@ -126,7 +126,6 @@ TypeScript:
 ## Testing infrastructure
 
 - [ ] C#: run the *Mutations* workflow weekly, once it passes.
-- [ ] VSCode: run the extension in VS Code against a real server (not done since `vscode-languageclient` 12), add `npm run package` to CI, and add the LICENSE file that `package.json` implies.
 - [ ] C#: give `npm-publish.yml` a `concurrency` group; overlapping publishing runs can leave the npm `next` tag on an older prerelease.
 - [ ] Check that CI is green on `main` in every language repo.
 - [ ] Fuzzing: the nightly run covers riktig-py over the Python corpus, and local runs cover C# and Python.
