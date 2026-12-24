@@ -111,7 +111,9 @@ Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split
 
 ## New refactoring: Reorder Parameters
 
-- [ ] Implement [Reorder Parameters](refactorings/reorder-parameters.md) in Python next, then C++, Java and TypeScript; Rust and Go once their repos exist.
+- [ ] Review and merge the places to try Reorder Parameters in FuzzTesting ([pull request 11](https://github.com/RiktigRefactor/RiktigRefactor.FuzzTesting/pull/11)).
+- [ ] Implement Reorder Parameters in C++, Java and TypeScript; Rust and Go once their repos exist.
+- [ ] Spec, Reorder Parameters: say that a read of a local that may be unbound is not independent, that `*args` and `**kwargs` are listed in `parameters` without stars, that a type comment for the signature is refused, and that the order in which Python frees arguments is a limitation.
 - [ ] Spec: say what happens to arguments that are already named (C# leaves them in place when the call stays valid), and to by-reference arguments beside an `await` (C# does not name them, and refuses without `allowEvaluationOrderChanges`).
 - [ ] Later, if refusals turn out to be common: extract blocking arguments to locals automatically, as an opt-in.
 
