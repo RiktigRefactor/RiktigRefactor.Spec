@@ -83,7 +83,8 @@ When static state is initialized is observable, and it is tied to the container:
 
 So:
 
-- The member's own initializer (field, constant, variable, Python default arguments) must be a constant expression, or provably free of observable effects.
+- The member's own initializer (field, constant, variable, Python default arguments) must be a constant of the declared type, or a constant where the language or the place has no declared type.
+  An initializer that is only free of observable effects is not enough.
 - The source's and the target's static initialization must both be free of observable effects.
   Otherwise, using the member could stop triggering the source's initialization or start triggering the target's.
 - C#: when the member has no storage, only a static constructor in the source or the target is refused, and their static initializers may have any effects.
@@ -178,7 +179,9 @@ If the target already exists, the option has no effect.
 
 - A namespace-scope function found by argument-dependent lookup may lose that lookup when it moves to another namespace.
   Unqualified calls become qualified calls only if the re-binding check passes.
-- Moving a static data member or variable with dynamic initialization is refused (initialization order, see above); `constexpr`, `constinit`, and constant-initialized variables move.
+- Moving a static data member or variable with dynamic initialization is refused (initialization order, see above).
+  A `constexpr`, `constinit`, or other constant-initialized variable moves only if its initializer also meets the [rule for the member's own initializer](#initialization).
+  Refuse one whose value is built through a user-defined conversion, or a constructor run as a conversion, even when that happens at compile time: it is not a constant of the declared type.
 - `inline`, `static` (internal linkage), anonymous namespaces, and the one-definition rule: a function with internal linkage moves only within its translation unit.
 
 ### Python
@@ -227,11 +230,13 @@ If the target already exists, the option has no effect.
 - A missing target with and without `createTarget`; a new type name that would change what an existing reference binds to; an existing file at the new file's path.
 - References through subclasses (`Derived.M()`), through `using static` / static imports / `from m import f` / `use` paths, and through method groups or function references.
 - Static initialization with observable effects in the source, the target, and the member's initializer; tests record the trace of initializers.
+- A member's initializer that has no observable effects but is not a constant, such as C# `new List<int>()` or Python `[]`, and a constant that a user-defined conversion converts to the declared type (refused).
 - C#: static initializers with observable effects in the source and the target, for members with and without storage, and for a method that reads a field of the source.
 - Java `expr.m()` with a side-effecting `expr`, and with `expr` evaluating to `null`.
 - C# extension method calls after the move, with and without the target namespace imported.
 - C# static field of a generic type.
 - C++ declaration in a header with an out-of-line definition; ADL-only calls.
+- C++ `constexpr`, `constinit`, or constant-initialized member or variable whose value is built through a user-defined conversion, or a constructor run as a conversion (refused).
 - Python: a reference through `self`, a subclass that defines the same name, a module that would need a new import, a moved function whose body uses a global of the source module.
 - Python: a body that uses a name the source imports, from a module with no import effects and from one with them, with and without `allowImportChanges`; a target module that `createTarget` creates, and one whose name would shadow a standard module.
 - TypeScript: a module that is only imported for the moved binding, an import cycle, a static method using `this`.

@@ -79,7 +79,8 @@ A literal evaluated at each use may give a new object each time; a constant give
 - The selection, and every additional occurrence, is exactly one accepted literal, and every additional occurrence is written the same as the selection.
 - The name follows the rules of [New names](../correctness-and-refusal-principles.md#new-names), and does not need mangling or special lookup (Python: no leading `__`).
   Nothing in the workspace already uses it where the constant would be visible: no binding, parameter, import, field, or member of that name in the module, file, or type, no builtin or global of that name, and no attribute of that name used on the module.
-- No code may list or use the module's or type's names by spelling: Python `globals()`, `dir()`, `vars()`, `eval`, `exec`, `getattr` with the name, `from m import *` of the module; reflection over fields in C# and Java.
+- No code may use the name by its spelling: Python `globals()["NAME"]`, `getattr` with the name, `eval`, `exec`, `from m import *` of the module; a string equal to the name that reflection may look up in C# and Java (see [Dynamic access by name](../correctness-and-refusal-principles.md#dynamic-access-by-name)).
+  Code that only lists the names of the module or type is not a reason to refuse (see [limitations.md](../limitations.md#reflection-and-dynamic-access)).
 - Each occurrence is in a position where a name means the same as the literal:
   - not a whole expression statement (a Python docstring or a JavaScript directive such as `"use strict"`);
   - not in a pattern (Python `case "quit":` would become a capture pattern; C# and Java `case` labels need a constant expression, so the constant must be `const`);
@@ -102,4 +103,5 @@ A literal evaluated at each use may give a new object each time; a constant give
 - A module with a docstring and a future statement (the constant goes after them).
 - A module-level occurrence that runs at load time (the constant is defined before it).
 - A literal next to a keyword with no space, `return"x"` (the name gets a space).
-- A module that lists its globals, and a star import of the module from another module (refused).
+- A module that lists its globals (accepted: a listing is a limitation).
+- A star import of the module from another module (refused).
