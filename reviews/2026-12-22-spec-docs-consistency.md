@@ -110,13 +110,6 @@ Suggested fix: define the JSON and CLI form in the protocol, and labeled markers
 
 Suggested fix: use `newName`.
 
-### D25. Commit message in batch results (Likely)
-
-- `commit-message-generation.md:52`: "Batch results produce one message with one trailer per action".
-- The batch output (`request-and-result-protocol.md:135-151`) has no top-level `commit`, and each entry holds the full single result, which implies one `commit` per action.
-
-Suggested fix: add a top-level `commit` to the batch output, and leave it out of the entries.
-
 ### D26. Make method static and Convert to instance method as inverses (Likely)
 
 - `testing-releases-and-telemetry.md:13` fuzzes the round trip, and "the round trip must pass".

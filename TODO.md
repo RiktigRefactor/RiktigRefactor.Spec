@@ -20,7 +20,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/2026-12-22-spec-docs-consistency.md).
 
 - [ ] Other rules on the refactoring pages: D16.
-- [ ] Protocol, interfaces and wording: D20, D22, D23, D25, D29.
+- [ ] Protocol, interfaces and wording: D20, D22, D23, D29.
 
 Needs the owner's decision:
 
@@ -38,7 +38,7 @@ Needs the owner's decision:
   Pick one and spec it (also how it sits with `status: success` in the JSON).
 - [ ] Spec the `Refactor:` trailer grammar for every refactoring (only rename has an example) and whether it uses qualified names; settle together with `verify-commit`.
   Decide whether `commit.trailer` holds only `Refactor:` (C# and Python currently put both trailers in it).
-- [ ] Add subject templates to `commit-message-generation.md` for the refactorings it doesn't list, such as Remove Unused Import / Using and Introduce Guard Clause.
+- [ ] Add subject templates to `commit-message-generation.md` for the refactorings it doesn't list, such as Remove Unused Import / Using and Introduce Guard Clause, and one for a batch.
   Consider a descriptor field so new refactorings must supply one.
 - [ ] Spec: whether the prefix on/off setting needs a mechanism (neither tool has one).
 - [ ] Spec says every successful result includes `commit`; Python only emits it with `--commit-message` or `--commit`.
