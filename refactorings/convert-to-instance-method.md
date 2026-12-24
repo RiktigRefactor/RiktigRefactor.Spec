@@ -185,6 +185,28 @@ Adding a member to `T` can change code that never called the moved method:
 - C#: method groups and delegates over the method (`Func<Order, int, decimal> f = Pricing.Total;`) are refused; there is no unbound instance method group.
 - TypeScript: references to the function as a value are refused, since `Order.prototype.total` needs `this`.
 
+## Safety argument
+
+*What changes:* the type that declares the method, and how each call passes one argument: as the receiver instead of in the argument list.
+
+1. *Same method.*
+   The re-binding check finds that every call reaches the new method.
+   No type in `T`'s hierarchy has another member with its name, so no override can take the call; in Python, which looks the method up on the object, the [proof about the receiver's class](#python-proving-the-receivers-class) shows the same.
+1. *Same order and count.*
+   Every argument is still evaluated once.
+   Only the receiver moves, to the front, and only past arguments that it is independent of.
+1. *Same failure.*
+   The receiver is never null where a call on null would fail before the body.
+1. *Same object in the body.*
+   `this` is the object that the parameter referred to, and the body does not assign the parameter.
+   Where the parameter was a copy of a value, nothing else can read or write the caller's variable during the call, so sharing it cannot be told from a copy.
+1. *Same initialization and locks.*
+   The preconditions refuse an old container or a `T` whose static initialization can be observed, and a lock on the container.
+1. *No new role.*
+   The new member does not override, hide or implement anything, has no name that is looked up by convention, and, in Go, completes no interface.
+
+*Assumptions:* the workspace is the whole program; nothing inspects which type declares the method, or its parameters (see [limitations.md](../limitations.md)).
+
 ## Edge cases that must be handled (tests required)
 
 - The receiver is the second parameter, with a side-effecting first argument; with named or keyword arguments written out of order.

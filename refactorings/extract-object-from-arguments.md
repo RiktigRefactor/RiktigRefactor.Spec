@@ -161,6 +161,27 @@ Each call site's grouped arguments move into the construction expression, which 
 - Every call site can name the new type without a new import that could run code (Python, TypeScript side-effect imports) or change other bindings; see [Move Static Member](move-static-member.md#imports).
   This refactoring has no option `allowImportChanges`, so the refusal does not suggest it.
 
+## Safety argument
+
+*What changes:* at each call, some arguments go through a new object, and the body reads them from it, or from locals that are copied from it at its start.
+
+1. *Same order and count.*
+   Each argument is still evaluated once.
+   The grouped arguments keep their written order inside the construction, and an argument that ends up on the other side of them is independent of them.
+1. *Creating the object does nothing else.*
+   The new type has only the members that hold the values: no code of its own, no static initialization, and no default that can be observed.
+1. *Same values.*
+   Each argument is converted to the member's type, which is the parameter's type.
+   The object is new at each call, immutable, and not visible to other code, so a member gives the value that the parameter had each time it is read.
+   A parameter that the body changes is a local instead, which it can change as before.
+1. *Same lifetime.*
+   Parameters whose destruction can be observed are refused in C++ and Rust.
+1. *Same calls.*
+   The re-binding check finds that every call reaches the same method, that no other call chooses it, and that the new names capture nothing.
+   Overridden and overriding methods change together, or are refused, so dispatch is the same.
+
+*Assumptions:* the workspace is the whole program; nothing inspects the method's parameters (see [limitations.md](../limitations.md#changed-signatures-and-external-callers)).
+
 ## Edge cases that must be handled (tests required)
 
 - Non-contiguous grouped parameters with side-effecting arguments in between; tests record the trace.

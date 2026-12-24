@@ -337,6 +337,21 @@ Variables from outside are copied in at the call, and the ones that are needed a
 
 ## Edge cases that must be handled (tests required)
 
+For any other selection:
+
+- An expression, a single statement, and several statements with zero, one and several writes that later code reads.
+- A variable that the selection writes only on some paths, and one that an exception leaves half written inside a `try` (refused where a handler could read it).
+- A variable declared in the selection and used after it.
+- A closure made before the selection that shares a variable the selection writes, and a closure in the selection that captures a variable written later (refused).
+- `this` and instance members; a struct that the selection mutates and `base.` or `super.` (refused).
+- Target-typed expressions: `null`, `default`, a lambda, a collection expression, an untyped constant.
+- A call whose overload depends on the type of the selection, and an argument that needs an implicit conversion.
+- A constant that would become a parameter, and a selection inside a constant expression (refused).
+- `break`, `continue`, `goto`, `yield` and `await` that leave the selection (refused), and ones wholly inside it.
+- Java: a selection that throws a checked exception, one whose types need boxing, and one in a field initializer (refused).
+- C++: a temporary whose lifetime a reference extends, and a local with a destructor.
+- Python: `locals()`, zero-argument `super()`, and a walrus target that crosses the boundary (refused).
+
 For [a selection that returns](#a-selection-that-returns):
 
 - The whole body, the last statements of it, and a single `return`.

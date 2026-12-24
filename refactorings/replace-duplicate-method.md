@@ -60,6 +60,24 @@ Otherwise the tool refuses, and suggests `widenAccessibility`, which widens the 
 
 When the duplicate is visible outside the workspace, the tool reports a warning.
 
+## Safety argument
+
+*What changes:* references to one method go to another one, and the first is deleted.
+
+1. *Same code.*
+   The two methods have the same signature and the same syntax tree, and each name in one binds to the same symbol as in the other.
+   So a call of either, with the same arguments, does the same.
+1. *Same calls.*
+   The arguments and their order do not change, and the re-binding check finds that every reference to the duplicate now binds to the kept method, and no other reference changes.
+   Neither method takes part in dispatch, so the call runs the method that it binds to.
+1. *Same surroundings.*
+   The bodies do not depend on which declaration they are in: no state, lock or name of their own.
+   Where the container changes, its static initialization cannot be observed, and an import is changed only where that cannot be observed.
+1. *The deleted method is not missed.*
+   No reference to it is left, it has no role by dispatch or convention, and nothing compares the two methods.
+
+*Assumptions:* the workspace is the whole program; the stack frame has the kept method's name, and a listing of members no longer has the duplicate, which are not behavior (see [limitations.md](../limitations.md)).
+
 ## Edge cases that must be handled (tests required)
 
 - Bodies with the same text where a name binds to a different symbol.

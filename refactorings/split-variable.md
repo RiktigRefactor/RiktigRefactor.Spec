@@ -70,6 +70,24 @@ A simple sound rule, enough for the common cases:
   Refusing to split the first parameter of any function that uses the name `super` or `__class__` covers them all.
 - The old variable keeps its earlier value until it is assigned again or the function returns, and the new one keeps its value past the old variable's next assignment, which can delay a finalizer; that is out of scope like memory use (see [correctness-and-refusal-principles.md](../correctness-and-refusal-principles.md#behavior-preservation)).
 
+## Safety argument
+
+*What changes:* one assignment writes a new variable instead of the old one, and the reads that see its value read the new one.
+
+1. *Same value at each renamed read.*
+   The preconditions make the assignment the only definition that reaches the read: nothing between them writes the variable, and no path reaches the read without the assignment.
+1. *Same value at every other read.*
+   The assignment reaches none of them, neither in order, nor through a loop, a jump or an exception, so it does not matter that the old variable keeps its earlier value.
+1. *Nobody else sees the variable.*
+   No closure, reference or lookup by spelling uses it.
+1. *Same evaluation.*
+   No expression moves, and assigning or initializing the variable runs no code of its own.
+   The new variable has the old one's type, so conversions and overloads stay.
+1. *No other name changes.*
+   Nothing in the function used or declared the new name.
+
+*Assumptions:* when a garbage-collected or reference-counted object is finalized is not behavior (see [Python](#python)).
+
 ## Edge cases that must be handled (tests required)
 
 - A read after the next assignment, which keeps the old name, and a read in the next assignment's value, which is renamed.

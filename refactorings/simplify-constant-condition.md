@@ -73,3 +73,32 @@ A block left empty gets the language's empty statement (Python `pass`), and a br
   Where it is only a warning (C#), proceed (see [limitations.md](../limitations.md#not-part-of-behavior)).
 - No declaration in the kept body would clash with, or start shadowing, one in the enclosing block once its braces are removed (keep the braces otherwise).
 - A string would not become a docstring (Python).
+
+## Safety argument
+
+*What changes:* the condition is no longer evaluated, and the code that never ran is gone.
+
+1. *Same branch.*
+   The condition is made of literals and built-in operators, so its value is the same each time, and the branch that stays is the one that always ran.
+1. *Nothing else is lost.*
+   Evaluating the condition has no effect, cannot fail and gives no warning at run time.
+1. *Same meaning of the code that stays.*
+   The removed code changed nothing by being there: it declares no name that the rest uses, is no jump target, and does not make its function a generator or change its scopes.
+   The kept body has the same scope (its braces stay where it declares something that needs them), and no string in it becomes a docstring.
+1. *Same end.*
+   Where the kept body can complete, the statement after the `if` runs next, as before.
+
+*Assumptions:* nothing reads the compiled code of the function or the text of its source (see [limitations.md](../limitations.md#reflection-and-dynamic-access)).
+
+## Edge cases that must be handled (tests required)
+
+- Conditions that are true and false, on an `if` with and without an `else`, and on the first, a middle and the last clause of a chain.
+- `not`, `and`, `or`, nested, and comparisons of numbers, strings and null values.
+- A condition with a name, a call, an identity comparison, or operands of different kinds (refused); one whose evaluation fails, such as Python `None < None` (refused).
+- A kept body that declares a variable whose name the enclosing block also uses.
+- A kept body that ends in `return` with statements after the `if` (refused in Java).
+- An empty branch, and an `if` that is the only statement of its block (Python `pass`).
+- Python: dropped code that has the only assignment of a local, the only `yield`, a `global`, or the only `super()` or `__class__` of a class (refused).
+- Python: a string that would become a docstring (refused).
+- A dropped C# branch with the only `yield`, a dropped JavaScript branch with a `var` that later code uses, and a dropped label that a `goto` targets (refused).
+- A comment in the dropped code or header (dropped, with `comment-lost`), and a multi-line string in the kept body.

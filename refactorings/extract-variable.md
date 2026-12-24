@@ -91,6 +91,28 @@ A language may add reads that it can prove unchanging, such as a `const`, a `rea
 - The selection must not be inside an f-string (the `=` specifier prints the source text) or a template string, and must not be a docstring.
 - The new variable keeps the value alive until the function returns or the variable is assigned again; under reference counting, a finalizer can run later than before.
 
+## Safety argument
+
+*What changes:* the expression is evaluated at the start of its statement instead of in the middle of it, and its value is held in a variable until the end of the scope.
+
+1. *Same count.*
+   The expression was evaluated exactly once each time its statement ran, and the new statement runs exactly then.
+1. *Same order.*
+   It moves only past what the statement evaluates before it, which is independent of it.
+   So those evaluations have the same results and effects, and an exception from either is raised at the same point in the sequence of effects.
+1. *Same value.*
+   The variable is assigned once, and is read where the expression was.
+   It has the type that the expression had there, with the same conversions and overloads, and copying the value into it changes nothing that the preconditions have not refused.
+   An additional occurrence sees the same value and object as evaluating it there would give.
+1. *Same handlers.*
+   The new statement is in the same `try`, `using`, `with`, `lock` and loop.
+1. *No other name changes.*
+   Nothing in the scope used or declared the new name.
+
+This does not hold with `allowFewerEvaluations`, which lets the result behave differently.
+
+*Assumptions:* no other thread writes what the expression reads (see [Threads](../limitations.md#threads)).
+
 ## Edge cases that must be handled (tests required)
 
 - An operand evaluated before the selection that has an effect (a trace of two calls in order).

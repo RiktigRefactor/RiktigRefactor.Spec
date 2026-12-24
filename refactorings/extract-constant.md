@@ -93,6 +93,27 @@ A literal evaluated at each use may give a new object each time; a constant give
   - if an immutable literal, not part of a larger expression made only of literals (see above).
 - The re-binding check passes, and the new constant is read exactly at the replaced positions and bound once, to the same literal.
 
+## Safety argument
+
+*What changes:* a literal is evaluated once, when its module or type is loaded, instead of at each use, and the uses read a name.
+
+1. *Same evaluation.*
+   Evaluating the literal has no effect, reads nothing and cannot fail, so neither the time nor the number of evaluations can be observed.
+1. *It exists when it is read.*
+   The constant is initialized before any code of its module, file or type that holds an occurrence can run.
+1. *Same value.*
+   The constant is bound once and never assigned.
+   An immutable literal cannot change, and a mutable one is accepted only where no use can change it or keep a reference to it.
+1. *Same object.*
+   An immutable literal is accepted only where the language or implementation already shares one object between equal literals.
+   The uses allowed for a mutable literal give an element or a new copy, never the object itself.
+1. *Same meaning of the expression.*
+   The constant is itself a [compile-time constant](../behavior-change-hazards.md#h-9-constants) where the literal had to be one, and it is declared with the type that the literal had, so conversions and overloads stay; the positions where a name means something else than a literal are refused.
+1. *No other name changes.*
+   Nothing used or declared the new name where the constant is visible, and no code looks it up by its spelling.
+
+*Assumptions:* nothing lists the members of the module or type (see [limitations.md](../limitations.md#reflection-and-dynamic-access)).
+
 ## Edge cases that must be handled (tests required)
 
 - A mutable literal that is returned and then changed by the caller (refused).

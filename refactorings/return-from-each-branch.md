@@ -49,12 +49,14 @@ Rust's `if` expression and a trailing `name` expression are not covered.
 `if`/`elif`/`else`, each branch ending in `name = value` with a single plain target, followed by `return name`.
 A `yield` or `yield from` value is parenthesized: `name = yield x` becomes `return (yield x)`.
 
-## Why it preserves behavior
+## Safety argument
 
 Between the last assignment of a branch and the `return` after the `if`, nothing runs: leaving a branch evaluates nothing, and reading a local variable has no effect.
 So `return value` evaluates the same expressions, in the same order and the same number of times, and returns the same value.
 What changes is that the variable no longer holds the value after that point, and the function's code after the `if` (now unreachable, as before) is unchanged.
-The preconditions rule out every way to observe the variable after the assignment.
+The preconditions rule out every way to observe the variable after the assignment, and a value whose conversion to the return type would differ.
+
+*Assumptions:* no installed package or debugger reads the function's locals when it returns (see [Reflection and dynamic access](../limitations.md#reflection-and-dynamic-access)).
 
 ## Preconditions (refuse otherwise)
 

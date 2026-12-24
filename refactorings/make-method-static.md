@@ -153,6 +153,28 @@ Nullable-reference annotations (C#), `@NonNull` (Java), type hints (Python) and 
 - Go: no promoted call through an embedding struct is ambiguous to rewrite (`outer.Total()` becomes `Total(&outer.Order)` only through a unique path).
 - No new name collides: the static method's new signature does not clash with another overload, and Go's new package-level function name is not already declared in the package.
 
+## Safety argument
+
+*What changes:* the method no longer belongs to an object: each call passes the receiver, or the members that the method uses, as arguments.
+
+1. *Same method.*
+   The method took no part in dispatch, so each call already ran this one body.
+   The re-binding check finds that every call reaches the static method, and that no other call does.
+1. *Same order and count.*
+   The receiver was evaluated first, and it is now the first argument; where C++ leaves the order of arguments open, it is independent of them.
+1. *Same failure.*
+   The receiver is never null where a call on null fails before the body.
+1. *Same object in the body.*
+   The parameter refers to the receiver itself: the same reference, or the same variable (`ref`, a reference, a pointer).
+   Where the method worked on a copy of the receiver (a Go value receiver), so does the function.
+   With `pass: "members"`, the parameters are copies of members that cannot change during the call.
+1. *Same initialization and locks.*
+   The receiver exists, so its class has already started its static initialization; a C# struct with a static constructor and a lock on the receiver are refused.
+1. *No role is lost.*
+   The method did not override or implement anything, was not looked up by convention, and, in Go, helped to satisfy no interface.
+
+*Assumptions:* the workspace is the whole program; nothing inspects the method's parameters or whether it is static (see [limitations.md](../limitations.md)).
+
 ## Edge cases that must be handled (tests required)
 
 - Implicit receiver uses: unqualified fields, properties and calls to other instance methods; `this` passed as an argument; uses inside lambdas, local functions, and anonymous classes.

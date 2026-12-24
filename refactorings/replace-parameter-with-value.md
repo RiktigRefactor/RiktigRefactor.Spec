@@ -104,6 +104,23 @@ Whether two equal immutable values are the same object (Python `is`, Java `==` o
 
 When the function is visible outside the workspace, removing a parameter breaks callers the tool cannot see; implementations document this as a limitation or refuse.
 
+## Safety argument
+
+*What changes:* a literal is evaluated and converted at the start of the function's body instead of in each call's argument list.
+
+1. *Same value.*
+   Every call passed the same literal, and the local has the parameter's type and name, so the body starts with the same value in a variable that it can use, assign and capture in the same way.
+1. *Same order and count.*
+   Evaluating and converting the literal has no observable effect and cannot fail, so moving it past the other arguments cannot be observed.
+   The other arguments keep their order.
+1. *Every call is found.*
+   The function is only called, never used as a value, and has no role by which code outside the workspace's calls could reach it.
+   A call that failed to bind before is refused, so none starts to work.
+1. *Same calls and names.*
+   The re-binding check finds that each call reaches the same function with the same other parameters, and that every use of the parameter means the local.
+
+*Assumptions:* the workspace is the whole program; nothing inspects the function's parameters (see [limitations.md](../limitations.md#changed-signatures-and-external-callers)); the identity of the literal's object is out of scope (see [limitations.md](../limitations.md#literals-moved-to-another-place-object-identity)).
+
 ## Edge cases that must be handled (tests required)
 
 - A body that reassigns the parameter; a closure in the body that captures it.

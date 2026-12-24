@@ -95,3 +95,37 @@ result += NAMES[points]
   Other declarations that may appear only once in a scope (Python `global`/`nonlocal`, Go labels) are refused or put in per-copy blocks where the language allows it.
 - Re-indenting the body does not change it (see [Re-indenting](../correctness-and-refusal-principles.md#re-indenting)).
 - Trivia on lines that are removed (the loop header, `else`) can be kept, or is dropped with the warning `comment-lost`.
+
+## Safety argument
+
+*What changes:* the loop's own steps (producing a value, testing, counting) are gone, and the body is written once for each time it ran.
+
+1. *Same values, same number of times.*
+   They follow from literals alone, and nothing in the body or that it calls can change them: it does not assign the variable of a counting loop, and a list of literals is not visible to it.
+1. *The loop's steps do nothing else.*
+   The range function or type is the language's own, and literals and integer counting have no effect and cannot fail.
+1. *Same body.*
+   Each copy has the same statements, whose names bind as before, to the copy's own locals or to what is outside the loop.
+   Nothing in it is a separate function, type or variable at each place it is written.
+1. *Same control flow.*
+   No `break` or `continue` targets the loop, so the copies run one after the other, and a `return` or an exception leaves the rest out, as it left the loop.
+1. *Same loop variable.*
+   Each copy starts with the variable that the loop would give it, new or shared, with the same value and type.
+   After the last copy, a variable that outlives the loop has the value that the loop left in it.
+
+*Assumptions:* line numbers are not behavior (see [limitations.md](../limitations.md#line-numbers-change)).
+
+## Edge cases that must be handled (tests required)
+
+- One iteration, the largest accepted number, one more than that, and none (the last two refused).
+- Counting down, with a step other than 1, and with `<=`.
+- A counting loop whose variable is declared before the loop and read after it: it has the value that ended the loop.
+- Such a variable that a function called by the body writes (refused).
+- Python: the loop variable read after the loop, and an `else` clause.
+- A body that assigns the variable of a counting loop (refused), and one that assigns the variable of a loop over values.
+- `break` and `continue` that target the loop (refused), and ones in a nested loop or `switch`; a `return` in the body.
+- A closure in the body that captures the loop variable: accepted in TypeScript, Go and Python, with one variable or several as in the loop.
+- A C#, Java or C++ lambda in the body that captures nothing, with a comparison of the objects from two iterations (refused); a C++ `static` local (refused).
+- A body that declares a local, whose name each copy declares again.
+- `range` that the program defines itself (Python, refused).
+- A comment in the header (dropped, with `comment-lost`), and a multi-line string in the body.

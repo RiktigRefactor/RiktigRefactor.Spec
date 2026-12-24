@@ -16,10 +16,6 @@ Goal: find places where the docs say incompatible things, and rules that are sta
 - Both sides of each finding were read again before it was recorded.
 - A script checked every relative link and `#anchor` and found none broken, so the link problems below are about content only.
 
-## Summary
-
-Fix first: D16, the "Safety argument" sections that 12 pages lack.
-
 ## Disagreements: unsafe, or implementations would differ
 
 ### D9. Literal identity: refused in three places, a limitation in one (Likely)
@@ -61,18 +57,6 @@ Suggested fix: state the warning once, for every refactoring that renames, remov
   By the rule, Java, TypeScript and C++ should refuse it, yet `README.md:28-30` shows timings for them.
 
 Suggested fix: make the gate an option in the protocol, and say whether the core set covers all languages.
-
-### D16. "Safety argument" section missing on 12 of 21 pages (Real)
-
-Raised: MA-3 in [2026-12-03.md](2026-12-03.md), and finding 9 in [2026-12-22-pr-37-chain-exclusive-ifs.md](2026-12-22-pr-37-chain-exclusive-ifs.md).
-
-- `correctness-and-refusal-principles.md:37`: "Each refactoring's page has a *Safety argument*".
-- Missing on: convert-to-instance-method, extract-constant, extract-object-from-arguments, extract-variable, inline-function, make-method-static, replace-duplicate-method, replace-parameter-with-value, return-from-each-branch, simplify-constant-condition, split-variable, unroll-loop.
-- Return from each branch has the argument under another heading ("Why it preserves behavior", `:51`), without assumptions.
-- "Edge cases that must be handled (tests required)" is missing on simplify-constant-condition and unroll-loop, and on extract-iife it covers only a selection that returns.
-  Extract IIFE is in the core set, and `R/extract-method.md:266` relies on its refusal cases.
-
-Suggested fix: write them, or list them as pending in `TODO.md`, which doesn't mention them.
 
 ## Disagreements: protocol, interfaces and process
 

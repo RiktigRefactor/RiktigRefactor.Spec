@@ -118,6 +118,28 @@ After the edits, besides the usual [verification](../correctness-and-refusal-pri
 - Comment lines above and between the statements before the `return`, and comments inside the returned expression, are copied; a comment on the `return` line or the `def` line is not, so with `inlineAll` it is dropped, with `comment-lost`.
 - With `inlineAll`, defaults must be literals and annotations must not be evaluated when the `def` runs (Python 3.14 and later, or `from __future__ import annotations`); a module with `__all__` is refused.
 
+## Safety argument
+
+*What changes:* the function's statements run in the caller, on new locals, just before the statement that held the call.
+
+1. *Same order and count.*
+   The call was evaluated exactly once, and before everything else in its statement, so its arguments and body run at the same point.
+   The arguments are evaluated once each, in the same order, before the body.
+1. *Same values.*
+   The new locals hold what the parameters held, with the same types.
+   Each is new to the caller, and is assigned before it is read, also in a loop, so nothing is left in it from an earlier run.
+   An argument that is used as it is cannot change while the body runs.
+1. *Same names.*
+   Every name of the body and of the arguments means what it meant before; the re-binding check confirms it.
+1. *Same result.*
+   The body's one `return` is its last statement, so the returned expression is evaluated last, and the call's place gets its value with the same type.
+1. *Nothing else happens at a call.*
+   The preconditions refuse what a call or a function adds: closures, locks, `static` locals, cleanup when it is left, observable static initialization, and code that sees which function it runs in.
+1. *The definition.*
+   It stays, or with `inlineAll` nothing refers to it any more and removing it has no effect.
+
+*Assumptions:* the missing stack frame is not behavior, and nothing reads the function's code (see [limitations.md](../limitations.md)).
+
 ## Edge cases that must be handled (tests required)
 
 - A returned expression that needs parentheses where the call was (`f(x) * 2` where the body returns `a + b`).
