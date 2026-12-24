@@ -133,13 +133,6 @@ Suggested fix: limit the round trip to supported forms, or widen Convert.
 
 Suggested fix: decide whether it is planned, and make all three say so.
 
-### D28. Locating by pattern is missing from the agent guidance (Possible)
-
-- `request-and-result-protocol.md:45-46` offers locations given only by a pattern, because positions are "the most common mistake" when an agent writes a request.
-- `ai-agent-support.md:12-24` never mentions it, and tells agents to "correct the line and column".
-
-Suggested fix: recommend it in the agent guidance.
-
 ### D29. Smaller wording conflicts
 
 - Real: `R/extract-iife.md:6` says the function "captures nothing (except `this` in C++", but TypeScript also takes `this` from outside (`:95`).

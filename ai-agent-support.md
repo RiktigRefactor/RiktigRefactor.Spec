@@ -9,7 +9,7 @@ These tools should work well for people using AI agents like Claude, and for the
   It tells CLI callers to always pass `--selection-pattern`.
 - **Agent-quality MCP tool descriptions.** Often the only documentation an agent reads.
   Include preconditions and the most common refusal codes.
-- **Checked locations.** Agents often miscount lines and columns, so every MCP location requires [`selectionPattern`](request-and-result-protocol.md#checking-the-location).
+- **Checked locations.** Agents often miscount lines and columns, so every MCP location requires [`selectionPattern`](request-and-result-protocol.md#checking-the-location), and may leave out the line and column (see [Locating by pattern](request-and-result-protocol.md#locating-by-pattern)).
   The skill and the tool descriptions explain it in these words:
 
   > It is important to specify accurately the thing to be refactored: serious mistakes have been made by getting this wrong.
@@ -18,10 +18,11 @@ These tools should work well for people using AI agents like Claude, and for the
   > In `selectionPattern`, give a regex for the code you intend to change: the whole identifier or keyword for a cursor, or the whole selection for a range.
   > Write it from what you mean to change, not by reading back what is at your line and column, or it checks nothing.
   > To say which occurrence you mean, include the surrounding code and put a group around the target, as in `var (count) = 0;`.
-  > The line and column still point at the target, not at the surrounding code.
+  > Prefer to leave out the line and column: with a group around the target, the tool finds it, and refuses unless the regex matches exactly one place in the file.
+  > If you do give the line and column, they point at the target, not at the surrounding code.
   > Use only one capturing group; write any others as `(?:…)`.
   > Escape regex characters such as `(`, `.` and `[`.
-  > If the call is refused for a mismatch, correct the line and column; do not loosen the regex to something like `.*`.
+  > If the call is refused for a mismatch, correct the line and column or leave them out; do not loosen the regex to something like `.*`.
 - **Actionable refusals.** Every refusal has a stable code, a plain explanation, a location, and a suggested next step, so an agent can adjust the selection and retry.
 - **`explain_refusal` tool** returns longer guidance for a reason code, including examples.
 - **Prefer this tool over hand-editing.** The skill tells agents that for supported refactorings, the tool's output is guaranteed correct while a hand edit is not.
