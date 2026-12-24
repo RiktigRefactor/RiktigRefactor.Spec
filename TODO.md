@@ -29,6 +29,7 @@ Language repos:
 
 Organization:
 
+- [ ] Python: `main` is unprotected, so only the auto-merge workflow stops a failing Dependabot pull request; whether to require the Build and Test and Tidy Code checks.
 - [ ] Create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos).
 - [ ] Brand images: review them, upload `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews, and decide where the files and `banner.png` go.
 - [ ] The 🟡 legend differs per repo ("experimental" in C# and Python, "prototype" in the others); whether to unify it.
@@ -102,6 +103,8 @@ C#:
 
 C++:
 
+- [ ] Check that the Release workflow passes with LLVM 23.1.7 (`50de6d0` or later); until it has cached LLVM, the macOS pull request and Build and Test jobs skip the build and tests.
+  If a macOS arm64 job gets no runner, re-run the failed jobs.
 - [ ] Extract IIFE refuses anything inside a template.
 - [ ] Rename refuses a name that appears in a region that conditional compilation skips (`absl::Duration`), and abseil-cpp needs the 16 GB runner; reduce the memory use.
 
@@ -114,7 +117,7 @@ Java:
 TypeScript:
 
 - [ ] TypeScript is pinned to 6.0.3 because 7.x has no classic compiler API, and Dependabot ignores majors; revisit when 7.x has one.
-- [ ] Decorator-metadata selections; `using` is untested; Node 22 or 24 LTS.
+- [ ] Decorator-metadata selections; `using` is untested; Node 22 or 26 LTS (`engines` says 22 or later).
 
 ## C#: correctness review
 
@@ -129,6 +132,8 @@ TypeScript:
 
 ## Testing infrastructure
 
+- [ ] VSCode: run the extension in VS Code against a real server (not done since `vscode-languageclient` 12), add `npm run package` to CI, and add the LICENSE file that `package.json` implies.
+- [ ] C#: give `npm-publish.yml` a `concurrency` group; overlapping runs can leave the npm `next` tag on an older prerelease.
 - [ ] Check that CI is green on `main` in every language repo.
 - [ ] Fuzz every refactoring nightly over corpus projects, with random selections and names, and reduce failures to test cases; round-trip Make Method Static and its inverse for [the forms that the inverse accepts](testing-releases-and-telemetry.md#fuzzing).
 - [ ] Differential execution against the corpus projects' own test suites.
@@ -167,6 +172,7 @@ TypeScript:
 
 ## Process and tooling
 
+- [ ] Delete the leftover branch `tmp-dotnet-windows` in RiktigRefactor.Python (cloud sessions get HTTP 403).
 - [ ] Skills to write: the test-case format, with `RIKTIG_WRITE_EXPECTED=1` and what `./tidy-code` deletes; cloud .NET setup without `mise`; `cpp-libtooling`; `maven-projects`; `node-projects`; `spec-authoring`, with a link check; `cloud-session-pr`; testing code that calls git; adding a CLI flag to many refactorings; adopting the conventions in a new repo.
 - [ ] Put the link-check command, and how to read CI logs without signing in, in the AGENTS.md files.
 - [ ] A default license (MIT) for the project, so that new-repo-setup doesn't ask.
