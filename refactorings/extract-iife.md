@@ -331,7 +331,7 @@ Variables from outside are copied in at the call, and the ones that are needed a
    The value is converted to the same type at the same `return` statement as before, inside the selection's own `try` blocks, and `return f(...)` passes it on without another conversion, copy or `await`.
    A path that falls through gives no value, `None` or `undefined`, as the enclosing function did.
    The selection's own locals are destroyed or disposed before the enclosing function's, as before, because they were declared later.
-   CPython instead releases locals in the order it first met them, so the finalizers of the two functions' locals can run in another order; that is garbage collection timing, a [limitation](../limitations.md).
+   CPython instead releases locals in the order it first met them, so the finalizers of the two functions' locals can run in another order; that is a [limitation](../limitations.md#when-the-runtime-frees-an-object).
 
 *Assumptions:* the stack frame, with the generated function's name in it, and the line numbers are [not behavior](../limitations.md), while the name as [caller information](../correctness-and-refusal-principles.md#caller-information), such as C++ `__func__`, is; a thread does not race with the selection on a variable it can reach.
 

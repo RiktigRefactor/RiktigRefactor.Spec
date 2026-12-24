@@ -68,7 +68,7 @@ A simple sound rule, enough for the common cases:
   Whitespace, closing parentheses, and comments can come between the expression and the `=`.
 - Zero-argument `super()` also reads the first parameter from inside a comprehension, which can run in the function's own frame, and under another name (`parent = super`) where the function uses `__class__`.
   Refusing to split the first parameter of any function that uses the name `super` or `__class__` covers them all.
-- The old variable keeps its earlier value until it is assigned again or the function returns, and the new one keeps its value past the old variable's next assignment, which can delay a finalizer; that is out of scope like memory use (see [correctness-and-refusal-principles.md](../correctness-and-refusal-principles.md#behavior-preservation)).
+- The old variable keeps its earlier value until it is assigned again or the function returns, and the new one keeps its value past the old variable's next assignment, which can delay a finalizer; that is a [limitation](../limitations.md#when-the-runtime-frees-an-object).
 
 ## Safety argument
 
@@ -86,7 +86,7 @@ A simple sound rule, enough for the common cases:
 1. *No other name changes.*
    Nothing in the function used or declared the new name.
 
-*Assumptions:* when a garbage-collected or reference-counted object is finalized is not behavior (see [Python](#python)).
+*Assumptions:* [when the runtime frees an object](../limitations.md#when-the-runtime-frees-an-object) is not behavior.
 
 ## Edge cases that must be handled (tests required)
 

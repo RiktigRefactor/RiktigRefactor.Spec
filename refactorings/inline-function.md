@@ -77,7 +77,7 @@ An argument that is already a variable of the caller with the parameter's name, 
   The condition of a `while` does not: it is evaluated again on each iteration.
 - The call is inside a function body, where the new locals are invisible to other code.
   At module or class level they would become globals or members.
-- A default value used in place of a missing argument can be copied: it is the same value, and the same object where identity is observable, wherever it is written.
+- A default value used in place of a missing argument can be copied: it gives the same value wherever it is written, and is not an object that can change.
 
 ### Names
 
@@ -112,7 +112,7 @@ After the edits, besides the usual [verification](../correctness-and-refusal-pri
 - Inside a class, private names (`__x`) in the body would be mangled, so they are refused.
 - A local first bound by an assignment or import (used only later in the same block, or anywhere later for one directly in the body), a `for` target, a `with` target, or an `except` name (used only in its body) counts as assigned before use; anything else is refused.
 - An argument is used as it is when it is the caller's own parameter of the same name, which is never deleted, never bound by `except`, and never assigned by a nested function, by another argument (`:=`), or by the body.
-- Only defaults that are the same object wherever they are written are copied: `None`, `True`, `False`, `...`, and the integers that [CPython shares](../behavior-change-hazards.md#h-12-identity-of-objects-and-functions).
+- Only defaults that are `None`, `...` or a literal of an immutable type are copied; that a copy can be another object is a [limitation](../limitations.md#object-identity-of-equal-literals).
   A mutable default is one object shared by every call, so a copy would be a new one.
 - A string that would become the caller's first statement would become its docstring; refuse.
 - Comment lines above and between the statements before the `return`, and comments inside the returned expression, are copied; a comment on the `return` line or the `def` line is not, so with `inlineAll` it is dropped, with `comment-lost`.

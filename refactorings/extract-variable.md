@@ -26,7 +26,7 @@ def total_cost(price, qty, shipping):
 
 The tool does not look for occurrences itself; only the selection and the given occurrences are replaced.
 Each additional occurrence must be written the same as the selection, be where the new variable is certainly assigned and means the same (the selection's statement or a later one in its block, and not in a nested function), and see the same value and object as evaluating it there would give.
-Unless `allowFewerEvaluations`, refuse unless the tool can prove this: for example, the expression is a literal that is one object however often it is evaluated, or a read of a variable that nothing assigns from the statement on.
+Unless `allowFewerEvaluations`, refuse unless the tool can prove this: for example, the expression is a literal of an immutable type, or a read of a variable that nothing assigns from the statement on.
 
 ## Evaluation order and count
 
@@ -55,7 +55,8 @@ A language may add reads that it can prove unchanging, such as a `const`, a `rea
   Where the type cannot be written (an anonymous type), use inference (`var`, `auto`, `let`, `:=`) only when it infers the same type.
 - Taking the value into a variable must not change what the expression's context does with it: copying a value type that the statement mutated in place, ending the lifetime of a temporary at a different point (C++ temporaries, Rust drops), turning an rvalue into an lvalue (C++ overload resolution and moves), or moving out of a value (Rust) are changes; refuse unless the tool can prove them harmless.
 - The variable's lifetime is longer than the temporary's: the value lives until the end of the scope.
-  Where finalization is deterministic and observable (C++ destructors, Rust `Drop`, C# `using` declarations, Python reference counting), refuse or document it.
+  Refuse where the language destroys it at a fixed place (C++ destructors, Rust `Drop`), unless that has no observable effect.
+  That the runtime frees an object later is a [limitation](../limitations.md#when-the-runtime-frees-an-object), also with Python's reference counting.
 
 ## Placement
 
@@ -89,7 +90,7 @@ A language may add reads that it can prove unchanging, such as a `const`, a `rea
 - An assignment expression (`:=`) in the statement before the selection, or in the selection, can change what the other reads.
 - The new name must not be mangled (`__x` in a class), and the function must not use `locals()`, `vars()`, `dir()`, `eval`, `exec`, or frames.
 - The selection must not be inside an f-string (the `=` specifier prints the source text) or a template string, and must not be a docstring.
-- The new variable keeps the value alive until the function returns or the variable is assigned again; under reference counting, a finalizer can run later than before.
+- The new variable keeps the value alive until the function returns or the variable is assigned again; a finalizer can run later than before, which is a [limitation](../limitations.md#when-the-runtime-frees-an-object).
 
 ## Safety argument
 
@@ -111,7 +112,7 @@ A language may add reads that it can prove unchanging, such as a `const`, a `rea
 
 This does not hold with `allowFewerEvaluations`, which lets the result behave differently.
 
-*Assumptions:* no other thread writes what the expression reads (see [Threads](../limitations.md#threads)).
+*Assumptions:* no other thread writes what the expression reads (see [Threads](../limitations.md#threads)); [when the runtime frees an object](../limitations.md#when-the-runtime-frees-an-object) is not behavior.
 
 ## Edge cases that must be handled (tests required)
 

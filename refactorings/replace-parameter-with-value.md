@@ -71,7 +71,7 @@ Only immutable literals are accepted: strings, numbers (with a sign), booleans, 
 A literal that creates a new mutable object at each evaluation (a Python list display, a C# collection expression, a JavaScript object literal) is refused, even though it would be fresh in the body too, to keep the rule simple.
 An argument that is a variable, a named constant, or any other expression is refused, even when it is known to hold the literal.
 
-Whether two equal immutable values are the same object (Python `is`, Java `==` on strings) may change when the literal moves to another compilation unit or code object; languages that do not promise object identity for literals leave this out of scope (see [limitations.md](../limitations.md)).
+Whether two equal immutable values are the same object can change, which is a [limitation](../limitations.md#object-identity-of-equal-literals).
 
 ## Algorithm (normative outline)
 
@@ -119,7 +119,7 @@ When code outside the workspace could be calling the function, the tool reports 
 1. *Same calls and names.*
    The re-binding check finds that each call reaches the same function with the same other parameters, and that every use of the parameter means the local.
 
-*Assumptions:* the workspace is the whole program; nothing inspects the function's parameters (see [limitations.md](../limitations.md#changed-signatures-and-external-callers)); the identity of the literal's object is out of scope (see [limitations.md](../limitations.md#literals-moved-to-another-place-object-identity)).
+*Assumptions:* the workspace is the whole program; nothing inspects the function's parameters (see [limitations.md](../limitations.md#changed-signatures-and-external-callers)); the identity of the literal's object is out of scope (see [limitations.md](../limitations.md#object-identity-of-equal-literals)).
 
 ## Edge cases that must be handled (tests required)
 

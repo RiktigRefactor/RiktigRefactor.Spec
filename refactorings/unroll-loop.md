@@ -76,7 +76,7 @@ result += NAMES[points]
 - The loop is a `for` (not `async for`) over the builtin `range` with 1 to 3 int literals, or over a tuple or list display of literals (and tuples of literals).
 - A `for` binds its target exactly like an assignment in the same scope (a function local, a global, or a class attribute in a class body), so the assignment form preserves name binding, `global` declarations, and private-name mangling.
 - `range` must be the builtin: refuse when the program binds the name, when the loop is in a class body (a metaclass's `__prepare__` can fill the namespace), when the module has a star import, when a submodule of the package is named `range`, when code may set the module's globals by spelling, or when the workspace uses the `builtins` module or `__builtins__`.
-- A value from `range` becomes a literal, so its object identity could change: accept only values that [CPython shares](../behavior-change-hazards.md#h-12-identity-of-objects-and-functions).
+- A value from `range` becomes a literal, so its object identity can change, which is a [limitation](../limitations.md#object-identity-of-equal-literals).
 - Refuse a `global` or `nonlocal` declaration in the body (repeating one after the name is used does not compile), and an annotated assignment outside a function (its annotation is recorded in `__annotations__`).
 - The header and `else:` lines go away; a comment on them is dropped, with the warning `comment-lost` (see [Trivia](../correctness-and-refusal-principles.md#trivia)).
   Comments in the body are repeated with each copy.

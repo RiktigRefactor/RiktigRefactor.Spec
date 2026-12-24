@@ -121,9 +121,23 @@ Refusing every read in an expression tree would refuse ordinary queries, such as
 So the tool does not account for code that rewrites a tree into an assignment.
 This matters to [Chain Exclusive Ifs](refactorings/chain-exclusive-ifs.md), where such an assignment in the first body changes what the second condition gives.
 
-## Literals moved to another place: object identity
+## Object identity of equal literals
 
-Replace Parameter with Value moves a literal from every call into the function's body, so whether it is the same object as another equal literal (Python `is` and `id`, Java `==` on strings) can change; languages that do not promise object identity for equal immutable literals leave this out of scope.
+A refactoring can write a literal at another place, or give one evaluation of it to several uses, as Extract Constant, Extract Variable, Inline Function, Replace Parameter with Value and Unroll Loop do.
+Whether two equal values are the same object can then change, when they come from literals of an immutable type: numbers, strings, characters, and tuples of these.
+Python's `is` and `id` show it, and so does `==` on boxed numbers in Java and `ReferenceEquals` on boxed values in C#.
+No refactoring accounts for it, in any language, and none refuses because of it.
+
+This is only about such literals.
+Making or sharing an object that can change, or that a call creates, is behavior (see [H-12](behavior-change-hazards.md#h-12-identity-of-objects-and-functions)).
+
+## When the runtime frees an object
+
+A refactoring can keep a value alive longer, or let go of it earlier or in another order, so an object that garbage collection or reference counting frees is finalized at another time.
+Code can see that through a finalizer (Python `__del__`, C# `~T()`), a weak reference or its callback, Java's `Cleaner`, or JavaScript's `FinalizationRegistry`.
+No refactoring accounts for it, in any language, also where the time is predictable, as with CPython's reference counting.
+
+Cleanup that the language ties to a place in the code is behavior: C++ destructors, Rust `Drop`, C# and TypeScript `using`, Java `try`-with-resources, Python `with`, and Go `defer`.
 
 ## Conditional compilation
 

@@ -86,12 +86,12 @@ A closure can be written without looking like one: the clauses of a C# query are
 
 A new object, function or type is created where one was shared, or the reverse: lambdas and delegates (which can be equal as long as they capture the same object), interned strings, literals, classes created in a function.
 This includes a change that only reference identity shows, where the delegates still compare equal.
-CPython shares one object for each integer from -5 to 256.
+The [identity of equal immutable literals](limitations.md#object-identity-of-equal-literals) is a limitation.
 
 ### H-13: Lifetime
 
 When an object is destroyed, disposed or collected changes.
-Deterministic destruction (C++ destructors, `using`, Python context managers) is behavior; garbage collection timing is a limitation.
+Deterministic destruction (C++ destructors, `using`, Python context managers) is behavior; [when the runtime frees an object](limitations.md#when-the-runtime-frees-an-object) is a limitation.
 The storage of a local can also end earlier, and a C++ compiler can start or stop building a local in place as the function's result.
 
 ## When things run

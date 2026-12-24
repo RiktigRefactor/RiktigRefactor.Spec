@@ -18,46 +18,6 @@ Goal: find places where the docs say incompatible things, and rules that are sta
 
 ## Disagreements: unsafe, or implementations would differ
 
-### D9. Literal identity: refused in three places, a limitation in one (Likely)
-
-- `R/unroll-loop.md:73` and `R/inline-function.md:104` accept only integers from -5 to 256, for identity.
-- `R/extract-constant.md:67` requires "the same identity".
-- `limitations.md:98` and `R/replace-parameter-with-value.md:71` put it out of scope, but only for Replace parameter with value.
-- The example in that entry, Java `==` on strings, is also poor: Java does guarantee identity for equal string literals.
-
-Suggested fix: one general rule in limitations or H-12.
-
-### D10. Delayed finalizers (Likely)
-
-- `R/split-variable.md:71`: a delayed finalizer "is out of scope like memory use", with a link to the behavior-preservation principle.
-  That section (`correctness-and-refusal-principles.md:10`) never mentions finalizers.
-- `R/extract-variable.md:59`: for the same Python effect, "refuse or document it".
-- `behavior-change-hazards.md:91` calls garbage collection timing "a limitation", but `limitations.md` has no entry, only an aside at `:93`.
-
-Suggested fix: add a limitations entry that covers Python reference counting, link both pages to it, and drop "refuse or document".
-
-### D11. Changing a function that is visible outside the workspace (Real)
-
-- `limitations.md:76`: "the tool reports a warning".
-  It names Make Method Static, Convert Static Method to Instance method, Extract Object from Arguments and Move Static Member, but none of those four pages mentions the warning.
-  It now names Reorder Parameters too, whose page does mention it.
-- `R/replace-parameter-with-value.md:99`: "implementations document this as a limitation or refuse", with no warning.
-- `R/replace-duplicate-method.md:61` warns.
-- `R/inline-function.md` (`inlineAll` deletes the definition) and `R/rename.md` don't say.
-- `TODO.md:9` lists warning versus refusing as open for review.
-
-Suggested fix: state the warning once, for every refactoring that renames, removes, moves or re-signs a visible symbol.
-
-### D15. Experimental gate (Likely)
-
-- `correctness-and-refusal-principles.md:50-52`: "the CLI refuses it without `--experimental`", and the core set is exempt "in C# and Python".
-- The library, MCP server and language server have no gate, although `library-cli-mcp-and-editor-interfaces.md:4` says that the wrappers "behave identically".
-  An MCP caller could run an experimental refactoring without knowing.
-- `perf/README.md:14` and `perf/benchmark.py:82-90` run `rename` in every language without `--experimental`.
-  By the rule, Java, TypeScript and C++ should refuse it, yet `README.md:28-30` shows timings for them.
-
-Suggested fix: make the gate an option in the protocol, and say whether the core set covers all languages.
-
 ## Disagreements: protocol, interfaces and process
 
 ### D19. Prerelease version format (Real)
@@ -69,22 +29,6 @@ Suggested fix: make the gate an option in the protocol, and say whether the core
 Why it matters: the update check wouldn't recognize a `-ci` build.
 
 Suggested fix: choose one format, and use it in both.
-
-### D22. Several locations in one request (Possible)
-
-- `request-and-result-protocol.md:25` mentions "each of several in one request" but shows only a single `location`.
-- `keep` and `duplicate` (`R/replace-duplicate-method.md:10-11`) and `additionalOccurrences` (Extract Constant, Extract Variable) need more.
-  Neither the position in the JSON nor the CLI syntax is defined.
-- `test-case-format.md:100` allows "Only one selection per test file", so same-file cases for these can't be written with markers.
-
-Suggested fix: define the JSON and CLI form in the protocol, and labeled markers in the test format.
-
-### D23. Name of the new-name option (Real)
-
-- Extract Constant uses `name` (`R/extract-constant.md:9`).
-- Rename, Extract Method, Extract Variable and Split Variable use `newName`.
-
-Suggested fix: use `newName`.
 
 ### D26. Make method static and Convert to instance method as inverses (Likely)
 

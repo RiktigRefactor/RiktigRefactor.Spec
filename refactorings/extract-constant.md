@@ -66,9 +66,8 @@ The constant must be initialized before any occurrence can run, and its initiali
 
 A literal evaluated at each use may give a new object each time; a constant gives the same object to every use.
 
-- **Immutable literals**: identity is visible only through identity comparison (Python `is`, Java `==` on references, JavaScript `===` on objects).
-  A replaced literal must have had the same identity as the constant: true where the language or implementation makes one object of equal literals in a compilation unit (Python in CPython, Java string literals, C# string literals).
-  A literal that is part of a larger expression made only of literals (`(1, 2)`, `-1`, `60 * 60`) is refused: the compiler may compute that expression once, and with a name in it, each evaluation would make a new object.
+- **Immutable literals**: only an identity comparison can tell, which is a [limitation](../limitations.md#object-identity-of-equal-literals).
+  So a literal inside a larger expression made only of literals (`60 * 60`) is accepted too.
 - **Mutable literals**: accepted only when no replaced use can change the shared object or let code keep a reference to it.
   A use is safe when it only reads elements, and they are immutable literals: an index or key lookup (`{...}[key]`, `[...][i]`), a lookup with a default (`{...}.get(key, default)`), a membership test (`x in {...}`), or a slice that makes a copy (see below).
   Anything else (returning it, assigning it, passing it to a function, iterating it, calling another method on it, assigning to an element) is refused.
@@ -89,8 +88,7 @@ A literal evaluated at each use may give a new object each time; a constant give
   - not in a pattern (Python `case "quit":` would become a capture pattern; C# and Java `case` labels need a constant expression, so the constant must be `const`);
   - not in an annotation, attribute or decorator argument that is read as source text, a type alias, or a type parameter;
   - not in an interpolated string whose source text is observable (Python `f"{'x'=}"`);
-  - not where the name would be looked up somewhere else first (Python class bodies, whose namespace a metaclass's `__prepare__` controls);
-  - if an immutable literal, not part of a larger expression made only of literals (see above).
+  - not where the name would be looked up somewhere else first (Python class bodies, whose namespace a metaclass's `__prepare__` controls).
 - The re-binding check passes, and the new constant is read exactly at the replaced positions and bound once, to the same literal.
 
 ## Safety argument
@@ -105,14 +103,14 @@ A literal evaluated at each use may give a new object each time; a constant give
    The constant is bound once and never assigned.
    An immutable literal cannot change, and a mutable one is accepted only where no use can change it or keep a reference to it.
 1. *Same object.*
-   An immutable literal is accepted only where the language or implementation already shares one object between equal literals.
+   Which object an immutable literal is does not count as behavior.
    The uses allowed for a mutable literal give an element or a new copy, never the object itself.
 1. *Same meaning of the expression.*
    The constant is itself a [compile-time constant](../behavior-change-hazards.md#h-9-constants) where the literal had to be one, and it is declared with the type that the literal had, so conversions and overloads stay; the positions where a name means something else than a literal are refused.
 1. *No other name changes.*
    Nothing used or declared the new name where the constant is visible, and no code looks it up by its spelling.
 
-*Assumptions:* nothing lists the members of the module or type (see [limitations.md](../limitations.md#reflection-and-dynamic-access)).
+*Assumptions:* nothing lists the members of the module or type (see [limitations.md](../limitations.md#reflection-and-dynamic-access)), or compares the identity of equal immutable literals (see [limitations.md](../limitations.md#object-identity-of-equal-literals)).
 
 ## Edge cases that must be handled (tests required)
 
@@ -121,7 +119,7 @@ A literal evaluated at each use may give a new object each time; a constant give
 - A Python list slice `[...][1:]` that the caller changes (accepted: a slice is a copy).
 - A Go slice expression `[]int{...}[1:]` (refused: a view of the shared array).
 - An additional occurrence that is equal but of another type: `1` and `true`/`True` (refused).
-- A literal inside a tuple of literals, with an identity comparison between two functions' results (refused).
+- A literal inside an expression of literals, `60 * 60` (accepted).
 - A name that a local, a parameter, or a builtin already has (refused).
 - A docstring, a match pattern, and an f-string `=` field (refused).
 - A class body whose metaclass supplies the name (refused).
