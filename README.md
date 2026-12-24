@@ -23,11 +23,11 @@ The table is rewritten every night from the results that each language repo's ni
 
 | Language | 1 line | About 10,000 lines | About 100,000 lines | Run |
 | --- | --- | --- | --- | --- |
-| [Python](https://github.com/RiktigRefactor/RiktigRefactor.Python) | 0.20 s | 4 s | pending | [2026-12-23](https://github.com/RiktigRefactor/RiktigRefactor.Python/actions/runs/51289231722) |
-| [C#](https://github.com/RiktigRefactor/RiktigRefactor.CSharp) | 3.35 s | 30 s | 42 s | [2026-12-23](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/actions/runs/51290325100) |
-| [Java](https://github.com/RiktigRefactor/RiktigRefactor.Java) | 0.45 s | 2 s | 14 s | [2026-12-23](https://github.com/RiktigRefactor/RiktigRefactor.Java/actions/runs/51291665252) |
-| [TypeScript](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript) | 1.76 s | 9 s | 12 s | [2026-12-23](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript/actions/runs/51291864356) |
-| [C++](https://github.com/RiktigRefactor/RiktigRefactor.CPP) | 0.02 s | 19 s | 214 s | [2026-12-23](https://github.com/RiktigRefactor/RiktigRefactor.CPP/actions/runs/51292619843) |
+| [Python](https://github.com/RiktigRefactor/RiktigRefactor.Python) | 0.13 s | 2 s | pending | [2026-12-24](https://github.com/RiktigRefactor/RiktigRefactor.Python/actions/runs/51548170186) |
+| [C#](https://github.com/RiktigRefactor/RiktigRefactor.CSharp) | 2.75 s | 26 s | 38 s | [2026-12-24](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/actions/runs/51549516625) |
+| [Java](https://github.com/RiktigRefactor/RiktigRefactor.Java) | 0.48 s | 3 s | 16 s | [2026-12-24](https://github.com/RiktigRefactor/RiktigRefactor.Java/actions/runs/51550878723) |
+| [TypeScript](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript) | 2.54 s | 13 s | 19 s | [2026-12-24](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript/actions/runs/51551375021) |
+| [C++](https://github.com/RiktigRefactor/RiktigRefactor.CPP) | 0.03 s | 26 s | 279 s | [2026-12-24](https://github.com/RiktigRefactor/RiktigRefactor.CPP/actions/runs/51553140059) |
 
 <!-- perf:end -->
 
