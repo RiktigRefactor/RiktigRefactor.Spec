@@ -8,13 +8,8 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 Language repos:
 
 - [ ] Python: whether to keep assuming that a name computed at run time does not reach a module global through a module object ([its limitations](https://github.com/RiktigRefactor/RiktigRefactor.Python/blob/main/docs/limitations.md#module-objects-from-strings)).
-- [ ] TypeScript: whether `visible-outside-workspace` stays as broad as anything that outside code reaches by type from an export; recommended: yes, it only warns.
-- [ ] Java: whether changing a computed `serialVersionUID` stays a refusal or becomes a documented limitation; recommended: stay a refusal, since it changes what can be deserialized.
 - [ ] Python 2: whether to support selections at module level; `execfile` with separate locals is the obstacle.
 - [ ] Python 2: whether `sys.exc_info` should refuse Extract Method and Extract Variable in the whole workspace, as in the Python tool; Python 2.7 code uses it much more.
-- [ ] C#: whether the *Mutations* workflow runs on a schedule or stays manual.
-- [ ] C#: how a standalone tool loads a solution: `MSBuildLocator` with the repo's SDK, or `dotnet msbuild` for sources, references and defines.
-- [ ] Java: move from JDK 25 to JDK 27, which raises the Java that users need; Microsoft, whose build `.mise.toml` uses, ships no JDK 27.
 
 Organization:
 
@@ -108,6 +103,8 @@ C++:
 
 Java:
 
+- [ ] Move from JDK 25 to JDK 29, the next long-term support release, planned for September 2027.
+  Code that uses features of Java 26 or later is not supported until then.
 - [ ] Learn the class path by [running the project's Maven or Gradle build](correctness-and-refusal-principles.md#opening-a-workspace-may-run-its-build) (in progress on `agent/java-build`).
   Until it lands, the workspace is a directory of `.java` files compiled against the JDK, and code that imports any library, even JUnit, is refused.
 - [ ] Support several `module-info.java` files in one workspace, which give `input-has-errors`.
@@ -134,6 +131,7 @@ TypeScript:
 
 ## Testing infrastructure
 
+- [ ] C#: run the *Mutations* workflow weekly, once it passes.
 - [ ] VSCode: run the extension in VS Code against a real server (not done since `vscode-languageclient` 12), add `npm run package` to CI, and add the LICENSE file that `package.json` implies.
 - [ ] C#: give `npm-publish.yml` a `concurrency` group; overlapping publishing runs can leave the npm `next` tag on an older prerelease.
 - [ ] Check that CI is green on `main` in every language repo.
@@ -167,6 +165,12 @@ Measured 2026-12-24.
 
 ## Releases
 
+- [ ] Ship every tool as a [standalone executable, or with its own runtime](correctness-and-refusal-principles.md#standalone):
+  - C#: self-contained and single-file; test first that `MSBuildLocator` can load the repo's MSBuild there, and fall back to `dotnet msbuild` if not.
+  - Java: a `jlink` runtime that includes `jdk.compiler`.
+  - TypeScript: a single executable that includes `typescript`.
+  - Python and Python 2: an executable with an embedded interpreter.
+  - C++: check on a clean machine that the release archives run.
 - [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; turn on PyPI publishing for Python; publish Java to Maven Central.
 - [ ] Release automation as [the spec describes](testing-releases-and-telemetry.md#releases): an AI drafts the release and its notes, and a person approves it.
 

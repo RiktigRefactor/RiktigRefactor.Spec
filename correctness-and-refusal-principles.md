@@ -197,6 +197,7 @@ A member can run, or matter, without a reference that names it:
 - **Convention** ([H-4](behavior-change-hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention)): the language, its runtime, its standard library or a common framework looks it up by its name, signature or container.
   Examples are `Main`, `init`, C# `Dispose`, `GetEnumerator`, `GetAwaiter`, `Deconstruct` and `Add`, Java `finalize` and `readObject`, the members of Java `Object` and C# `object`, JavaScript `toString`, `valueOf`, `toJSON`, `then` (which makes an object awaitable), `constructor` and symbol-keyed members, Python dunder names, and test-framework prefixes.
   Each language keeps the list.
+  In Java, a change to a class that is serializable and declares no `serialVersionUID` is refused when it would alter the value that is computed for it, because data serialized before could no longer be read; the refusal suggests declaring the present value.
   In Python it includes the functions that frameworks and tools look up in a module by name, such as `setup`, `upgrade`, `includeme` and `load_ipython_extension`, and every name that packaging metadata of the workspace gives, such as an entry point in `[project.scripts]`, in Poetry's script table, or in `setup.cfg`.
 
 A refactoring that adds or deletes a member, or gives one another name, signature or container, refuses when the member has such a role before, or would have one after.
@@ -241,8 +242,10 @@ So that the language allows both orders is not a reason why a change is safe: a 
 
 ## Standalone
 
-Each tool runs without anything else installed and without depending on the runtime or SDK of the repo being refactored.
+Each tool runs without anything else installed and without depending on the runtime or SDK of the repo being refactored, so that it is easy to use.
+Where possible it ships as a standalone executable; otherwise it brings its own runtime along.
 It may call the repo's own build tool to learn about the code.
+The C# tool loads a solution with the MSBuild of the .NET SDK that the repo uses, which `MSBuildLocator` finds.
 
 ## Opening a workspace may run its build
 
@@ -289,7 +292,7 @@ Code outside the workspace could use:
 - C++: what is declared in a header and has external linkage, except private members.
   A function that no header declares does not count, although another program could declare it itself.
 - Python: what a module's `__all__` lists, and what has no name on its path (package, module, class, own name) that starts with an underscore, not counting dunder names.
-- TypeScript: what a module exports, or a script declares globally, with the members of an exported class that are neither `private` nor `#` names.
+- TypeScript: what a module exports, or a script declares globally, with what outside code reaches through the type of an export, such as the members of an exported class, except those that are `private` or `#` names.
 - Rust: what is `pub` with every module around it, or is re-exported by one that is.
 - Go: an exported name, in a package that is not `main`.
 
