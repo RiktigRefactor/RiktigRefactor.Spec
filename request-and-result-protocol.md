@@ -107,7 +107,7 @@ Success:
   "workspaceRoot": "/home/ana/shop",
   "edits": [ { "file": "src/Foo.cs", "start": {...}, "end": {...}, "newText": "count" } ],
   "warnings": [ { "code": "trivia-moved", "message": "...", "location": {...} } ],
-  "commit": { "subject": "...", "body": "...", "trailer": "Refactor: ..." }
+  "commit": { "subject": "...", "body": "...", "trailer": "Refactor: ...\nRefactor-Tool: ..." }
 }
 ```
 
@@ -183,7 +183,7 @@ Failures report which actions interact (see `conflictsWith` below).
     { "line": 1, "refactoring": "rename", "status": "success", "edits": [ ... ] },
     { "line": 2, "refactoring": "rename", "status": "refused", "reasons": [ ... ], "conflictsWith": [1] }
   ],
-  "commit": { "subject": "...", "body": "...", "trailer": "Refactor: ..." }
+  "commit": { "subject": "...", "body": "...", "trailer": "Refactor: ...\nRefactor-Tool: ..." }
 }
 ```
 

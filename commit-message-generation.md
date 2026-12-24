@@ -9,7 +9,7 @@ A refactoring done by a trusted automated tool is a provable refactoring, so the
 
 Behavior-preserving Rename across 7 files (14 references).
 
-Refactor: rename csharp src/Order.cs:12:17 Totl -> Total
+Refactor: rename csharp src/Order.cs:12:17 {"newName":"Total"}
 Refactor-Tool: riktig-cs 1.4.0
 ```
 
@@ -69,9 +69,13 @@ Behavior may change: relied on allowEvaluationOrderChanges.
 ## Body and trailers
 
 - The body names the refactoring in Title Case, as in the subject table's first column.
-- The `Refactor:` trailer is machine-readable.
+- The `Refactor:` trailer is machine-readable, with one format for every refactoring and language: the refactoring, the language, the location, and the request's [`options`](request-and-result-protocol.md) as JSON on one line.
+  The location is the file, relative to the workspace root and with `/`, then `:line:column`, and `-line:column` for the end of a selection.
+  The JSON has sorted keys and no spaces, and is left out when there are no options.
+  Names in it are as the request gave them; qualified names are in the subject.
   Reviewers or CI can replay the refactoring on the parent commit and confirm the diff matches exactly (`riktig-cs verify-commit <sha>`).
   It leaves out the [`experimental`](correctness-and-refusal-principles.md#experimental-refactorings) opt-in, which changes no edit; whoever replays it gives the opt-in.
+- In a [result](request-and-result-protocol.md#result), `commit.trailer` holds all the trailer lines, `Refactor-Tool:` too, so that the subject, body and trailer make the complete message.
 - A [batch result](request-and-result-protocol.md#output) has one message for the whole batch, with one `Refactor:` trailer per applied action.
 - Tools warn when a working tree mixes a refactoring with other changes, and suggest committing them separately.
   A commit that mixes them is no longer `. r`.
@@ -92,8 +96,8 @@ There is no extra line in the body, and the git author stays whoever runs the to
     Files that version control ignores, and files that the build does not read, do not count;
   - it is combined with `batch` (`commit-unsupported-for-batch`).
 - It never amends, never pushes, and never skips hooks (no `--no-verify`).
-- If applying succeeds but the commit fails, for example because a hook rejects it, the edits stay applied and are not rolled back.
+- If applying succeeds but the commit fails, for example because a hook rejects it, the edits stay applied and are not rolled back, and the edited files stay staged, as git leaves them, ready to commit once the cause is fixed.
   The result is `success` with the edits, plus a warning `commit-failed` whose message holds git's output.
-  The command exits with a non-zero status, so callers can tell that no commit was made.
+  The command exits with status 3, which nothing else uses, so callers can tell that the files changed but no commit was made.
 
 Batch commits are planned for later: one commit per batch, with one trailer per action, as for messages today.

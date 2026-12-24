@@ -7,12 +7,8 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 Specification:
 
-- [ ] Exit status when `--commit` applies the edits but makes no commit (`commit-failed`): the spec says only non-zero; C# uses 3, Python 2.
-- [ ] The grammar of the `Refactor:` trailer for every refactoring, whether it uses qualified names, and whether `commit.trailer` holds only that trailer (C# and Python put both in it).
-  Settle it together with `verify-commit`.
 - [ ] Whether turning off the commit prefix needs a setting (no tool has one).
 - [ ] Whether Python must include `commit` in every successful result, as the spec says, or only with `--commit-message` or `--commit`, as it does.
-- [ ] Whether to unstage the edited files after a failed commit (Python leaves them staged).
 - [ ] How C++ Extract IIFE returns variables that are declared in the selection and used after it, which the spec refuses for now in C++, Rust and Go.
 - [ ] Whether [testing-releases-and-telemetry.md](testing-releases-and-telemetry.md) should say that FuzzTesting's corpus also holds the performance projects, which each language repo's `perf/config.json` pins today.
 - [ ] A move destination is a qualified name in the language's own syntax, not a location: confirm.
@@ -62,6 +58,8 @@ Writing files, requests and the MCP server:
 
 From the decisions:
 
+- [ ] Python: exit with status 3 when [`--commit` applies the edits but the commit fails](commit-message-generation.md#committing), not 2.
+- [ ] The options in the [`Refactor:` trailer](commit-message-generation.md#body-and-trailers) as JSON: C#, Java, TypeScript.
 - [ ] Python: refuse [names that frameworks look up](correctness-and-refusal-principles.md#members-with-a-role), such as `setup`, `upgrade` and `includeme`, and names in `setup.cfg` entry points and Poetry's script table.
 - [ ] The [`experimental` option](correctness-and-refusal-principles.md#experimental-refactorings), checked in the library, and the warning [`visible-outside-workspace`](correctness-and-refusal-principles.md#visible-outside-the-workspace): Python 2.
   The opt-in covers every refactoring there, Rename too.
