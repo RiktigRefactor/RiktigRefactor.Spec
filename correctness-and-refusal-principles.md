@@ -251,6 +251,7 @@ Code outside the workspace could use:
 
 A parameter counts like its function in the languages where a call can name it (C#, Python).
 A local variable never counts.
+An import is not a declaration, except in Python, where it binds a name in the module that others can import: removing it warns by the Python rule above.
 
 ## Trivia
 

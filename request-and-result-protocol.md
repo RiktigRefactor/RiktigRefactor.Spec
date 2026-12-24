@@ -28,11 +28,14 @@ Every location, including each of several in one request, takes `selectionPatter
 
 - For a range, it must match the whole selected text, from `start` to `end`.
 - For a cursor, it must match the whole token at the cursor (the one that the cursor is in or at the start of): an identifier, such as the name of the symbol or method, or a keyword, such as the `for` of the loop to unroll.
+  A cursor just after a name is not in it.
 - If it has a capturing group, the group is the thing acted on, and the two rules above apply to the group.
   The rest of the pattern is context that must surround it: `var (count) = 0;` matches only that `count`.
   A pattern with more than one capturing group is refused with `invalid-selection-pattern`, like one that is not a valid regular expression; use non-capturing `(?:…)` groups for anything else.
-- `.` also matches line breaks, and line breaks are matched as `\n`, so `var total.*return total;` can describe a long selection.
+- `.` also matches line breaks, so `var total.*return total;` can describe a long selection.
+- The pattern sees the file without its byte order mark, and with every line break of the language (`\r\n`, or a lone `\r` where that ends a line) as `\n`.
 - `^` and `$` match at the start and end of each line, and `\A` and `\z` (or the language's equivalents) at the start and end of the file.
+  JavaScript has neither, so there they are invalid, and `(?<![\s\S])` and `(?![\s\S])` do the same.
 - Each language uses its own regex engine.
 
 The tool checks `selectionPattern` before anything else, except whether the refactoring needs [`experimental`](correctness-and-refusal-principles.md#experimental-refactorings).

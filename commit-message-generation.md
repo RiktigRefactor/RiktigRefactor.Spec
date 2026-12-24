@@ -71,6 +71,7 @@ Behavior may change: relied on allowEvaluationOrderChanges.
 - The body names the refactoring in Title Case, as in the subject table's first column.
 - The `Refactor:` trailer is machine-readable.
   Reviewers or CI can replay the refactoring on the parent commit and confirm the diff matches exactly (`riktig-cs verify-commit <sha>`).
+  It leaves out the [`experimental`](correctness-and-refusal-principles.md#experimental-refactorings) opt-in, which changes no edit; whoever replays it gives the opt-in.
 - A [batch result](request-and-result-protocol.md#output) has one message for the whole batch, with one `Refactor:` trailer per applied action.
 - Tools warn when a working tree mixes a refactoring with other changes, and suggest committing them separately.
   A commit that mixes them is no longer `. r`.

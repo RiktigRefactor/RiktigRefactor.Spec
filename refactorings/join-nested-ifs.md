@@ -59,6 +59,7 @@ if (order != null && (order.IsLate || order.Total > limit))
 
 An `elif a:` with no `else` after it, whose body is only `if b:`, becomes `elif a and b:`.
 A body on the inner header's line stays on the joined header's line.
+Comment lines below the inner body that are indented as it is belong to the body, and stay with it.
 
 ## Safety argument
 
