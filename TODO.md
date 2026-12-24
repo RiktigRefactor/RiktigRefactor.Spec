@@ -113,10 +113,9 @@ Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split
 
 ## New refactoring: Reorder Parameters
 
-- [ ] Review and merge [Reorder Parameters](refactorings/reorder-parameters.md) for C# ([pull request 43](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/43)).
-- [ ] Implement it in Python next, then C++, Java and TypeScript; Rust and Go once their repos exist.
+- [ ] Implement [Reorder Parameters](refactorings/reorder-parameters.md) in Python next, then C++, Java and TypeScript; Rust and Go once their repos exist.
 - [ ] Spec: say what happens to arguments that are already named (C# leaves them in place when the call stays valid), and to by-reference arguments beside an `await` (C# does not name them, and refuses without `allowEvaluationOrderChanges`).
-- [ ] C#: check whether Convert Static Method to Instance Method is unsound, since its older `Independence` class takes struct `this`, primary constructor parameters and variables behind a `ref` or a span as unchanging (found by reading, not reproduced).
+- [ ] Review and merge the C# fix for Convert Static Method to Instance Method ([pull request 44](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/44)).
 - [ ] Later, if refusals turn out to be common: extract blocking arguments to locals automatically, as an opt-in.
 
 ## C#: correctness review
