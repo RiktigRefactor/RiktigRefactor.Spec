@@ -214,12 +214,6 @@ Leave these as they are.
 These are not one doc against another.
 They come from knowledge of the languages; no code was run.
 
-### F1. C# `for` and closures (high confidence)
-
-`R/unroll-loop.md:29` says that a C# `for` that declares its variable has a new variable per iteration.
-Only `foreach` does; a C# `for` shares one variable.
-No result is unsafe, since closures in a C# body are refused.
-
 ### F2. Rust module cycles (high confidence)
 
 `R/move-static-member.md:70` says that Rust forbids import cycles.

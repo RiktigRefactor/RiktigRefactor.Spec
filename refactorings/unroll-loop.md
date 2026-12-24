@@ -25,8 +25,11 @@ The loop variable is a single name (no destructuring).
 
 Each copy binds the loop variable the way the loop did, then runs the body unchanged:
 
-- Where the loop variable belongs to the enclosing scope and keeps its last value after the loop (Python, a C# or Java `for` whose variable is declared before the loop), each copy is preceded by an assignment to that same variable, so it exists afterwards with the last value, and closures in the body still share one variable.
-- Where each iteration has its own variable (C# `foreach` and a `for` that declares its variable, Java's enhanced `for`, TypeScript `for (const x of ...)` and `for (let ...)`, Go 1.22 and later, Rust), each copy is a block that declares a fresh variable, so a closure created in one copy captures that copy's variable:
+- Where the loop variable belongs to the enclosing scope and keeps its value after the loop, each copy is preceded by an assignment to that same variable, so it exists afterwards, and closures in the body still share one variable.
+  - A loop over values (Python `for`) leaves the variable with the last iteration's value, so nothing follows the last copy.
+  - A counting loop whose variable is declared before the loop (`int i; for (i = 0; i < 3; i++)`), or is a TypeScript `var`, ends when the update has made the condition false.
+    So an assignment of that value (`i = 3;`, not the last iteration's 2) follows the last copy.
+- Where each iteration has its own variable (C# `foreach`, Java's enhanced `for`, a C++ range-based `for`, TypeScript `for (const x of ...)` and `for (let ...)`, Go 1.22 and later, Rust), each copy is a block that declares a fresh variable, so a closure created in one copy captures that copy's variable:
 
 ```csharp
 // Before
@@ -36,6 +39,9 @@ foreach (var player in new[] { 1, 2 }) { Score(player); }
 { var player = 1; Score(player); }
 { var player = 2; Score(player); }
 ```
+
+- Where a counting `for` declares one variable that all its iterations share (C#, Java, C++), the copies are either blocks that each declare a fresh variable, or one block that declares the variable once and assigns it before each copy.
+  Both do the same, because the preconditions refuse a body that could tell one variable from several.
 
 Substituting the value for the variable is not the generated form: it changes behavior when the body assigns the variable, when a closure captures it, or when code after the loop reads it.
 
@@ -83,6 +89,8 @@ result += NAMES[points]
 - The iteration count is between 1 and the cap.
 - No `break` or `continue` (including labeled ones, and Go's `goto` to a label in the loop) targets the loop; `break` and `continue` of a loop nested in the body are fine.
 - The body does not assign the variable of a counting loop whose update reads it (for `for (i = 0; i < 3; i++)`, the next value depends on the body).
+  Nothing else that can run during a counting loop writes the variable either, such as a function that the body calls and that captured a variable declared before the loop.
+- The body of a counting loop that declares one variable for all its iterations (C#, Java, C++) does not take the variable's address or make a reference to it, which could outlive the iteration.
 - Repeating the body is valid: it contains nothing that is [separate at each place](../correctness-and-refusal-principles.md#separate-at-each-place), such as a C# lambda or a C++ `static` local.
   Other declarations that may appear only once in a scope (Python `global`/`nonlocal`, Go labels) are refused or put in per-copy blocks where the language allows it.
 - Re-indenting the body does not change it (see [Re-indenting](../correctness-and-refusal-principles.md#re-indenting)).

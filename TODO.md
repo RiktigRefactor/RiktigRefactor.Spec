@@ -19,9 +19,8 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/2026-12-22-spec-docs-consistency.md).
 
-- [ ] Other rules on the refactoring pages: D14, D16, D17, D24, F1, F2, F3, F4.
+- [ ] Other rules on the refactoring pages: D14, D16, D17, D24, F2, F3, F4.
 - [ ] Protocol, interfaces and wording: D12, D20, D21, D22, D23, D25, D28, D29.
-- [ ] `unroll-loop.md`: check that a counting `for` whose variable is declared before the loop leaves the right value (after `i < 3` it is 3, the unrolled form leaves 2).
 - [ ] `inline-function.md`: check whether copying a body with a C++ `static` local needs a refusal.
 
 Needs the owner's decision:
@@ -163,6 +162,8 @@ The verifier only checks what names bind to, so it can't see these.
 - [ ] Python and TypeScript: stop refusing `inspect.signature(f)` and `f.length` in Replace Parameter with Value and Extract Object from Arguments.
 - [ ] Move Static Member: refuse a member's own initializer that is not a constant.
   Java accepts `new` of a `java.*` class and arrays; Python accepts list, set and dict displays.
+- [ ] Java and C++ Unroll Loop: refuse a body with a lambda (Java also a method reference or a local or anonymous class).
+  Java shares one object for a lambda that captures nothing, so `list.get(0) == list.get(1)` goes from true to false.
 - [ ] C++ Move Static Member: refuse a value built through a user-defined conversion, or a constructor run as a conversion, even at compile time.
   The tool accepts any `constexpr`.
 - [ ] Language repos: Extract Constant accepts a slice of a mutable literal only in the forms that copy.
