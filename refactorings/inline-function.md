@@ -86,6 +86,7 @@ An argument that is already a variable of the caller with the parameter's name, 
 
 Arguments are evaluated once each, in their original order (see [correctness-and-refusal-principles.md](../correctness-and-refusal-principles.md#evaluation-order)).
 Where a language binds parameters only after evaluating every argument, an argument evaluated later must not be able to see the new local of an earlier one; new locals that are unused in the caller guarantee that.
+Where the language leaves the order of the arguments unspecified (C++, and Go operands that are not calls), the assignments to the new locals fix one, so refuse unless the arguments are [independent](../correctness-and-refusal-principles.md#evaluation-order) of each other.
 
 ## Verification
 
@@ -126,5 +127,6 @@ After the edits, besides the usual [verification](../correctness-and-refusal-pri
 - A mutable default, and a function whose defaults or code are replaced at run time.
 - A call at module level, and in a class body.
 - An argument that assigns a variable another argument uses (`:=`).
+- C++ arguments that both have side effects (refused).
 - Recursive functions: one level is inlined.
 - With `inlineAll`: a use that is not a call (refused); a docstring, and a comment that would not be copied (inlined, with `comment-lost`).

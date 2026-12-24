@@ -59,17 +59,6 @@ Suggested fix: state the warning once, for every refactoring that renames, remov
 
 Suggested fix: complete the protocol's list.
 
-### D14. C++ argument order in Inline Function (Likely)
-
-Raised: CPP-10 in [2026-12-03.md](2026-12-03.md).
-
-- `correctness-and-refusal-principles.md:96`: a refactoring may not "narrow or widen the set of allowed orders" unless the expressions are independent.
-- `R/inline-function.md:38,82` assigns the arguments to locals "in the order the call evaluates the arguments".
-  In C++ that order is unspecified, so this narrows it, and the page gives no independence rule.
-- Make method static (`:121-122`), Convert to instance method (`:139`) and Extract object from arguments (`:137-138`) all have the rule.
-
-Suggested fix: add it to Inline Function.
-
 ### D15. Experimental gate (Likely)
 
 - `correctness-and-refusal-principles.md:50-52`: "the CLI refuses it without `--experimental`", and the core set is exempt "in C# and Python".
