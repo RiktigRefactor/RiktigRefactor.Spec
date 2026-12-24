@@ -41,6 +41,7 @@ Needs the owner's decision:
 ## `--commit` follow-ups (Spec `commit-message-generation.md`; done in C# and Python on 2026-12-11)
 
 - [ ] Python: `--commit` must refuse when another source or build file of the workspace has uncommitted changes, as `commit-message-generation.md` says now and C# does.
+- [ ] C# and Python: use the prefix `! r`, and name the options in the body, when a result relies on an `allow…` option, as `commit-message-generation.md` says.
 - [ ] Exit status for `commit-failed`: the spec says only non-zero.
   C# uses 3, Python uses 2.
   Pick one and spec it (also how it sits with `status: success` in the JSON).
@@ -140,35 +141,7 @@ Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split
 
 ## New refactoring: Reorder Parameters
 
-Changes the order of a function's parameters, and updates every call in the workspace.
-Decided: each call site takes the first of these that applies, and either every edit is made or none is.
-
-1. Reorder the arguments, when every pair whose relative order flips is [independent](correctness-and-refusal-principles.md#evaluation-order).
-   Moving one argument past others flips it with each of them, not only with the one it swaps places with.
-1. Keep the arguments in their written order and name them, in languages where named arguments are evaluated in written order (C#, Python).
-   `M(A(), B())` becomes `M(a: A(), b: B())`.
-1. Reorder anyway, when the caller passes `allowEvaluationOrderChanges` (default `false`), with a warning at each call whose order may change.
-1. Refuse, reporting every blocking call, and suggest Extract Variable and `allowEvaluationOrderChanges`.
-
-C++ gets no exemption for its unspecified argument order: real programs depend by accident on the order their compiler chose.
-Dependent arguments are refused there without the option.
-
-For now, two expressions that can both throw are never independent, even if they would throw the same type and message.
-So `M(x.Name, y.Name)` is not reordered unless the tool proves that at least one of the reads cannot throw.
-
-- [ ] Spec: say in the evaluation-order principle that an order the language leaves unspecified (C++ arguments, Go operands that are not calls) is still treated as something the program may depend on, so changing the written order needs independence or the option.
-  Its present wording permits any reordering that keeps the set of allowed orders the same.
-- [ ] Spec: write `refactorings/reorder-parameters.md`, with a safety argument, allow-list preconditions, and required edge cases.
-  Cover at least:
-  - when named arguments can't be used: expanded C# `params`, Python `*args` and positional-only parameters, overrides whose parameter names differ, C# expression trees;
-  - implicit conversions, which run with their argument;
-  - overloads and signature clashes, including parameters of the same type, where a missed call would still compile;
-  - overrides and interface implementations, which must change together;
-  - uses of the function as a value (method groups, delegates, function pointers, callbacks), which can't be reordered at the call;
-  - optional and variadic parameters that must stay last, and Python defaults, which are evaluated in parameter order at `def` time;
-  - caller information, and a warning when the function is public.
-- [ ] Implement in C# and Python first, then C++, Java and TypeScript, which have no named arguments; Rust and Go once their repos exist.
-  Tests record the evaluation trace of every call shape, with and without the option.
+- [ ] Implement [Reorder Parameters](refactorings/reorder-parameters.md) in C# and Python first, then C++, Java and TypeScript; Rust and Go once their repos exist.
 - [ ] Later, if refusals turn out to be common: extract blocking arguments to locals automatically, as an opt-in.
 
 ## C#: correctness review
@@ -247,7 +220,7 @@ The verifier only checks what names bind to, so it can't see these.
 
 - [ ] Support older language versions, for recovering legacy code: Python before 3.5, and older versions of the languages other than Python.
 - [ ] Conditional compilation (`#if`, C++ preprocessor), on request.
-- [ ] Refactorings that remove `return`/`break`/`continue`/`await` from a selection, so Extract IIFE can proceed.
+- [ ] Refactorings that remove `return`/`break`/`continue`/`await` from a selection, so Extract IIFE can proceed (`return` only when the selection is not the function's tail).
 
 ## Process and tooling
 

@@ -2,7 +2,7 @@
 
 Every successful result includes a suggested commit message in [Arlo's Commit Notation](https://github.com/RefactoringCombos/ArlosCommitNotation).
 
-A refactoring done by a trusted automated tool is a provable refactoring, so the risk level is `.` and the intention is `r`:
+A refactoring done by a trusted automated tool is a provable refactoring, so the risk level is `.` and the intention is `r`, unless the result [relies on an `allow…` option](#results-that-rely-on-an-allow-option):
 
 ```text
 . r Rename `Order.Totl` -> `Order.Total`
@@ -37,6 +37,7 @@ Each tool chooses whether to include the namespace or package.
 | [Move Statement into Branches](refactorings/move-statement-into-branches.md) | ``Move Statement into Branches in `Order.Total` `` |
 | [Move Static Member](refactorings/move-static-member.md) | ``Move `Order.Tax` -> `Pricing.Tax` `` |
 | Remove Dead Assignment | ``Remove Dead Assignment `subtotal` in `Order.Total` `` |
+| [Reorder Parameters](refactorings/reorder-parameters.md) | ``Reorder Parameters of `Order.Quote` `` |
 | [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md) | ``Replace `Order.Sum` with `Order.Total` `` |
 | [Replace Parameter with Value](refactorings/replace-parameter-with-value.md) | ``Replace Parameter `rate` of `Order.Total` with Value`` |
 | [Return from Each Branch](refactorings/return-from-each-branch.md) | ``Return from Each Branch in `Order.Total` `` |
@@ -45,8 +46,25 @@ Each tool chooses whether to include the namespace or package.
 | [Split Variable](refactorings/split-variable.md) | ``Split Variable `tax` from `Order.Total.amount` `` |
 | [Unroll Loop](refactorings/unroll-loop.md) | ``Unroll Loop in `Order.Total` `` |
 
-Every subject starts with the prefix `. r` (unless the prefix is turned off, see below).
+Every subject starts with the prefix `. r`, or `! r` when the result relies on an `allow…` option (unless the prefix is turned off, see below).
 The body and trailers are as below.
+
+## Results that rely on an `allow…` option
+
+An option such as `allowEvaluationOrderChanges` or `allowDynamicAccess` lets the tool proceed where it cannot prove that behavior is preserved.
+A result that would have been refused without such an option is not a provable refactoring, so its prefix is `! r`:
+
+```text
+! r Reorder Parameters of `Order.Quote`
+
+Reorder Parameters across 3 files (5 references).
+Behavior may change: relied on allowEvaluationOrderChanges.
+```
+
+- This holds for every option whose name starts with `allow`, in every refactoring.
+- An option that was given but not needed changes nothing: the prefix stays `. r`.
+- The body names each option that the result relied on, and does not say "Behavior-preserving".
+- The body says so even when the prefix is turned off.
 
 ## Body and trailers
 

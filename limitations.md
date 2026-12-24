@@ -69,9 +69,16 @@ Code that depends on the exact text, such as tests that compare error messages, 
 Moving a member (Move Static Member, Convert Static Method to Instance Method) changes the type or module that reflection reports for it: C# `DeclaringType`, Java `getDeclaringClass()`, Python `__module__` and `__qualname__`, and stack traces.
 Python's `pickle` stores functions and classes by module and qualified name, so pickles written before the move may no longer load.
 
+## Extracted definitions: the qualified name changes
+
+A Python function or class that a selection defines has the new function in its `__qualname__` after Extract Non-capturing Lambda / IIFE or Extract Method: `decorate.<locals>.wrapper` becomes `decorate.<locals>._extracted1.<locals>.wrapper` or `extracted.<locals>.wrapper`.
+This includes one that the selection returns, as a decorator returns its wrapper.
+The name shows in `repr` and in the messages of exceptions; `functools.wraps` replaces it, before and after.
+`pickle` cannot find a name that holds `<locals>`, before or after.
+
 ## Changed signatures and external callers
 
-Make Method Static, Convert Static Method to Instance Method, and Extract Object from Arguments change a method's signature, and Move Static Member changes its location.
+Make Method Static, Convert Static Method to Instance Method, Extract Object from Arguments, and Reorder Parameters change a method's signature, and Move Static Member changes its location.
 The workspace is treated as the whole program: callers outside the workspace (other repositories, compiled binaries that are not rebuilt) are not updated.
 When the method is visible outside the workspace (public in a library, exported from a package), the tool reports a warning.
 

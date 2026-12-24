@@ -91,6 +91,7 @@ This includes a change that only reference identity shows, where the delegates s
 
 When an object is destroyed, disposed or collected changes.
 Deterministic destruction (C++ destructors, `using`, Python context managers) is behavior; garbage collection timing is a limitation.
+The storage of a local can also end earlier, and a C++ compiler can start or stop building a local in place as the function's result.
 
 ## When things run
 
@@ -106,6 +107,7 @@ An exception is raised at another point, has another type, or leaves variables i
 ### H-16: Suspension and concurrency
 
 Code moves across an `await`, a `yield`, or a lock, or a variable that another thread can write is read at another time.
+An `await` can also be added without being written: `return` with a value in a TypeScript async generator awaits it, and `return` without one does not.
 
 ## Where code lives
 

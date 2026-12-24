@@ -39,6 +39,8 @@ The parameters are the selection's inputs in the order the selection first uses 
 A local that has no value before the selection and that the selection assigns is not an input; where the language cannot declare it inside the new function and still assign it at the call, refuse.
 Writes are returned as in Extract IIFE: one value directly, several in the language's tuple, record or object form, and assigned at the call.
 A variable declared in the selection and used after it is handled as that language's Extract IIFE handles it.
+[A selection that returns](extract-iife.md#a-selection-that-returns) is accepted, called and refused as in Extract IIFE: the call is `return newName(...)`, or a bare call where that page says so, and the new function has the enclosing function's return type.
+That return type is part of what the selection mentions, below: its type parameters become the new function's own, and the selection is refused when the type cannot be named at the new place.
 Parameter and return types are written out; the new function has no default values, attributes, decorators or annotations beyond them, so declaring it evaluates nothing.
 
 The function is declared immediately after the enclosing member or top-level function, with the same indentation, separated by one blank line.
@@ -95,6 +97,7 @@ Parameters are passed by value or by reference following the same rules as Extra
 - The new function is `constexpr` when the enclosing function is `constexpr` or a lambda, and `consteval` when it is `consteval`; otherwise a constant initialization could silently become a dynamic one.
 - Templates: template parameters of the enclosing function that the selection mentions become template parameters of the new function, named explicitly at the call; a member of a class template is a member of the template, defined with the same template header.
 - The return type is written out, or deduced as Extract IIFE's lambda deduces it; the definition comes before the call, so a deduced type is known there.
+  For a selection that returns it is always written out.
 - Refuse when the selection needs access the new function does not have: the enclosing function is a `friend` of a class whose non-public members the selection uses.
 
 ### Java
@@ -234,7 +237,7 @@ Type parameters the selection mentions, of the enclosing function or of the rece
 *What changes:* the selected code runs inside a new function, called where the selection was, once for each time the selection would have run.
 
 1. *Same as Extract IIFE.*
-   Inputs are copied in and writes copied out exactly as Extract IIFE does, so its arguments for order and count, values inside, values after, operations and use of the result hold unchanged.
+   Inputs are copied in and writes copied out exactly as Extract IIFE does, so its arguments for order and count, values inside, values after, operations, use of the result and the end of the function hold unchanged.
    Where the new function is an instance method, `this` is the same object or the same variable, not a copy.
 1. *It exists when it is called.*
    The function is declared where the language has made it before the enclosing function can run, and declaring it runs no code: it has no defaults, decorators or initializers, and calling it initializes no type that the enclosing function had not.
@@ -263,7 +266,8 @@ Type parameters the selection mentions, of the enclosing function or of the rece
 - Python: a star import in either direction, `__all__`, a mangled name, a method's `self`, and a nested function reading a variable of its enclosing function.
 - TypeScript: a method called with another `this`, a `#` member, a generic class, a decorated class, a script file, and a selection that returns `this`.
 - C++: a `noexcept` enclosing function with a handler around the selection, a `constexpr` one used in a constant initializer, a `const` member, a member defined in a header, and a base class that declares the name.
-- Every refusal case of Extract IIFE that this page does not lift, run through Extract Method too.
+- A selection that returns, where only the return type mentions a type parameter or a local type.
+- Every edge case of [Extract IIFE](extract-iife.md#edge-cases-that-must-be-handled-tests-required), and every refusal case of it that this page does not lift, run through Extract Method too.
 
 ## Refusal reasons
 
