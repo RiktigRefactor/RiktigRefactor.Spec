@@ -45,6 +45,7 @@ From the decisions:
 - [ ] [`additionalOccurrences`](request-and-result-protocol.md#several-locations), with its [flags](library-cli-mcp-and-editor-interfaces.md#several-locations) and [labeled markers](test-case-format.md#labeled-markers): TypeScript, C++, Python 2 (Extract Variable); C# for Extract Variable, and for occurrences in other files in Extract Constant.
 - [ ] [`llms.txt`](ai-agent-support.md#llmstxt), and the table of [when-and-why.md](refactorings/when-and-why.md#by-goal) in `SKILL.md`: Python 2.
 - [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks that still use `-main.N` (C#, Python, TypeScript, C++), and in Java, which uses `-preview.N`.
+  Switch right after a version bump, because `-ci.9` sorts before `-main.8` of the same version.
 - [ ] Python: accept recorded text that spans lines inside a string (Consolidate, Move Statement into Branches, Split, Join), and a one-line branch that gets no copy (Move Statement into Branches).
 
 Shared rules, to audit in every refactoring:
