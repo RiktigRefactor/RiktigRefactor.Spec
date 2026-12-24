@@ -73,7 +73,7 @@ Only a failure that no precondition explains is refused with `internal-verificat
 
 ## Caller information
 
-Some features pass a value taken from the source text at a call site: C# `[CallerFilePath]`, `[CallerMemberName]` and `[CallerArgumentExpression]`, C++ `__FILE__`, `__func__` and `std::source_location`, and their equivalents.
+Some features pass a value taken from the source text at a call site: C# `[CallerFilePath]`, `[CallerMemberName]` and `[CallerArgumentExpression]`, C++ `__FILE__`, `__func__`, and the file and function name of `std::source_location`, and their equivalents.
 A refactoring that moves or rewrites code can change those values.
 
 Every refactoring except [Rename](refactorings/rename.md), which changes names by design (see [limitations.md](limitations.md)), takes the option `allowCallerInfoChanges` (optional, default `false`), though its page does not list it.
@@ -81,7 +81,7 @@ Without it, the tool refuses when such a value would change, and the refusal sug
 With it, the tool proceeds and reports a warning at each affected call.
 A page mentions the option only for an exception.
 
-Line numbers are not covered: see [limitations.md](limitations.md#line-numbers-change).
+Line numbers, and the column of `std::source_location`, are not covered: see [limitations.md](limitations.md#line-numbers-change).
 
 ## Dynamic access by name
 

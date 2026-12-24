@@ -3,7 +3,7 @@
 (In C#, also called "extract static lambda".)
 
 Wrap a selected expression or sequence of statements in an immediately-invoked function.
-Variables the code would capture from the surrounding scope are passed in as parameters instead, so the function captures nothing (except `this` in C++, see below).
+Variables the code would capture from the surrounding scope are passed in as parameters instead, so the function captures nothing (except `this` in C++ and TypeScript, see below).
 
 ## Input
 
@@ -69,13 +69,14 @@ int total = ((IntBinaryOperator) (price, qty) -> price * qty).applyAsInt(price, 
 
 The interface is a `java.util.function` type only when its parameter and return types match exactly, without boxing (`Function`, `Supplier` and `BiFunction` for reference types; `IntUnaryOperator`, `DoubleSupplier`, `ToIntFunction` and the like for primitives) and the selection throws no checked exception.
 Boxing would change `==` on the parameters and could add a `NullPointerException` on unboxing.
-Refuse an expression that is a call or field access whose erased declared type is not a subtype of the expression's erased type (a generic `list.get(0)`): returning it from the function adds a cast that the original did not have, and that throws on heap pollution.
-Otherwise the tool declares a local interface immediately before the enclosing statement, with exact types and a `throws` clause listing the checked exceptions the selection can throw:
+In every other case the tool declares a local interface immediately before the enclosing statement, with exact types and a `throws` clause listing the checked exceptions the selection can throw:
 
 ```java
 interface Extracted1 { double apply(double price, int qty) throws IOException; }
 double total = ((Extracted1) (price, qty) -> price * read(qty)).apply(price, qty);
 ```
+
+With either interface, refuse an expression that is a call or field access whose erased declared type is not a subtype of the expression's erased type (a generic `list.get(0)`): returning it from the function adds a cast that the original did not have, and that throws on heap pollution.
 
 Writes to more than one outer variable are returned in a local record and assigned back:
 

@@ -20,7 +20,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/2026-12-22-spec-docs-consistency.md).
 
 - [ ] Other rules on the refactoring pages: D16.
-- [ ] Protocol, interfaces and wording: D22, D23, D29.
+- [ ] Protocol, interfaces and wording: D22, D23.
 
 Needs the owner's decision:
 
@@ -193,7 +193,7 @@ The verifier only checks what names bind to, so it can't see these.
 
 ## Other languages and repos
 
-- [ ] RiktigRefactor.Rust and .Go: create repos (see decisions); implement Rename, Extract IIFE, Make Method Static, Move Static Member, Move Static Method to Instance Method, and Extract Object from Arguments.
+- [ ] RiktigRefactor.Rust and .Go: create repos (see decisions); implement Rename, Extract IIFE, Make Method Static, Move Static Member, Convert Static Method to Instance Method, and Extract Object from Arguments.
 - [ ] RiktigRefactor.VSCode: thin client over each language server; code actions, disabled actions with reasons, refactor preview, "Riktig Rename" command.
 - [ ] Add the Dependabot auto-merge workflow to Python, and to VSCode once it has CI.
   It must merge only after the required checks pass.

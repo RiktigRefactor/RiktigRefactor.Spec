@@ -40,7 +40,7 @@ Code moved into a new function calls it by name, which such a copy may not find.
 
 ## Line numbers change
 
-Refactorings add, remove and move lines, so line numbers seen at run time can differ: C# `[CallerLineNumber]`, C++ `__LINE__` and `std::source_location`, Python traceback and `inspect` line numbers, and their equivalents in other languages.
+Refactorings add, remove and move lines, so line numbers seen at run time can differ: C# `[CallerLineNumber]`, C++ `__LINE__` and the line and column of `std::source_location`, Python traceback and `inspect` line numbers, and their equivalents in other languages.
 The tool does not account for code that depends on them, and does not refuse or warn, with or without [`allowCallerInfoChanges`](correctness-and-refusal-principles.md#caller-information).
 This includes what is keyed on a line or a frame: Python `warnings` (`stacklevel`, and the filter that shows a warning once per line) and `logging` (`stacklevel`, `funcName`).
 

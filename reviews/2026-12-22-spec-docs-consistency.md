@@ -118,18 +118,6 @@ Suggested fix: limit the round trip to supported forms, or widen Convert.
 
 Suggested fix: decide whether it is planned, and make all three say so.
 
-### D29. Smaller wording conflicts
-
-- Real: `R/extract-iife.md:6` says the function "captures nothing (except `this` in C++", but TypeScript also takes `this` from outside (`:95`).
-- Real: `R/extract-iife.md:73` "Otherwise the tool declares a local interface" now follows a refusal (`:72`), not the condition it belongs to (`:70`).
-- Possible: `std::source_location` is caller information in `correctness-and-refusal-principles.md:77` (refuse) and a line number in `limitations.md:42` (ignore).
-  Neither says how to split its fields.
-- Possible: `R/rename.md:34-35` keeps implicit names that a program can observe, but `:105` and `limitations.md:26` let an inferred JavaScript `.name` change.
-- Real: `R/rename.md:84` shows the Unicode-escape example as a plain `a`; the escape was lost.
-- Names vary: "Convert static method to instance method" is "Move static method to instance method" in `TODO.md:65-71`.
-- Four pages recommend Inline Variable, and one of them also recommends Remove dead assignment: `R/return-from-each-branch.md:7`, `R/replace-parameter-with-value.md:14`, `R/split-variable.md:30` and `R/inline-function.md:43`.
-  Neither has a page.
-
 ## Harmless restatement
 
 Leave these as they are.

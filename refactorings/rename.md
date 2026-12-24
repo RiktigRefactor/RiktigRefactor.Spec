@@ -40,6 +40,7 @@ C# examples:
 - A `[DllImport]` method with no `EntryPoint`: renaming `strlen` writes `[DllImport("c", EntryPoint = "strlen")]`, so the native function called stays the same.
   The attribute can be on another part of a partial method than the cursor, or on an accessor, whose name comes from the property: refuse where the entry point can't be written.
 
+An inferred `.name` of a JavaScript function or class is not kept this way: it changes, which is a limitation (see [TypeScript](#typescript)).
 This differs from names captured as strings (`nameof` and similar), which change on purpose (see [limitations.md](../limitations.md)).
 
 Conflict repairs that insert casts are never accepted: the tool refuses instead.
@@ -81,7 +82,7 @@ Behavior can therefore change only through something that depends on spelling:
 
 ### Java
 
-- Spelling: keywords and reserved names (`_`, `var`, `record`, `yield`, `sealed`, `permits` where they are restricted) are refused as new names; references written with Unicode escapes (`a`) are found and rewritten.
+- Spelling: keywords and reserved names (`_`, `var`, `record`, `yield`, `sealed`, `permits` where they are restricted) are refused as new names; references written with Unicode escapes (`\u0061` for `a`) are found and rewritten.
 - Obscuring: a variable takes precedence over a type or package with the same simple name, so renaming a local to `Math` makes `Math.max(...)` refer to the local.
   The re-binding check covers qualifiers as well as simple names.
 - A lambda body cannot redeclare an enclosing local, but an anonymous or local class can shadow one; renames that make a lambda parameter collide are refused, and shadowing in classes goes through the capture check.
