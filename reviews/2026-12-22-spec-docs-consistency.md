@@ -214,12 +214,6 @@ Leave these as they are.
 These are not one doc against another.
 They come from knowledge of the languages; no code was run.
 
-### F4. Mutating a grouped struct parameter
-
-Raised: CS-6 in [2026-12-03.md](2026-12-03.md).
-
-`R/extract-object-from-arguments.md:112-114` doesn't cover a mutating method called on a grouped struct parameter.
-
 ## Coverage
 
 Read in full:

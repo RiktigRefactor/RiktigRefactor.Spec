@@ -112,6 +112,8 @@ Go copies the fields into locals with the parameters' names, so the body is unch
 Where the language has no destructuring parameter (C#, Java, C++, Python), references to a grouped parameter become member accesses on the new parameter (`price` becomes `line.Price`).
 The object is created fresh at every call and is immutable, so a member access always gives the value the parameter had.
 If the body assigns a grouped parameter, takes its address, or passes it by reference, that parameter is instead copied into a local with its name at the start of the body.
+So is a C# struct parameter that the body can change in place: it assigns a field or property of it, or calls a member on it that is not `readonly`.
+Through the new parameter, `line.Counter.Bump()` would change a copy that the property returns, and the change would be lost.
 
 ## Algorithm (normative outline)
 
@@ -163,6 +165,7 @@ Each call site's grouped arguments move into the construction expression, which 
 - Non-contiguous grouped parameters with side-effecting arguments in between; tests record the trace.
 - C# named arguments and Python keyword arguments written out of declaration order.
 - Optional parameters omitted at some call sites and given at others; TypeScript `undefined` passed explicitly.
+- A body that calls a mutating method on a grouped struct parameter and then reads it (C#).
 - A body that assigns a grouped parameter; a lambda in the body that captures one.
 - Overrides and interface implementations changed together.
 - An existing overload that a rewritten call, or another call, would now select.
