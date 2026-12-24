@@ -157,7 +157,7 @@ Measured 2026-12-24.
   - TypeScript: a single executable that includes `typescript`.
   - Python and Python 2: an executable with an embedded interpreter, which asks the project's own Python for what depends on its version; Python takes it from the interpreter that runs the tool today.
   - C++: check on a clean machine that the release archives run.
-- [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; turn on PyPI publishing for Python; publish Java to Maven Central.
+- [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; set up PyPI trusted publishing for Python (project `riktigrefactor`, workflow `publish.yml`, environment `pypi`), without which a manual Python publish fails at PyPI and makes no GitHub release; publish Java to Maven Central.
 - [ ] Release automation as [the spec describes](testing-releases-and-telemetry.md#releases): an AI drafts the release and its notes, and a person approves it.
 
 ## Dependabot auto-merge
