@@ -43,7 +43,7 @@ GitHub Actions on every commit: build, full test suite, naive-implementation mut
   It flags commits whose prefix doesn't match the change, and anything that looks like an incompatible protocol change.
   A person reviews the draft, edits it if needed, and approves it; only then is it published.
 - A release is promoted when it passes the full edge-case suite plus a fuzzing threshold on the corpus with zero correctness failures (threshold defined per language once fuzzing is running).
-- Packaging uses each ecosystem's native tooling (NuGet/dotnet tool, PyPI, vcpkg/Conan/Homebrew, VS Code Marketplace).
+- Packaging uses each ecosystem's native tooling (NuGet/dotnet tool, npm, PyPI, vcpkg/Conan/Homebrew, VS Code Marketplace); [Naming](library-cli-mcp-and-editor-interfaces.md#naming) has the package names.
 
 ## Telemetry
 

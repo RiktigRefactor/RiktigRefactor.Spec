@@ -86,14 +86,6 @@ Why it matters: the update check wouldn't recognize a `-ci` build.
 
 Suggested fix: choose one format, and use it in both.
 
-### D20. npm (Real)
-
-- `library-cli-mcp-and-editor-interfaces.md:139-143` describes "the npm launcher of each tool" and `npm install --global riktig-cs`.
-- The naming table in the same file (`:11-16`) and the packaging list (`testing-releases-and-telemetry.md:46`) don't mention npm.
-- The table also has no TypeScript row (`riktig-ts` appears in `perf/README.md:62`), no Rust or Go, and Java is "[TBD]".
-
-Suggested fix: complete the table, and have the packaging list link to it.
-
 ### D22. Several locations in one request (Possible)
 
 - `request-and-result-protocol.md:25` mentions "each of several in one request" but shows only a single `location`.

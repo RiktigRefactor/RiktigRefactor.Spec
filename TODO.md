@@ -20,7 +20,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/2026-12-22-spec-docs-consistency.md).
 
 - [ ] Other rules on the refactoring pages: D16.
-- [ ] Protocol, interfaces and wording: D20, D22, D23, D29.
+- [ ] Protocol, interfaces and wording: D22, D23, D29.
 
 Needs the owner's decision:
 

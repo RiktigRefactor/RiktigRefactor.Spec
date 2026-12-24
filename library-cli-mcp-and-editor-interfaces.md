@@ -8,12 +8,14 @@ The test suite runs through the library; a small set of integration tests covers
 
 Pattern: `RiktigRefactor.{Language}`, matching the repo names, adapted to each ecosystem's conventions.
 
-| Language | Library | Tool (CLI + MCP) |
-| --- | --- | --- |
-| C# | NuGet `RiktigRefactor` | dotnet tool `RiktigRefactor.CSharp.Tool`, command `riktig-cs` |
-| Python | PyPI `riktigrefactor`, import `riktigrefactor` | same package, command `riktig-py` |
-| C++ | `riktigrefactor` (vcpkg, Conan) | binary `riktig-cpp` (Homebrew, release binaries) |
-| Java | [TBD] | riktig-java |
+| Language | Library | Tool (CLI + MCP) | Tool on npm |
+| --- | --- | --- | --- |
+| C# | NuGet `RiktigRefactor` | dotnet tool `RiktigRefactor.CSharp.Tool`, command `riktig-cs` | `riktig-cs` |
+| Python | PyPI `riktigrefactor`, import `riktigrefactor` | same package, command `riktig-py` | `riktig-py` |
+| TypeScript | npm `riktig-ts` | same package, command `riktig-ts` | `riktig-ts` |
+| C++ | `riktigrefactor` (vcpkg, Conan) | binary `riktig-cpp` (Homebrew, release binaries) | no |
+| Java | [TBD] | release jar, command `riktig-java` | no |
+| Rust, Go | [TBD] | [TBD] | [TBD] |
 
 Reserve the `RiktigRefactor.*` prefix on NuGet.
 
@@ -136,7 +138,7 @@ An agent that has no skill for the tool may not know to use it, or to run `skill
 
 ## Newer versions
 
-The npm launcher of each tool tells the caller when npm has a newer version of it.
+The npm launcher of each tool that is [on npm](#naming) tells the caller when npm has a newer version of it.
 It asks the registry for the package's dist-tags while the tool runs, and after the tool exits it writes one line to stderr:
 
 ```text
