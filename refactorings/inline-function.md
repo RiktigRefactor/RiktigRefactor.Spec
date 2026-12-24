@@ -55,6 +55,8 @@ An argument that is already a variable of the caller with the parameter's name, 
 - Its body is **simple**: a single `return` of a value, or statements followed by one `return` of a value at the end.
   No early `return`, no `yield` or `await`, and no non-local control flow out of the body.
 - The body creates no closure (lambda, nested function, local class, or lazily evaluated generator) that would capture the caller's variables instead of the function's own.
+- The body contains nothing that is [separate at each place](../correctness-and-refusal-principles.md#separate-at-each-place).
+  A C++ `static` local or a Rust `static` item keeps one value for all calls, and the copy would have a value of its own, which the calls that are not inlined do not share.
 - The body does not observe which function it runs in: frame or stack inspection, the function's own name, `this`, or `super`.
 - Every local of the body that is not a parameter is assigned before each use on every path.
   A call inlined in a loop, or twice in one caller, would otherwise see the value from earlier where the function would raise or see nothing.
@@ -117,6 +119,7 @@ After the edits, besides the usual [verification](../correctness-and-refusal-pri
 - A local assigned on only some paths, inlined into a loop.
 - A closure in the body that captures a parameter, inlined into a loop.
 - A call that can run before the function is defined.
+- A C++ `static` local in the body, with a call that is inlined and one that is not (refused).
 - A mutable default, and a function whose defaults or code are replaced at run time.
 - A call at module level, and in a class body.
 - An argument that assigns a variable another argument uses (`:=`).

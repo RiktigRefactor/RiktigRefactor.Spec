@@ -21,7 +21,6 @@ Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/20
 
 - [ ] Other rules on the refactoring pages: D14, D16, D17, D24, F2, F3, F4.
 - [ ] Protocol, interfaces and wording: D12, D20, D21, D22, D23, D25, D28, D29.
-- [ ] `inline-function.md`: check whether copying a body with a C++ `static` local needs a refusal.
 
 Needs the owner's decision:
 
