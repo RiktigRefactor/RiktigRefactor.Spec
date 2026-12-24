@@ -72,7 +72,8 @@ Behavior may change: relied on allowEvaluationOrderChanges.
 - The body names the refactoring in Title Case, as in the subject table's first column.
 - The `Refactor:` trailer is machine-readable, with one format for every refactoring and language: the refactoring, the language, the location, and the request's [`options`](request-and-result-protocol.md) as JSON on one line.
   The location is the file, relative to the workspace root and with `/`, then `:line:column`, and `-line:column` for the end of a selection.
-  The JSON has sorted keys and no spaces, and is left out when there are no options.
+  The JSON holds the options that the request gave, with sorted keys, no spaces outside strings, and only the escapes that JSON requires, so `é` and `<` stay as they are.
+  It is left out when there are no options.
   Names in it are as the request gave them; qualified names are in the subject.
   Reviewers or CI can replay the refactoring on the parent commit and confirm the diff matches exactly (`riktig-cs verify-commit <sha>`).
   It leaves out the [`experimental`](correctness-and-refusal-principles.md#experimental-refactorings) opt-in, which changes no edit; whoever replays it gives the opt-in.
