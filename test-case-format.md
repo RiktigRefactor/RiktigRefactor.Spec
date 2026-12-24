@@ -43,6 +43,12 @@ The refactoring is the one named by the case's directory (e.g. `rename/`).
   A file belongs to the project named by the first segment of its path in `input/` and `expected/` (e.g. `input/Lib/Base.cs`).
   Without `projects`, all files form one project.
 - `warnings` (optional): warning codes the refactoring must report.
+- `workspace` (optional): the build file that the case is loaded from, such as a `tsconfig.json` under another name.
+- `links` (optional): symbolic links to make before the case runs, from the path of each link to the directory it leads to.
+- `run` (optional): the file that the case runs, when it is not the one the runner would take.
+- `nodeArguments` (optional, TypeScript): arguments for Node.js before that file.
+- `hasErrors` (optional, default `false`): `true` for a program that has compile errors on purpose (see [A workspace that compiles](correctness-and-refusal-principles.md#a-workspace-that-compiles)); the runner requires the others to have none.
+  Each language repo says how its runner reads these last five.
 - `spec`: language-specification sections the case covers.
 - `notes` (optional): why the case exists.
 
