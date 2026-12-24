@@ -35,7 +35,7 @@ def room(w, h):
     return (width * height) * 2
 ```
 
-1. Each argument is assigned to a new local named after its parameter, in the order the call evaluates the arguments.
+1. Each argument is assigned to a new local named after its parameter, with the parameter's declared type where the language has one, in the order the call evaluates the arguments.
    A parameter that the call leaves to its default gets the default, after the arguments.
 1. The body's statements before its `return` follow, re-indented.
 1. The returned expression replaces the call, in parentheses where precedence needs them.
@@ -62,6 +62,11 @@ An argument that is already a variable of the caller with the parameter's name, 
   A call inlined in a loop, or twice in one caller, would otherwise see the value from earlier where the function would raise or see nothing.
 - Leaving the function runs no code of its own, since in the caller it would run later, when the caller's block ends.
   Refuse when a local of the body or a parameter is a `using` declaration (C#, TypeScript), or has a non-trivial destructor (C++) or drop glue (Rust), and when the body has a Go `defer`.
+- Where the language converts a returned value to the function's return type, the returned expression has exactly that type already.
+  Otherwise the call's place would get a value of another type, which can choose another overload, operator or conversion.
+- The body means the same outside the function: it uses no type parameter of the function or its container, everything it uses can be accessed from the call, and arithmetic is checked, or not, as in the caller (C# `checked`).
+- The function's declaration adds nothing to a call: no lock (`synchronized`), and no C++ `noexcept` unless nothing in the body can throw, since an exception that ended the program would reach the caller's handlers.
+- When the call is in another type or module than the function, the call does not start any static initialization of the function's container that can be observed (see [Move Static Member](move-static-member.md#initialization)).
 - With `inlineAll`, deleting the definition has no effect of its own: nothing it evaluates when it is defined (decorators, defaults, annotations) can be observed, and nothing else refers to it.
 
 ### The call
@@ -124,6 +129,9 @@ After the edits, besides the usual [verification](../correctness-and-refusal-pri
 - A call that can run before the function is defined.
 - A C++ `static` local in the body, with a call that is inlined and one that is not (refused).
 - A C# `using` declaration, a C++ local with a destructor and a Go `defer` in the body, with an effect after the call (refused).
+- A returned expression whose type differs from the return type, with an overloaded function around the call (refused).
+- A function in a class whose static initializer has an effect, called from another class (refused).
+- A C++ `noexcept` function whose body throws, with a handler around the call (refused).
 - A mutable default, and a function whose defaults or code are replaced at run time.
 - A call at module level, and in a class body.
 - An argument that assigns a variable another argument uses (`:=`).

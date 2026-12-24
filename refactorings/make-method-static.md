@@ -143,6 +143,8 @@ Nullable-reference annotations (C#), `@NonNull` (Java), type hints (Python) and 
   Java unbound references (`Order::total`) and Go method expressions are rewritten, since they already take the receiver first.
 - Every call site's receiver is provably non-null where the language requires it (above).
 - The body does not use `base`/`super` (a static method cannot), Python zero-argument `super()` or `__class__`, or TypeScript `this` as a type (`this` return types).
+- No lock is tied to the receiver: a Java `synchronized` method, or a C# one with `[MethodImpl(MethodImplOptions.Synchronized)]`, locks the object, and a static one would lock the class.
+- C#: the type is not a struct with a static constructor: calling a static method runs it, and a call on a `default` value may not have.
 - Java: the body does not create inner-class instances that need the enclosing instance (`new Inner()`), and does not use `Outer.this` except for the receiver itself.
 - C++: no pointer to the member function (`&Order::total`), whose type would change; no `volatile` or ref-qualified (`&&`) member function; no call site whose receiver is a prvalue when the method is non-`const`.
 - C#: a struct receiver passed as `ref` must be a mutable variable at every call site (not a `readonly` field, an `in` parameter, or a temporary), because the original call operated on a copy in those cases and `ref` would not.

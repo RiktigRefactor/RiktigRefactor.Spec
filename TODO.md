@@ -163,6 +163,10 @@ The verifier only checks what names bind to, so it can't see these.
   Java accepts `new` of a `java.*` class and arrays; Python accepts list, set and dict displays.
 - [ ] Java and C++ Unroll Loop: refuse a body with a lambda (Java also a method reference or a local or anonymous class).
   Java shares one object for a lambda that captures nothing, so `list.get(0) == list.get(1)` goes from true to false.
+- [ ] Java Convert Static Method to Instance Method and Inline Function: refuse when the call no longer starts an observable static initializer of the method's class.
+  Both drop a `static { ... }` that prints.
+- [ ] C# Convert Static Method to Instance Method (static constructors) and both C# conversions between static and instance (`MethodImplOptions.Synchronized`): check that they refuse; the planners have no check for either.
+- [ ] C++ Inline Function: check that a `noexcept` function whose expression can throw is refused; the code has no check for it.
 - [ ] C++ Move Static Member: refuse a value built through a user-defined conversion, or a constructor run as a conversion, even at compile time.
   The tool accepts any `constexpr`.
 - [ ] Language repos: Extract Constant accepts a slice of a mutable literal only in the forms that copy.

@@ -174,6 +174,8 @@ Adding a member to `T` can change code that never called the moved method:
 - The method's type parameters, if any, are used as `T`'s type arguments in order (`static <E> E first(Box<E> b)` becomes `E first()` on `Box<E>`); any other use of type parameters is refused.
 - Every call site can access the method on `T` with its current accessibility, and the body does not use anything the new location cannot access.
 - No reference the tool cannot see statically (reflection, `getattr`, computed keys; see [limitations.md](../limitations.md)).
+- Calls no longer use the method's old container, and use `T` instead, so neither may have static initialization that can be observed, by the rules of [Move Static Member](move-static-member.md#initialization).
+- No lock is tied to the old container: a Java `static synchronized` method, or a C# one with `[MethodImpl(MethodImplOptions.Synchronized)]`, locks the class, and an instance method would lock the object.
 - Python: the function is defined once, at module level, in the same module as `T`, and before `T`'s class statement, so no call can run before the function exists (a call that raised `NameError` must not start working).
   Every call passes the receiver as its first positional argument, with no `*` or `**` arguments, and binds to the parameters without a `TypeError` (whose message would now name `T.f`); an implementation may refuse a reference that is not a call.
 - Python: nothing in the definition behaves differently in a class body: decorators, annotations, type parameters and non-constant defaults (evaluated where the function is defined, now in the class scope), private names (`__x`, which the class mangles), and zero-argument `super()` or `__class__`.
@@ -196,4 +198,5 @@ Adding a member to `T` can change code that never called the moved method:
 - Rust: `&self`, `&mut self`, `self` by value, `Box<Self>`; a trait method of the same name in scope; module-private items used in the body.
 - Generic method over a generic `T`.
 - Function references in Java, Python, Go (rewritten) and C#, TypeScript (refused).
+- An old container whose static initializer or static constructor has an effect (Java, C#); a `synchronized` method (refused).
 - Recursive calls in the body (`Total(order.Next, qty)` becomes `order.Next.Total(qty)`, under the same null rule).
