@@ -40,7 +40,7 @@ Needs the owner's decision:
 ## `--commit` follow-ups (Spec `commit-message-generation.md`; done in C# and Python on 2026-12-11)
 
 - [ ] Python: `--commit` must refuse when another source or build file of the workspace has uncommitted changes, as `commit-message-generation.md` says now and C# does.
-- [ ] C# and Python: use the prefix `! r`, and name the options in the body, when a result relies on an `allow…` option, as `commit-message-generation.md` says.
+- [ ] Review and merge the pull requests for the prefix `! r`: [C# 42](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/42) and [Python 54](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/54).
 - [ ] Exit status for `commit-failed`: the spec says only non-zero.
   C# uses 3, Python uses 2.
   Pick one and spec it (also how it sits with `status: success` in the JSON).
