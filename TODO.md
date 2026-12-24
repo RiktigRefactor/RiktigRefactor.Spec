@@ -161,6 +161,20 @@ TypeScript:
 - [ ] Fork these projects into `RiktigRefactor-Corpus` (cloud sessions can't fork) and change `repo` in each `perf/config.json`: `jbogard/MediatR` and `Radarr/Radarr` (C#), `cheeriojs/cheerio` and `date-fns/date-fns` (TypeScript), `jbeder/yaml-cpp` and `abseil/abseil-cpp` (C++), `hamcrest/JavaHamcrest` and `apache/lucene-solr` (Java), `python-pendulum/pendulum` (Python).
 - [ ] Python: a project of 100,000 lines; every one tried refuses the rename (see the Python `TODO.md`).
 
+## CI performance
+
+Measured 2026-12-24.
+
+- [ ] TypeScript: move Build and Test from `ubuntu-slim` to `ubuntu-latest`; on one commit `./build-and-test` took 547 s on slim and 232 s in Publish on `ubuntu-latest`, and slim has hit its 15-minute limit.
+- [ ] Python: run pytest in parallel with `pytest-xdist` (locally, `-n 4` took 245 s instead of 467 s).
+- [ ] Every repo: stop running Build and Test twice for one commit (`push` and `pull_request`), and cancel superseded runs on branches other than `main`.
+  A cancelled check does not count as passed in Dependabot auto-merge.
+- [ ] C++: key the static LLVM cache on the LLVM version and fetch script, not all of `.mise.toml`.
+- [ ] C++: run `clang-tidy` in parallel (`run-clang-tidy`), and try a compiler cache.
+- [ ] Every repo: set `timeout-minutes` on the jobs that lack it.
+- [ ] C#, Java and TypeScript: publish without running `build-and-test` again after Build and Test passed on the same commit.
+- [ ] Fix the flaky TypeScript update-check tests.
+
 ## Releases
 
 - [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; turn on PyPI publishing for Python; publish Java to Maven Central.
@@ -188,7 +202,6 @@ TypeScript:
 
 - [ ] Delete the leftover branch `tmp-dotnet-windows` in RiktigRefactor.Python (cloud sessions get HTTP 403).
 - [ ] Skills to write: the test-case format, with `RIKTIG_WRITE_EXPECTED=1` and what `./tidy-code` deletes; cloud .NET setup without `mise`; `cpp-libtooling`; `maven-projects`; `node-projects`; `spec-authoring`, with a link check; `cloud-session-pr`; testing code that calls git; adding a CLI flag to many refactorings; adopting the conventions in a new repo.
-- [ ] TypeScript: the `ubuntu-slim` CI job takes 8.5 to 11 minutes of its 15-minute limit.
 - [ ] Put the link-check command, and how to read CI logs without signing in, in the AGENTS.md files.
 - [ ] A default license (MIT) for the project, so that new-repo-setup doesn't ask.
 - [ ] Keep the shared skills in sync across repos with a submodule or a script, instead of copies.
