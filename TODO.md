@@ -5,14 +5,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 ## Decisions needed
 
-Language repos:
-
-- [ ] Python: whether to keep assuming that a name computed at run time does not reach a module global through a module object ([its limitations](https://github.com/RiktigRefactor/RiktigRefactor.Python/blob/main/docs/limitations.md#module-objects-from-strings)).
-- [ ] Python 2: whether to support selections at module level; `execfile` with separate locals is the obstacle.
-- [ ] Python 2: whether `sys.exc_info` should refuse Extract Method and Extract Variable in the whole workspace, as in the Python tool; Python 2.7 code uses it much more.
-
-Organization:
-
 - [ ] Create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos).
 - [ ] Brand images: review them, upload `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews, and decide where the files and `banner.png` go.
 - [ ] The 🟡 legend differs per repo ("experimental" in C# and Python, "prototype" in the others); whether to unify it.
@@ -49,6 +41,8 @@ From the decisions:
 - [ ] Results have [`commit`](commit-message-generation.md) on the command line only with `--commit-message` or `--commit`: Python (`batch`), and check C++, Java, TypeScript and Python 2.
   Check that the MCP servers of C++, Java and TypeScript always give it.
 - [ ] C++: Extract IIFE and Extract Method return [a variable declared in the selection and used after it](refactorings/extract-iife.md#a-variable-declared-in-the-selection-and-used-after-it), when there is one and its type is trivially copyable.
+- [ ] Python 2: accept selections at module level, and refuse them when a file of the workspace calls `execfile` or `exec` with separate locals.
+- [ ] Python 2: stop refusing Extract Method and Extract Variable for [`sys.exc_info` alone](limitations.md#reflection-and-dynamic-access).
 - [ ] The options in the [`Refactor:` trailer](commit-message-generation.md#body-and-trailers) as JSON: C#, Java, TypeScript.
 - [ ] Python: refuse [names that frameworks look up](correctness-and-refusal-principles.md#members-with-a-role), such as `setup`, `upgrade` and `includeme`, and names in `setup.cfg` entry points and Poetry's script table.
 - [ ] The [`experimental` option](correctness-and-refusal-principles.md#experimental-refactorings), checked in the library, and the warning [`visible-outside-workspace`](correctness-and-refusal-principles.md#visible-outside-the-workspace): Python 2.
@@ -169,7 +163,7 @@ Measured 2026-12-24.
   - C#: self-contained and single-file; test first that `MSBuildLocator` can load the repo's MSBuild there, and fall back to `dotnet msbuild` if not.
   - Java: a `jlink` runtime that includes `jdk.compiler`.
   - TypeScript: a single executable that includes `typescript`.
-  - Python and Python 2: an executable with an embedded interpreter.
+  - Python and Python 2: an executable with an embedded interpreter, which asks the project's own Python for what depends on its version; Python takes it from the interpreter that runs the tool today.
   - C++: check on a clean machine that the release archives run.
 - [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; turn on PyPI publishing for Python; publish Java to Maven Central.
 - [ ] Release automation as [the spec describes](testing-releases-and-telemetry.md#releases): an AI drafts the release and its notes, and a person approves it.

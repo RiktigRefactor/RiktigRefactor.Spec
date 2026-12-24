@@ -246,6 +246,8 @@ Each tool runs without anything else installed and without depending on the runt
 Where possible it ships as a standalone executable; otherwise it brings its own runtime along.
 It may call the repo's own build tool to learn about the code.
 The C# tool loads a solution with the MSBuild of the .NET SDK that the repo uses, which `MSBuildLocator` finds.
+The Python tools run on a Python of their own, and ask the project's own Python for what depends on its version, such as its grammar, scopes and builtins.
+When they cannot find the project's Python, they refuse where its version matters.
 
 ## Opening a workspace may run its build
 
