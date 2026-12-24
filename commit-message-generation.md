@@ -74,6 +74,7 @@ Behavior may change: relied on allowEvaluationOrderChanges.
   The location is the file, relative to the workspace root and with `/`, then `:line:column`, and `-line:column` for the end of a selection.
   The JSON holds the options that the request gave, with sorted keys, no spaces outside strings, and only the escapes that JSON requires, so `é` and `<` stay as they are.
   It is left out when there are no options.
+  A `file` in it, such as in `keep` or `additionalOccurrences`, is relative to the workspace root too.
   Names in it are as the request gave them; qualified names are in the subject.
   Reviewers or CI can replay the refactoring on the parent commit and confirm the diff matches exactly (`riktig-cs verify-commit <sha>`).
   It leaves out the [`experimental`](correctness-and-refusal-principles.md#experimental-refactorings) opt-in, which changes no edit; whoever replays it gives the opt-in.
