@@ -18,17 +18,9 @@ Goal: find places where the docs say incompatible things, and rules that are sta
 
 ## Summary
 
-Fix first: D6, where implementations would behave differently or a result could be unsafe.
-Then D16, the "Safety argument" sections that 12 pages lack.
+Fix first: D16, the "Safety argument" sections that 12 pages lack.
 
 ## Disagreements: unsafe, or implementations would differ
-
-### D6. Extract Constant: slicing a mutable literal (Real, within one page)
-
-- `R/extract-constant.md:70-71` allows only an index or key lookup, `.get`, and membership: "Anything else … is refused".
-- `R/extract-constant.md:95`: "A list slice `[...][1:]` that the caller changes (accepted: a slice is a copy)".
-
-Suggested fix: add slicing to the safe uses, for languages where a slice copies, or change the edge case.
 
 ### D9. Literal identity: refused in three places, a limitation in one (Likely)
 

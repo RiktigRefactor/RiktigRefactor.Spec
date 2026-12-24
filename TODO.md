@@ -19,7 +19,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/2026-12-22-spec-docs-consistency.md).
 
-- [ ] Correctness, first: D6.
 - [ ] Other rules on the refactoring pages: D14, D16, D17, D24, F1, F2, F3, F4.
 - [ ] Protocol, interfaces and wording: D12, D20, D21, D22, D23, D25, D28, D29.
 - [ ] `unroll-loop.md`: check that a counting `for` whose variable is declared before the loop leaves the right value (after `i < 3` it is 3, the unrolled form leaves 2).
@@ -165,6 +164,7 @@ The verifier only checks what names bind to, so it can't see these.
   Java accepts `new` of a `java.*` class and arrays; Python accepts list, set and dict displays.
 - [ ] C++ Move Static Member: refuse a value built through a user-defined conversion, or a constructor run as a conversion, even at compile time.
   The tool accepts any `constexpr`.
+- [ ] Language repos: Extract Constant accepts a slice of a mutable literal only in the forms that copy.
 - [ ] Batch mode, in every language but Python (`batch`, JSONL, snapshot semantics, conflict detection, combined re-binding check).
 - [ ] MCP server (`riktig-cs mcp`, and the same per language).
 - [ ] Language server, for the VS Code extension.

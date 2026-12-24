@@ -70,8 +70,11 @@ A literal evaluated at each use may give a new object each time; a constant give
   A replaced literal must have had the same identity as the constant: true where the language or implementation makes one object of equal literals in a compilation unit (Python in CPython, Java string literals, C# string literals).
   A literal that is part of a larger expression made only of literals (`(1, 2)`, `-1`, `60 * 60`) is refused: the compiler may compute that expression once, and with a name in it, each evaluation would make a new object.
 - **Mutable literals**: accepted only when no replaced use can change the shared object or let code keep a reference to it.
-  A use is safe when it only reads an element, and the element is an immutable literal: an index or key lookup (`{...}[key]`, `[...][i]`), a lookup with a default (`{...}.get(key, default)`), or a membership test (`x in {...}`).
+  A use is safe when it only reads elements, and they are immutable literals: an index or key lookup (`{...}[key]`, `[...][i]`), a lookup with a default (`{...}.get(key, default)`), a membership test (`x in {...}`), or a slice that makes a copy (see below).
   Anything else (returning it, assigning it, passing it to a function, iterating it, calling another method on it, assigning to an element) is refused.
+  A slice is safe only in these forms: a Python list slice (`[...][i:j]`), a C# range on an array (`new[] { ... }[i..j]`), and a TypeScript `.slice` call on an array literal (`[...].slice(i, j)`).
+  Each makes a new list or array, which the caller may keep or change; the copy is shallow, which is safe only because the elements are immutable literals.
+  Any other slice is refused, in particular one that is a view of the shared object, such as a Go slice expression or a borrowed Rust slice.
   Where the language has an immutable form (`frozenset`, `ImmutableDictionary`, `List.of`, `ReadonlyArray` with `as const`), the tool must not switch to it, since that changes the type.
 
 ## Preconditions (refuse otherwise)
@@ -87,14 +90,15 @@ A literal evaluated at each use may give a new object each time; a constant give
   - not in an annotation, attribute or decorator argument that is read as source text, a type alias, or a type parameter;
   - not in an interpolated string whose source text is observable (Python `f"{'x'=}"`);
   - not where the name would be looked up somewhere else first (Python class bodies, whose namespace a metaclass's `__prepare__` controls);
-  - not part of a larger expression made only of literals (see above).
+  - if an immutable literal, not part of a larger expression made only of literals (see above).
 - The re-binding check passes, and the new constant is read exactly at the replaced positions and bound once, to the same literal.
 
 ## Edge cases that must be handled (tests required)
 
 - A mutable literal that is returned and then changed by the caller (refused).
 - A mutable literal assigned to with `{...}[key] += 1` (refused).
-- A list slice `[...][1:]` that the caller changes (accepted: a slice is a copy).
+- A Python list slice `[...][1:]` that the caller changes (accepted: a slice is a copy).
+- A Go slice expression `[]int{...}[1:]` (refused: a view of the shared array).
 - An additional occurrence that is equal but of another type: `1` and `true`/`True` (refused).
 - A literal inside a tuple of literals, with an identity comparison between two functions' results (refused).
 - A name that a local, a parameter, or a builtin already has (refused).
