@@ -51,7 +51,7 @@ This is the language's own name lookup, not reflection, so it is refused or prov
 ### H-6: Names in strings
 
 A string that a library resolves to a declaration: `getattr(x, "name")`, `mock.patch("module.name")`, `nameof`-like attributes.
-A string literal that spells an affected name in a form the language's common libraries resolve is refused or gets a warning.
+A string literal that spells an affected name in a form the language's common libraries resolve is refused (see [Dynamic access by name](correctness-and-refusal-principles.md#dynamic-access-by-name)).
 Names computed at run time are a [limitation](limitations.md#reflection-and-dynamic-access).
 
 ## What is evaluated

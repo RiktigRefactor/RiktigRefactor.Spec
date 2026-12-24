@@ -21,7 +21,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/2026-12-22-spec-docs-consistency.md).
 
-- [ ] Correctness, first: D5, D6, D7, D8, and F1 (`unroll-loop.md` is wrong about closures in a C# `for`); D3 and D4 once decided below.
+- [ ] Correctness, first: D5, D6, D7, D8, and F1 (`unroll-loop.md` is wrong about closures in a C# `for`); D3 once decided below.
 - [ ] Other rules on the refactoring pages: D12, D13, D14, D16, D17, D24, F2, F3, F4.
 - [ ] Protocol, interfaces and wording: D18, D20, D21, D22, D23, D25, D28, D29.
 - [ ] Give each duplicated rule one home: U1 to U10.
@@ -29,7 +29,6 @@ Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/20
 Needs the owner's decision:
 
 - [ ] D3: refuse or ignore reflection that lists members or parameters.
-- [ ] D4: refuse or warn on access by name without `allowDynamicAccess`, and which refactorings have the option.
 - [ ] D9, D10: whether literal identity and delayed finalizers are limitations everywhere.
 - [ ] D11: warn or refuse for a function visible outside the workspace (also under "Decisions needed").
 - [ ] D15: whether the experimental gate covers MCP and the library, and whether the core set covers every language.
@@ -183,6 +182,7 @@ The verifier only checks what names bind to, so it can't see these.
 
 - [ ] Language repos: refuse a conflict a page predicts with a code of the language's own, not `internal-verification-failed` (audit every refactoring).
 - [ ] Language repos: succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost.
+- [ ] Language repos: refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`.
 - [ ] Batch mode (`batch`, JSONL, snapshot semantics, conflict detection, combined re-binding check).
 - [ ] MCP server (`riktig-cs mcp`, and the same per language).
 - [ ] Language server, for the VS Code extension.

@@ -85,6 +85,12 @@ With it, the tool proceeds and reports a warning at each affected call.
 
 Line numbers are not covered: see [limitations.md](limitations.md#line-numbers-change).
 
+## Dynamic access by name
+
+Code can use a declaration by spelling its name at run time, such as Python's `getattr` and `eval` (see [H-6](behavior-change-hazards.md#h-6-names-in-strings)).
+A refactoring refuses when the tool detects such code that may use an affected name.
+Only [Rename](refactorings/rename.md) has the option `allowDynamicAccess` (optional, default `false`), and finer ones: with them it proceeds and reports a warning at each such use.
+
 ## Conditional code around a statement
 
 A refactoring that changes how statements are nested or where they are must also be right where `#if` (C#) or the preprocessor (C++) compiles other code around them.

@@ -60,7 +60,7 @@ Behavior can therefore change only through something that depends on spelling:
 1. *Binding at run time* ([H-5](../behavior-change-hazards.md#h-5-binding-at-run-time)).
    Refused when a run-time lookup spells the old or the new name.
 1. *Strings* ([H-6](../behavior-change-hazards.md#h-6-names-in-strings)).
-   Refused or warned about as that entry says.
+   Refused as that entry says, unless `allowDynamicAccess` allows it.
 
 *Assumptions:* the workspace is the whole program; nothing inspects names as text in ways that [limitations.md](../limitations.md) excludes; the language implementation's own model of binding is right.
 

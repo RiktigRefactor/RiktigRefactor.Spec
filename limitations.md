@@ -13,7 +13,7 @@ We do not consider this a behavior change.
 ## Reflection and dynamic access
 
 Code we cannot see statically is not accounted for: reflection, `eval`/`exec`, `getattr`/`setattr` with computed strings, serialization by member name, external callers of public APIs, and generated code.
-Where the tool can detect a likely dynamic access to an affected symbol (e.g. a string literal equal to the old name passed to a reflection API, or `getattr` in Python), it refuses or warns.
+Where the tool can detect a likely dynamic access to an affected symbol (e.g. a string literal equal to the old name passed to a reflection API, or `getattr` in Python), it refuses (see [Dynamic access by name](correctness-and-refusal-principles.md#dynamic-access-by-name)).
 It cannot detect all such cases.
 This includes code outside the workspace's source that assigns the locals of a running function, such as a debugger, or an installed package that writes through Python's `f_locals`.
 
