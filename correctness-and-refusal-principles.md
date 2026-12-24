@@ -197,6 +197,7 @@ A member can run, or matter, without a reference that names it:
 - **Convention** ([H-4](behavior-change-hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention)): the language, its runtime, its standard library or a common framework looks it up by its name, signature or container.
   Examples are `Main`, `init`, C# `Dispose`, `GetEnumerator`, `GetAwaiter`, `Deconstruct` and `Add`, Java `finalize` and `readObject`, the members of Java `Object` and C# `object`, JavaScript `toString`, `valueOf`, `toJSON`, `then` (which makes an object awaitable), `constructor` and symbol-keyed members, Python dunder names, and test-framework prefixes.
   Each language keeps the list.
+  In Python it includes the functions that frameworks and tools look up in a module by name, such as `setup`, `upgrade`, `includeme` and `load_ipython_extension`, and every name that packaging metadata of the workspace gives, such as an entry point in `[project.scripts]`, in Poetry's script table, or in `setup.cfg`.
 
 A refactoring that adds or deletes a member, or gives one another name, signature or container, refuses when the member has such a role before, or would have one after.
 A page says where it differs, such as a refactoring that changes a whole hierarchy together.
