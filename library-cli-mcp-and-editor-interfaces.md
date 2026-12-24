@@ -79,6 +79,25 @@ To give an additional occurrence both a range and a pattern, or another file, us
 
 A tool that already took another form for these keeps accepting it, on the command line and in JSON, but documents only the ones above: `--keep NAME` (Python, TypeScript), and `--duplicate-at` with `--duplicate-file`, where `--at` is the method to keep (Java, C++).
 
+### Mistakes in a request
+
+A request that the tool can't act on is a mistake in the request, not a [refusal](request-and-result-protocol.md#result), which says something about the code.
+That is a workspace that cannot be found, a file that is not part of the workspace, a position outside its file, an option that the refactoring does not take, a missing required option, or a value of the wrong kind.
+The command line says what to correct on stderr and exits with 2; it exits with 0 on success and 1 on a refusal.
+For the MCP server, see [Results and errors](#results-and-errors).
+
+## Writing files
+
+This holds for `--apply`, `--commit`, `apply: true` in MCP, and the library's apply.
+
+- Before it writes anything, the tool checks every file that it would write: that the file can be written and has not changed since the tool read it, and that a file to create does not exist yet.
+  If any check fails, it writes nothing.
+- The tool never writes through a symbolic link, or a Windows junction, to a file outside the workspace.
+  When the path of a file to change or create goes through such a link, and the place it leads to is not under `workspaceRoot` with the links of both resolved, the tool writes nothing.
+  A link that stays inside the workspace is fine, and so is a workspace that is itself reached through a link.
+- Either failure is a [mistake in the request](#mistakes-in-a-request), not a refusal, and its message names the file.
+  A preview writes nothing, so it need not check this.
+
 ## Reporting an issue
 
 `report-issue` prints a draft issue body to stdout, for a person or an AI agent to fill in and file.
@@ -201,7 +220,7 @@ Each language tool has its own server, and all of them work as this section says
 | one for each refactoring that the language tool has, named as in the [list](refactorings/README.md) with `_` for `-`, such as `extract_method` | `workspace`, `location`, `options`, `apply` | the protocol [result](request-and-result-protocol.md#result) |
 | `batch` | `workspace`, `actions`, `bestEffort`, `apply` | the [batch output](request-and-result-protocol.md#output) |
 | `explain_refusal` | `code` | see [Explaining a refusal](#explaining-a-refusal) |
-| `list_refactorings` | none | `refactorings`: a list of `name`, `summary`, `location` (`cursor` or `range`) and `experimental` |
+| `list_refactorings` | none | `refactorings`: a list of `name` (the tool's name, such as `extract_method`), `summary`, `location` (`cursor` or `range`) and `experimental` |
 
 `batch` is there once the language tool has [batch mode](request-and-result-protocol.md#batch-mode).
 
@@ -223,7 +242,11 @@ A call of `rename` has these arguments:
   A further location, such as `keep`, requires `selectionPattern` too.
 - A `file` is relative to the `workspaceRoot` that results give, so one from a result can be passed back; an absolute path works too.
 - `options` holds the refactoring's own options and the ones that every refactoring takes, such as [`experimental`](correctness-and-refusal-principles.md#experimental-refactorings).
-  It may be left out when none is required.
+  It may be left out, and the schema requires it only when the refactoring has a required option.
+- The schema never requires `experimental`, so that a call without it gets the refusal that explains it.
+  A missing required option does not fit the schema, so it is reported before that.
+- Every tool but `rename` takes [`allowCallerInfoChanges`](correctness-and-refusal-principles.md#caller-information), also in a language that has no caller information, so that one request works everywhere.
+- The older forms of [further locations](#several-locations), such as `keep` given by a name, are not in the schema, not even for `batch`.
 - `actions` is a list of objects with `refactoring`, `location` and `options`, in place of the JSON Lines of the CLI, and the `line` of a result is the 1-based position in it.
 - `bestEffort` (default `false`) is the CLI's `--best-effort`.
 
@@ -232,7 +255,7 @@ The input schema lists every property with its type and a description, marks the
 ### Preview and apply
 
 `apply` is `false` by default: the call writes nothing, and the result has the edits that it would make.
-With `apply: true`, the call works everything out again from the files on disk and writes the edits if it succeeds; a refused call writes nothing.
+With `apply: true`, the call works everything out again from the files on disk and writes the edits if it succeeds, as [Writing files](#writing-files) says; a refused call writes nothing.
 An agent does not have to preview first.
 There is no way to commit through MCP: the result's `commit` has the message for a commit that the agent makes.
 
@@ -241,12 +264,14 @@ There is no way to commit through MCP: the result's `commit` has the message for
 - `structuredContent` is the structured result, and one text block in `content` has the same JSON.
 - A result whose `status` is `refused` has `isError: true`, so that clients show the agent the reasons and what to do next.
   Every other `status` has `isError: false`, also when there are warnings.
-- Arguments that do not fit the schema, a workspace that cannot be found, and files that cannot be written give `isError: true` with a text that says what to correct, and no `structuredContent`.
-- A crash gives `isError: true` with the text that the CLI prints (see [Reporting an issue](#reporting-an-issue)), and the server keeps running.
+- Arguments that do not fit the schema, other [mistakes in a request](#mistakes-in-a-request), and [files that must not be written](#writing-files) give `isError: true` with a text that says what to correct, and no `structuredContent`.
+- A tool that the server does not have gives the JSON-RPC error `-32602`.
+- A crash gives `isError: true` with the error's message and then the line that points to `report-issue`, as the CLI prints (see [Reporting an issue](#reporting-an-issue)), and the server keeps running.
+  A stack trace may come with them.
 
 ### Experimental refactorings
 
-`tools/list` includes [experimental](correctness-and-refusal-principles.md#experimental-refactorings) refactorings.
+`tools/list` and `list_refactorings` include [experimental](correctness-and-refusal-principles.md#experimental-refactorings) refactorings.
 Their descriptions start with `Experimental, needs options.experimental: true.`, and without that option the call is refused with `experimental-refactoring`.
 
 ### Explaining a refusal
@@ -258,6 +283,8 @@ Their descriptions start with `Experimental, needs options.experimental: true.`,
 - `nextSteps`: a list of what the caller can do, most useful first, such as another selection, an option, or a refactoring to do before this one;
 - `example` (optional): code that gives the refusal, and a change that avoids it.
 
+When a code is both a refusal and a warning, `meaning` says both, `nextSteps` has the refusal's and then the warning's without repeats, and `example` is the refusal's.
+
 A code that the tool does not have gives `isError: true` and a list of the codes that it has.
 The texts come from the same source as the list of codes in the language repo, and a test checks that every code has one.
 On the command line, `riktig-cs explain-refusal CODE` prints the same, and `--json` gives it as JSON.
@@ -265,3 +292,5 @@ On the command line, `riktig-cs explain-refusal CODE` prints the same, and `--js
 ### Descriptions
 
 Tool descriptions and the server's `instructions` are written for agents (see [ai-agent-support.md](ai-agent-support.md)).
+The words there that explain [`selectionPattern`](ai-agent-support.md#mechanisms) are the `description` of every `selectionPattern` property, those of further locations too, followed if useful by a note on the language's regular expressions.
+Saying them once in `instructions` is not enough, because not every client gives the instructions to the model, and a wrong location changes the wrong code.

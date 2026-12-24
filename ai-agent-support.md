@@ -13,7 +13,7 @@ These tools should work well for people using AI agents like Claude, and for the
 - **MCP server instructions.** An agent that uses the [MCP server](library-cli-mcp-and-editor-interfaces.md#mcp) may never see the skill.
   So the server's `instructions` say, in short, what the skill says about when to refactor with the tool, locations, refusals, and separate commits.
 - **Checked locations.** Agents often miscount lines and columns, so every MCP location requires [`selectionPattern`](request-and-result-protocol.md#checking-the-location), and may leave out the line and column (see [Locating by pattern](request-and-result-protocol.md#locating-by-pattern)).
-  The skill and the tool descriptions explain it in these words:
+  The skill, and the description of every `selectionPattern` property in the MCP schemas, explain it in these words:
 
   > It is important to specify accurately the thing to be refactored: serious mistakes have been made by getting this wrong.
   > A wrong location can still succeed, preserving behavior while changing the wrong code.
