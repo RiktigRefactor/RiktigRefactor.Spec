@@ -37,7 +37,6 @@ Language repos:
 
 Organization:
 
-- [ ] Python: `main` is unprotected, so only the auto-merge workflow stops a failing Dependabot pull request; whether to require the Build and Test and Tidy Code checks.
 - [ ] Create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos).
 - [ ] Brand images: review them, upload `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews, and decide where the files and `banner.png` go.
 - [ ] The 🟡 legend differs per repo ("experimental" in C# and Python, "prototype" in the others); whether to unify it.
