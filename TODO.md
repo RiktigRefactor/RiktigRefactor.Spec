@@ -32,8 +32,7 @@ Writing files, requests and the MCP server:
 
 From the decisions:
 
-- [ ] Python: exit with status 3 when [`--commit` applies the edits but the commit fails](commit-message-generation.md#committing), not 2.
-- [ ] Results have [`commit`](commit-message-generation.md) on the command line only with `--commit-message` or `--commit`: Python (`batch`), Java, and check C++ and Python 2.
+- [ ] Results have [`commit`](commit-message-generation.md) on the command line only with `--commit-message` or `--commit`: Java, and check C++ and Python 2.
   Check that the MCP server of C++ always gives it.
 - [ ] C++: Extract IIFE and Extract Method return [a variable declared in the selection and used after it](refactorings/extract-iife.md#a-variable-declared-in-the-selection-and-used-after-it), when there is one and its type is trivially copyable.
 - [ ] Python 2: accept selections at module level, and refuse them when a file of the workspace calls `execfile` or `exec` with separate locals.
