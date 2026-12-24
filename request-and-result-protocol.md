@@ -28,13 +28,13 @@ Every location, including each of several in one request, takes `selectionPatter
 - For a cursor, it must match the whole identifier at the cursor, such as the name of the symbol or method.
 - If it has a capturing group, the group is the thing acted on, and the two rules above apply to the group.
   The rest of the pattern is context that must surround it: `var (count) = 0;` matches only that `count`.
-  A pattern with more than one capturing group is refused; use non-capturing `(?:…)` groups for anything else.
+  A pattern with more than one capturing group is refused with `invalid-selection-pattern`, like one that is not a valid regular expression; use non-capturing `(?:…)` groups for anything else.
 - `.` also matches line breaks, and line breaks are matched as `\n`, so `var total.*return total;` can describe a long selection.
 - `^` and `$` match at the start and end of each line, and `\A` and `\z` (or the language's equivalents) at the start and end of the file.
 - Each language uses its own regex engine.
 
 The tool checks `selectionPattern` before anything else.
-On a mismatch it refuses, and the message shows the text actually at the location and the places in the file where `selectionPattern` does match.
+On a mismatch it refuses with `selection-pattern-mismatch`, and the message shows the text actually at the location and the places in the file where `selectionPattern` does match.
 It never moves the selection to one of them itself.
 
 `selectionPattern` is optional in the protocol, because editors compute positions reliably.
@@ -46,7 +46,7 @@ A location may give only `file` and `selectionPattern`, without `start` and `end
 Positions are the most common mistake when an agent writes a request, and a pattern still finds its target after other changes have moved it, so a recorded request can be replayed on newer code.
 
 - The pattern has exactly one capturing group: the thing acted on.
-  Without one, it is refused like a malformed pattern.
+  Any other number is refused with `invalid-selection-pattern`.
 - It must match exactly once in the file, counting the matches a left-to-right scan finds, which do not overlap, and only those in which the group takes part.
   Otherwise the tool refuses with `pattern-not-found` (no match) or `pattern-ambiguous` (more than one, listing where).
   It never picks one of several matches.
@@ -98,12 +98,13 @@ Messages may change.
 New codes may be added in any version (see [Releases](testing-releases-and-telemetry.md#releases)).
 
 Each language defines its own reason codes, because the hazards differ by language.
-The spec does not list or require any code other than `internal-verification-failed`, `pattern-not-found`, `pattern-ambiguous`, `comment-lost`, and those of `--commit`; codes in examples, such as the one above, are illustrative.
+The spec does not list or require any code other than the common ones below; codes in examples, such as the one above, are illustrative.
 Each language repo is the source of truth for its codes, and documents them where agents and `explain_refusal` can find them.
 Only these are common to all languages:
 
 - `internal-verification-failed` (see [correctness-and-refusal-principles.md](correctness-and-refusal-principles.md)).
-- `pattern-not-found` and `pattern-ambiguous`, because [Locating by pattern](#locating-by-pattern) works the same in every language.
+- `selection-pattern-mismatch`, `invalid-selection-pattern`, `pattern-not-found` and `pattern-ambiguous`, because [Checking the location](#checking-the-location) and [Locating by pattern](#locating-by-pattern) work the same in every language.
+- `experimental-refactoring`: the refactoring needs `--experimental` (see [CLI](library-cli-mcp-and-editor-interfaces.md#cli)).
 - The warning `comment-lost`: a comment or documentation is dropped (see [Trivia](correctness-and-refusal-principles.md#trivia)).
 - The codes of `--commit` (see [commit-message-generation.md](commit-message-generation.md#committing)): `not-a-git-repository`, `uncommitted-changes` and `commit-unsupported-for-batch`; the warning `commit-failed` goes with them.
 

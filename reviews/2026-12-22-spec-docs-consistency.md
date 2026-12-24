@@ -52,13 +52,6 @@ Suggested fix: add a limitations entry that covers Python reference counting, li
 
 Suggested fix: state the warning once, for every refactoring that renames, removes, moves or re-signs a visible symbol.
 
-### D12. The protocol's list of common codes is incomplete (Real)
-
-- The list in `request-and-result-protocol.md:101-107` says "Only these are common", yet `library-cli-mcp-and-editor-interfaces.md:40` requires `experimental-refactoring` in every CLI.
-- A `selectionPattern` mismatch, a malformed pattern, and a pattern with more than one group have no common code (`request-and-result-protocol.md:31,37,49`), though they work the same in every language.
-
-Suggested fix: complete the protocol's list.
-
 ### D15. Experimental gate (Likely)
 
 - `correctness-and-refusal-principles.md:50-52`: "the CLI refuses it without `--experimental`", and the core set is exempt "in C# and Python".
