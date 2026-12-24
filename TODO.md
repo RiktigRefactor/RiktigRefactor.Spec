@@ -7,10 +7,13 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 - [ ] Create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos).
 - [ ] Brand images: put them in `brand/` of the `.github` repo, with `banner.png` at the top of the org's profile page, once the owner attaches the files; then the owner uploads `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews.
+- [ ] Java: a folder without a `pom.xml` or Gradle build file of its own, but with Maven or Gradle projects in its subfolders, is read as loose `.java` files without their libraries; recommended: refuse, and name the folders to open instead.
+- [ ] Python still refuses names that pytest looks up (`test_*`, fixtures), though names that frameworks expect are out of scope; recommended: stop, as for other frameworks, and keep only `unittest`, which is in the standard library.
+- [ ] C#: 38 renames to names such as `Count` or `Slice` are accepted though `nameof` or caller information then shows the new name; recommended: keep accepting them, since [Rename changes those strings by design](limitations.md#rename-names-captured-as-strings-change).
 
 ## Spec work
 
-- [ ] Commit subject templates for the refactorings without a page, such as Remove Unused Import / Using and Introduce Guard Clause, and one for a batch.
+- [ ] Commit subject templates for the refactorings without a page, such as Remove Unused Import / Using and Introduce Guard Clause.
 - [ ] Pages for the refactorings that tools have and the spec does not: Inline Variable, Remove Dead Assignment, Introduce Guard Clause, Remove Unused Import / Using / Include, Move to Module, Move to Module Level, Extract Generator.
 - [ ] Map the habit-hooks smells to refactorings in [when-and-why.md](refactorings/when-and-why.md), once their catalog is known.
 - [ ] Check which blind spots, cheating-audit and safety-net items (BS, CH, FZ, MA) in [reviews/2026-12-03.md](reviews/2026-12-03.md) are still open.
@@ -23,10 +26,10 @@ What is named is what is missing on `main`.
 Writing files, requests and the MCP server:
 
 - [ ] [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files), Python 2: never write through a link out of the workspace, and check every file before writing any.
-- [ ] [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files): refuse to edit a file with several names on disk (hard links): Java, TypeScript, C++, Python, Python 2.
-- [ ] Projects that [share a file through links](library-cli-mcp-and-editor-interfaces.md#writing-files): check that Java, C++, Python and Python 2 treat it as one file.
+- [ ] [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files): refuse to edit a file with several names on disk (hard links), with `several-file-names`: Java, TypeScript, Python, Python 2.
+- [ ] Projects that [share a file through links](library-cli-mcp-and-editor-interfaces.md#writing-files): check that Java, Python and Python 2 treat it as one file.
 - [ ] [MCP server](library-cli-mcp-and-editor-interfaces.md#mcp), with `explain_refusal`, and `explain-refusal` on the command line: Python 2.
-- [ ] Say in the MCP tool descriptions that a call [may run the workspace's build](library-cli-mcp-and-editor-interfaces.md#descriptions): C#, Java.
+- [ ] Say in the MCP tool descriptions that a call [may run the workspace's build](library-cli-mcp-and-editor-interfaces.md#descriptions): C#.
 - [ ] The [`request` command](library-cli-mcp-and-editor-interfaces.md#cli), which takes a JSON request: Java, TypeScript, C++, Python, Python 2.
 - [ ] Report a file outside the workspace, or a position outside its file, as a [mistake in the request](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request): C++ (positions, `invalid-location`), Python 2.
 
@@ -41,23 +44,20 @@ From the decisions:
 - [ ] Java: warn `visible-outside-workspace` for a package-private declaration when [files of its package are outside the workspace](correctness-and-refusal-principles.md#visible-outside-the-workspace).
 - [ ] [`additionalOccurrences`](request-and-result-protocol.md#several-locations), with its [flags](library-cli-mcp-and-editor-interfaces.md#several-locations) and [labeled markers](test-case-format.md#labeled-markers): TypeScript, C++, Python 2 (Extract Variable); C# for Extract Variable, and for occurrences in other files in Extract Constant.
 - [ ] [`llms.txt`](ai-agent-support.md#llmstxt), and the table of [when-and-why.md](refactorings/when-and-why.md#by-goal) in `SKILL.md`: Python 2.
-- [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks that still use `-main.N` (C#, Python, TypeScript, C++).
-  Switch right after a version bump, because `-ci.9` sorts before `-main.8` of the same version.
-- [ ] Python: stop refusing for the [identity of equal literals](limitations.md#object-identity-of-equal-literals) or for [when the runtime frees an object](limitations.md#when-the-runtime-frees-an-object): integers outside -5 to 256 in Unroll Loop and Inline Function, and a literal inside an expression of literals in Extract Constant.
+- [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks that still use `-main.N` (C#, Python, TypeScript, C++), and in Java, which uses `-preview.N`.
 - [ ] Python: accept recorded text that spans lines inside a string (Consolidate, Move Statement into Branches, Split, Join), and a one-line branch that gets no copy (Move Statement into Branches).
 
 Shared rules, to audit in every refactoring:
 
-- [ ] [`input-has-errors`](correctness-and-refusal-principles.md#a-workspace-that-compiles): C++ uses `workspace-does-not-compile`; check that TypeScript refuses a file that does not parse.
-- [ ] C++: an edit must be right in [every translation unit](correctness-and-refusal-principles.md#code-that-is-compiled-more-than-once) that includes a header.
-- [ ] C++: Rename edits a header that says `DO NOT EDIT`; refuse, as [the limitations](limitations.md#files-that-the-build-writes) say.
+- [ ] [`input-has-errors`](correctness-and-refusal-principles.md#a-workspace-that-compiles): check that TypeScript refuses a file that does not parse.
+- [ ] Use the [common codes](request-and-result-protocol.md#result):
+  - C++: rename `generated-file` to `generated-code`.
+  - C#: refuse hard links with `several-file-names` instead of `file-outside-workspace`, and generated code in Rename with `generated-code` instead of `not-renameable`.
 - [ ] Refuse a conflict that a page predicts with a code of the language's own, not `internal-verification-failed`: C++, Python 2.
 - [ ] Succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost: Python 2.
 - [ ] Refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`: C++, Python 2.
 - [ ] Follow the rules on [caller information](correctness-and-refusal-principles.md#caller-information), [moving and copying statements](correctness-and-refusal-principles.md#moving-and-copying-statements), [members with a role](correctness-and-refusal-principles.md#members-with-a-role) and [new names](correctness-and-refusal-principles.md#new-names): C++, Python 2.
 - [ ] C++: proceed with [`allowCallerInfoChanges`](correctness-and-refusal-principles.md#caller-information), with a warning; `__PRETTY_FUNCTION__` and `std::source_location` are still refused.
-- [ ] Python: stop refusing code that only lists members (`dir`, `vars`, `globals()`, `inspect.getmembers`) in Extract Constant and Extract Object from Arguments, and `dir` in Convert to Instance Method.
-- [ ] Python: stop refusing `inspect.signature(f)` in Replace Parameter with Value and Extract Object from Arguments.
 
 Features:
 
@@ -74,10 +74,8 @@ Features:
 
 C#:
 
-- [ ] Extract IIFE: accept a captured outer variable that is never written, selections in switch sections and top-level statements, and struct `this`; warn about trivia.
+- [ ] Extract IIFE: accept selections in switch sections and top-level statements; warn about trivia.
 - [ ] A workspace that is not restored is refused; consider restoring it automatically.
-- [ ] The implicit-name check refuses spread, query, indexing, `await using`, `await foreach`, deconstruction, interpolation and `fixed` anywhere in the workspace.
-  A precise one compares `GetForEachStatementInfo`, `GetAwaitExpressionInfo`, deconstruction and query info before and after, in `BindingVerifier`.
 - [ ] `Refactor-Tool` reads `0.0.0-ci.N` on untagged builds (MinVer).
 - [ ] The command classes take a `describe` delegate across 17 commands; consider a table-driven registry.
 
@@ -90,9 +88,6 @@ Java:
 
 - [ ] Move from JDK 25 to JDK 29, the next long-term support release, planned for September 2027.
   Code that uses features of Java 26 or later is not supported until then.
-- [ ] Learn the class path by [running the project's Maven or Gradle build](correctness-and-refusal-principles.md#opening-a-workspace-may-run-its-build) (in progress on `agent/java-build`).
-  Until it lands, the workspace is a directory of `.java` files compiled against the JDK, and code that imports any library, even JUnit, is refused.
-- [ ] Support several `module-info.java` files in one workspace, which give `input-has-errors`.
 - [ ] Support the option `allowFewerEvaluations` of Extract Variable.
 - [ ] Rename records together, and labels.
 
@@ -111,7 +106,6 @@ TypeScript:
 - [ ] A catalog, in the repo, of every construct where the text of a name affects behavior, from the C# spec ("inferred", "name of", "simple name", string-valued attributes) and from where Roslyn's lowering and emit read `Symbol.Name`.
   Each entry gets a case or a documented limitation.
 - [ ] Compare the `IOperation` trees of every changed member before and after, treating only the intended renames as equal, in place of the ad-hoc checks in the Rename and Extract IIFE verifiers.
-- [ ] Disable each verifier rule and precondition in turn, and confirm that some case fails.
 - [ ] Run case programs in a separate process or on a thread of bounded stack size: one that overflows the stack kills the test host.
 
 ## Testing infrastructure
@@ -119,9 +113,11 @@ TypeScript:
 - [ ] C#: run the *Mutations* workflow weekly, once it passes.
 - [ ] C#: give `npm-publish.yml` a `concurrency` group; overlapping publishing runs can leave the npm `next` tag on an older prerelease.
 - [ ] Check that CI is green on `main` in every language repo.
-- [ ] Fuzzing: the nightly run covers riktig-py over the Python corpus, and local runs cover C# and Python.
+- [ ] Fuzzing: the nightly run covers riktig-py over the Python corpus, and local runs cover C#, Python, TypeScript and Java.
   Check that the nightly run passes; it needs the `CORPUS_TOKEN` secret.
-  Add the other languages, with TypeScript and Java local runs and C# corpus entries, and reduce failures to test cases.
+  Add C++ and C# corpus entries, and reduce failures to test cases.
+  Make a local run write its report as it goes, so that a run that is killed keeps its results.
+  Run C# again, with MediatR, now that its new evaluation-order rules are on `main`.
   Count, for each refactoring on a release commit, the applications, projects and breakages that the [threshold](testing-releases-and-telemetry.md#releases) needs.
   Round-trip Make Method Static and its inverse for [the forms that the inverse accepts](testing-releases-and-telemetry.md#fuzzing).
 - [ ] Differential execution against the corpus projects' own test suites.
@@ -182,6 +178,7 @@ Measured 2026-12-24.
 
 - [ ] Delete the leftover branch `tmp-dotnet-windows` in RiktigRefactor.Python (cloud sessions get HTTP 403).
 - [ ] Skills to write: the test-case format, with `RIKTIG_WRITE_EXPECTED=1` and what `./tidy-code` deletes; cloud .NET setup without `mise`; `cpp-libtooling`; `maven-projects`; `node-projects`; `spec-authoring`, with a link check; `cloud-session-pr`; testing code that calls git; adding a CLI flag to many refactorings; adopting the conventions in a new repo.
+- [ ] Java: the automatic tidy commits can change behavior (an OpenRewrite recipe removed a `String.valueOf` that guarded against null); drop the recipes that can, or stop committing their changes unreviewed.
 - [ ] Put the link-check command, and how to read CI logs without signing in, in the AGENTS.md files.
 - [ ] A default license (MIT) for the project, so that new-repo-setup doesn't ask.
 - [ ] Keep the shared skills in sync across repos with a submodule or a script, instead of copies.
