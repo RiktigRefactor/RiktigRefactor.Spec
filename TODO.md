@@ -36,7 +36,6 @@ Needs the owner's decision:
 
 ## `--commit` follow-ups (Spec `commit-message-generation.md`; done in C# and Python on 2026-12-11)
 
-- [ ] Python: `--commit` must refuse when another source or build file of the workspace has uncommitted changes, as `commit-message-generation.md` says now and C# does.
 - [ ] Exit status for `commit-failed`: the spec says only non-zero.
   C# uses 3, Python uses 2.
   Pick one and spec it (also how it sits with `status: success` in the JSON).
