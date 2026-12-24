@@ -18,46 +18,10 @@ Goal: find places where the docs say incompatible things, and rules that are sta
 
 ## Summary
 
-Fix first: D1 to D8 and F1, where implementations would behave differently or a result could be unsafe.
-Then D12, a sentence on all 21 refactoring pages that is out of date, and D16, the "Safety argument" sections that 12 pages lack.
+Fix first: D3, D5 to D8 and F1, where implementations would behave differently or a result could be unsafe.
+Then D12, a sentence on all 22 refactoring pages that is out of date, and D16, the "Safety argument" sections that 12 pages lack.
 
 ## Disagreements: unsafe, or implementations would differ
-
-### D1. Lost comments: warning or refusal? (Real)
-
-- `correctness-and-refusal-principles.md:111`: "Any case where trivia cannot be preserved is reported as a warning".
-  `limitations.md:132` also says "reported as result warnings".
-- Seven pages refuse instead:
-  - `R/return-from-each-branch.md:71`
-  - `R/simplify-constant-condition.md:60,75`
-  - `R/extract-constant.md:87`
-  - `R/unroll-loop.md:75` (line 87 also says "kept or the loop is refused")
-  - `R/split-and-condition.md:114`
-  - `R/join-nested-ifs.md:85`
-  - `R/chain-exclusive-ifs.md:61` (Go)
-- `R/inline-function.md:60` refuses while linking to that Trivia section as its authority.
-
-Why it matters: the same input succeeds with a warning or is refused, depending on which doc was read.
-
-Suggested fix: in the principle, say that a lost comment is refused and other trivia changes give a warning.
-Update limitations to match.
-
-### D2. Failed re-binding check: ordinary refusal or tool bug? (Real)
-
-- `correctness-and-refusal-principles.md:73`: if any check fails, "refused (reason code `internal-verification-failed`) and the failure is reported as a bug".
-- `R/rename.md:30-32` makes the same check the normal way to detect capture: "Refuse if any binding changed".
-  Capture is a required edge case (`:69`).
-- These pages do the same:
-  - `R/move-static-member.md:47`
-  - `R/make-method-static.md:114`
-  - `R/convert-to-instance-method.md:117`
-  - `R/chain-exclusive-ifs.md:183` (a narrowing error "refuses the result")
-  - `R/consolidate-duplicate-conditional-fragments.md:124`
-- `test-case-format.md:37` uses `"refuse": "binding-would-change"`, a different code for this situation.
-
-Why it matters: ordinary name conflicts would be reported as tool bugs, or the codes would differ by repo.
-
-Suggested fix: say that a conflict the page predicts gets a language-specific code, and that `internal-verification-failed` is only for failures no precondition explains.
 
 ### D3. Reflection that lists members or signatures: refused or ignored? (Real)
 
@@ -72,15 +36,6 @@ Suggested fix: say that a conflict the page predicts gets a language-specific co
 Why it matters: Extract Constant and Extract Method both add a module member, but treat the same `dir()` call oppositely.
 
 Suggested fix: decide once in limitations, and have the pages link to it.
-
-### D4. Dynamic access by name: refuse, or refuse or warn? (Real)
-
-- `R/rename.md:10`: without `allowDynamicAccess`, "the tool refuses".
-- `R/rename.md:63` ("Refused or warned about"), `behavior-change-hazards.md:54` ("refused or gets a warning") and `limitations.md:16` ("refuses or warns") leave it open.
-- Move static member (`:128`), Make method static (`:149`) and Convert to instance method (`:184`) refuse, and offer no option.
-
-Suggested fix: refuse by default, and warn only with the option.
-Say which refactorings have `allowDynamicAccess`.
 
 ### D5. Move static member: which initializers are allowed? (Real, within one page)
 
@@ -144,6 +99,7 @@ Suggested fix: add a limitations entry that covers Python reference counting, li
 
 - `limitations.md:76`: "the tool reports a warning".
   It names Make Method Static, Convert Static Method to Instance method, Extract Object from Arguments and Move Static Member, but none of those four pages mentions the warning.
+  It now names Reorder Parameters too, whose page does mention it.
 - `R/replace-parameter-with-value.md:99`: "implementations document this as a limitation or refuse", with no warning.
 - `R/replace-duplicate-method.md:61` warns.
 - `R/inline-function.md` (`inlineAll` deletes the definition) and `R/rename.md` don't say.
@@ -151,10 +107,11 @@ Suggested fix: add a limitations entry that covers Python reference counting, li
 
 Suggested fix: state the warning once, for every refactoring that renames, removes, moves or re-signs a visible symbol.
 
-### D12. "Codes the spec defines" is out of date in 22 places (Real)
+### D12. "Codes the spec defines" is out of date in 23 places (Real)
 
-- All 21 refactoring pages end with "this spec lists none, except `internal-verification-failed`".
+- All 22 refactoring pages end with "this spec lists none, except `internal-verification-failed`".
 - `request-and-result-protocol.md:101-107` also defines `pattern-not-found`, `pattern-ambiguous`, `not-a-git-repository`, `uncommitted-changes`, `commit-unsupported-for-batch` and the warning `commit-failed`.
+  It now lists the warning `comment-lost` too.
 - That list says "Only these are common", yet `library-cli-mcp-and-editor-interfaces.md:40` requires `experimental-refactoring` in every CLI.
 - A `selectionPattern` mismatch, a malformed pattern, and a pattern with more than one group have no common code (`request-and-result-protocol.md:31,37,49`), though they work the same in every language.
 
@@ -166,7 +123,7 @@ Suggested fix: complete the protocol's list, and delete the sentence from the pa
 
 | How the page treats it | Pages |
 | --- | --- |
-| Listed under Input | consolidate-duplicate-conditional-fragments, move-statement-into-branches, split-and-condition, join-nested-ifs, extract-method, extract-variable |
+| Listed under Input | consolidate-duplicate-conditional-fragments, move-statement-into-branches, split-and-condition, join-nested-ifs, extract-method, extract-variable, reorder-parameters |
 | Only in preconditions | inline-function, replace-duplicate-method, replace-parameter-with-value |
 | Explicitly not needed | chain-exclusive-ifs (`:34`) |
 | Never mentioned | convert-to-instance-method, extract-constant, extract-iife, extract-object-from-arguments, make-method-static, move-static-member, return-from-each-branch, simplify-constant-condition, split-variable, unroll-loop |
@@ -183,7 +140,7 @@ Correct the two assumptions.
 
 Raised: CPP-10 in [2026-12-03.md](2026-12-03.md).
 
-- `correctness-and-refusal-principles.md:96`: a refactoring "may not narrow or widen the set of allowed orders" unless the expressions are independent.
+- `correctness-and-refusal-principles.md:96`: a refactoring may not "narrow or widen the set of allowed orders" unless the expressions are independent.
 - `R/inline-function.md:38,82` assigns the arguments to locals "in the order the call evaluates the arguments".
   In C++ that order is unspecified, so this narrows it, and the page gives no independence rule.
 - Make method static (`:121-122`), Convert to instance method (`:139`) and Extract object from arguments (`:137-138`) all have the rule.
@@ -207,7 +164,7 @@ Raised: MA-3 in [2026-12-03.md](2026-12-03.md), and finding 9 in [2026-12-22-pr-
 - `correctness-and-refusal-principles.md:37`: "Each refactoring's page has a *Safety argument*".
 - Missing on: convert-to-instance-method, extract-constant, extract-object-from-arguments, extract-variable, inline-function, make-method-static, replace-duplicate-method, replace-parameter-with-value, return-from-each-branch, simplify-constant-condition, split-variable, unroll-loop.
 - Return from each branch has the argument under another heading ("Why it preserves behavior", `:51`), without assumptions.
-- "Edge cases that must be handled (tests required)" is missing on extract-iife, simplify-constant-condition and unroll-loop.
+- "Edge cases that must be handled (tests required)" is missing on simplify-constant-condition and unroll-loop, and on extract-iife it covers only a selection that returns.
   Extract IIFE is in the core set, and `R/extract-method.md:266` relies on its refusal cases.
 
 Suggested fix: write them, or list them as pending in `TODO.md`, which doesn't mention them.
@@ -320,31 +277,23 @@ Suggested fix: recommend it in the agent guidance.
 - Possible: `R/rename.md:34-35` keeps implicit names that a program can observe, but `:105` and `limitations.md:26` let an inferred JavaScript `.name` change.
 - Real: `R/rename.md:84` shows the Unicode-escape example as a plain `a`; the escape was lost.
 - Names vary: "Convert static method to instance method" is "Move static method to instance method" in `TODO.md:65-71`.
-  The capitalization of refactoring names also varies.
 - Four pages recommend Inline Variable, and one of them also recommends Remove dead assignment: `R/return-from-each-branch.md:7`, `R/replace-parameter-with-value.md:14`, `R/split-variable.md:30` and `R/inline-function.md:43`.
   Neither has a page.
 
 ## Stale items in TODO.md
 
-- `:52` lists Extract Method as a gap, but `R/extract-method.md` exists.
-- `:53` says "not among the 13", but there are 21 pages.
-- `:219` says "the four new refactorings", which no longer identifies anything.
-- `:33` and `:46` are the same decision, the commit prefix for docs.
-- `:102` and `:186` both list Java Unicode escapes.
 - `:198` refers to the Spec's `guidance.md`, which isn't in the repo.
   `:45` says that it exists only on an unpushed branch.
-- `:244` refers to an "After every task" list in `AGENTS.md`, which now has only a list of skills.
 - `:96` asks whether C++ `__func__` changing on rename is intended.
   `correctness-and-refusal-principles.md:77-80` already exempts Rename, so it looks answered.
   `limitations.md:58` names only C# features and could say so.
-- `:136`, on the evaluation-order wording, is still accurate and open.
 - `:59-73` ("Agents stopped 2026-11-23") looks stale, but that can't be confirmed without the other repos.
 
 ## Harmful duplication: rules that can drift, or already have
 
 ### U1. "Refusal reasons" boilerplate
 
-It is on all 21 pages, word for word, and already wrong (D12).
+It is on all 22 pages, word for word, and already wrong (D12).
 `R/move-static-member.md:246` and `R/convert-to-instance-method.md:212` add a line on suggestions, which restates `correctness-and-refusal-principles.md:23`.
 
 Single home: `request-and-result-protocol.md`.
@@ -378,7 +327,7 @@ Single home: the principles, or H-3 and H-4.
 
 ### U5. The caller-information option
 
-It is restated on nine pages and missing on ten (D13).
+It is restated on ten pages and missing on ten (D13).
 
 Single home: the "Caller information" section of `correctness-and-refusal-principles.md`.
 
@@ -391,8 +340,8 @@ Single home: the Releases section.
 
 ### U7. Lists of refactorings, with no master index
 
-- The MCP tools (`library-cli-mcp-and-editor-interfaces.md:157`) and the commit subjects (`commit-message-generation.md:23-43`) both match the 21 pages today.
-- The fuzzing list (`testing-releases-and-telemetry.md:12`) says "each refactoring" but names 7 of 21.
+- The MCP tools (`library-cli-mcp-and-editor-interfaces.md:157`) and the commit subjects (`commit-message-generation.md:23-43`) both cover all 22 pages today; the commit subjects also list Inline Variable and Remove Dead Assignment, which have no page.
+- The fuzzing list (`testing-releases-and-telemetry.md:12`) says "each refactoring" but names 7 of 22.
 - `README.md` lists none.
 
 Single home: one index table with the name, the MCP and CLI name, cursor or range, and the options.
@@ -407,7 +356,6 @@ Single home: `limitations.md`.
 ### U9. Trivia
 
 `correctness-and-refusal-principles.md:110-111` and `limitations.md:131-132` say the same.
-Both conflict with the pages (D1).
 
 Single home: the principles.
 
