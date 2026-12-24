@@ -38,7 +38,7 @@ From the decisions:
 - [ ] C++: Extract IIFE and Extract Method return [a variable declared in the selection and used after it](refactorings/extract-iife.md#a-variable-declared-in-the-selection-and-used-after-it), when there is one and its type is trivially copyable.
 - [ ] Python 2: accept selections at module level, and refuse them when a file of the workspace calls `execfile` or `exec` with separate locals.
 - [ ] Python 2: stop refusing Extract Method and Extract Variable for [`sys.exc_info` alone](limitations.md#reflection-and-dynamic-access).
-- [ ] The options in the [`Refactor:` trailer](commit-message-generation.md#body-and-trailers) as JSON: C#, Java.
+- [ ] The options in the [`Refactor:` trailer](commit-message-generation.md#body-and-trailers) as JSON: Java.
 - [ ] Python: refuse [names that frameworks look up](correctness-and-refusal-principles.md#members-with-a-role), such as `setup`, `upgrade` and `includeme`, and names in `setup.cfg` entry points and Poetry's script table.
 - [ ] The [`experimental` option](correctness-and-refusal-principles.md#experimental-refactorings), checked in the library, and the warning [`visible-outside-workspace`](correctness-and-refusal-principles.md#visible-outside-the-workspace): Python 2.
   The opt-in covers every refactoring there, Rename too.
