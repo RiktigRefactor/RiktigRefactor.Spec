@@ -66,7 +66,8 @@ Adding or removing an import can run code (Python, TypeScript, Go package initia
 - TypeScript: when an import is left with no bindings, keep it as `import "./source";` if it was emitted at runtime under the project's compiler options; otherwise remove it.
 - Go: unused imports must be removed.
   Refuse if adding or removing an import changes the program's package initialization order, unless every package whose position changes has no `init` functions and only constant package-level initializers.
-- Refuse if the move adds an import cycle (Go and Rust forbid them; in Python and TypeScript a cycle changes evaluation order and can expose half-initialized modules).
+- Refuse if the move adds an import cycle: Go forbids them, and in Python and TypeScript a cycle changes evaluation order and can expose half-initialized modules.
+  In Rust a cycle between the modules of one crate is legal and changes nothing, so it is no reason to refuse; only crates cannot depend on each other in a cycle, and a move stays in one crate.
 
 ### Initialization
 

@@ -214,12 +214,6 @@ Leave these as they are.
 These are not one doc against another.
 They come from knowledge of the languages; no code was run.
 
-### F2. Rust module cycles (high confidence)
-
-`R/move-static-member.md:70` says that Rust forbids import cycles.
-Rust forbids cycles between crates, not between modules of one crate, and these moves stay in one crate.
-The result is needless refusals.
-
 ### F3. User-defined conversion of a literal
 
 Raised: CS-9 in [2026-12-03.md](2026-12-03.md).
