@@ -163,7 +163,6 @@ TypeScript:
 
 Measured 2026-12-24.
 
-- [ ] Python: run pytest in parallel with `pytest-xdist` (locally, `-n 4` took 245 s instead of 467 s).
 - [ ] Every repo: stop running Build and Test twice for one commit (`push` and `pull_request`), and cancel superseded runs on branches other than `main`.
   A cancelled check does not count as passed in Dependabot auto-merge.
 - [ ] C++: key the static LLVM cache on the LLVM version and fetch script, not all of `.mise.toml`.
