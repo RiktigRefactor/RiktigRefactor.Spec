@@ -15,6 +15,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
   On 2026-12-23 it denied spawning the C# and Python agents with push rights, while C++, TypeScript, Java and Spec agents started.
 - [ ] Java: static initialization that only creates empty JDK collections or small arrays is treated as free of effects; confirm, or require a constant as Move Static Member's safety argument says.
 - [ ] TypeScript: types are trusted for primitives even when a value passes through `any` (documented limitation); confirm.
+- [ ] C++ CI: macOS arm64 jobs often get no runner, so `main` stays red and releases are cancelled; decide whether to run that job only on pull requests and nightly (proposed).
 - [ ] README 🟡 legend wording differs per repo ("experimental" in C# and Python, "prototype" in the others); decide whether to unify.
   The C# `docs/` pages and tool help still say "may change behavior" without "of your program".
 
@@ -177,8 +178,6 @@ The verifier only checks what names bind to, so it can't see these.
 - [ ] Python and TypeScript: stop refusing `inspect.signature(f)` and `f.length` in Replace Parameter with Value and Extract Object from Arguments.
 - [ ] Move Static Member: refuse a member's own initializer that is not a constant.
   Python accepts list, set and dict displays.
-- [ ] C++ Unroll Loop: refuse a body with a lambda.
-- [ ] C++ Inline Function: check that a `noexcept` function whose expression can throw is refused; the code has no check for it.
 - [ ] C++ Move Static Member: refuse a value built through a user-defined conversion, or a constructor run as a conversion, even at compile time.
   The tool accepts any `constexpr`.
 - [ ] Language repos: Extract Constant accepts a slice of a mutable literal only in the forms that copy.
