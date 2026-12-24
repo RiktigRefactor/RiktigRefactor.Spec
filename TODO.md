@@ -5,231 +5,170 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 ## Decisions needed
 
-- [ ] Rust and Go repos: create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos), then attach them.
-- [ ] Spec design choices to review: a move destination is a qualified name in the language's own syntax (not a cursor location); the tool warns, not refuses, when a changed method is public.
-- [ ] Usage limit: parallel opus agents hit the 5-hour limit once (resets 4:30am PT).
-  Decide how many to run at once.
-- [ ] Brand images: review them, then upload `avatar.png` as the org profile picture and `social-preview.png` as repo social previews; decide where to commit the files and `banner.png`.
-- [ ] Subagent push/PR was denied by the permission check on 2026-12-02 ("Undermining Oversight"); a draft-only subagent was allowed.
-  Pushing to main from subagents worked on 2026-12-11 (C#, Python); find out what triggered the earlier denial.
-  On 2026-12-23 it denied spawning the C# and Python agents with push rights, while C++, TypeScript, Java and Spec agents started.
-- [ ] Java: static initialization that only creates empty JDK collections or small arrays is treated as free of effects; confirm, or require a constant as Move Static Member's safety argument says.
-- [ ] TypeScript: types are trusted for primitives even when a value passes through `any` (documented limitation); confirm.
-- [ ] C++ CI: macOS arm64 jobs often get no runner, so `main` stays red and releases are cancelled; decide whether to run that job only on pull requests and nightly (proposed).
-- [ ] README 🟡 legend wording differs per repo ("experimental" in C# and Python, "prototype" in the others); decide whether to unify.
-  The C# `docs/` pages and tool help still say "may change behavior" without "of your program".
+Specification:
 
-## Review of 2026-12-03
+- [ ] Exit status when `--commit` applies the edits but makes no commit (`commit-failed`): the spec says only non-zero; C# uses 3, Python 2.
+- [ ] The grammar of the `Refactor:` trailer for every refactoring, whether it uses qualified names, and whether `commit.trailer` holds only that trailer (C# and Python put both in it).
+  Settle it together with `verify-commit`.
+- [ ] Whether turning off the commit prefix needs a setting (no tool has one).
+- [ ] Whether Python must include `commit` in every successful result, as the spec says, or only with `--commit-message` or `--commit`, as it does.
+- [ ] Whether to unstage the edited files after a failed commit (Python leaves them staged).
+- [ ] How C++ Extract IIFE returns variables that are declared in the selection and used after it, which the spec refuses for now in C++, Rust and Go.
+- [ ] Whether [testing-releases-and-telemetry.md](testing-releases-and-telemetry.md) should say that FuzzTesting's corpus also holds the performance projects, which each language repo's `perf/config.json` pins today.
+- [ ] A move destination is a qualified name in the language's own syntax, not a location: confirm.
 
-- [ ] Check which of the unticked findings in [reviews/2026-12-03.md](reviews/2026-12-03.md) are still open, such as PY-1, PY-2, PY-4, PY-6, CS-3, CS-4, CS-12 and the C++ ones.
-- [ ] `make-method-static.md` counts `this` as provably non-null, which is false in TypeScript when the enclosing method is used detached (TS2-9).
+Language repos:
 
-## Consistency of the Spec docs
+- [ ] Python: whether to keep assuming that a name computed at run time does not reach a module global through a module object ([its limitations](https://github.com/RiktigRefactor/RiktigRefactor.Python/blob/main/docs/limitations.md#module-objects-from-strings)).
+- [ ] Python: whether to refuse names that frameworks other than unittest and pytest look up in a module, such as `setup`, `includeme`, `upgrade` and `load_ipython_extension`.
+- [ ] Python 2: whether to support selections at module level; `execfile` with separate locals is the obstacle.
+- [ ] Python 2: whether `sys.exc_info` should refuse Extract Method and Extract Variable in the whole workspace, as in the Python tool; Python 2.7 code uses it much more.
+- [ ] C#: how a standalone tool loads a solution: `MSBuildLocator` with the repo's SDK, or `dotnet msbuild` for sources, references and defines.
+- [ ] Java: move from JDK 25 to JDK 27, which raises the Java that users need; Microsoft, whose build `.mise.toml` uses, ships no JDK 27.
+- [ ] C++: macOS arm64 jobs often get no runner, so `main` stays red and releases are cancelled; whether to run that job only on pull requests and nightly (proposed).
 
-Findings, by ID, are in [reviews/2026-12-22-spec-docs-consistency.md](reviews/2026-12-22-spec-docs-consistency.md).
+Organization:
 
-Needs the owner's decision:
-
-- [ ] D9, D10: whether literal identity and delayed finalizers are limitations everywhere.
-- [ ] D11: warn or refuse for a function visible outside the workspace (also under "Decisions needed").
-- [ ] D15: whether the experimental gate covers MCP and the library, and whether the core set covers every language.
-- [ ] D19: prerelease versions as `-ci.N` or `-main.N`.
-- [ ] D22: how a request gives several locations, in JSON, on the command line and as test markers.
-  The tools differ: Python has `--also` and `--keep NAME`, C# `--also` and `--keep-at`, TypeScript `--keep NAME`, Java and C++ `--duplicate-at`.
-- [ ] D23: rename Extract Constant's `name` to `newName`, which breaks callers of all five tools, or keep it.
-- [ ] D26: limit the Make Static round trip, or widen Convert to Instance Method.
-- [ ] D27: whether the VS Code extension is planned.
-
-## Dependabot auto-merge
-
-- [ ] Check that the first Dependabot pull request in Spec, Python, Python2, FuzzTesting and `.github` since auto-merge was added or changed merges by itself.
-- [ ] Owner: decide whether to give auto-merge a GitHub App or personal token with the `workflows` permission.
+- [ ] Create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos).
+- [ ] Brand images: review them, upload `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews, and decide where the files and `banner.png` go.
+- [ ] The 🟡 legend differs per repo ("experimental" in C# and Python, "prototype" in the others); whether to unify it.
+  The C# `docs/` pages and tool help say "may change behavior" without "of your program".
+- [ ] Whether to give auto-merge a GitHub App or personal token with the `workflows` permission.
   `GITHUB_TOKEN` cannot merge a pull request that changes a workflow file that `main` has changed since the branch was made.
-- [ ] Auto-merge skips a Dependabot branch that someone else has pushed to, or had rebased by comment, because the checks then run as that person.
-  Merge such a pull request by hand, or comment `@dependabot recreate`.
-- [ ] A Dependabot update of the .NET SDK in `global.json` fails in CI until `.mise.toml` and `mise.lock` have the same version (C#, C++, FuzzTesting); update both by hand, or stop Dependabot from proposing it.
+- [ ] Where the template repo is; it isn't in the org, and its Dependabot config, AGENTS.md and link checking need updates.
 
-## `--commit` follow-ups (Spec `commit-message-generation.md`; done in C# and Python on 2026-12-11)
+## Spec work
 
-- [ ] Exit status for `commit-failed`: the spec says only non-zero.
-  C# uses 3, Python uses 2.
-  Pick one and spec it (also how it sits with `status: success` in the JSON).
-- [ ] Spec the `Refactor:` trailer grammar for every refactoring (only rename has an example) and whether it uses qualified names; settle together with `verify-commit`.
-  Decide whether `commit.trailer` holds only `Refactor:` (C# and Python currently put both trailers in it).
-- [ ] Add subject templates to `commit-message-generation.md` for the refactorings it doesn't list, such as Remove Unused Import / Using and Introduce Guard Clause, and one for a batch.
-  Consider a descriptor field so new refactorings must supply one.
-- [ ] Spec: whether the prefix on/off setting needs a mechanism (neither tool has one).
-- [ ] Spec says every successful result includes `commit`; Python only emits it with `--commit-message` or `--commit`.
-  Decide and align.
-- [ ] Decide the commit prefix for doc-only commits: the Spec commits used `. D`, and the guidance draft used `@ D` for the guidance page and `. d` for the README link.
-  The skill suggests `.`.
-- [ ] Python leaves the edited files staged after a failed commit; decide whether to unstage.
-- [ ] Python: names in subjects aren't module-qualified.
-- [ ] `Refactor-Tool` version reads `0.0.0-ci.N` on untagged C# builds (MinVer).
-- [ ] C# command classes take a `describe` delegate across 17 commands; consider a table-driven registry.
+- [ ] Commit subject templates for the refactorings without a page, such as Remove Unused Import / Using and Introduce Guard Clause, and one for a batch.
+- [ ] Pages for the refactorings that tools have and the spec does not: Inline Variable, Remove Dead Assignment, Introduce Guard Clause, Remove Unused Import / Using / Include, Move to Module, Move to Module Level, Extract Generator.
+- [ ] Map the habit-hooks smells to refactorings in [when-and-why.md](refactorings/when-and-why.md), once their catalog is known.
+- [ ] Check which unticked findings in [reviews/2026-12-03.md](reviews/2026-12-03.md) are still open, such as PY-1, PY-2, PY-4, PY-6, CS-3, CS-4, CS-12 and the C++ ones.
 
-## Guidance on when and why
+## Implement in the language repos
 
-- [ ] Write guidance for people and agents on when and why to use each refactoring, and open a pull request for it (with `gh api`; `gh pr create` is blocked).
-  A draft was on the branch `guidance-when-and-why`, which isn't on the remote; recover it or rewrite it.
-- [ ] Decide whether the guidance assumes the CLI or the MCP tools.
-- [ ] Map the habit-hooks smell catalog to refactorings by name once the catalog is known.
-- [ ] Spec gaps that drafting the guidance exposed, for the roadmap:
-  - Inline Variable and Remove Dead Assignment (named in specs as follow-ups, but without a page in `refactorings/`).
-  - Globals and mocks: extract interface, dependency injection, replace global with parameter.
-  - Modularity: moving types and instance state, extract class or module, forwarding stub for gradual migration, narrowing visibility; the tool edits every file in the workspace, including other teams' files.
-  - Near-duplicates and fragments (Replace Duplicate Method handles only whole identical methods).
-  - Large class, switch statements, primitive obsession, shotgun surgery.
+Every language unless noted.
 
-## Pending pull requests and branches
+From recent decisions:
 
-- [ ] Lychee link checking: the template repo isn't in the org (no repo has `is_template`): ask where it lives.
-  JayBazuzi/RiktigRefactor.* repos (C-, VSCode) are outside the org and unchecked.
+- [ ] The [`experimental` option](correctness-and-refusal-principles.md#experimental-refactorings), checked in the library.
+  C# and Python check it only in the command line and, in Python, batches.
+  Java, TypeScript, C++ and Python 2 have no gate; there it covers every refactoring, Rename too.
+  Set `"experimental": true` in `perf/config.json` in the same commit, or the nightly benchmark fails.
+- [ ] The warning [`visible-outside-workspace`](correctness-and-refusal-principles.md#visible-outside-the-workspace) in every refactoring whose page names it.
+  C# has it in two of them; Python has `function-may-be-used-outside-workspace` and `duplicate-may-be-used-outside-workspace`, which it replaces.
+- [ ] [Several locations](request-and-result-protocol.md#several-locations): `keep` and `additionalOccurrences` in JSON, their [flags](library-cli-mcp-and-editor-interfaces.md#several-locations), and [labeled markers](test-case-format.md#labeled-markers).
+- [ ] Extract Constant: `newName` and `--new-name` instead of `name` and `--name`, with no alias.
+- [ ] [MCP server](library-cli-mcp-and-editor-interfaces.md#mcp), with `explain_refusal`, and `explain-refusal` on the command line.
+- [ ] [`llms.txt`](ai-agent-support.md#llmstxt), and the table of [when-and-why.md](refactorings/when-and-why.md#by-goal) in each `SKILL.md`.
+- [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks that still use `-main.N` (C#, Python, TypeScript, C++).
+  Switch right after a version bump, because `-ci.9` sorts before `-main.8` of the same version.
+- [ ] Stop refusing for the [identity of equal literals](limitations.md#object-identity-of-equal-literals) or for [when the runtime frees an object](limitations.md#when-the-runtime-frees-an-object): integers outside -5 to 256 in Unroll Loop and Inline Function, and a literal inside an expression of literals in Extract Constant.
+- [ ] Python: accept recorded text that spans lines inside a string (Consolidate, Move Statement into Branches, Split, Join), and a one-line branch that gets no copy (Move Statement into Branches).
+- [ ] Python: check that Make Method Static refuses a call through `self` in a method that is also called as `Order.describe(None)`.
+
+Shared rules, to audit in every refactoring:
+
+- [ ] Refuse a conflict that a page predicts with a code of the language's own, not `internal-verification-failed`.
+- [ ] All but C#: succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost.
+- [ ] Refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`.
+- [ ] Follow the rules on [caller information](correctness-and-refusal-principles.md#caller-information), [moving and copying statements](correctness-and-refusal-principles.md#moving-and-copying-statements), [members with a role](correctness-and-refusal-principles.md#members-with-a-role) and [new names](correctness-and-refusal-principles.md#new-names).
+- [ ] Extract Constant accepts a slice of a mutable literal only in the forms that copy.
+- [ ] Move Static Member refuses a member's own initializer that is not a constant (Python accepts list, set and dict displays).
+- [ ] C++ Move Static Member refuses a value built through a user-defined conversion, or a constructor run as a conversion, even at compile time (the tool accepts any `constexpr`).
+- [ ] Python: stop refusing code that only lists members (`dir`, `vars`, `globals()`, `inspect.getmembers`) in Extract Constant and Extract Object from Arguments, and `dir` in Convert to Instance Method.
+- [ ] Python and TypeScript: stop refusing `inspect.signature(f)` and `f.length` in Replace Parameter with Value and Extract Object from Arguments.
+
+Features:
+
+- [ ] Batch mode, in every language but Python.
+- [ ] `--commit-message` in C++ and TypeScript; `--commit` in C++, Java and TypeScript; `verify-commit` everywhere; batch commits.
+- [ ] `--range` selection and JSON request input in the C# CLI.
+- [ ] Reorder Parameters in C++, Java and TypeScript.
+- [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
+- [ ] Python: module-qualified names in commit subjects.
+- [ ] Opt-in telemetry and AI-assisted issue reporting.
+- [ ] Rust and Go, once their repos exist: Rename, Extract IIFE, Make Method Static, Move Static Member, Convert Static Method to Instance Method, Extract Object from Arguments, and Reorder Parameters.
 
 ## Per-language gaps
 
-C# Extract IIFE:
+C#:
 
-- [ ] Refuses any captured outer variable, including by the lambda containing the selection.
-  Relax when never written.
-- [ ] Selections in switch sections and top-level statements; struct `this`; trivia warnings.
-- [ ] `extract-iife` needs a restored workspace, otherwise types are unknown and it refuses.
-  Consider restoring automatically.
+- [ ] Extract IIFE: accept a captured outer variable that is never written, selections in switch sections and top-level statements, and struct `this`; warn about trivia.
+- [ ] `extract-iife` refuses in a workspace that is not restored, because types are unknown; consider restoring automatically.
+- [ ] The implicit-name check refuses spread, query, indexing, `await using`, `await foreach`, deconstruction, interpolation and `fixed` anywhere in the workspace.
+  A precise one compares `GetForEachStatementInfo`, `GetAwaitExpressionInfo`, deconstruction and query info before and after, in `BindingVerifier`.
+- [ ] `Refactor-Tool` reads `0.0.0-ci.N` on untagged builds (MinVer).
+- [ ] The command classes take a `describe` delegate across 17 commands; consider a table-driven registry.
 
 C++:
 
-- [ ] Extract IIFE refuses anything inside a template, and statements declaring variables used afterwards.
-  The spec refuses the latter in C++, Rust and Go for now; decide how to return them, and spec it.
-- [ ] Spec-coverage report.
+- [ ] Extract IIFE refuses anything inside a template.
+- [ ] Rename refuses a name that appears in a region that conditional compilation skips (`absl::Duration`), and abseil-cpp needs the 16 GB runner; reduce the memory use.
 
 Java:
 
-- [ ] Read the classpath from Maven/Gradle (workspace is currently a directory of `.java` files compiled against the JDK).
-- [ ] Renaming records together, labels.
-  Move from JDK 25 to JDK 27: it raises the Java that users need, and Microsoft, whose build `.mise.toml` uses, ships no JDK 27.
+- [ ] Read the classpath from Maven or Gradle; the workspace is a directory of `.java` files compiled against the JDK.
+- [ ] Support several `module-info.java` files in one workspace, which give `input-has-errors`.
+- [ ] Rename records together, and labels.
 
 TypeScript:
 
-- [ ] TypeScript is pinned to 6.0.3 because 7.x has no classic compiler API; Dependabot ignores majors.
-  Revisit when a 7.x API exists.
-- [ ] Decorator-metadata selections; `using` untested; Node 22 vs 24 LTS.
-  Values reaching a renamed property through `any` or `as` aren't detected (documented limitation).
-
-## New refactorings on `if` statements
-
-Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs, and Chain Exclusive Ifs.
-
-- [ ] Spec points found while implementing Python:
-  - Consolidate, Move, Split and Join: refusing recorded source text that spans lines is unnecessary in Python, where lines inside a string are never re-indented.
-  - Move Statement into Branches: refusing a one-line branch that gets no copy, such as `if a: return None`, is unnecessary in Python.
-  - Split And-Condition: the safety argument about truth tests holds from CPython 3.7; 3.5 and 3.6 may test an operand twice, and the Python tool refuses there.
-
-## New refactoring: Reorder Parameters
-
-- [ ] Implement Reorder Parameters in C++, Java and TypeScript; Rust and Go once their repos exist.
-- [ ] Spec, Reorder Parameters: say that a read of a local that may be unbound is not independent, that `*args` and `**kwargs` are listed in `parameters` without stars, that a type comment for the signature is refused, and that the order in which Python frees arguments is a limitation.
-- [ ] Spec: say what happens to arguments that are already named (C# leaves them in place when the call stays valid), and to by-reference arguments beside an `await` (C# does not name them, and refuses without `allowEvaluationOrderChanges`).
-- [ ] Later, if refusals turn out to be common: extract blocking arguments to locals automatically, as an opt-in.
+- [ ] TypeScript is pinned to 6.0.3 because 7.x has no classic compiler API, and Dependabot ignores majors; revisit when 7.x has one.
+- [ ] Decorator-metadata selections; `using` is untested; Node 22 or 24 LTS.
 
 ## C#: correctness review
 
-- [ ] Generated code and source generators (beyond the existing refusals and the test that a rename changing generated output is refused).
-- [ ] Whether every existing edge-case assertion really depends on its edge case.
+- [ ] Generated code and source generators, beyond the existing refusals and the test that a rename changing generated output is refused.
+- [ ] Whether every edge-case assertion really depends on its edge case.
 - [ ] The scripts and workflows.
-
-## C#: finding non-obvious cases systematically
-
-The wrong-output bugs had the same shape: a name's spelling matters to the program, not just what it binds to.
-The verifier only checks what names bind to, so it can't see these.
-
-- [ ] Build a catalog of every construct where a name's text affects behavior, from the C# spec (search for "inferred", "name of", "simple name", string-valued attributes) and Roslyn's compiler (where lowering and emit read `Symbol.Name`).
+- [ ] A catalog, in the repo, of every construct where the text of a name affects behavior, from the C# spec ("inferred", "name of", "simple name", string-valued attributes) and from where Roslyn's lowering and emit read `Symbol.Name`.
   Each entry gets a case or a documented limitation.
-  Keep the catalog in the repo.
-- [ ] Widen the verifier from names to meaning: compare the `IOperation` trees of every changed member before and after, treating only the intended renames as equal.
-  This would also replace the ad-hoc checks in the Rename and Extract IIFE verifiers.
-- [ ] Add mutation checks: disable each verifier rule and precondition in turn and confirm some case fails.
-- [ ] Prioritize fuzzing (below).
-
-## C#: test harness
-
-- [ ] A naive-rename program that overflows the stack kills the whole test host.
-  Run case programs in a separate process, or with a thread of bounded stack size.
-
-## C#: known false refusals and precision
-
-- [ ] The implicit-name check still refuses spread, query, indexing, `await using`/`await foreach`, deconstruction, interpolation and `fixed` anywhere in the workspace.
-  A precise version compares `GetForEachStatementInfo`, `GetAwaitExpressionInfo`, deconstruction and query info before and after, in `BindingVerifier`.
-
-## Performance dashboard (Spec `perf/`)
-
-- [ ] Fork these projects into `RiktigRefactor-Corpus` (cloud sessions can't fork) and change `repo` in each `perf/config.json`: `jbogard/MediatR` and `Radarr/Radarr` (C#), `cheeriojs/cheerio` and `date-fns/date-fns` (TypeScript), `jbeder/yaml-cpp` and `abseil/abseil-cpp` (C++), `hamcrest/JavaHamcrest` and `apache/lucene-solr` (Java), `python-pendulum/pendulum` (Python).
-- [ ] Missing project: Python 100k (every large project tried has a name refusal in the workspace; see the Python `TODO.md`).
-- [ ] Java: support several `module-info.java` files in one workspace (they give `input-has-errors`), or the Java benchmark has fewer projects to choose from.
-- [ ] C++: Rename refuses a name that appears in a region that conditional compilation skips (`absl::Duration`), and abseil-cpp needs the 16 GB runner; reduce the memory use.
-- [ ] Decide whether `testing-releases-and-telemetry.md` should say that FuzzTesting's corpus also holds the performance projects; today they are pinned in each language repo's `perf/config.json`.
-
-## Not yet implemented (every language unless noted)
-
-- [ ] Language repos: refuse a conflict a page predicts with a code of the language's own, not `internal-verification-failed` (audit every refactoring).
-- [ ] Language repos but C#: succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost.
-- [ ] Language repos: refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`.
-- [ ] Language repos: follow the shared rules on [caller information](correctness-and-refusal-principles.md#caller-information), [moving and copying statements](correctness-and-refusal-principles.md#moving-and-copying-statements), [members with a role](correctness-and-refusal-principles.md#members-with-a-role) and [new names](correctness-and-refusal-principles.md#new-names), which refuse more than some pages did (audit every refactoring).
-- [ ] Python: stop refusing code that only lists members (`dir`, `vars`, `globals()`, `inspect.getmembers`) in Extract Constant and Extract Object from Arguments, and `dir` in Convert to Instance Method.
-- [ ] Python and TypeScript: stop refusing `inspect.signature(f)` and `f.length` in Replace Parameter with Value and Extract Object from Arguments.
-- [ ] Move Static Member: refuse a member's own initializer that is not a constant.
-  Python accepts list, set and dict displays.
-- [ ] C++ Move Static Member: refuse a value built through a user-defined conversion, or a constructor run as a conversion, even at compile time.
-  The tool accepts any `constexpr`.
-- [ ] Language repos: Extract Constant accepts a slice of a mutable literal only in the forms that copy.
-- [ ] Batch mode, in every language but Python (`batch`, JSONL, snapshot semantics, conflict detection, combined re-binding check).
-- [ ] MCP server (`riktig-cs mcp`, and the same per language).
-- [ ] Language server, for the VS Code extension.
-- [ ] `--commit-message` in C++ and TypeScript (done in C#, Python and Java); `--commit` in C++, Java and TypeScript; `verify-commit` in every language; batch commits.
-- [ ] `--range` selection and JSON request input in the C# CLI.
-- [ ] `explain_refusal`.
-- [ ] `llms.txt` for AI agents, per repo; it and each `SKILL.md` should carry the [guidance on when and why](#guidance-on-when-and-why).
-- [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; turn on PyPI publishing for Python; publish Java to Maven Central.
-- [ ] Release automation: an AI reads the commit history and creates a draft release whose notes list new refusal codes; a person approves or edits it.
-  Documented in the Spec's `testing-releases-and-telemetry.md`, not built.
-- [ ] Opt-in telemetry and AI-assisted issue reporting.
+- [ ] Compare the `IOperation` trees of every changed member before and after, treating only the intended renames as equal, in place of the ad-hoc checks in the Rename and Extract IIFE verifiers.
+- [ ] Disable each verifier rule and precondition in turn, and confirm that some case fails.
+- [ ] Run case programs in a separate process or on a thread of bounded stack size: one that overflows the stack kills the test host.
 
 ## Testing infrastructure
 
-- [ ] Check CI is green on `main` in every language repo.
-- [ ] Fuzzing: pick open-source corpus projects, random selections and names, nightly job, reduce failures to test cases.
-  Fuzz every refactoring; round-trip Make Method Static and its inverse (Spec `testing-releases-and-telemetry.md`).
-- [ ] Differential execution against corpus projects' own test suites.
-- [ ] Spec-coverage report: which language-spec sections have no tests.
+- [ ] Check that CI is green on `main` in every language repo.
+- [ ] Fuzz every refactoring nightly over corpus projects, with random selections and names, and reduce failures to test cases; round-trip Make Method Static and its inverse for [the forms that the inverse accepts](testing-releases-and-telemetry.md#fuzzing).
+- [ ] Differential execution against the corpus projects' own test suites.
+- [ ] Spec-coverage report: which sections of the language specification have no tests, from a shared list of section numbers per language so that citations can be checked.
 - [ ] Batch-mode test cases (overlap, collision, swap, nested selection, order independence).
 - [ ] Define the fuzzing threshold for promoting a release.
-- [ ] Shared per-language list of spec section numbers, so citations can be checked mechanically.
-- [ ] Fast test tier: the full suites take about 5 minutes (C#) and 12 minutes (Python) and `build-and-test` needs `mise`, which cloud sessions lack.
-  Document filtered runs in the TypeScript, Java and C++ AGENTS.md (C# and Python have it), and a no-mise recipe in each.
+- [ ] Document filtered test runs in the TypeScript, Java and C++ AGENTS.md, and a recipe without `mise` in each repo.
 
-## Other languages and repos
+## Performance dashboard (`perf/`)
 
-- [ ] RiktigRefactor.Rust and .Go: create repos (see decisions); implement Rename, Extract IIFE, Make Method Static, Move Static Member, Convert Static Method to Instance Method, and Extract Object from Arguments.
-- [ ] RiktigRefactor.VSCode: thin client over each language server; code actions, disabled actions with reasons, refactor preview, "Riktig Rename" command.
-- [ ] Cloud-session network access: `github.com` file downloads through the proxy are untested.
+- [ ] Fork these projects into `RiktigRefactor-Corpus` (cloud sessions can't fork) and change `repo` in each `perf/config.json`: `jbogard/MediatR` and `Radarr/Radarr` (C#), `cheeriojs/cheerio` and `date-fns/date-fns` (TypeScript), `jbeder/yaml-cpp` and `abseil/abseil-cpp` (C++), `hamcrest/JavaHamcrest` and `apache/lucene-solr` (Java), `python-pendulum/pendulum` (Python).
+- [ ] Python: a project of 100,000 lines; every one tried refuses the rename (see the Python `TODO.md`).
+
+## Releases
+
+- [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; turn on PyPI publishing for Python; publish Java to Maven Central.
+- [ ] Release automation as [the spec describes](testing-releases-and-telemetry.md#releases): an AI drafts the release and its notes, and a person approves it.
+
+## Dependabot auto-merge
+
+- [ ] Check that a Dependabot pull request in Spec, Python, Python2, FuzzTesting and `.github` merges by itself.
+- [ ] A Dependabot pull request that someone else pushed to, or had rebased by comment, is not merged automatically, because the checks run as that person: merge it by hand, or comment `@dependabot recreate`.
+- [ ] An update of the .NET SDK in `global.json` fails in CI until `.mise.toml` and `mise.lock` have the same version (C#, C++, FuzzTesting); update them by hand, or stop Dependabot from proposing it.
 
 ## Planned features (documented as limitations)
 
-- [ ] Support older language versions, for recovering legacy code: Python before 3.5, and older versions of the languages other than Python.
+- [ ] Older language versions, for recovering legacy code: Python before 3.5, and older versions of the other languages.
 - [ ] Conditional compilation (`#if`, C++ preprocessor), on request.
-- [ ] Refactorings that remove `return`/`break`/`continue`/`await` from a selection, so Extract IIFE can proceed (`return` only when the selection is not the function's tail).
+- [ ] Refactorings that remove `return`, `break`, `continue` or `await` from a selection, so that Extract IIFE can proceed.
+- [ ] Reorder Parameters: extract blocking arguments to locals, as an opt-in, if refusals turn out to be common.
+- [ ] Refactorings that [when-and-why.md](refactorings/when-and-why.md#what-the-tools-cannot-do-yet) says are missing:
+  - Extract Interface, dependency injection, and replacing a global with a parameter.
+  - Moving types and instance state, extracting a class or module, a forwarding stub for gradual migration, and narrowing visibility.
+  - Near-duplicates and fragments; Replace Duplicate Method handles only whole identical methods.
+  - Large classes, switch statements, primitive obsession and shotgun surgery.
 
 ## Process and tooling
 
-- [ ] Brief agents with the spec as the source of truth over the brief, and have the spec sections for a language exist before starting its implementation (TypeScript needed about 5 rework commits for this).
-  For a new cross-language flag, settle exit statuses, trailer grammar and per-refactoring templates in the spec first (the `--commit` work left these open).
-- [ ] Write a skill for the test-case format, including regenerating expected output with `RIKTIG_WRITE_EXPECTED=1`.
-  Note that `./tidy-code` deletes unused private methods (IDE0051) and drops `this.` on methods.
-- [ ] Write a "cloud .NET setup" skill (or add to the CSharp AGENTS.md): `dotnet-install.sh --channel 11.0`, then `--channel 10.0 --runtime dotnet`; run `dotnet build` and `dotnet test` directly when mise is absent.
-- [ ] Skills to write: `cpp-libtooling` (relative file names, null-terminated lexer buffer, `-fno-rtti`), `maven-projects`, `node-projects`/`typescript`, `spec-authoring` (style and link check), `cloud-session-pr` (the `gh api` pull request recipe, one clone at a time with a generous timeout), a local lychee link-check recipe, testing code that shells out to git (temp repo, local config, hooks), adding a CLI flag across many refactorings.
-- [ ] Put the link-check command and the CI-log reading trick (unauthenticated `curl` of the jobs logs API) in the AGENTS.md files.
-- [ ] Project-level default license (MIT) so new-repo-setup doesn't ask.
-- [ ] Keep the shared skills in sync across repos (submodule or sync script) instead of copies.
-- [ ] Update the arlos-commit-notation skill to list this project's extension intentions and dependency-update prefixes.
-- [ ] Template repo (location unknown): fix `- r` to `^ r` in its Dependabot config, and re-check its AGENTS.md for a repo `todo.md` pointer and a "Cloud sessions" section.
-- [ ] Add an "adopt conventions" skill or script for setting up new repos.
-- [ ] Add the "Cloud sessions" section to the RiktigRefactor.VSCode AGENTS.md and point it at this doc.
+- [ ] Skills to write: the test-case format, with `RIKTIG_WRITE_EXPECTED=1` and what `./tidy-code` deletes; cloud .NET setup without `mise`; `cpp-libtooling`; `maven-projects`; `node-projects`; `spec-authoring`, with a link check; `cloud-session-pr`; testing code that calls git; adding a CLI flag to many refactorings; adopting the conventions in a new repo.
+- [ ] Put the link-check command, and how to read CI logs without signing in, in the AGENTS.md files.
+- [ ] A default license (MIT) for the project, so that new-repo-setup doesn't ask.
+- [ ] Keep the shared skills in sync across repos with a submodule or a script, instead of copies.
+- [ ] Add this project's extension intentions, dependency-update prefixes and a prefix for doc-only commits to the arlos-commit-notation skill.
