@@ -53,7 +53,7 @@ string RunningScore(Game game) { string result = ""; result += "-"; return resul
 var s = RunningScore(game);
 ```
 
-The local has the parameter's declared type, so the literal converts exactly as it did as an argument.
+The local has the parameter's declared type, so the literal converts exactly as it did as an argument, but after the other arguments (see [The value](#the-value)).
 
 ### Other languages
 
@@ -63,6 +63,9 @@ The same shape: a local declaration with the parameter's name and type, initiali
 
 The tool accepts only a literal that is the same at every call: the same kind of literal with the same value and type (`1`, `1.0` and `true` differ), after any implicit conversion to the parameter's type.
 A literal of an immutable type is evaluated with no observable effect and cannot throw, so evaluating it in the body, once per call, instead of in the argument list, changes no evaluation order or count (see [Evaluation order](../correctness-and-refusal-principles.md#evaluation-order)).
+The same must hold for its conversion to the parameter's type, which moves with it, past the arguments that follow.
+So refuse a conversion that runs user code: a C# user-defined conversion (`M(5, Side())` with a parameter of a type that has `implicit operator` from `int`), or a C++ converting constructor or user-defined literal.
+A conversion by the language's standard library that has no observable effect, such as a C++ string literal to `std::string`, is accepted.
 
 Only immutable literals are accepted: strings, numbers (with a sign), booleans, characters, and null or `None`.
 A literal that creates a new mutable object at each evaluation (a Python list display, a C# collection expression, a JavaScript object literal) is refused, even though it would be fresh in the body too, to keep the rule simple.
@@ -107,6 +110,7 @@ When the function is visible outside the workspace, removing a parameter breaks 
 - Calls that pass the parameter by keyword or named argument, in another order.
 - Calls in another module or file, through an import or a qualified name; recursive calls in the body.
 - Equal values of different types (`1`, `1.0`, `true`); a negative number; different literals at two calls.
+- A C# user-defined conversion of the literal, with a later argument that has a side effect (refused).
 - A call that does not pass the parameter, or passes too many arguments, and so throws: the tool must not make it succeed.
 - A function used as a value, a method, a decorated function, and a function with no calls.
 - A parameter with a default; Python `*args`, `**kwargs`, and the lone `*` or `/` that removing the last keyword-only or positional-only parameter would leave.

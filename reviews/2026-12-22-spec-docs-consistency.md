@@ -214,13 +214,6 @@ Leave these as they are.
 These are not one doc against another.
 They come from knowledge of the languages; no code was run.
 
-### F3. User-defined conversion of a literal
-
-Raised: CS-9 in [2026-12-03.md](2026-12-03.md).
-
-`R/replace-parameter-with-value.md:56,64-65` accepts a literal "after any implicit conversion" and says that evaluation order can't change.
-A user-defined C# conversion can run code, and would move past later arguments.
-
 ### F4. Mutating a grouped struct parameter
 
 Raised: CS-6 in [2026-12-03.md](2026-12-03.md).
