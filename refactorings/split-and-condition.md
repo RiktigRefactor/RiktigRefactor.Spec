@@ -29,6 +29,7 @@ Parentheses around the whole condition are dropped.
 Each operand keeps its text, including its parentheses; an operand is wrapped in parentheses only where its new place needs them (Python: an operand that spans lines).
 The body is indented one more level; lines that begin inside a string literal, or inside an operand, are not re-indented.
 A comment after the header goes with the inner header, right before the body as it was.
+A comment inside an operand stays with it; a comment elsewhere in the condition that splitting it would lose is dropped, with the warning `comment-lost` (see [Trivia](../correctness-and-refusal-principles.md#trivia)).
 
 ### C#, Java, C++, TypeScript, Go
 
@@ -111,7 +112,6 @@ The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-captur
 - C++: the first operand creates no temporary with a non-trivial destructor.
   Rust: no operand but the last creates a temporary whose type has drop glue.
 - The `if` has no `else` (Python: no `elif` or `else`), which both ifs would need.
-- No comment is inside the condition, where splitting it would lose it.
 - No preprocessor directive (C#, C++) is inside the `if` statement, and in C++ no token of its header comes from a macro that expands to part of the condition.
 - Re-indenting the body does not change it: refuse when it has text that a language feature records and that spans lines, such as an expression inside a Python template string or an f-string `=` field that continues onto another line.
   Where the text is caller information (C# `[CallerArgumentExpression]`), refuse unless `allowCallerInfoChanges`, and warn at each affected call.

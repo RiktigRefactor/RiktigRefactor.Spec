@@ -36,6 +36,7 @@ def score(game):
 ```
 
 The value's text is kept as it is, including line breaks and comments inside it.
+A comment on the deleted `return` statement is dropped, with the warning `comment-lost` (see [Trivia](../correctness-and-refusal-principles.md#trivia)).
 Where a language needs it, the value is wrapped so that it parses as a `return` value (Python `yield`, below).
 
 ### C#, Java, C++, TypeScript, Rust, Go
@@ -68,7 +69,6 @@ The preconditions rule out every way to observe the variable after the assignmen
   - no reflection or debugging hook can read locals by name (Python `locals()`, `vars()`, `eval`, `exec`, frames and `f_locals`).
 - C++: the variable's type is not a reference, and returning the value directly does not change copy elision, conversions, or the selected constructor; refuse unless the value has exactly the function's return type, or is a type the language converts without user-defined code.
   C#, Java, TypeScript, Go: returning the value does not change its conversion to the return type (for example a lambda or a `null` that was typed by the variable's declaration).
-- Comments on the `return` line are not lost: refuse when the deleted `return` statement has one.
 
 ## Edge cases that must be handled (tests required)
 

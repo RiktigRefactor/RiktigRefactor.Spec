@@ -57,7 +57,7 @@ A block left empty gets the language's empty statement (Python `pass`), and a br
   - has the only zero-argument `super()` or `__class__` in a class's methods, or the only annotation scope, which makes the class body create `__class__` or `__classdict__`, passed to the metaclass as `__classcell__` and `__classdictcell__`;
   - has an annotated assignment in a module or class body, whose presence alone sets up the annotations.
 - A string that becomes the first statement of a module, class, or function body becomes its docstring: refuse.
-- The `if`, `elif`, and `else:` lines and the dropped branch go away; refuse when they hold a comment, so no comment is lost.
+- The `if`, `elif`, and `else:` lines and the dropped branch go away; a comment in them is dropped, with the warning `comment-lost` (see [Trivia](../correctness-and-refusal-principles.md#trivia)).
 - Lines inside multi-line strings are not re-indented.
 - Introspection can still see that the code is gone (a code object's `co_consts` and `co_varnames`, a class's `__static_attributes__`); the implementation documents that as a limitation.
 
@@ -72,7 +72,7 @@ A block left empty gets the language's empty statement (Python `pass`), and a br
 - The result still compiles: where unreachable code is an error (Java), a kept body that cannot complete normally (it ends in `return`, `throw`, `break`, or `continue`) followed by more statements makes them unreachable; refuse, or remove them only as a separate step.
   Where it is only a warning (C#), proceed (see [correctness-and-refusal-principles.md](../correctness-and-refusal-principles.md#behavior-preservation)).
 - No declaration in the kept body would clash with, or start shadowing, one in the enclosing block once its braces are removed (keep the braces otherwise).
-- A string would not become a docstring (Python), and no comment would be lost.
+- A string would not become a docstring (Python).
 
 ## Refusal reasons
 

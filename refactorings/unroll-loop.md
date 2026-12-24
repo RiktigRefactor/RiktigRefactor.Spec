@@ -72,7 +72,7 @@ result += NAMES[points]
 - `range` must be the builtin: refuse when the program binds the name, when the loop is in a class body (a metaclass's `__prepare__` can fill the namespace), when the module has a star import, when a submodule of the package is named `range`, when code may set the module's globals by spelling, or when the workspace uses the `builtins` module or `__builtins__`.
 - A value from `range` becomes a literal, so its object identity could change: accept only values that CPython shares (-5 to 256).
 - Refuse a `global` or `nonlocal` declaration in the body (repeating one after the name is used does not compile), and an annotated assignment outside a function (its annotation is recorded in `__annotations__`).
-- The header and `else:` lines go away; refuse when they hold a comment, so no comment is lost.
+- The header and `else:` lines go away; a comment on them is dropped, with the warning `comment-lost` (see [Trivia](../correctness-and-refusal-principles.md#trivia)).
   Comments in the body are repeated with each copy.
 - Lines inside multi-line strings are not re-indented.
 
@@ -84,7 +84,7 @@ result += NAMES[points]
 - No `break` or `continue` (including labeled ones, and Go's `goto` to a label in the loop) targets the loop; `break` and `continue` of a loop nested in the body are fine.
 - The body does not assign the variable of a counting loop whose update reads it (for `for (i = 0; i < 3; i++)`, the next value depends on the body).
 - Repeating the body is valid: declarations that may appear only once in a scope (Python `global`/`nonlocal`, C# and Java local functions or local types with the same name in one block, Go labels, C++ `static` locals whose single initialization would become several) are refused or put in per-copy blocks where the language allows it.
-- Trivia on lines that are removed (the loop header, `else`) can be kept or the loop is refused.
+- Trivia on lines that are removed (the loop header, `else`) can be kept, or is dropped with the warning `comment-lost`.
 
 ## Refusal reasons
 

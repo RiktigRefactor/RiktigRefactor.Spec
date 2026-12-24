@@ -37,6 +37,7 @@ def fill_cost(res, kind, age):
 A function that writes its result into an output parameter in every branch can become one that returns it: after Extract Variable in each branch and this refactoring, the `if` only assigns `cost`, so [Extract IIFE](extract-iife.md) of it returns the value and [Return from Each Branch](return-from-each-branch.md) can follow.
 
 The kept copy is the last branch's, re-indented to the `if` statement's level (lines inside multi-line string literals are not re-indented).
+A comment in another copy is kept or, if it would be lost, dropped with the warning `comment-lost` (see [Trivia](../correctness-and-refusal-principles.md#trivia)).
 A branch left with no statements gets the language's empty statement or block (Python `pass`, `{}` elsewhere).
 
 ### C#, Java, C++, TypeScript, Rust, Go
@@ -110,7 +111,6 @@ No expression is evaluated a different number of times or in another order, so H
   - Java: no lambda, method reference, or local or anonymous class.
   - C++: no lambda and no `static` local; Rust: no closure and no `static` or other item.
   - TypeScript, Go, and Python make a new function object each time a function expression runs, so they accept them.
-- The copies have the same text apart from indentation, so keeping one loses no comment; or the implementation keeps the comments and refuses only when one would be lost.
 - Re-indenting the kept copy does not change it: refuse when the statement has text that a language feature records and that spans lines, such as an expression inside a Python template string or an f-string `=` field that continues onto another line.
   Where the text is caller information (C# `[CallerArgumentExpression]`), refuse unless `allowCallerInfoChanges`, and warn at each affected call.
 - The statement is not a declaration whose meaning depends on where it is written: Python `global`, `nonlocal`, and annotated assignments outside a function (recorded differently inside an `if`); C# and Java local declarations whose scope is the branch (`var cost = ...` declares a variable that does not exist after the `if`), C++ declarations, Go `:=`, Rust `let`.
@@ -140,7 +140,7 @@ A statement that every branch starts with would run before the condition instead
 - A compound statement as the duplicate, with a multi-line string that must not be re-indented.
 - A comprehension and an assignment expression in the duplicate.
 - Branches indented differently.
-- Copies that differ only in a comment (refused).
+- Copies that differ only in a comment (consolidated; a lost comment gives `comment-lost`).
 - One-line branches (`if a: x`) and statements after a semicolon (refused or handled).
 - A `global` declaration and an annotated assignment in a class body (refused).
 - An expression that continues onto another line inside a Python template string (refused), and C# `[CallerArgumentExpression]` with an argument that spans lines, with and without `allowCallerInfoChanges`.
