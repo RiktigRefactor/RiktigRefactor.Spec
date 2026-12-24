@@ -82,8 +82,7 @@ Needs the owner's decision:
 
 ## Pending pull requests and branches
 
-- [ ] Lychee link checking: VSCode has no CI yet.
-  The template repo isn't in the org (no repo has `is_template`): ask where it lives.
+- [ ] Lychee link checking: the template repo isn't in the org (no repo has `is_template`): ask where it lives.
   JayBazuzi/RiktigRefactor.* repos (C-, VSCode) are outside the org and unchecked.
 
 ## Per-language gaps
@@ -106,7 +105,7 @@ Java:
 
 - [ ] Read the classpath from Maven/Gradle (workspace is currently a directory of `.java` files compiled against the JDK).
 - [ ] Renaming records together, labels.
-  Move to the latest JDK (currently 25).
+  Move from JDK 25 to JDK 27: it raises the Java that users need, and Microsoft, whose build `.mise.toml` uses, ships no JDK 27.
 
 TypeScript:
 
@@ -234,4 +233,4 @@ The verifier only checks what names bind to, so it can't see these.
 - [ ] Update the arlos-commit-notation skill to list this project's extension intentions and dependency-update prefixes.
 - [ ] Template repo (location unknown): fix `- r` to `^ r` in its Dependabot config, and re-check its AGENTS.md for a repo `todo.md` pointer and a "Cloud sessions" section.
 - [ ] Add an "adopt conventions" skill or script for setting up new repos.
-- [ ] When RiktigRefactor.VSCode gets an AGENTS.md, add the "Cloud sessions" section and point it at this doc.
+- [ ] Add the "Cloud sessions" section to the RiktigRefactor.VSCode AGENTS.md and point it at this doc.
