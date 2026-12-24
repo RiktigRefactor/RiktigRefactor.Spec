@@ -6,7 +6,7 @@ The caller may also name other occurrences of the same literal to replace with t
 ## Input
 
 - A range selection covering exactly one literal expression (see [Literals](#literals)).
-- `name` (required): the name of the new constant.
+- `newName` (required): the name of the new constant.
 - `additionalOccurrences` (optional): a list of locations, each covering exactly one expression, to replace with the constant too.
   See [Several locations](../request-and-result-protocol.md#several-locations) for how to give them.
   Each must be a literal written the same as the selection (same type and same value, so `1`, `1.0` and `true` are different), in a place where the constant is visible.
