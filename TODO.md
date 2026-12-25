@@ -5,6 +5,13 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 ## Waiting for the owner
 
+- [ ] Standalone, Python: run the analysis on the project's own Python (recommended), or on an embedded one that asks the project's Python, as the [principles](correctness-and-refusal-principles.md#standalone) say now.
+- [ ] Standalone, Python: when `PATH` is the only sign of the project's Python, refuse (recommended) or warn.
+- [ ] Standalone, Python 2: bundle CPython 2.7.18, which has to be built for some platforms, or have users supply it.
+- [ ] Standalone, C#: an executable with `BuildHost` folders beside it (recommended), or one file that unpacks itself; and whether to use ReadyToRun (about twice the download, renames twice as fast).
+- [ ] Standalone, TypeScript: Node SEA (recommended) or bun.
+- [ ] Standalone: keep npm as a second way to install, or only GitHub release downloads.
+- [ ] Standalone, Linux: the oldest glibc (C++ needs 2.34 now), and whether Alpine (musl) is needed.
 - [ ] Create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos).
 - [ ] Brand images: put them in `brand/` of the `.github` repo, with `banner.png` at the top of the org's profile page, once the owner attaches the files; then the owner uploads `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews.
 - [ ] Java: Make Method Static on a JUnit test makes JUnit skip it, with only the warning `framework-may-use`; recommended: refuse it for test annotations.
@@ -137,6 +144,7 @@ Measured 2026-12-24.
 
 ## Releases
 
+- [ ] Later: sign the standalone executables for macOS and Windows.
 - [ ] Ship riktig-py2 [standalone](correctness-and-refusal-principles.md#standalone): an executable with an embedded interpreter, which asks the project's own Python for what depends on its version.
 - [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; publish Python to PyPI for the first time, with `./release` in RiktigRefactor.Python (the pending trusted publisher is registered; the same run publishes to npm); publish Java to Maven Central.
 - [ ] Release automation as [the spec describes](testing-releases-and-telemetry.md#releases): an AI drafts the release and its notes, and a person approves it.
