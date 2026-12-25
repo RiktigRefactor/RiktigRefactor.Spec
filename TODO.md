@@ -70,7 +70,6 @@ Writing files, requests and the MCP server:
 From the decisions:
 
 - [ ] C++: Extract IIFE and Extract Method return [a variable declared in the selection and used after it](refactorings/extract-iife.md#a-variable-declared-in-the-selection-and-used-after-it), when there is one and its type is trivially copyable.
-- [ ] Java: warn `visible-outside-workspace` for a package-private declaration when [files of its package are outside the workspace](correctness-and-refusal-principles.md#visible-outside-the-workspace).
 - [ ] [`additionalOccurrences`](request-and-result-protocol.md#several-locations), with its [flags](library-cli-mcp-and-editor-interfaces.md#several-locations) and [labeled markers](test-case-format.md#labeled-markers): TypeScript and C++ for Extract Constant and Extract Variable; C# for Extract Variable, and for occurrences in other files in Extract Constant.
 - [ ] [`allOccurrences`](request-and-result-protocol.md#all-occurrences), with `--all`, `replacedOccurrences` and refusals that name every obstacle: Extract Variable and Extract Constant in C#, C++, Java, TypeScript and Python; Extract IIFE, with `newName`, in every language.
 - [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks: C#, TypeScript, C++ and Python, which use `-main.N`, and Java, which uses `-preview.N`.
@@ -195,7 +194,6 @@ Measured 2026-12-24.
 ## Process and tooling
 
 - [ ] Skills to write: the test-case format, with `RIKTIG_WRITE_EXPECTED=1` and what `./tidy-code` deletes; cloud .NET setup without `mise`; `cpp-libtooling`; `maven-projects`; `node-projects`; `spec-authoring`, with a link check; `cloud-session-pr`; testing code that calls git; adding a CLI flag to many refactorings; adopting the conventions in a new repo.
-- [ ] Java: the automatic tidy commits can change behavior (an OpenRewrite recipe removed a `String.valueOf` that guarded against null); drop the recipes that can, or stop committing their changes unreviewed.
 - [ ] Put the link-check command, and how to read CI logs without signing in, in the AGENTS.md files.
 - [ ] A default license (MIT) for the project, so that new-repo-setup doesn't ask.
 - [ ] Add this project's extension intentions, dependency-update prefixes and a prefix for doc-only commits to the arlos-commit-notation skill.
