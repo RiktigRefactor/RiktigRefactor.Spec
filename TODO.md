@@ -50,7 +50,6 @@ Shared rules, to audit in every refactoring:
 - [ ] [`input-has-errors`](correctness-and-refusal-principles.md#a-workspace-that-compiles): TypeScript still accepts a file that does not parse; refuse it.
 - [ ] Use the [common codes](request-and-result-protocol.md#result):
   - Java: warn `framework-may-use` instead of `dynamic-access` for library annotations.
-  - C#: refuse hard links with `several-file-names` instead of `file-outside-workspace`, and generated code in Rename with `generated-code` instead of `not-renameable`.
 - [ ] Refuse a conflict that a page predicts with a code of the language's own, not `internal-verification-failed`: C++, Python 2.
 - [ ] Succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost: Python 2.
 - [ ] Refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`: C++, Python 2.
