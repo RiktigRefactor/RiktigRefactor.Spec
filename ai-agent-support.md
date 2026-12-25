@@ -23,7 +23,7 @@ These tools should work well for people using AI agents like Claude, and for the
   > To say which occurrence you mean, include the surrounding code and put a group around the target, as in `var (count) = 0;`.
   > Prefer to leave out the line and column: with a group around the target, the tool finds it, and refuses unless the regex matches exactly one place in the file.
   > If you do give the line and column, they point at the target, not at the surrounding code.
-  > Use only one capturing group; write any others as `(?:…)`.
+  > Use only one capturing group; write any others as `(?:...)`.
   > Escape regex characters such as `(`, `.` and `[`.
   > If the call is refused for a mismatch, correct the line and column or leave them out; do not loosen the regex to something like `.*`.
 - **Actionable refusals.** Every refusal has a stable code, a plain explanation, a location, and a suggested next step, so an agent can adjust the selection and retry.

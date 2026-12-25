@@ -7,6 +7,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 - [ ] Create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos).
 - [ ] Brand images: put them in `brand/` of the `.github` repo, with `banner.png` at the top of the org's profile page, once the owner attaches the files; then the owner uploads `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews.
+- [ ] Java: Make Method Static on a JUnit test makes JUnit skip it, with only the warning `framework-may-use`; recommended: refuse it for test annotations.
 
 ## Spec work
 
@@ -23,7 +24,7 @@ What is named is what is missing on `main`.
 Writing files, requests and the MCP server:
 
 - [ ] [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files), Python 2: never write through a link out of the workspace, and check every file before writing any.
-- [ ] [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files): refuse to edit a file with several names on disk (hard links), with `several-file-names`: Java, TypeScript, Python, Python 2.
+- [ ] [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files): refuse to edit a file with several names on disk (hard links), with `several-file-names`: TypeScript, Python, Python 2.
 - [ ] Projects that [share a file through links](library-cli-mcp-and-editor-interfaces.md#writing-files): check that Java, Python and Python 2 treat it as one file.
 - [ ] [MCP server](library-cli-mcp-and-editor-interfaces.md#mcp), with `explain_refusal`, and `explain-refusal` on the command line: Python 2.
 - [ ] Say in the MCP tool descriptions that a call [may run the workspace's build](library-cli-mcp-and-editor-interfaces.md#descriptions): C#.
@@ -49,8 +50,7 @@ Shared rules, to audit in every refactoring:
 - [ ] [`input-has-errors`](correctness-and-refusal-principles.md#a-workspace-that-compiles): TypeScript still accepts a file that does not parse; refuse it.
 - [ ] Rename in C#: refuse with `name-may-be-data`, unless `allowNameTextChanges`, a rename that changes a string that [may become data](refactorings/rename.md#names-that-may-become-data).
 - [ ] The prefix `! r` for results that [warn that something may break](commit-message-generation.md#results-that-warn-that-something-may-break): C#, Java, TypeScript, and C++ and Python 2 once they have commit messages.
-- [ ] Use the [common codes](request-and-result-protocol.md#result):
-  - Java: warn `framework-may-use` instead of `dynamic-access` for library annotations.
+- [ ] Write `(?:...)` with three dots in help and messages, since `…` comes out as `?` where the output is not UTF-8: C#, TypeScript, C++.
 - [ ] Refuse a conflict that a page predicts with a code of the language's own, not `internal-verification-failed`: C++, Python 2.
 - [ ] Succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost: Python 2.
 - [ ] Refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`: C++, Python 2.

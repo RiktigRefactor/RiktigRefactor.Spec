@@ -32,7 +32,7 @@ Every location, including each of several in one request, takes `selectionPatter
   A cursor just after a name is not in it.
 - If it has a capturing group, the group is the thing acted on, and the two rules above apply to the group.
   The rest of the pattern is context that must surround it: `var (count) = 0;` matches only that `count`.
-  A pattern with more than one capturing group is refused with `invalid-selection-pattern`, like one that is not a valid regular expression; use non-capturing `(?:…)` groups for anything else.
+  A pattern with more than one capturing group is refused with `invalid-selection-pattern`, like one that is not a valid regular expression; use non-capturing `(?:...)` groups for anything else.
 - `.` also matches line breaks, so `var total.*return total;` can describe a long selection.
 - The pattern sees the file without its byte order mark, and with every line break of the language (`\r\n`, or a lone `\r` where that ends a line) as `\n`.
 - `^` and `$` match at the start and end of each line, and `\A` and `\z` (or the language's equivalents) at the start and end of the file.
