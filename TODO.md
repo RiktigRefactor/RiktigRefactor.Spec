@@ -95,6 +95,7 @@ Features:
 - [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
 - [ ] [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) and [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) in C#, C++, Java and TypeScript, and a [lone empty statement replaced](refactorings/move-statement-into-branches.md#generated-form) by Move Statement into Branches in C#.
 - [ ] [Split Variable](refactorings/split-variable.md) and [Simplify Constant Condition](refactorings/simplify-constant-condition.md) in C#, C++, Java and TypeScript, which most [recipes](refactorings/recipes.md) need.
+- [ ] [`trustTypeHints`](refactorings/rename.md#type-hints) in Rename: Python; then decide for TypeScript whether `any` and assertions need it.
 - [ ] Python: module-qualified names in commit subjects.
 - [ ] Opt-in [telemetry](testing-releases-and-telemetry.md#telemetry).
 - [ ] Rust and Go are on hold.

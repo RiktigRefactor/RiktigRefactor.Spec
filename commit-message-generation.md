@@ -68,7 +68,7 @@ Reorder Parameters across 3 files (5 references).
 Behavior may change: relied on allowEvaluationOrderChanges.
 ```
 
-- This holds for every option whose name starts with `allow`, in every refactoring.
+- This holds for every option whose name starts with `allow`, in every refactoring, and for [`trustTypeHints`](correctness-and-refusal-principles.md#trusted-type-hints).
 - An option that was given but not needed changes nothing: the prefix stays `. r`.
 - The body names each option that the result relied on, and does not say "Behavior-preserving".
   When either of two options would have been enough, naming one of them is too.

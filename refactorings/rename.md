@@ -13,6 +13,7 @@ Rename a symbol (variable, parameter, field, property, method, type, namespace/m
 - Finer options (optional, default `false`), each allowing one kind of such code, named `allow<Kind>Access`, such as Python's `allowEvalAccess`.
   Each language defines its own kinds and documents them; `allowDynamicAccess` is all of them together.
   A kind is named for the construct written in the code, not for what it can reach.
+- `trustTypeHints` (optional, default `false`), for languages whose types are optional and not enforced at run time: believe the type hints of the workspace about which object a member is used on; see [Type hints](#type-hints).
 
 - `allowNameTextChanges` (optional, default `false`), C# only: see [Names that may become data](#names-that-may-become-data).
 
@@ -50,6 +51,33 @@ For example, renaming `G(short)` to `F` next to an existing `F(int)` would make 
 
 When code outside the workspace could be using the renamed declaration, the tool reports the warning [`visible-outside-workspace`](../correctness-and-refusal-principles.md#visible-outside-the-workspace).
 
+## Type hints
+
+Without static types, a member such as `order.total` is looked up on whatever object is there, so Rename of a method or an attribute needs proof of what each object is.
+Type hints are not proof, so real code is mostly refused.
+With `trustTypeHints`, the tool [believes them](../correctness-and-refusal-principles.md#trusted-type-hints), and answers three questions with them:
+
+1. *Which object is a member used on?*
+   A use of the old name on an object that a hint says is of the class, or of a subclass or a base class that shares the member, is renamed.
+   A use of the old or the new name on an object that a hint says is of an unrelated class stays.
+1. *Is the new name free?*
+   A use of the new name on an object that a hint says is of the class refuses the rename, as proof does.
+1. *Who gets the class?*
+   An annotation that names a class does not count as code that gets the class as a value.
+
+A use is settled only when every class that the hint allows gives the same answer.
+So a union of the class with another class is refused when the other one may have the name, and accepted when it certainly does not; `None` never has it.
+
+The option lifts nothing else.
+These are refused as without it: a use by spelling (`allowDynamicAccess` and its parts), a class with a base class from outside the workspace, a string that has the name, and a class that is used as a value other than in an annotation.
+In Python, `allowOpenClass` lifts the last of these.
+The options are independent: each lifts what it lifts alone, and a rename that needs both must have both.
+Where a hint settles a use, the result has the warning `type-hint-trusted` and not `open-class`.
+
+A use that no hint settles refuses the rename.
+The refusal says where the use is, and what is missing: no hint, `Any`, a protocol or interface that other classes can satisfy, a type variable, a union, or hints that contradict each other.
+When the rename is refused without the option and hints would settle the use, the refusal suggests the option.
+
 ## Safety argument
 
 *What changes:* the spelling of one symbol, at its declaration and at every reference.
@@ -68,6 +96,7 @@ Behavior can therefore change only through something that depends on spelling:
    Refused as that entry says, unless `allowDynamicAccess` allows it.
 
 *Assumptions:* the workspace is the whole program; nothing inspects names as text in ways that [limitations.md](../limitations.md) excludes; the language implementation's own model of binding is right.
+With `trustTypeHints`, also: each hint that the result names in a warning is true whenever the program runs, and nothing gets a class by evaluating an annotation.
 
 ## Edge cases that must be handled (tests required)
 
@@ -82,6 +111,7 @@ Behavior can therefore change only through something that depends on spelling:
 - Python: `global`/`nonlocal`, class-body scope rules, comprehension scopes, `__all__`, keyword arguments, dynamic attribute access.
 - An attribute that is looked up on an object at run time (Python `self.name`), when another class uses the new name: accepted only when no method of either class can get an object of the other, so that the two are never on one object.
   Refused where code hands out a class or one of its functions, as in `Match.total(game)`, a list of classes, or `handlers.append(total)` in a class body, unless `allowOpenClass` allows it, with the warning `open-class`.
+- With `trustTypeHints`: a hint of the class, a subclass, a base class, an unrelated class with the same member, a union of two classes with the member, `Any`, a protocol, a type variable, no hint, a hint that an assignment contradicts, a variable that is assigned again after a type test, and a hint that is wrong (the result changes behavior, and the warning names the hint).
 - Swaps and collisions in batch mode (see [request-and-result-protocol.md](../request-and-result-protocol.md)).
 
 ## Language-specific rules

@@ -121,6 +121,40 @@ Code can use a declaration by spelling its name at run time, such as Python's `g
 A refactoring refuses when the tool detects such code that may use an affected name.
 Only [Rename](refactorings/rename.md) has the option `allowDynamicAccess` (optional, default `false`), and finer ones: with them it proceeds and reports a warning at each such use.
 
+## Trusted type hints
+
+In Python, PHP, Ruby and JavaScript with JSDoc, types are optional, and the program runs the same when they are wrong.
+In TypeScript, `any` and assertions let a value differ from its declared type.
+So a type hint is not proof, and a refactoring that needs to know what an object is refuses where only a hint says it.
+
+The option `trustTypeHints` (optional, default `false`) accepts hints as if they were proof.
+Its name does not start with `allow`, because it adds a source of facts instead of lifting a check, but a result that relies on it is treated [the same way](commit-message-generation.md#results-that-rely-on-an-allow-option).
+Only [Rename](refactorings/rename.md#type-hints) has it now.
+
+What may be believed:
+
+- The declared type of a parameter, a variable, a field or attribute, and a returned value: the object is of that class or of a subclass, or it is one of the members of the union.
+- The type that the language's type checkers give a receiver without a hint: Python `self` and `cls` in a method.
+- A cast or an assertion of a type, such as Python `cast(Order, x)`.
+- A type test, such as `isinstance`, where it is certain that the variable is not assigned between the test and the use.
+
+From these, a tool may infer only by steps that a reader would make without looking anything else up: an assignment, a call of a function with a declared result, a new object, an attribute of an object that is known, an item of a collection whose item type is declared.
+It need not run a type checker, and it may infer less than one does.
+
+What is never believed:
+
+- A type that says nothing about the class: `Any`, `object`, a type variable, a callable, and a protocol or structural type, which any class can satisfy.
+- A name that the tool cannot follow to a class of the workspace or of the standard library.
+- A hint that another hint or the code contradicts, such as `order: Order = Invoice()`.
+  The tool refuses where it sees a contradiction; it does not look for every one.
+
+A hint is about types, and about nothing else.
+It does not show that no other code uses the name by its spelling, that a string means something else, or that a library does not look the name up, so the option lifts no refusal for those.
+
+Every result that relies on a hint has the warning `type-hint-trusted` for each such hint, at the hint, which says what was believed and that the program can behave differently if it is false.
+A hint is named once, however many uses rest on it, and a hint that only confirms what is proven has no warning.
+A refusal that the option would lift suggests it, as for every option.
+
 ## Conditional code around a statement
 
 A refactoring that changes how statements are nested or where they are must also be right where `#if` (C#) or the preprocessor (C++) compiles other code around them.

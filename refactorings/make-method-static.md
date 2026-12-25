@@ -133,6 +133,7 @@ A null receiver fails at a different point:
 
 So, in C#, Java, Python and TypeScript, every call site's receiver must be **provably non-null**: `this`/`self` (with the exceptions below), an object creation, a literal, a value of a non-nullable value type (struct), or a variable that flow analysis proves non-null at the call.
 Nullable-reference annotations (C#), `@NonNull` (Java), type hints (Python) and `strictNullChecks` (TypeScript) are not proof, because they are not enforced at runtime.
+[`trustTypeHints`](../correctness-and-refusal-principles.md#trusted-type-hints) is only for Rename.
 
 `this` and `self` are not always an instance of the class where a method can be called without one:
 
