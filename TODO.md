@@ -167,5 +167,4 @@ Measured 2026-12-24.
 - [ ] Java: the automatic tidy commits can change behavior (an OpenRewrite recipe removed a `String.valueOf` that guarded against null); drop the recipes that can, or stop committing their changes unreviewed.
 - [ ] Put the link-check command, and how to read CI logs without signing in, in the AGENTS.md files.
 - [ ] A default license (MIT) for the project, so that new-repo-setup doesn't ask.
-- [ ] Keep the shared skills in sync across repos with a submodule or a script, instead of copies.
 - [ ] Add this project's extension intentions, dependency-update prefixes and a prefix for doc-only commits to the arlos-commit-notation skill.
