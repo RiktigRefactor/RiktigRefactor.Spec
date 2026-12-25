@@ -6,7 +6,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 ## Waiting for the owner
 
 - [ ] Create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos).
-- [ ] Brand images: put them in `brand/` of the `.github` repo, with `banner.png` at the top of the org's profile page, once the owner attaches the files; then the owner uploads `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews.
+- [ ] Brand images: from `brand/` of the `.github` repo, upload `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews.
 
 ## Spec work
 
@@ -29,8 +29,8 @@ From the decisions:
 
 - [ ] C++: Extract IIFE and Extract Method return [a variable declared in the selection and used after it](refactorings/extract-iife.md#a-variable-declared-in-the-selection-and-used-after-it), when there is one and its type is trivially copyable.
 - [ ] Java: warn `visible-outside-workspace` for a package-private declaration when [files of its package are outside the workspace](correctness-and-refusal-principles.md#visible-outside-the-workspace).
-- [ ] [`additionalOccurrences`](request-and-result-protocol.md#several-locations), with its [flags](library-cli-mcp-and-editor-interfaces.md#several-locations) and [labeled markers](test-case-format.md#labeled-markers): TypeScript, C++; C# for Extract Variable, and for occurrences in other files in Extract Constant.
-- [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks: C#, which uses `-main.N`, and Java, which uses `-preview.N`.
+- [ ] [`additionalOccurrences`](request-and-result-protocol.md#several-locations), with its [flags](library-cli-mcp-and-editor-interfaces.md#several-locations) and [labeled markers](test-case-format.md#labeled-markers): TypeScript and C++ for Extract Constant and Extract Variable; C# for Extract Variable, and for occurrences in other files in Extract Constant.
+- [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks: C#, TypeScript, C++ and Python, which use `-main.N`, and Java, which uses `-preview.N`.
   Switch right after a version bump, because `-ci.9` sorts before `-main.8` of the same version.
 - [ ] Check that C#, Python, TypeScript and C++ treat [a workspace that is only a part of a project](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request) as a mistake in the request.
 
@@ -47,10 +47,11 @@ Features:
 - [ ] Batch mode, and with it the MCP `batch` tool, in every language but Python.
 - [ ] The [commit message](commit-message-generation.md), with `--commit-message`, in C++, and always in the results of its MCP server.
 - [ ] `--commit` in C++, Java and TypeScript; `verify-commit` everywhere; batch commits.
+- [ ] Move Static Member: [`widenAccessibility`](refactorings/move-static-member.md#widening-accessibility) and [`createTarget`](refactorings/move-static-member.md#creating-the-target) in C++, Java and TypeScript (issues [C++ #5](https://github.com/RiktigRefactor/RiktigRefactor.CPP/issues/5), [Java #3](https://github.com/RiktigRefactor/RiktigRefactor.Java/issues/3) and [TypeScript #3](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript/issues/3)).
 - [ ] Reorder Parameters in C++, Java and TypeScript.
 - [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
 - [ ] Python: module-qualified names in commit subjects.
-- [ ] Opt-in telemetry and AI-assisted issue reporting.
+- [ ] Opt-in [telemetry](testing-releases-and-telemetry.md#telemetry).
 - [ ] Rust and Go, once their repos exist: Rename, Extract IIFE, Make Method Static, Move Static Member, Convert Static Method to Instance Method, Extract Object from Arguments, and Reorder Parameters.
 
 ## Per-language gaps
@@ -145,7 +146,6 @@ Measured 2026-12-24.
 
 ## Process and tooling
 
-- [ ] Delete the leftover branch `tmp-dotnet-windows` in RiktigRefactor.Python (cloud sessions get HTTP 403).
 - [ ] Skills to write: the test-case format, with `RIKTIG_WRITE_EXPECTED=1` and what `./tidy-code` deletes; cloud .NET setup without `mise`; `cpp-libtooling`; `maven-projects`; `node-projects`; `spec-authoring`, with a link check; `cloud-session-pr`; testing code that calls git; adding a CLI flag to many refactorings; adopting the conventions in a new repo.
 - [ ] Java: the automatic tidy commits can change behavior (an OpenRewrite recipe removed a `String.valueOf` that guarded against null); drop the recipes that can, or stop committing their changes unreviewed.
 - [ ] Put the link-check command, and how to read CI logs without signing in, in the AGENTS.md files.
