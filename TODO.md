@@ -15,6 +15,10 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 - [ ] Map the habit-hooks smells to refactorings in [when-and-why.md](refactorings/when-and-why.md), once their catalog is known.
 - [ ] Check which blind spots, cheating-audit and safety-net items (BS, CH, FZ, MA) in [reviews/2026-12-03.md](reviews/2026-12-03.md) are still open.
 
+- [ ] A refactoring that turns `else` with only an `if` in it into `else if`, the last step of [lifting several conditions](refactorings/recipes.md#the-same-condition-is-tested-again-and-again-in-nested-code).
+- [ ] [Simplify Constant Condition](refactorings/simplify-constant-condition.md): take a constant operand out of a condition, such as `True and a` to `a`.
+- [ ] Decide whether [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md#accepted-conditions) and Replace Condition with Known Value get an option for a flag parameter in Python (`if verbose:`), whose truth is not proven.
+
 ## Inverse refactorings
 
 Almost every refactoring should have its inverse available.
@@ -33,6 +37,7 @@ Specify, then implement, an inverse that no spec page or tool has:
 - [ ] Unchain Ifs, for [Chain Exclusive Ifs](refactorings/chain-exclusive-ifs.md).
 - [ ] Remove Guard Clause, back to a nested conditional, for Introduce Guard Clause.
 - [ ] Roll Loop, for [Unroll Loop](refactorings/unroll-loop.md).
+- [ ] Remove Empty Conditional, for [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md#inverse).
 - [ ] Merge Variables, for [Split Variable](refactorings/split-variable.md).
 - [ ] Move into Function, for Move to Module Level (Python and TypeScript).
 - [ ] Inline Generator, for Extract Generator (Python).
@@ -80,6 +85,8 @@ Features:
 - [ ] Move Static Member: [`widenAccessibility`](refactorings/move-static-member.md#widening-accessibility) and [`createTarget`](refactorings/move-static-member.md#creating-the-target) in C++, Java and TypeScript (issues [C++ #5](https://github.com/RiktigRefactor/RiktigRefactor.CPP/issues/5), [Java #3](https://github.com/RiktigRefactor/RiktigRefactor.Java/issues/3) and [TypeScript #3](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript/issues/3)).
 - [ ] Reorder Parameters in C++, Java and TypeScript.
 - [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
+- [ ] [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) and [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) in C#, C++, Java and TypeScript, and a [lone empty statement replaced](refactorings/move-statement-into-branches.md#generated-form) by Move Statement into Branches in C#.
+- [ ] [Split Variable](refactorings/split-variable.md) and [Simplify Constant Condition](refactorings/simplify-constant-condition.md) in C#, C++, Java and TypeScript, which most [recipes](refactorings/recipes.md) need.
 - [ ] Python: module-qualified names in commit subjects.
 - [ ] Opt-in [telemetry](testing-releases-and-telemetry.md#telemetry).
 - [ ] Rust and Go, once their repos exist: Rename, Extract IIFE, Make Method Static, Move Static Member, Convert Static Method to Instance Method, Extract Object from Arguments, and Reorder Parameters.

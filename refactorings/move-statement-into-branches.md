@@ -34,13 +34,14 @@ def fill_cost(res, kind):
     return res
 ```
 
-It is useful before changing a branch on its own.
+It is useful before changing a branch on its own, and for filling the branches of an [empty conditional](introduce-empty-conditional.md).
 [Return from Each Branch](return-from-each-branch.md) is this refactoring applied to `return name`, followed by inlining the variable in each branch.
 
 A branch that cannot complete normally gets no copy: the copy would be unreachable (a compile error in Java, a warning in C#).
 In Python that is a branch whose last statement is `return`, `raise`, `break`, or `continue`.
 In languages whose specification defines reachability (C#, Java), it is a branch whose end point is unreachable by those rules, which also covers `goto`, `yield break`, `while (true)` without a `break`, and a nested `if`/`else` whose branches all leave.
 In the other languages, it is a branch whose last statement is a jump, and a copy that is unreachable for another reason is harmless.
+A branch that holds only an empty statement, such as Python's `pass`, gets the copy in place of it, unless that would lose a comment.
 Each copy is indented like its branch (lines inside multi-line string literals are not re-indented).
 
 ### C#, Java, C++, TypeScript, Rust, Go
@@ -86,6 +87,7 @@ The implementation then analyzes the result again and refuses when it has a new 
 - An `if` without `else`, and an `if`/`elif` chain without `else` (refused).
 - A branch that returns gets no copy; a chain whose every branch leaves (refused).
 - An `if` inside a `try`/`finally` inside a loop, with a branch that ends with `continue`.
+- A branch that is only `pass`: replaced by the copy, but kept when it has a comment, and when it follows another statement.
 - A compound statement with a multi-line string that must not be re-indented.
 - A `return` statement as the statement.
 - Branches indented differently.

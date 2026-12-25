@@ -3,6 +3,8 @@
 Which refactoring to use, what it gains, and when to leave the code alone, for people and for AI agents.
 What each one does exactly, and what it refuses, is on its [page](README.md).
 
+For a problem that takes several refactorings, see the [recipes](recipes.md).
+
 ## Why use the tool
 
 A refactoring changes how code is written, and not what it does.
@@ -53,6 +55,7 @@ When the tool refuses:
 | Simplify a signature | [Extract Object from Arguments](extract-object-from-arguments.md), [Replace Parameter with Value](replace-parameter-with-value.md), [Reorder Parameters](reorder-parameters.md) |
 | Untangle conditions | [Split And-Condition](split-and-condition.md), [Join Nested Ifs](join-nested-ifs.md), [Chain Exclusive Ifs](chain-exclusive-ifs.md), [Return from Each Branch](return-from-each-branch.md) |
 | Specialize code for one case, then simplify it | [Inline Function](inline-function.md), [Unroll Loop](unroll-loop.md), [Simplify Constant Condition](simplify-constant-condition.md) |
+| Give each case of a nested tangle its own branch | [Lift the condition](recipes.md#the-same-condition-is-tested-again-and-again-in-nested-code) |
 | Remove a needless layer | [Inline Function](inline-function.md) |
 
 ## Names
@@ -197,6 +200,18 @@ When the tool refuses:
 - **Why**: the code that can never run goes away.
 - **Not when**: the condition is a switch that someone edits by hand; ask first.
 
+### [Introduce Empty Conditional](introduce-empty-conditional.md)
+
+- **When**: code further down tests the same condition in several places, and each case would be clear on its own.
+- **Why**: the branches are the place for a copy of that code for each case.
+- **Not when**: the condition matters in one place only.
+
+### [Replace Condition with Known Value](replace-condition-with-known-value.md)
+
+- **When**: a branch tests again what the `if` around it tested, mostly after [Move Statement into Branches](move-statement-into-branches.md).
+- **Why**: the condition can never go the other way there, and [Simplify Constant Condition](simplify-constant-condition.md) removes the code that it guards.
+- **Not when**: something will change the variable in between.
+
 ### [Unroll Loop](unroll-loop.md)
 
 - **When**: a loop with a few fixed values treats some of them differently, or its body is hard to follow because of an index.
@@ -204,6 +219,8 @@ When the tool refuses:
 - **Not when**: the passes are alike: the loop says that better.
 
 ## Common sequences
+
+The [recipes](recipes.md) have more, with code and what may be refused.
 
 Move behavior to its data:
 

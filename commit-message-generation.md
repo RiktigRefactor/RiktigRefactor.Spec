@@ -33,6 +33,7 @@ Each tool chooses whether to include the namespace or package.
 | [Extract Object from Arguments](refactorings/extract-object-from-arguments.md) | ``Extract Object `Money` from Arguments of `Order.Add` `` |
 | [Inline Function](refactorings/inline-function.md) | ``Inline Function `Order.Total` `` |
 | Inline Variable | ``Inline Variable `subtotal` in `Order.Total` `` |
+| [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) | ``Introduce Empty Conditional in `Order.Total` `` |
 | [Join Nested Ifs](refactorings/join-nested-ifs.md) | ``Join Nested Ifs in `Order.Total` `` |
 | [Make Method Static](refactorings/make-method-static.md) | ``Make Static `Order.Total` `` |
 | [Convert Static Method to Instance Method](refactorings/convert-to-instance-method.md) | ``Make Instance `Pricing.Total` on `Order` `` |
@@ -40,6 +41,7 @@ Each tool chooses whether to include the namespace or package.
 | [Move Static Member](refactorings/move-static-member.md) | ``Move `Order.Tax` -> `Pricing.Tax` `` |
 | Remove Dead Assignment | ``Remove Dead Assignment `subtotal` in `Order.Total` `` |
 | [Reorder Parameters](refactorings/reorder-parameters.md) | ``Reorder Parameters of `Order.Quote` `` |
+| [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) | ``Replace Condition with Known Value in `Order.Total` `` |
 | [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md) | ``Replace `Order.Sum` with `Order.Total` `` |
 | [Replace Parameter with Value](refactorings/replace-parameter-with-value.md) | ``Replace Parameter `rate` of `Order.Total` with Value`` |
 | [Return from Each Branch](refactorings/return-from-each-branch.md) | ``Return from Each Branch in `Order.Total` `` |
