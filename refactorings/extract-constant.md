@@ -10,7 +10,19 @@ The caller may also name other occurrences of the same literal to replace with t
 - `additionalOccurrences` (optional): a list of locations, each covering exactly one expression, to replace with the constant too.
   See [Several locations](../request-and-result-protocol.md#several-locations) for how to give them.
   Each must be a literal written the same as the selection (same type and same value, so `1`, `1.0` and `true` are different), in a place where the constant is visible.
-  The tool does not look for occurrences itself: two equal literals can mean different things, and only the caller knows which ones are the same concept.
+- `allOccurrences` (optional, default `false`): replace every match in the file, or refuse (see [All occurrences](#all-occurrences)).
+
+Without `allOccurrences`, the tool does not look for occurrences itself: two equal literals can mean different things, and only the caller knows which ones are the same concept.
+
+## All occurrences
+
+With [`allOccurrences`](../request-and-result-protocol.md#all-occurrences), the caller says that the literal is the same concept everywhere in the file.
+The scope is the file, also for a constant that goes into a type; where some match is outside that type, refuse, unless the constant is accessible there and is written with the type's name.
+
+- Each match must be one that `additionalOccurrences` accepts.
+  The refusal names every other one: a match in a pattern, an annotation, a class body, or an interpolated string, a docstring with the same text, or a mutable literal that code could keep or change.
+- The literal text of an interpolated string, such as the `total` in `f"total{x}"`, is not an expression, so it is not a match.
+- A literal inside a larger literal is a match, such as the `1` in `(1, 2)` and in `-1`.
 
 ## Literals
 
@@ -128,3 +140,4 @@ A literal evaluated at each use may give a new object each time; a constant give
 - A literal next to a keyword with no space, `return"x"` (the name gets a space).
 - A module that lists its globals (accepted: a listing is a limitation).
 - A star import of the module from another module (refused).
+- All occurrences: `1` with `True`, `1.0` and a string `"1"` in the file, which are not matches; the only one in the file; one in a pattern, an annotation and a docstring (each refused).

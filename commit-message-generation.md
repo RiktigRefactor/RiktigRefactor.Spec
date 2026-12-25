@@ -107,6 +107,7 @@ Behavior may change: warned framework-may-use, visible-outside-workspace.
   It is left out when there are no options.
   A `file` in it, such as in `keep` or `additionalOccurrences`, is relative to the workspace root too.
   Names in it are as the request gave them; qualified names are in the subject.
+  With `allOccurrences` it does not list the occurrences: a replay finds the same ones.
   Reviewers or CI can replay the refactoring on the parent commit and confirm the diff matches exactly (`riktig-cs verify-commit <sha>`).
   It leaves out the [`experimental`](correctness-and-refusal-principles.md#experimental-refactorings) opt-in, which changes no edit; whoever replays it gives the opt-in.
 - In a [result](request-and-result-protocol.md#result), `commit.trailer` holds all the trailer lines, `Refactor-Tool:` too, so that the subject, body and trailer make the complete message.

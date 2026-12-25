@@ -120,6 +120,9 @@ The label is the name of the option, followed by a colon.
 Repeating the label of an option that takes a list adds to the list.
 Any file in `input/` can have labeled markers, not only the one with the main selection.
 
+[`allOccurrences`](request-and-result-protocol.md#all-occurrences) has no markers: a case gives it in `options`, and marks only the selection.
+For a refusal with several reasons, `refuse` is the code of the first.
+
 ### Handling
 
 The runner removes markers before invoking the refactoring.

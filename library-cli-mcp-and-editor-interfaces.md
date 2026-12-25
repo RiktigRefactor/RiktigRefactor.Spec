@@ -42,6 +42,7 @@ riktig-cs doctor [--workspace App.sln]
   `--apply` writes files.
 - `--json` emits the protocol result.
 - An option of a refactoring is the flag with its name in kebab case, such as `--new-name` for `newName`, in every refactoring that takes it.
+  The flags for [several locations](#several-locations), `--all` among them, are the exceptions.
 - `request` runs one [request](request-and-result-protocol.md#request) given as JSON, read from `FILE`, or from stdin for `-`, so a caller can give what flags can't.
   `workspace` is relative to the current directory, and the files of the locations to the workspace's directory.
   `location` is required, because markers in files are not read, and the options, `experimental` too, are those of the request.
@@ -83,12 +84,20 @@ riktig-cs extract-constant --workspace App.sln --file src/Order.cs --selection-p
 
 To give an additional occurrence both a range and a pattern, or another file, use `request`.
 
+`--all` gives [`allOccurrences`](request-and-result-protocol.md#all-occurrences), and can't be combined with `--also` or `--also-selection-pattern`:
+
+```
+riktig-cs extract-variable --workspace App.sln --file src/Order.cs --selection-pattern 'total = (price \* qty);' --new-name subtotal --all
+```
+
+After such a success, the tool says on stderr how many occurrences it replaced, or that the selection is the only one.
+
 A tool that already took another form for these keeps accepting it, on the command line and in JSON, but documents only the ones above: `--keep NAME` (Python, TypeScript), and `--duplicate-at` with `--duplicate-file`, where `--at` is the method to keep (Java, C++).
 
 ### Mistakes in a request
 
 A request that the tool can't act on is a mistake in the request, not a [refusal](request-and-result-protocol.md#result), which says something about the code.
-That is a workspace that cannot be found, a workspace that is only a part of a project (such as a source directory, or a module that other parts use; the message names the directory to open), a file that is not part of the workspace, a position outside its file, an option that the refactoring does not take, a missing required option, or a value of the wrong kind.
+That is a workspace that cannot be found, a workspace that is only a part of a project (such as a source directory, or a module that other parts use; the message names the directory to open), a file that is not part of the workspace, a position outside its file, an option that the refactoring does not take, a missing required option, options that exclude each other, or a value of the wrong kind.
 The command line says what to correct on stderr and exits with 2; it exits with 0 on success and 1 on a refusal.
 For the MCP server, see [Results and errors](#results-and-errors).
 

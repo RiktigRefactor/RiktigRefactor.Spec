@@ -24,9 +24,39 @@ def total_cost(price, qty, shipping):
 
 - `additionalOccurrences` (optional): a list of locations, each covering exactly one expression, to replace with the variable too, as in [Extract Constant](extract-constant.md#input).
 
-The tool does not look for occurrences itself; only the selection and the given occurrences are replaced.
+- `allOccurrences` (optional, default `false`): replace every match in the function, or refuse (see [All occurrences](#all-occurrences)).
+
+Without `allOccurrences`, the tool does not look for occurrences itself; only the selection and the given occurrences are replaced.
 Each additional occurrence must be written the same as the selection, be where the new variable is certainly assigned and means the same (the selection's statement or a later one in its block, and not in a nested function), and see the same value and object as evaluating it there would give.
-Unless `allowFewerEvaluations`, refuse unless the tool can prove this: for example, the expression is a literal of an immutable type, or a read of a variable that nothing assigns from the statement on.
+Unless `allowFewerEvaluations`, refuse unless the tool can prove this: for example, the expression is a literal of an immutable type, or a read of a variable that nothing assigns from the statement on until the last occurrence.
+A function that captures nothing, or only variables that it shares with every other evaluation, and that is called at once at each occurrence, is such an expression too: creating it has no effect, and no code gets hold of the function.
+
+## All occurrences
+
+With [`allOccurrences`](../request-and-result-protocol.md#all-occurrences), the scope is the body of the function that holds the selection, or of the module where a language accepts a selection there.
+The result is that of selecting the first match and giving every other one in `additionalOccurrences`, under the same rules, so the variable is assigned before the first match, wherever the selection is.
+In a statement with several matches, the first is one that the rules of [Evaluation order and count](#evaluation-order-and-count) accept.
+
+The tool refuses when a match can't be replaced, and names each:
+
+- one that the variable may not reach: outside the block of the first match, such as in the other branch of an `if`;
+- one in a nested function, lambda, comprehension or class, which can run at another time, unless the tool proves that the variable gives the same there;
+- one where a variable can't stand, such as in a pattern, or where the source text can be observed.
+
+It also refuses when the value may change in the middle, and names each change that it sees.
+A change is in the middle when it can run after the variable is assigned and before the last match: it is written between the two, in a loop that holds a match, or in a function that may run there.
+
+- An assignment, deletion or other binding of a variable that the expression reads.
+- An assignment to, or deletion of, a member or element written like the expression or a part of it, such as `order.total = 0` for `order.total * rate`.
+
+`allowFewerEvaluations` accepts what the tool can't prove, not a change that it sees.
+
+### When the value changes in the middle
+
+A variable is evaluated once, so it can't stand for `a + b` on both sides of `a = a * 2`.
+A function can, because each call evaluates the expression with the values of that moment: [Extract IIFE with `allOccurrences`](extract-iife.md#all-occurrences) gives every match a call of one function, which leaves one place to change the expression.
+The refusal recommends it, with the command, when it would succeed.
+It doesn't help for a match that the function's name can't reach either.
 
 ## Evaluation order and count
 
@@ -127,3 +157,6 @@ This does not hold with `allowFewerEvaluations`, which lets the result behave di
 - A name that shadows a global used in the function, and a name that a nested function would capture.
 - A self-documenting f-string, and `[CallerArgumentExpression]` with and without `allowCallerInfoChanges`.
 - An expression that spans lines and has a comment inside it.
+- All occurrences: none but the selection; the selection is not the first; a match in parentheses or formatted differently; the same names bound to something else in a nested function; equal text in a string and a comment.
+- All occurrences, refused: a reassignment between two matches, in a loop that holds a match, and in a nested function; a member assigned between two matches; a match in the other branch, in a lambda, in a comprehension, and after a short-circuit operator as the first one.
+- All occurrences: a reassignment before the first match and one after the last (accepted).

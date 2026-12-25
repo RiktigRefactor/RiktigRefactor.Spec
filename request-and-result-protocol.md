@@ -97,6 +97,51 @@ When it needs further places, each is an option whose value is a location, or a 
 
 On the command line the same locations are given by [flags](library-cli-mcp-and-editor-interfaces.md#several-locations), and in a test by [labeled markers](test-case-format.md#labeled-markers).
 
+## All occurrences
+
+`allOccurrences` (optional, default `false`) makes a refactoring act on every match of the selected expression in its scope, instead of only the selection.
+[Extract Variable](refactorings/extract-variable.md#all-occurrences), [Extract Constant](refactorings/extract-constant.md#all-occurrences) and [Extract IIFE](refactorings/extract-iife.md#all-occurrences) take it; the page of each says what its scope is.
+
+```json
+{
+  "refactoring": "extract-variable",
+  "location": { "file": "src/Order.cs", "selectionPattern": "total = (price \\* qty);" },
+  "options": { "newName": "subtotal", "allOccurrences": true }
+}
+```
+
+**All or nothing.**
+The caller may go on to change the expression in the one place where it is left, and expects that to change it everywhere.
+So the tool replaces every match or refuses; it never leaves one out, not even with a warning.
+
+`location` selects any one of the matches, and which one makes no difference to the result.
+With `additionalOccurrences` too, the request is a [mistake](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request).
+`additionalOccurrences` stays the way to replace only some.
+
+### What is a match
+
+A **match** is an expression with the same syntax tree as the selection, in which every name can refer to what it refers to in the selection.
+
+- Formatting, comments, needless parentheses and other spellings of the same literal value (`16` and `0x10`) make no difference.
+- An expression in which some name certainly refers to something else, such as a local of a nested function that hides an outer one, is not a match, and stays as it is.
+  When the tool can't tell, it is a match, and one that can't be replaced.
+- Text that is no expression, such as a comment or the text of a string, is not a match.
+- Part of a longer chain is a match only if it is a node of the tree: `a + b` is one in `a + b + c`, and not in `c + a + b`.
+- An assignment target or a deletion written like the selection is not a match, since it has no value to replace.
+  It may be a change of that value, which the page of the refactoring covers.
+
+### The result
+
+- A success has `replacedOccurrences`: how many matches were replaced, counting the selection.
+  It is 1 when the selection is the only match, which is a success too.
+  Without `allOccurrences` it is left out.
+- A refusal has one reason for each match that can't be replaced and for each change that stands in the way, with its location.
+- When replacing only some of the matches would succeed, the suggestion gives the options that do it, as the caller passes them.
+- Any other advice in the suggestion, such as another refactoring, is there only when following it would succeed on this code.
+
+In a [batch](#batch-mode), the matches are those in the original files.
+When another action of the batch adds or removes one before this action is applied, the two conflict.
+
 ## Result
 
 Success:
@@ -111,6 +156,7 @@ Success:
 }
 ```
 
+`replacedOccurrences` is there only for a request with [`allOccurrences`](#all-occurrences).
 `commit` is there on the command line only with `--commit-message` or `--commit`, and always in a result from the MCP server (see [Commit messages](commit-message-generation.md)).
 
 Refusal:

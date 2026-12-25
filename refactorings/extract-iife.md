@@ -8,6 +8,8 @@ Variables the code would capture from the surrounding scope are passed in as par
 ## Input
 
 - A range selection covering exactly one expression, or a contiguous sequence of whole statements in the same block.
+- `allOccurrences` (optional, default `false`): give every match of the selected expression a call of one function, or refuse (see [All occurrences](#all-occurrences)).
+- `newName`: the name of that function, required with `allOccurrences` and not accepted without it.
 
 ## Generated form
 
@@ -132,6 +134,45 @@ total := func(price float64, qty int) float64 { return price * float64(qty) }(pr
 
 Writes use multiple return values: `a, b = func(a, b int) (int, int) { a++; b = a * 2; return a, b }(a, b)`.
 A method receiver is an ordinary variable and is passed like any other.
+
+## All occurrences
+
+With [`allOccurrences`](../request-and-result-protocol.md#all-occurrences), one function is assigned to a new local variable, `newName`, and every match in the function that holds the selection becomes a call of it.
+The expression is then in one place, and each call still evaluates it there and then, with the current values.
+So this works where [Extract Variable](extract-variable.md#when-the-value-changes-in-the-middle) must refuse because a value changes in the middle.
+
+```python
+# Before
+def report(a, b, log):
+    log(a + b)
+    a = a * 2
+    log(a + b)
+    return a + b
+
+# After
+def report(a, b, log):
+    foo = lambda a, b: a + b
+    log(foo(a, b))
+    a = a * 2
+    log(foo(a, b))
+    return foo(a, b)
+```
+
+It is the same as wrapping each match in an IIFE of its own, and then sharing one function between them.
+
+- Only an expression can be selected, not statements.
+- Each match must be one that this refactoring accepts as its only selection, with the same parameters.
+  So a variable that may be unassigned at a match, an assignment expression, `await` and `yield` are refused, and a match that runs conditionally or in a loop is fine.
+- That the values stay the same is not needed, so nothing is checked for it.
+- The function is assigned immediately before the statement that holds the first match, in the innermost block that holds every match.
+  Creating it has no effect and can't fail, so it doesn't matter that a match may not run.
+- A match in a nested function, lambda, comprehension or class is refused, unless the tool proves that the function's variable gives the same there.
+- The new name follows the rules of [New names](../correctness-and-refusal-principles.md#new-names).
+- The scope is the function that holds the selection.
+  Refuse a selection at module level, or in a field initializer, where the new variable would be a member that other code can see.
+- In a language that writes types, the variable has the type to which the IIFE casts the lambda, such as `Func<decimal, int, decimal>`, or the local interface.
+  C++ uses `auto`, and TypeScript and Rust infer the type from the written parameter types.
+  A match that needs other parameter or result types than the first is refused.
 
 ## A variable declared in the selection and used after it
 
@@ -339,6 +380,16 @@ Variables from outside are copied in at the call, and the ones that are needed a
    The selection's own locals are destroyed or disposed before the enclosing function's, as before, because they were declared later.
    CPython instead releases locals in the order it first met them, so the finalizers of the two functions' locals can run in another order; that is a [limitation](../limitations.md#when-the-runtime-frees-an-object).
 
+With `allOccurrences`, the calls share one function where each would have had its own.
+
+1. *No code can tell.*
+   The variable is only called, never passed on or compared, and the function captures nothing and has no state of its own.
+1. *It is there at every call.*
+   The variable is assigned once, in a block that holds every call and before the statement of the first.
+   When a loop repeats that block, the variable gets an equal function again before the next call.
+1. *No other name changes.*
+   Nothing in the scope used or declared the new name.
+
 *Assumptions:* the stack frame, with the generated function's name in it, and the line numbers are [not behavior](../limitations.md), while the name as [caller information](../correctness-and-refusal-principles.md#caller-information), such as C++ `__func__`, is; a thread does not race with the selection on a variable it can reach.
 
 ## Edge cases that must be handled (tests required)
@@ -357,6 +408,12 @@ For any other selection:
 - Java: a selection that throws a checked exception, one whose types need boxing, and one in a field initializer (refused).
 - C++: a temporary whose lifetime a reference extends, and a local with a destructor.
 - Python: `locals()`, zero-argument `super()`, and a walrus target that crosses the boundary (refused).
+
+For [all occurrences](#all-occurrences):
+
+- A variable that the expression reads is assigned between two matches.
+- Matches in both branches of an `if`, after `and`, in a loop, and as the only match.
+- A match in a nested function or a comprehension, one where a variable may be unassigned, and a name that is taken (refused).
 
 For [a selection that returns](#a-selection-that-returns):
 

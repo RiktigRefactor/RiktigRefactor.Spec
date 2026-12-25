@@ -68,6 +68,8 @@ When the tool refuses:
 
 - **When**: an expression takes thought to read, or a part of a long statement deserves a name; also before [Reorder Parameters](reorder-parameters.md), when the order of the arguments matters.
 - **Why**: the name explains the expression without a comment, and a debugger can show the value.
+- **For duplication**: with `allOccurrences`, an expression that is written several times in a function has one place to change.
+  Where its value changes in between, [Extract IIFE](extract-iife.md#all-occurrences) with `allOccurrences` does that with a function.
 - **Not when**: the best name only repeats the expression.
 
 ### [Extract Constant](extract-constant.md)
@@ -75,7 +77,7 @@ When the tool refuses:
 - **When**: a literal has a meaning that its value does not tell, or the same fact is written in several places.
 - **Why**: the fact has a name, and one place to change.
 - **Not when**: equal literals mean different things.
-  Give `additionalOccurrences` only for the same fact.
+  Give `allOccurrences` when the literal is the same fact everywhere in the file, and `additionalOccurrences` when only some are.
 
 ### [Split Variable](split-variable.md)
 
