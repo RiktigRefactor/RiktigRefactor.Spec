@@ -171,6 +171,7 @@ Measured 2026-12-24.
 
 ## Planned features (documented as limitations)
 
+- [ ] A [plugin model](plugins.md), for additional refusals and for carrying a change further, so that Riktig needs no knowledge of frameworks and tools.
 - [ ] Older language versions, for recovering legacy code: Python before 3.5, and older versions of the other languages.
 - [ ] Conditional compilation (`#if`, C++ preprocessor), on request.
 - [ ] Refactorings that remove `return`, `break`, `continue` or `await` from a selection, so that Extract IIFE can proceed.
