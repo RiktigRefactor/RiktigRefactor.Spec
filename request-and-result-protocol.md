@@ -148,6 +148,7 @@ Only these are common to all languages:
 - `generated-code`: the change would edit code that the tool recognizes as generated (see [Files that the build writes](limitations.md#files-that-the-build-writes)).
 - `several-file-names`: a file to edit has several names on disk (hard links), and the tool can't check the change under each (see [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files)).
 - `experimental-refactoring`: the refactoring needs the option `experimental` (see [Experimental refactorings](correctness-and-refusal-principles.md#experimental-refactorings)).
+- The warning `framework-may-use`: a changed name is one that a framework or test framework may look up, such as a name that pytest collects (see [Members with a role](correctness-and-refusal-principles.md#members-with-a-role)).
 - The warning `comment-lost`: a comment or documentation is dropped (see [Trivia](correctness-and-refusal-principles.md#trivia)).
 - The warning `visible-outside-workspace`: code outside the workspace could be using a declaration that is renamed, removed, moved, or given another signature (see [Visible outside the workspace](correctness-and-refusal-principles.md#visible-outside-the-workspace)).
 - The codes of `--commit` (see [commit-message-generation.md](commit-message-generation.md#committing)): `not-a-git-repository`, `uncommitted-changes` and `commit-unsupported-for-batch`; the warning `commit-failed` goes with them.

@@ -197,6 +197,7 @@ A member can run, or matter, without a reference that names it:
 - **Convention** ([H-4](behavior-change-hazards.md#h-4-names-the-language-or-runtime-looks-up-by-convention)): the language, its runtime or its standard library looks it up by its name, signature or container.
   Examples are `Main`, `init`, C# `Dispose`, `GetEnumerator`, `GetAwaiter`, `Deconstruct` and `Add`, Java `finalize` and `readObject`, the members of Java `Object` and C# `object`, JavaScript `toString`, `valueOf`, `toJSON`, `then` (which makes an object awaitable), `constructor` and symbol-keyed members, Python dunder names, and the `test` prefix of Python's `unittest`.
   Names that only a framework or library outside the standard one expects are a [limitation](limitations.md#reflection-and-dynamic-access).
+  Where a tool sees that a framework or test framework may look up a name that it changes, it succeeds with the warning `framework-may-use`.
   Each language keeps the list.
   In Java, a change to a class that is serializable and declares no `serialVersionUID` is refused when it would alter the value that is computed for it, because data serialized before could no longer be read; the refusal suggests declaring the present value.
   In Python it includes every name that packaging metadata of the workspace gives, such as an entry point in `[project.scripts]`, in Poetry's script table, or in `setup.cfg`.
