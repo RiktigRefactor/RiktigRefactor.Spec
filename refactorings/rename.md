@@ -80,6 +80,8 @@ Behavior can therefore change only through something that depends on spelling:
 - Partial types, multiple files, headers and translation units.
 - Generic/template parameters; dependent names and ADL (C++).
 - Python: `global`/`nonlocal`, class-body scope rules, comprehension scopes, `__all__`, keyword arguments, dynamic attribute access.
+- An attribute that is looked up on an object at run time (Python `self.name`), when another class uses the new name: accepted only when no method of either class can get an object of the other, so that the two are never on one object.
+  Refused where code hands out a class or one of its functions, as in `Match.total(game)`, a list of classes, or `handlers.append(total)` in a class body, unless `allowOpenClass` allows it, with the warning `open-class`.
 - Swaps and collisions in batch mode (see [request-and-result-protocol.md](../request-and-result-protocol.md)).
 
 ## Language-specific rules

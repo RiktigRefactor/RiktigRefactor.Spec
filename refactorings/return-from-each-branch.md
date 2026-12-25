@@ -61,7 +61,7 @@ The preconditions rule out every way to observe the variable after the assignmen
 ## Preconditions (refuse otherwise)
 
 - The variable is a local variable of the function that contains the `if` statement: not a global, a field, a variable of an enclosing function, a Python `global` or `nonlocal`, a C++ `static` local, or a parameter passed by reference (C# `ref` and `out`, C++ references, Rust `&mut` bindings), whose value the caller could see.
-- Every branch ends with a plain assignment to the variable: no compound assignment (`+=`), no chained or multiple assignment, no declaration with a type annotation, and no destructuring.
+- Every branch ends with a plain assignment to the variable, except as the next points allow: no compound assignment (`+=`), no chained or multiple assignment, no declaration with a type annotation, and no destructuring.
   An `else` branch is required, so that every path through the `if` assigns.
 - A `switch` or `match` is not followed.
   A tool may follow an `if` statement that ends a branch, whose branches then follow the same rules and which needs an `else` too, and may accept a branch that ends with `return` or by throwing, which stays as it is; at least one branch assigns the variable.
