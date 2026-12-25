@@ -88,7 +88,7 @@ A tool that already took another form for these keeps accepting it, on the comma
 ### Mistakes in a request
 
 A request that the tool can't act on is a mistake in the request, not a [refusal](request-and-result-protocol.md#result), which says something about the code.
-That is a workspace that cannot be found, a file that is not part of the workspace, a position outside its file, an option that the refactoring does not take, a missing required option, or a value of the wrong kind.
+That is a workspace that cannot be found, a workspace that is only a part of a project (such as a source directory, or a module that other parts use; the message names the directory to open), a file that is not part of the workspace, a position outside its file, an option that the refactoring does not take, a missing required option, or a value of the wrong kind.
 The command line says what to correct on stderr and exits with 2; it exits with 0 on success and 1 on a refusal.
 For the MCP server, see [Results and errors](#results-and-errors).
 
