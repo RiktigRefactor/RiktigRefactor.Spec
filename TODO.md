@@ -136,7 +136,6 @@ TypeScript:
 ## Testing infrastructure
 
 - [ ] C#: run the *Mutations* workflow weekly, once it passes.
-- [ ] C#: give `npm-publish.yml` a `concurrency` group; overlapping publishing runs can leave the npm `next` tag on an older prerelease.
 - [ ] Check that CI is green on `main` in every language repo.
 - [ ] Fuzzing: the nightly run covers riktig-py over the Python corpus, and local runs cover C#, Python, TypeScript and Java.
   Add C++ and C# corpus entries, and reduce failures to test cases.
