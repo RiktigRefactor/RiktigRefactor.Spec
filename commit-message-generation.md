@@ -4,7 +4,7 @@ Every successful refactoring has a suggested commit message in [Arlo's Commit No
 On the command line, a result includes it only with `--commit-message` or `--commit`, because working it out can mean running the refactoring again.
 A result from the [MCP server](library-cli-mcp-and-editor-interfaces.md#mcp) always includes it, because the agent makes the commit.
 
-A refactoring done by a trusted automated tool is a provable refactoring, so the risk level is `.` and the intention is `r`, unless the result [relies on an `allow…` option](#results-that-rely-on-an-allow-option):
+A refactoring done by a trusted automated tool is a provable refactoring, so the risk level is `.` and the intention is `r`, unless the result [relies on an `allow…` option](#results-that-rely-on-an-allow-option) or [warns that something may break](#results-that-warn-that-something-may-break):
 
 ```text
 . r Rename `Order.Totl` -> `Order.Total`
@@ -51,7 +51,7 @@ Each tool chooses whether to include the namespace or package.
 The message of a [batch](request-and-result-protocol.md#batch-mode) that applies more than one action has as subject their number, then the name of each refactoring that was applied, once, in the order of the input: ``3 refactorings: Rename, Extract IIFE``.
 With one applied action, the subject is that action's own.
 
-Every subject starts with the prefix `. r`, or `! r` when the result relies on an `allow…` option.
+Every subject starts with the prefix `. r`, or `! r` when the result relies on an `allow…` option or warns that something may break.
 The body and trailers are as below.
 
 ## Results that rely on an `allow…` option
@@ -70,6 +70,24 @@ Behavior may change: relied on allowEvaluationOrderChanges.
 - An option that was given but not needed changes nothing: the prefix stays `. r`.
 - The body names each option that the result relied on, and does not say "Behavior-preserving".
   When either of two options would have been enough, naming one of them is too.
+
+## Results that warn that something may break
+
+A warning can say that the tool could not check everything that may use the changed code.
+Such a result is not a provable refactoring either, so its prefix is `! r`, and the body names the warnings instead of saying "Behavior-preserving":
+
+```text
+! r Rename `Order.Totl` -> `Order.Total`
+
+Rename across 7 files (14 references).
+Behavior may change: warned framework-may-use, visible-outside-workspace.
+```
+
+- This holds for `visible-outside-workspace`, `framework-may-use` and `dynamic-access`, and for a language's own warnings that code may stop working.
+- It does not hold for a warning about something else, such as `comment-lost` or `commit-failed`.
+- The body names each code once, in alphabetical order.
+- When the result also relies on an `allow…` option, the line names both: `Behavior may change: relied on allowDynamicAccess; warned dynamic-access.`
+- In a batch, one such action is enough for `! r`.
 
 ## Body and trailers
 

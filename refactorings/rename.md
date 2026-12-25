@@ -14,6 +14,8 @@ Rename a symbol (variable, parameter, field, property, method, type, namespace/m
   Each language defines its own kinds and documents them; `allowDynamicAccess` is all of them together.
   A kind is named for the construct written in the code, not for what it can reach.
 
+- `allowNameTextChanges` (optional, default `false`), C# only: see [Names that may become data](#names-that-may-become-data).
+
 ## Scope
 
 Symbols only.
@@ -40,7 +42,7 @@ C# examples:
 - A `[DllImport]` method with no `EntryPoint`: renaming `strlen` writes `[DllImport("c", EntryPoint = "strlen")]`, so the native function called stays the same.
   The attribute can be on another part of a partial method than the cursor, or on an accessor, whose name comes from the property: refuse where the entry point can't be written.
 
-This differs from names captured as strings (`nameof` and similar), which change on purpose (see [limitations.md](../limitations.md)).
+This differs from names captured as strings (`nameof` and similar), which change on purpose (see [limitations.md](../limitations.md) and, for C#, [Names that may become data](#names-that-may-become-data)).
 An inferred `.name` of a JavaScript function or class changes too, which is a limitation (see [TypeScript](#typescript)).
 
 Conflict repairs that insert casts are never accepted: the tool refuses instead.
@@ -81,6 +83,25 @@ Behavior can therefore change only through something that depends on spelling:
 - Swaps and collisions in batch mode (see [request-and-result-protocol.md](../request-and-result-protocol.md)).
 
 ## Language-specific rules
+
+### C#
+
+#### Names that may become data
+
+`nameof`, `[CallerMemberName]` and `[CallerArgumentExpression]` turn a name into a string, and a rename changes that string.
+Such a string can become data, such as a JSON key, a column name or a key in a stored file, and then the program behaves differently.
+So a rename that changes such a string is refused with `name-may-be-data` at each such use, unless `allowNameTextChanges` is given or the string is known not to be data.
+With the option, the tool proceeds and reports a warning at each such use.
+
+The string is known not to be data only when it goes directly to:
+
+- the constructor of an exception, or a library method that only checks an argument, such as `ArgumentNullException.ThrowIfNull(customer)`;
+- an attribute whose argument names a member of the source, such as `[MemberData(nameof(Cases))]` or `[DebuggerDisplay]`;
+- a lookup of that same declaration by name, such as `typeof(Order).GetProperty(nameof(Order.Total))`, which finds it under the new name too.
+
+Everything else needs the option, also a string that is assigned, returned, compared, concatenated, logged or passed to a method of the workspace.
+An attribute argument that is itself data, such as `[JsonPropertyName(nameof(Total))]`, needs it too.
+A name that the compiler or the runtime acts on is refused even with the option (see [limitations.md](../limitations.md#rename-names-captured-as-strings-change)).
 
 ### Java
 

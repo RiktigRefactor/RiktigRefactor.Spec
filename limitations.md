@@ -77,8 +77,8 @@ It does **not** update comments, documentation, or string literals.
 
 Some language features turn a name into a string at compile time: C#'s `nameof`, `[CallerMemberName]`, and `[CallerArgumentExpression]`.
 A rename changes those strings, by design, so they keep matching the source.
+In C#, it does so without asking only where the string is not data: see [Names that may become data](refactorings/rename.md#names-that-may-become-data).
 Likewise, renaming a C++ function changes what `__func__` and `std::source_location::function_name()` give inside it.
-This includes a rename that changes the value a `[CallerMemberName]` or `[CallerArgumentExpression]` parameter receives; that is acceptable.
 For example, renaming `customer` to `client` in `ArgumentNullException.ThrowIfNull(customer)` changes the exception's parameter name from `"customer"` to `"client"`.
 A string that the compiler or the runtime itself acts on is not covered: if a rename would change the entry point of a `[DllImport]` or the symbol of a `[Conditional]` through `nameof`, it is refused.
 Renaming an enum member likewise changes its name as text: `ToString()`, `Enum.Parse`, and serializers that write enum names (such as JSON) use the new name.
