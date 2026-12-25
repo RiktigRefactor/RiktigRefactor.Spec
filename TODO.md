@@ -6,6 +6,14 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 ## Waiting for the owner
 
 - [ ] Create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos).
+- [ ] Standalone, from [issue 55](https://github.com/RiktigRefactor/RiktigRefactor.Spec/issues/55) and the unmerged branch `standalone`.
+  Whether to keep npm as a second way to install is answered: [npm is the standard way](library-cli-mcp-and-editor-interfaces.md#installing).
+  Still open:
+  - Python: run the analysis on the project's own Python (recommended), or on an embedded one that asks the project's Python, as the [principles](correctness-and-refusal-principles.md#standalone) say now.
+  - Python: when `PATH` is the only sign of the project's Python, refuse (recommended) or warn.
+  - C#: an executable with `BuildHost` folders beside it (recommended), or one file that unpacks itself; and whether to use ReadyToRun (about twice the download, renames twice as fast).
+  - TypeScript: Node SEA (recommended) or bun.
+  - Linux: the oldest glibc (C++ needs 2.34 now), and whether Alpine (musl) is needed.
 - [ ] Brand images: from `brand/` of the `.github` repo, upload `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews.
 
 ## Spec work
@@ -159,6 +167,7 @@ Measured 2026-12-24.
 
 ## Releases
 
+- [ ] Publish `riktig-cpp` and `riktig-java` on npm, as [Installing](library-cli-mcp-and-editor-interfaces.md#installing) says.
 - [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; publish Java to Maven Central.
 - [ ] Release automation as [the spec describes](testing-releases-and-telemetry.md#releases): an AI drafts the release and its notes, and a person approves it.
 

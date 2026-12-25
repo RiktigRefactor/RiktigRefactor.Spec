@@ -244,7 +244,8 @@ So that the language allows both orders is not a reason why a change is safe: a 
 
 ## Standalone
 
-Each tool runs without anything else installed and without depending on the runtime or SDK of the repo being refactored, so that it is easy to use.
+Each tool runs without anything else installed, apart from what installs it, and without depending on the runtime or SDK of the repo being refactored, so that it is easy to use.
+[npm is the standard way to install](library-cli-mcp-and-editor-interfaces.md#installing).
 Where possible it ships as a standalone executable; otherwise it brings its own runtime along.
 It may call the repo's own build tool to learn about the code.
 The C# tool loads a solution with the MSBuild of the .NET SDK that the repo uses, which `MSBuildLocator` finds.

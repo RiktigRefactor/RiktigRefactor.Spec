@@ -14,13 +14,18 @@ Pattern: `RiktigRefactor.{Language}`, matching the repo names, adapted to each e
 | C# | NuGet `RiktigRefactor` | dotnet tool `RiktigRefactor.CSharp.Tool`, command `riktig-cs` | `riktig-cs` |
 | Python | PyPI `riktigrefactor`, import `riktigrefactor` | same package, command `riktig-py` | `riktig-py` |
 | TypeScript | npm `riktig-ts` | same package, command `riktig-ts` | `riktig-ts` |
-| C++ | `riktigrefactor` (vcpkg, Conan) | binary `riktig-cpp` (Homebrew, release binaries) | no |
-| Java | [TBD] | release jar, command `riktig-java` | no |
+| C++ | `riktigrefactor` (vcpkg, Conan) | binary `riktig-cpp` (Homebrew, release binaries) | `riktig-cpp` |
+| Java | [TBD] | release jar, command `riktig-java` | `riktig-java` |
 | Rust, Go | [TBD] | [TBD] | [TBD] |
 
 Reserve the `RiktigRefactor.*` prefix on NuGet.
 
 One tool per language provides both the CLI and the MCP server (`riktig-cs mcp`), so one install gives both.
+
+## Installing
+
+npm is the standard way to install, across all languages.
+Each language that has a native way to install tools can offer that way as well, such as a dotnet tool for C# and PyPI for Python.
 
 ## CLI
 
