@@ -32,7 +32,7 @@ From the decisions:
 - [ ] [`additionalOccurrences`](request-and-result-protocol.md#several-locations), with its [flags](library-cli-mcp-and-editor-interfaces.md#several-locations) and [labeled markers](test-case-format.md#labeled-markers): TypeScript and C++ for Extract Constant and Extract Variable; C# for Extract Variable, and for occurrences in other files in Extract Constant.
 - [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks: C#, TypeScript, C++ and Python, which use `-main.N`, and Java, which uses `-preview.N`.
   Switch right after a version bump, because `-ci.9` sorts before `-main.8` of the same version.
-- [ ] Check that C#, Python, TypeScript and C++ treat [a workspace that is only a part of a project](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request) as a mistake in the request.
+- [ ] Check that C#, TypeScript and C++ treat [a workspace that is only a part of a project](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request) as a mistake in the request.
 
 Shared rules, to audit in every refactoring:
 
