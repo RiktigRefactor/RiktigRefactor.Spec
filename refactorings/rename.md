@@ -95,11 +95,13 @@ With the option, the tool proceeds and reports a warning at each such use.
 
 The string is known not to be data only when it goes directly to:
 
-- the constructor of an exception, or a library method that only checks an argument, such as `ArgumentNullException.ThrowIfNull(customer)`;
+- the constructor of an exception, also inside a message written there, such as `new ArgumentException($"{nameof(count)} is negative")`;
+- a library method that only checks an argument, such as `ArgumentNullException.ThrowIfNull(customer)`, recognized by the conventions of .NET names and not by a list of libraries;
 - an attribute whose argument names a member of the source, such as `[MemberData(nameof(Cases))]` or `[DebuggerDisplay]`;
 - a lookup of that same declaration by name, such as `typeof(Order).GetProperty(nameof(Order.Total))`, which finds it under the new name too.
 
 Everything else needs the option, also a string that is assigned, returned, compared, concatenated, logged or passed to a method of the workspace.
+A project's own guard method, such as `Guard.Against.Zero(count)`, counts as such a method, since the project's tests often check the text that it gives.
 An attribute argument that is itself data, such as `[JsonPropertyName(nameof(Total))]`, needs it too.
 A name that the compiler or the runtime acts on is refused even with the option (see [limitations.md](../limitations.md#rename-names-captured-as-strings-change)).
 
