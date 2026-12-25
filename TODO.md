@@ -15,6 +15,35 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 - [ ] Map the habit-hooks smells to refactorings in [when-and-why.md](refactorings/when-and-why.md), once their catalog is known.
 - [ ] Check which blind spots, cheating-audit and safety-net items (BS, CH, FZ, MA) in [reviews/2026-12-03.md](reviews/2026-12-03.md) are still open.
 
+## Inverse refactorings
+
+Almost every refactoring should have its inverse available.
+Rename, Reorder Parameters, Move Static Member and Move to Module are their own.
+
+Specify, then implement, an inverse that no spec page or tool has:
+
+- [ ] Inline Constant, for [Extract Constant](refactorings/extract-constant.md).
+  TypeScript's Inline Variable inlines a module `const`, but not one that a function declaration reads.
+- [ ] Inline IIFE, for [Extract IIFE](refactorings/extract-iife.md): [Inline Function](refactorings/inline-function.md) does not accept the lambda or local function that it writes.
+- [ ] Inline Method, for [Extract Method](refactorings/extract-method.md) where it writes an instance method: Inline Function takes only free functions and static methods.
+- [ ] Inline Parameter Object, for [Extract Object from Arguments](refactorings/extract-object-from-arguments.md).
+- [ ] Introduce Parameter, for [Replace Parameter with Value](refactorings/replace-parameter-with-value.md).
+- [ ] Duplicate Method, sending chosen calls to the copy, for [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md).
+- [ ] Move the returns of the branches to one `return` after the `if`, for [Return from Each Branch](refactorings/return-from-each-branch.md).
+- [ ] Unchain Ifs, for [Chain Exclusive Ifs](refactorings/chain-exclusive-ifs.md).
+- [ ] Remove Guard Clause, back to a nested conditional, for Introduce Guard Clause.
+- [ ] Roll Loop, for [Unroll Loop](refactorings/unroll-loop.md).
+- [ ] Merge Variables, for [Split Variable](refactorings/split-variable.md).
+- [ ] Move into Function, for Move to Module Level (Python and TypeScript).
+- [ ] Inline Generator, for Extract Generator (Python).
+
+The inverse is there only for some languages or forms:
+
+- [ ] Inline Function, for a method that returns nothing: only Java inlines one, and the [spec page](refactorings/inline-function.md) asks for a returned value.
+- [ ] Inline Function, for a body with statements before its `return`: C# and C++ inline only a body that is one returned expression.
+- [ ] Inline Variable, for any value that Extract Variable takes out: Java inlines no method call or field read, and C++ only variables of scalar types.
+- [ ] Convert Static Method to Instance Method does not accept [every form that Make Method Static gives](refactorings/convert-to-instance-method.md), such as a Python `@staticmethod` and a C# receiver passed by `ref` or `in`.
+
 ## Implement in the language repos
 
 Every language (C#, C++, Java, TypeScript and Python) unless noted.
