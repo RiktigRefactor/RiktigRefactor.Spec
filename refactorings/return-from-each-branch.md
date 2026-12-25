@@ -61,9 +61,11 @@ The preconditions rule out every way to observe the variable after the assignmen
 ## Preconditions (refuse otherwise)
 
 - The variable is a local variable of the function that contains the `if` statement: not a global, a field, a variable of an enclosing function, a Python `global` or `nonlocal`, a C++ `static` local, or a parameter passed by reference (C# `ref` and `out`, C++ references, Rust `&mut` bindings), whose value the caller could see.
-- Every branch ends with a plain assignment to the variable: no compound assignment (`+=`), no chained or multiple assignment, no declaration with a type annotation, and no destructuring.
+- Every branch ends with a plain assignment to the variable, except as the next points allow: no compound assignment (`+=`), no chained or multiple assignment, no declaration with a type annotation, and no destructuring.
   An `else` branch is required, so that every path through the `if` assigns.
-- The `if` chain is not nested: an `else` block that holds another `if`, and a `switch` or `match`, are not followed.
+- A `switch` or `match` is not followed.
+  A tool may follow an `if` statement that ends a branch, whose branches then follow the same rules and which needs an `else` too, and may accept a branch that ends with `return` or by throwing, which stays as it is; at least one branch assigns the variable.
+  A tool that does not refuses them.
 - The statement right after the `if` statement, in the same block, is `return name` and nothing else.
 - Nothing can observe the variable after the assignment:
   - no closure, lambda, local function, nested class, or comprehension uses it (a captured variable could be read after the function returns, and Python generator expressions run later);
@@ -79,6 +81,7 @@ The preconditions rule out every way to observe the variable after the assignmen
 - An earlier assignment that a branch still reads (`running_score(game, result)`); it stays.
 - An `if` without `else`, where the variable keeps its earlier value on the path that does not assign (refused).
 - A branch that ends with something other than the assignment, or with a compound assignment (refused).
+- An `if` statement at the end of a branch, with and without an `else` (without: refused).
 - A closure or generator expression created before the `if` that reads the variable later (refused).
 - A `finally` clause that reads the variable after the return (refused).
 - A tracer that reads the frame's locals on return (Python `sys.settrace` with `f_locals`) (refused).
