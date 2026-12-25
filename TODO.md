@@ -130,7 +130,7 @@ Measured 2026-12-24.
 - [ ] Every repo: set `timeout-minutes` on the jobs that lack it.
 - [ ] C#, Java and TypeScript: build the packages without running `build-and-test` again after Build and Test passed on the same commit.
 - [ ] Fix the flaky TypeScript update-check tests.
-- [ ] C++: find out why the Release run for 56de27f missed the macOS static LLVM cache that the run for b724419 saved; eviction is one possible cause.
+- [ ] C++: caches exceed the 10 GB repository limit, so the macOS static LLVM cache is evicted; most of the size is mise caches.
 - [ ] C++ and C#: the link check fails at times with HTTP 503 on links to the Spec repo; `--max-retries` does not help.
 - [ ] Spec: remove the lychee retry options from the link check unless they prove useful.
 
