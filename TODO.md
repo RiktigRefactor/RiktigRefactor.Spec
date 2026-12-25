@@ -88,7 +88,7 @@ Features:
 
 - [ ] Batch mode, and with it the MCP `batch` tool, in every language but Python.
 - [ ] The [commit message](commit-message-generation.md), with `--commit-message`, in C++, and always in the results of its MCP server.
-- [ ] `--commit` in C++ and Java, one language at a time; not urgent.
+- [ ] `--commit` in C++; not urgent.
 - [ ] `verify-commit` everywhere; batch commits.
 - [ ] Move Static Member: [`widenAccessibility`](refactorings/move-static-member.md#widening-accessibility) and [`createTarget`](refactorings/move-static-member.md#creating-the-target) in C++, Java and TypeScript (issues [C++ #5](https://github.com/RiktigRefactor/RiktigRefactor.CPP/issues/5), [Java #3](https://github.com/RiktigRefactor/RiktigRefactor.Java/issues/3) and [TypeScript #3](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript/issues/3)).
 - [ ] Reorder Parameters in C++, Java and TypeScript.
