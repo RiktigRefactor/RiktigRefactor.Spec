@@ -34,7 +34,6 @@ Writing files, requests and the MCP server:
 From the decisions:
 
 - [ ] C++: Extract IIFE and Extract Method return [a variable declared in the selection and used after it](refactorings/extract-iife.md#a-variable-declared-in-the-selection-and-used-after-it), when there is one and its type is trivially copyable.
-- [ ] Python 2: accept selections at module level, and refuse them when a file of the workspace calls `execfile` or `exec` with separate locals.
 - [ ] Python 2: stop refusing Extract Method and Extract Variable for [`sys.exc_info` alone](limitations.md#reflection-and-dynamic-access).
 - [ ] The [`experimental` option](correctness-and-refusal-principles.md#experimental-refactorings), checked in the library, and the warning [`visible-outside-workspace`](correctness-and-refusal-principles.md#visible-outside-the-workspace): Python 2.
   The opt-in covers every refactoring there, Rename too.
@@ -42,21 +41,20 @@ From the decisions:
 - [ ] Java: warn `visible-outside-workspace` for a package-private declaration when [files of its package are outside the workspace](correctness-and-refusal-principles.md#visible-outside-the-workspace).
 - [ ] [`additionalOccurrences`](request-and-result-protocol.md#several-locations), with its [flags](library-cli-mcp-and-editor-interfaces.md#several-locations) and [labeled markers](test-case-format.md#labeled-markers): TypeScript, C++, Python 2 (Extract Variable); C# for Extract Variable, and for occurrences in other files in Extract Constant.
 - [ ] [`llms.txt`](ai-agent-support.md#llmstxt), and the table of [when-and-why.md](refactorings/when-and-why.md#by-goal) in `SKILL.md`: Python 2.
-- [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks that still use `-main.N` (C#, Python, TypeScript, C++), and in Java, which uses `-preview.N`.
+- [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks: C#, which uses `-main.N`, and Java, which uses `-preview.N`.
   Switch right after a version bump, because `-ci.9` sorts before `-main.8` of the same version.
-- [ ] Python: accept a one-line branch that gets no copy (Move Statement into Branches).
+- [ ] Check that C#, Python, TypeScript, C++ and Python 2 treat [a workspace that is only a part of a project](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request) as a mistake in the request.
 
 Shared rules, to audit in every refactoring:
 
 - [ ] [`input-has-errors`](correctness-and-refusal-principles.md#a-workspace-that-compiles): TypeScript still accepts a file that does not parse; refuse it.
 - [ ] Use the [common codes](request-and-result-protocol.md#result):
-  - C++: rename `generated-file` to `generated-code`.
+  - Java: warn `framework-may-use` instead of `dynamic-access` for library annotations.
   - C#: refuse hard links with `several-file-names` instead of `file-outside-workspace`, and generated code in Rename with `generated-code` instead of `not-renameable`.
 - [ ] Refuse a conflict that a page predicts with a code of the language's own, not `internal-verification-failed`: C++, Python 2.
 - [ ] Succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost: Python 2.
 - [ ] Refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`: C++, Python 2.
 - [ ] Follow the rules on [caller information](correctness-and-refusal-principles.md#caller-information), [moving and copying statements](correctness-and-refusal-principles.md#moving-and-copying-statements), [members with a role](correctness-and-refusal-principles.md#members-with-a-role) and [new names](correctness-and-refusal-principles.md#new-names): C++, Python 2.
-- [ ] C++: proceed with [`allowCallerInfoChanges`](correctness-and-refusal-principles.md#caller-information), with a warning; `__PRETTY_FUNCTION__` and `std::source_location` are still refused.
 
 Features:
 
@@ -81,20 +79,16 @@ C#:
 C++:
 
 - [ ] Extract IIFE refuses anything inside a template.
-- [ ] Rename refuses a name that appears in a region that conditional compilation skips (`absl::Duration`), and abseil-cpp needs the 16 GB runner; reduce the memory use.
 
 Java:
 
 - [ ] Move from JDK 25 to JDK 29, the next long-term support release, planned for September 2027.
   Code that uses features of Java 26 or later is not supported until then.
-- [ ] Support the option `allowFewerEvaluations` of Extract Variable.
 - [ ] Rename records together, and labels.
 
 TypeScript:
 
 - [ ] TypeScript is pinned to 6.0.3 because 7.x has no classic compiler API, and Dependabot ignores majors; revisit when 7.x has one.
-- [ ] `workspaceRoot` in a result uses `/` on Windows; the protocol asks for the OS's native form.
-- [ ] Rename, moves and changed signatures miss uses in files that the given tsconfig does not list, such as tests with a tsconfig of their own; only `visible-outside-workspace` warns.
 - [ ] Decorator-metadata selections; `using` is untested; Node 22 or 26 LTS (`engines` says 22 or later).
 
 ## C#: correctness review
@@ -127,7 +121,6 @@ TypeScript:
 
 - [ ] Pin the performance projects in FuzzTesting's corpus, and make each `perf/config.json` [name a project there](testing-releases-and-telemetry.md#fuzzing).
 - [ ] Fork these projects into `RiktigRefactor-Corpus` (cloud sessions can't fork) and change `repo` in each `perf/config.json`: `jbogard/MediatR` and `Radarr/Radarr` (C#), `cheeriojs/cheerio` and `date-fns/date-fns` (TypeScript), `jbeder/yaml-cpp` and `abseil/abseil-cpp` (C++), `hamcrest/JavaHamcrest` and `apache/lucene-solr` (Java), `python-pendulum/pendulum` (Python).
-- [ ] Python: a project of 100,000 lines; every one tried refuses the rename (see the Python `TODO.md`).
 
 ## CI performance
 
@@ -144,12 +137,7 @@ Measured 2026-12-24.
 
 ## Releases
 
-- [ ] Ship every tool as a [standalone executable, or with its own runtime](correctness-and-refusal-principles.md#standalone):
-  - C#: self-contained and single-file; test first that `MSBuildLocator` can load the repo's MSBuild there, and fall back to `dotnet msbuild` if not.
-  - Java: a `jlink` runtime that includes `jdk.compiler`.
-  - TypeScript: a single executable that includes `typescript`.
-  - Python and Python 2: an executable with an embedded interpreter, which asks the project's own Python for what depends on its version; Python takes it from the interpreter that runs the tool today.
-  - C++: check on a clean machine that the release archives run.
+- [ ] Ship riktig-py2 [standalone](correctness-and-refusal-principles.md#standalone): an executable with an embedded interpreter, which asks the project's own Python for what depends on its version.
 - [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; set up PyPI trusted publishing for Python (project `riktigrefactor`, workflow `publish.yml`, environment `pypi`), without which a manual Python publish fails at PyPI and makes no GitHub release; publish Java to Maven Central.
 - [ ] Release automation as [the spec describes](testing-releases-and-telemetry.md#releases): an AI drafts the release and its notes, and a person approves it.
 
