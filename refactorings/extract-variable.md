@@ -41,13 +41,14 @@ The tool refuses when a match can't be replaced, and names each:
 
 - one that the variable may not reach: outside the block of the first match, such as in the other branch of an `if`;
 - one in a nested function, lambda, comprehension or class, which can run at another time, unless the tool proves that the variable gives the same there;
-- one where a variable can't stand, such as in a pattern, or where the source text can be observed.
+- one where a variable can't stand, such as in a pattern or as the target of `total += 1`, or where the source text can be observed.
 
 It also refuses when the value may change in the middle, and names each change that it sees.
 A change is in the middle when it can run after the variable is assigned and before the last match: it is written between the two, in a loop that holds a match, or in a function that may run there.
 
 - An assignment, deletion or other binding of a variable that the expression reads.
 - An assignment to, or deletion of, a member or element written like the expression or a part of it, such as `order.total = 0` for `order.total * rate`.
+  Another element of the same object counts too, since the indexes may be equal.
 
 `allowFewerEvaluations` accepts what the tool can't prove, not a change that it sees.
 

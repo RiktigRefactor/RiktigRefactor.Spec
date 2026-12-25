@@ -129,6 +129,7 @@ A **match** is an expression with the same syntax tree as the selection, in whic
 - Part of a longer chain is a match only if it is a node of the tree: `a + b` is one in `a + b + c`, and not in `c + a + b`.
 - An assignment target or a deletion written like the selection is not a match, since it has no value to replace.
   It may be a change of that value, which the page of the refactoring covers.
+- The target of a compound assignment or increment, such as `total += 1`, reads the value too, so it is a match, and one that can't be replaced.
 
 ### The result
 
@@ -136,7 +137,7 @@ A **match** is an expression with the same syntax tree as the selection, in whic
   It is 1 when the selection is the only match, which is a success too.
   Without `allOccurrences` it is left out.
 - A refusal has one reason for each match that can't be replaced and for each change that stands in the way, with its location.
-- When replacing only some of the matches would succeed, the suggestion gives the options that do it, as the caller passes them.
+- Where the refactoring takes `additionalOccurrences`, and replacing only some of the matches would succeed, the suggestion gives the options that do it, as the caller passes them.
 - Any other advice in the suggestion, such as another refactoring, is there only when following it would succeed on this code.
 
 In a [batch](#batch-mode), the matches are those in the original files.
