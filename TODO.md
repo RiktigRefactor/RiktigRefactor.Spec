@@ -23,8 +23,6 @@ What is named is what is missing on `main`.
 Writing files, requests and the MCP server:
 
 - [ ] [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files), Python 2: never write through a link out of the workspace, and check every file before writing any.
-- [ ] [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files): refuse to edit a file with several names on disk (hard links), with `several-file-names`: TypeScript, Python, Python 2.
-- [ ] Projects that [share a file through links](library-cli-mcp-and-editor-interfaces.md#writing-files): check that Java, Python and Python 2 treat it as one file.
 - [ ] [MCP server](library-cli-mcp-and-editor-interfaces.md#mcp), with `explain_refusal`, and `explain-refusal` on the command line: Python 2.
 - [ ] The [`request` command](library-cli-mcp-and-editor-interfaces.md#cli), which takes a JSON request: Java, TypeScript, C++, Python, Python 2.
 - [ ] Report a file outside the workspace, or a position outside its file, as a [mistake in the request](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request): C++ (positions, `invalid-location`), Python 2.

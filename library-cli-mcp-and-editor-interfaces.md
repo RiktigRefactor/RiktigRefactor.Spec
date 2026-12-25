@@ -103,10 +103,7 @@ This holds for `--apply`, `--commit`, `apply: true` in MCP, and the library's ap
   A link that stays inside the workspace is fine, and so is a workspace that is itself reached through a link.
 - Either failure is a [mistake in the request](#mistakes-in-a-request), not a refusal, and its message names the file.
   A preview writes nothing, so it need not check this.
-- A file with several names on disk (hard links) changes under each of them when it is written, and nothing tells which projects use the other names.
-  The tool refuses to edit such a file, in a preview too, with `several-file-names`, unless it knows every name and has checked the change for each.
-- A file that projects reach by different paths, through a link to it or to a directory around it, is one file.
-  The tool checks the change for [each context that compiles it](correctness-and-refusal-principles.md#code-that-is-compiled-more-than-once) and writes it once, or refuses.
+- The tool need not detect a file that has several names, through symbolic or hard links inside or outside the workspace: that is a [limitation](limitations.md#files-with-several-names).
 
 ## Reporting an issue
 

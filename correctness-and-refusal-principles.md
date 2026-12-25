@@ -273,7 +273,7 @@ Cross-file correctness (renames across files, partial classes, imports, headers)
 One file can be compiled in several contexts: a C++ header by each translation unit that includes it, a C# file by each project that links it and once for each target framework.
 Names, types, overloads, macros, and whether a piece of code is compiled at all can differ between them.
 An edit must be right in every context of the workspace: the preconditions and the verification hold for each, and the refactoring refuses when one fails them, or when the tool can't check one.
-A file that projects reach by different paths, through links, is one such file (see [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files)).
+A file that has several names through symbolic or hard links is a [limitation](limitations.md#files-with-several-names) instead.
 
 ## Visible outside the workspace
 

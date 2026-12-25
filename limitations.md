@@ -119,6 +119,22 @@ A file that is not source can still name the program's symbols, as packaging met
 A tool refuses a change that takes away a name that it finds there in use.
 Each language repo lists which files it looks in, and what it takes for a use; a name that such a file gives in another way, such as a method's name alone, is not noticed.
 
+## Files with several names
+
+A symbolic link, a Windows junction or a hard link gives a file another name, directly or through a directory around it.
+A tool need not find out that a file it changes has other names, nor check the change for the code that uses them.
+So a refactoring can change what such code does:
+
+- An edit to a hard-linked file also changes the file under its other names, perhaps in another project, which the tool did not check.
+- After a rename through one name, imports through another name can break.
+  In Python, let `alias.py` be a symbolic link to `lib/m.py`, and let another file have `from alias import f`.
+  Renaming `f` in `lib/m.py` can leave that import as it was, and it then fails.
+
+A tool may still notice such a file, and treat its names as one file or refuse, as with [`several-file-names`](request-and-result-protocol.md#result).
+
+This is not about a file that several projects list by its path, such as a C# file that a project links: the tool checks [each context that compiles it](correctness-and-refusal-principles.md#code-that-is-compiled-more-than-once).
+Nor does it allow writing [through a link to a file outside the workspace](library-cli-mcp-and-editor-interfaces.md#writing-files).
+
 ## When the runtime prepares code
 
 A runtime that compiles a function when it is first called, such as the .NET runtime, loads the types and assemblies the function names and interns its string literals then, before its first statement runs.

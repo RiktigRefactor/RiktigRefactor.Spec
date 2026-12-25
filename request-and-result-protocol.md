@@ -146,7 +146,7 @@ Only these are common to all languages:
 - `selection-pattern-mismatch`, `invalid-selection-pattern`, `pattern-not-found` and `pattern-ambiguous`, because [Checking the location](#checking-the-location) and [Locating by pattern](#locating-by-pattern) work the same in every language.
 - `input-has-errors`: the code has errors, or something that it needs is missing (see [A workspace that compiles](correctness-and-refusal-principles.md#a-workspace-that-compiles), also for the Python tools, which use a code of their own).
 - `generated-code`: the change would edit code that the tool recognizes as generated (see [Files that the build writes](limitations.md#files-that-the-build-writes)).
-- `several-file-names`: a file to edit has several names on disk (hard links), and the tool can't check the change under each (see [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files)).
+- `several-file-names`: a file to edit has several names, through hard links or symbolic links, and the tool can't check the change under each; no tool has to detect this (see [Files with several names](limitations.md#files-with-several-names)).
 - `experimental-refactoring`: the refactoring needs the option `experimental` (see [Experimental refactorings](correctness-and-refusal-principles.md#experimental-refactorings)).
 - The warning `framework-may-use`: a changed name is one that a framework or test framework may look up, such as a name that pytest collects (see [Members with a role](correctness-and-refusal-principles.md#members-with-a-role)).
 - The warning `comment-lost`: a comment or documentation is dropped (see [Trivia](correctness-and-refusal-principles.md#trivia)).
