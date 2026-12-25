@@ -18,9 +18,6 @@ Where the tool can detect a likely dynamic access to an affected symbol (e.g. a 
 It cannot detect all such cases.
 This includes code outside the workspace's source that assigns the locals of a running function, such as a debugger, or an installed package that writes through Python's `f_locals`.
 
-In Python 2, `sys.exc_info` alone does not refuse Extract Method or Extract Variable, because most code only logs the exception or raises it again; code of the workspace that reads frames from a traceback, such as `tb_frame`, does.
-So a library that prints the local variables of a traceback can show other variables than before.
-
 Reflection also observes names as text, and a rename changes that text.
 The tool does not detect these cases:
 

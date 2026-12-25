@@ -17,43 +17,35 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 ## Implement in the language repos
 
-Every language unless noted.
+Every language (C#, C++, Java, TypeScript and Python) unless noted.
 What is named is what is missing on `main`.
 
 Writing files, requests and the MCP server:
 
-- [ ] [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files), Python 2: never write through a link out of the workspace, and check every file before writing any.
-- [ ] [MCP server](library-cli-mcp-and-editor-interfaces.md#mcp), with `explain_refusal`, and `explain-refusal` on the command line: Python 2.
-- [ ] The [`request` command](library-cli-mcp-and-editor-interfaces.md#cli), which takes a JSON request: Java, TypeScript, C++, Python, Python 2.
-- [ ] Report a file outside the workspace, or a position outside its file, as a [mistake in the request](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request): C++ (positions, `invalid-location`), Python 2.
+- [ ] The [`request` command](library-cli-mcp-and-editor-interfaces.md#cli), which takes a JSON request: Java, TypeScript, C++, Python.
+- [ ] Report a file outside the workspace, or a position outside its file, as a [mistake in the request](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request): C++ (positions, `invalid-location`).
 
 From the decisions:
 
 - [ ] C++: Extract IIFE and Extract Method return [a variable declared in the selection and used after it](refactorings/extract-iife.md#a-variable-declared-in-the-selection-and-used-after-it), when there is one and its type is trivially copyable.
-- [ ] Python 2: stop refusing Extract Method and Extract Variable for [`sys.exc_info` alone](limitations.md#reflection-and-dynamic-access).
-- [ ] The [`experimental` option](correctness-and-refusal-principles.md#experimental-refactorings), checked in the library, and the warning [`visible-outside-workspace`](correctness-and-refusal-principles.md#visible-outside-the-workspace): Python 2.
-  The opt-in covers every refactoring there, Rename too.
-  Set `"experimental": true` in `perf/config.json` in the same commit, or the nightly benchmark fails.
 - [ ] Java: warn `visible-outside-workspace` for a package-private declaration when [files of its package are outside the workspace](correctness-and-refusal-principles.md#visible-outside-the-workspace).
-- [ ] [`additionalOccurrences`](request-and-result-protocol.md#several-locations), with its [flags](library-cli-mcp-and-editor-interfaces.md#several-locations) and [labeled markers](test-case-format.md#labeled-markers): TypeScript, C++, Python 2 (Extract Variable); C# for Extract Variable, and for occurrences in other files in Extract Constant.
-- [ ] [`llms.txt`](ai-agent-support.md#llmstxt), and the table of [when-and-why.md](refactorings/when-and-why.md#by-goal) in `SKILL.md`: Python 2.
+- [ ] [`additionalOccurrences`](request-and-result-protocol.md#several-locations), with its [flags](library-cli-mcp-and-editor-interfaces.md#several-locations) and [labeled markers](test-case-format.md#labeled-markers): TypeScript, C++; C# for Extract Variable, and for occurrences in other files in Extract Constant.
 - [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks: C#, which uses `-main.N`, and Java, which uses `-preview.N`.
   Switch right after a version bump, because `-ci.9` sorts before `-main.8` of the same version.
-- [ ] Check that C#, Python, TypeScript, C++ and Python 2 treat [a workspace that is only a part of a project](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request) as a mistake in the request.
+- [ ] Check that C#, Python, TypeScript and C++ treat [a workspace that is only a part of a project](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request) as a mistake in the request.
 
 Shared rules, to audit in every refactoring:
 
-- [ ] The prefix `! r` for results that [warn that something may break](commit-message-generation.md#results-that-warn-that-something-may-break): C++ and Python 2, once they have commit messages.
+- [ ] The prefix `! r` for results that [warn that something may break](commit-message-generation.md#results-that-warn-that-something-may-break): C++, once it has commit messages.
 - [ ] Write `(?:...)` with three dots in help and messages, since `…` comes out as `?` where the output is not UTF-8: C#, TypeScript, C++.
-- [ ] Refuse a conflict that a page predicts with a code of the language's own, not `internal-verification-failed`: C++, Python 2.
-- [ ] Succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost: Python 2.
-- [ ] Refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`: C++, Python 2.
-- [ ] Follow the rules on [caller information](correctness-and-refusal-principles.md#caller-information), [moving and copying statements](correctness-and-refusal-principles.md#moving-and-copying-statements), [members with a role](correctness-and-refusal-principles.md#members-with-a-role) and [new names](correctness-and-refusal-principles.md#new-names): C++, Python 2.
+- [ ] Refuse a conflict that a page predicts with a code of the language's own, not `internal-verification-failed`: C++.
+- [ ] Refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`: C++.
+- [ ] Follow the rules on [caller information](correctness-and-refusal-principles.md#caller-information), [moving and copying statements](correctness-and-refusal-principles.md#moving-and-copying-statements), [members with a role](correctness-and-refusal-principles.md#members-with-a-role) and [new names](correctness-and-refusal-principles.md#new-names): C++.
 
 Features:
 
 - [ ] Batch mode, and with it the MCP `batch` tool, in every language but Python.
-- [ ] The [commit message](commit-message-generation.md), with `--commit-message`, in C++ and Python 2, and always in the results of the C++ MCP server.
+- [ ] The [commit message](commit-message-generation.md), with `--commit-message`, in C++, and always in the results of its MCP server.
 - [ ] `--commit` in C++, Java and TypeScript; `verify-commit` everywhere; batch commits.
 - [ ] Reorder Parameters in C++, Java and TypeScript.
 - [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
@@ -129,13 +121,12 @@ Measured 2026-12-24.
 
 ## Releases
 
-- [ ] Ship riktig-py2 [standalone](correctness-and-refusal-principles.md#standalone): an executable with an embedded interpreter, which asks the project's own Python for what depends on its version.
 - [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; publish Java to Maven Central.
 - [ ] Release automation as [the spec describes](testing-releases-and-telemetry.md#releases): an AI drafts the release and its notes, and a person approves it.
 
 ## Dependabot auto-merge
 
-- [ ] Check that a Dependabot pull request in Spec, Python, Python2, FuzzTesting and `.github` merges by itself.
+- [ ] Check that a Dependabot pull request in Spec, Python, FuzzTesting and `.github` merges by itself.
 - [ ] A Dependabot pull request that someone else pushed to, or had rebased by comment, is not merged automatically, because the checks run as that person: merge it by hand, or comment `@dependabot recreate`.
 - [ ] Auto-merge cannot merge a Dependabot pull request that changes a workflow file that `main` has changed since the branch was made, because `GITHUB_TOKEN` may not: merge it by hand, or comment `@dependabot recreate`.
 - [ ] An update of the .NET SDK in `global.json` fails in CI until `.mise.toml` and `mise.lock` have the same version (C#, C++, FuzzTesting); update them by hand, or stop Dependabot from proposing it.

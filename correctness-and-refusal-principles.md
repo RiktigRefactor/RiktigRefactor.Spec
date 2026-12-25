@@ -56,7 +56,7 @@ The option lifts no other refusal, and changes nothing for a refactoring that is
 The result does not count as one that [relies on an `allow…` option](commit-message-generation.md#results-that-rely-on-an-allow-option), since the preconditions still hold.
 
 The **core set** needs no opt-in while it earns its ✅: Rename, Extract Non-capturing Lambda / IIFE, Extract Method, and Move Static Member, in C# and Python only.
-In every other tool, including the one for Python 2, those are experimental like the rest until they earn their ✅.
+In every other tool, those are experimental like the rest until they earn their ✅.
 
 ## A workspace that compiles
 
@@ -77,8 +77,8 @@ What counts in each language:
 - C++: a compile error in any translation unit of `compile_commands.json`.
 - TypeScript: a file that does not parse.
   A type error does not stop the program from running, so the tool goes on, and refuses when the change adds or alters an error, also one that the workspace hides (such as with `// @ts-ignore`).
-- Python, including Python 2: a file that does not parse or compile.
-  These tools refuse with their own code, `file-not-parseable`.
+- Python: a file that does not parse or compile.
+  The tool refuses with its own code, `file-not-parseable`.
 
 ## Semantic, not textual
 
@@ -248,8 +248,8 @@ Each tool runs without anything else installed and without depending on the runt
 Where possible it ships as a standalone executable; otherwise it brings its own runtime along.
 It may call the repo's own build tool to learn about the code.
 The C# tool loads a solution with the MSBuild of the .NET SDK that the repo uses, which `MSBuildLocator` finds.
-The Python tools run on a Python of their own, and ask the project's own Python for what depends on its version, such as its grammar, scopes and builtins.
-When they cannot find the project's Python, they refuse where its version matters.
+The Python tool runs on a Python of its own, and asks the project's own Python for what depends on its version, such as its grammar, scopes and builtins.
+When it cannot find the project's Python, it refuses where the version matters.
 
 ## Opening a workspace may run its build
 

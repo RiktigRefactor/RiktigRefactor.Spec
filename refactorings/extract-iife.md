@@ -216,7 +216,7 @@ A bare call `f(...);` as the last statement is used instead in these functions, 
 | Java | `void` methods and lambdas, and constructors |
 | C++ | constructors and destructors |
 | TypeScript | constructors, setters, and async generators |
-| Python | async generators, and every generator in Python 2 |
+| Python | async generators |
 
 A C++ or TypeScript `void` function uses `return f(...)`, which is legal there.
 In TypeScript it is also needed: a `void` function can return a value at run time, which a bare call would drop.
@@ -372,7 +372,7 @@ For [a selection that returns](#a-selection-that-returns):
 - C# and Java: a `void` method, a constructor, a lambda passed to an overloaded method; C#: `async Task`, `async Task<T>`, a `ref` return, an `out` parameter.
 - C++: `main` that falls through, a constructor and a destructor, a function-try-block, a returned move-only outer local, an earlier `return` with a type that prints its moves, a scope guard that reads a selected local, a throwing destructor, a recursive `auto` function, and `musttail`.
 - TypeScript: an inferred type predicate, an inferred union, a constructor, an async function that returns a promise, and an async generator with and without a value, with `catch` and `finally` in the selection.
-- Python: a generator, a coroutine, an async generator, a Python 2 generator, and a generator expression that reads a variable the selection writes (refused).
+- Python: a generator, a coroutine, an async generator, and a generator expression that reads a variable the selection writes (refused).
 - Python: a returned `def` or class of the selection: a decorator's wrapper, a recursive function, and a class with private names.
 - Python: a returned `def` or class that uses a variable which a closure made before the selection, or the function around the enclosing one, assigns later (refused).
 - Python: a variable that only code after a `return` or `raise` reads (refused).

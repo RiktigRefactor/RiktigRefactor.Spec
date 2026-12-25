@@ -144,7 +144,7 @@ Only these are common to all languages:
 
 - `internal-verification-failed` (see [correctness-and-refusal-principles.md](correctness-and-refusal-principles.md)).
 - `selection-pattern-mismatch`, `invalid-selection-pattern`, `pattern-not-found` and `pattern-ambiguous`, because [Checking the location](#checking-the-location) and [Locating by pattern](#locating-by-pattern) work the same in every language.
-- `input-has-errors`: the code has errors, or something that it needs is missing (see [A workspace that compiles](correctness-and-refusal-principles.md#a-workspace-that-compiles), also for the Python tools, which use a code of their own).
+- `input-has-errors`: the code has errors, or something that it needs is missing (see [A workspace that compiles](correctness-and-refusal-principles.md#a-workspace-that-compiles), also for the Python tool, which uses a code of its own).
 - `generated-code`: the change would edit code that the tool recognizes as generated (see [Files that the build writes](limitations.md#files-that-the-build-writes)).
 - `several-file-names`: a file to edit has several names, through hard links or symbolic links, and the tool can't check the change under each; no tool has to detect this (see [Files with several names](limitations.md#files-with-several-names)).
 - `experimental-refactoring`: the refactoring needs the option `experimental` (see [Experimental refactorings](correctness-and-refusal-principles.md#experimental-refactorings)).
