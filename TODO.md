@@ -7,7 +7,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 - [ ] Create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos).
 - [ ] Brand images: put them in `brand/` of the `.github` repo, with `banner.png` at the top of the org's profile page, once the owner attaches the files; then the owner uploads `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews.
-- [ ] Java: Make Method Static on a JUnit test makes JUnit skip it, with only the warning `framework-may-use`; recommended: refuse it for test annotations.
 
 ## Spec work
 
