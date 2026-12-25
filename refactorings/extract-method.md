@@ -217,7 +217,8 @@ Type parameters the selection mentions, of the enclosing function or of the rece
   Otherwise the new function takes all of those parameters.
 - Attributes, decorators and modifiers of the enclosing function that only act around its body (`synchronized`, `[MethodImpl(MethodImplOptions.Synchronized)]`, `@functools.cache`) need no check: the moved code still runs inside the enclosing function's call.
   Those that change how the body itself is compiled or run are refused (H-18): each language keeps the list it accepts, and refuses an attribute or modifier of the language or its platform that it does not know.
-  One of a library follows a framework's rules, which are a [limitation](../limitations.md#reflection-and-dynamic-access): it is accepted, with the warning `framework-may-use`.
+  One of a library follows a framework's rules, which are a [limitation](../limitations.md#reflection-and-dynamic-access): it is accepted.
+  There is no warning, since it stays on the enclosing function, whose name and signature don't change.
 
 ### Name
 
