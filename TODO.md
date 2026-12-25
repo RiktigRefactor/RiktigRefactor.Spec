@@ -5,6 +5,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 ## Waiting for the owner
 
+- [ ] Answer the standalone questions; the trial findings are in [issue 55](https://github.com/RiktigRefactor/RiktigRefactor.Spec/issues/55).
 - [ ] Standalone, Python: run the analysis on the project's own Python (recommended), or on an embedded one that asks the project's Python, as the [principles](correctness-and-refusal-principles.md#standalone) say now.
 - [ ] Standalone, Python: when `PATH` is the only sign of the project's Python, refuse (recommended) or warn.
 - [ ] Standalone, Python 2: bundle CPython 2.7.18, which has to be built for some platforms, or have users supply it.
