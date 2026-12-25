@@ -26,7 +26,6 @@ Writing files, requests and the MCP server:
 - [ ] [Writing files](library-cli-mcp-and-editor-interfaces.md#writing-files): refuse to edit a file with several names on disk (hard links), with `several-file-names`: TypeScript, Python, Python 2.
 - [ ] Projects that [share a file through links](library-cli-mcp-and-editor-interfaces.md#writing-files): check that Java, Python and Python 2 treat it as one file.
 - [ ] [MCP server](library-cli-mcp-and-editor-interfaces.md#mcp), with `explain_refusal`, and `explain-refusal` on the command line: Python 2.
-- [ ] Say in the MCP tool descriptions that a call [may run the workspace's build](library-cli-mcp-and-editor-interfaces.md#descriptions): C#.
 - [ ] The [`request` command](library-cli-mcp-and-editor-interfaces.md#cli), which takes a JSON request: Java, TypeScript, C++, Python, Python 2.
 - [ ] Report a file outside the workspace, or a position outside its file, as a [mistake in the request](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request): C++ (positions, `invalid-location`), Python 2.
 
@@ -104,9 +103,7 @@ TypeScript:
 - [ ] C#: give `npm-publish.yml` a `concurrency` group; overlapping publishing runs can leave the npm `next` tag on an older prerelease.
 - [ ] Check that CI is green on `main` in every language repo.
 - [ ] Fuzzing: the nightly run covers riktig-py over the Python corpus, and local runs cover C#, Python, TypeScript and Java.
-  Check that the nightly run passes; it needs the `CORPUS_TOKEN` secret.
   Add C++ and C# corpus entries, and reduce failures to test cases.
-  Run C# again, with MediatR, now that its new evaluation-order rules are on `main`.
   Count, for each refactoring on a release commit, the applications, projects and breakages that the [threshold](testing-releases-and-telemetry.md#releases) needs.
   Round-trip Make Method Static and its inverse for [the forms that the inverse accepts](testing-releases-and-telemetry.md#fuzzing).
 - [ ] Differential execution against the corpus projects' own test suites.
