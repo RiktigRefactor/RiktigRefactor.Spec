@@ -129,7 +129,6 @@ A name that the compiler or the runtime acts on is refused even with the option 
 - Declaration merging (interfaces, namespaces, `declare global`), ambient declarations from outside the workspace, and `.d.ts` files: refuse if any declaration of the symbol is outside the workspace.
 - A member that an ambient declaration alone gives or takes, such as one of `declare const settings: Settings`, is refused: it describes an object made elsewhere, or code that uses the member by its old name.
 - A decorated member is refused, because a decorator receives the name.
-- A member whose old or new name is a key in a mock of a module (`jest.mock`, `vi.mock` and the like) is refused.
 - Scoping: `var` is function-scoped and hoisted; `let`/`const` have a temporal dead zone, so a capture can turn a working read into a `ReferenceError`; class `#private` names have their own scope.
 - Function and class names are visible as `.name`, and are inferred from the variable they are assigned to (`const f = () => 0` has `f.name === "f"`); see [limitations.md](../limitations.md).
 
