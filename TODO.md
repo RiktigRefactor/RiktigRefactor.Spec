@@ -47,8 +47,7 @@ From the decisions:
 Shared rules, to audit in every refactoring:
 
 - [ ] [`input-has-errors`](correctness-and-refusal-principles.md#a-workspace-that-compiles): TypeScript still accepts a file that does not parse; refuse it.
-- [ ] Rename in C#: refuse with `name-may-be-data`, unless `allowNameTextChanges`, a rename that changes a string that [may become data](refactorings/rename.md#names-that-may-become-data).
-- [ ] The prefix `! r` for results that [warn that something may break](commit-message-generation.md#results-that-warn-that-something-may-break): C#, TypeScript, and C++ and Python 2 once they have commit messages.
+- [ ] The prefix `! r` for results that [warn that something may break](commit-message-generation.md#results-that-warn-that-something-may-break): TypeScript, and C++ and Python 2 once they have commit messages.
 - [ ] Keep `. r`, and name the warning, when `visible-outside-workspace` is the only one ([rule](commit-message-generation.md#results-that-warn-that-something-may-break)): Java, Python.
 - [ ] Write `(?:...)` with three dots in help and messages, since `…` comes out as `?` where the output is not UTF-8: C#, TypeScript, C++.
 - [ ] Refuse a conflict that a page predicts with a code of the language's own, not `internal-verification-failed`: C++, Python 2.
