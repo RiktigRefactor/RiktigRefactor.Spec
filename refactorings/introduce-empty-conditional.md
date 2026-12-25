@@ -10,6 +10,7 @@ It is the first step of [lifting a condition](recipes.md#the-same-condition-is-t
 - A cursor on the statement; the innermost statement at the cursor gets the `if` before it.
 - `condition`: the source text of the condition.
 - `allowCustomEquality` (optional, default `false`; Python only): as in [Chain Exclusive Ifs](chain-exclusive-ifs.md#custom-equality), assume that a variable that the condition compares with a literal has the built-in equality.
+- `allowUnprovenBoolean` (optional, default `false`; Python only): assume that a flag is a [plain boolean](#plain-booleans).
 
 ## Generated form
 
@@ -47,10 +48,26 @@ So it is made only of these tests, combined with logical not, and, and or:
 - such a variable alone, where its type is `bool`.
   In JavaScript and TypeScript, any type.
   In Python, only where every binding of the variable is a literal or a `not`, `is` or `in` expression, since `__bool__` and `__len__` can run code, and the truth of a list can change.
-  `allowCustomEquality` does not lift that.
+  `allowCustomEquality` does not lift that, but `allowUnprovenBoolean` does.
 
 Everything else is refused: a field, an attribute, a property, a global, a call, an ordering, an arithmetic operator.
 Where the condition is about one of those, [Extract Variable](extract-variable.md) first gives it a local.
+
+### Plain booleans
+
+`if verbose:` for a parameter `verbose`, and `if self.verbose:`, are the usual ways to write a flag, and Python cannot prove either: `verbose` could be a list, whose truth can change, and `self.verbose` a property that runs code.
+
+With `allowUnprovenBoolean`, the tool assumes that a variable or an attribute *that is a whole test by itself*, as `verbose` is in `not verbose and kind is None`, holds `True` or `False`.
+For an attribute, it assumes too that it exists, and that reading it runs no code.
+The attribute is of the form `name.attribute`, where `name` is a variable that this page accepts, and `attribute` has no two leading underscores.
+
+- The refactoring changes behavior if the assumption is wrong, so the result has the warning `boolean-assumed` for each such variable and attribute, and the commit has the prefix `! r`.
+  Where the truth is proven anyway, there is no warning.
+- A refusal that the option would lift names it.
+- It says nothing about `verbose == True`, which is a comparison, or about `self.order.verbose`, `flags[0]` and calls.
+- It lifts no other precondition: the variable has to be certainly assigned, and what may change the flag is checked where that matters (see [Replace Condition with Known Value](replace-condition-with-known-value.md#preconditions-refuse-otherwise)).
+
+The other languages do not have the option: the type of a variable is declared, and a field needs [Extract Variable](extract-variable.md) first.
 
 ## Safety argument
 
@@ -65,6 +82,7 @@ Where the condition is about one of those, [Extract Variable](extract-variable.m
 
 *Assumptions:* those of [Chain Exclusive Ifs](chain-exclusive-ifs.md#safety-argument) on threads and on code outside the workspace.
 With `allowCustomEquality`, the variable has the built-in equality.
+With `allowUnprovenBoolean`, the flag is a [plain boolean](#plain-booleans).
 
 The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-capture-hiding-and-overloads) (what the names of the condition mean at that place), [H-2](../behavior-change-hazards.md#h-2-choices-made-without-a-name) and [H-5](../behavior-change-hazards.md#h-5-binding-at-run-time) (which `==` it uses), [H-7](../behavior-change-hazards.md#h-7-order-and-count) (one more evaluation), and [H-19](../behavior-change-hazards.md#h-19-code-the-tool-does-not-see-in-this-configuration) (directives).
 
@@ -81,14 +99,14 @@ The implementation then analyzes the result again, and checks that the condition
 
 ## Inverse
 
-Remove Empty Conditional: delete an `if` whose branches are all empty, when evaluating its conditions does nothing, by the same rules.
-No tool has it yet.
+[Remove Empty Conditional](remove-empty-conditional.md) deletes an `if` whose branches are all empty, when evaluating its conditions does nothing, by the same rules.
 
 ## Edge cases that must be handled (tests required)
 
 - A statement in a loop, a decorated function, a statement with comments above it, and a file indented with tabs.
 - A variable whose `==` has an effect, and one whose truth runs code (refused).
 - A variable that is assigned in only one branch, or unbound at the end of an `except ... as` clause (refused).
+- A parameter alone and an attribute alone (refused, and accepted with `allowUnprovenBoolean`, with the warning).
 - An attribute whose getter raises, a global, and an assignment expression (refused).
 - Text that is not one expression, such as `x: pass #` (refused).
 - The docstring of a function, an `elif` clause, and a statement after a colon (refused).

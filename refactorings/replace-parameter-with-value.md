@@ -4,6 +4,8 @@
 
 When every call of a function passes the same literal for one parameter, move that value into the function: assign it to the parameter's name at the start of the body, remove the parameter from the declaration, and remove the argument from every call, across the whole workspace.
 
+[Introduce Parameter](introduce-parameter.md) is the inverse.
+
 ## Input
 
 - A cursor on the parameter, in the declaration or on a reference to it in the body.

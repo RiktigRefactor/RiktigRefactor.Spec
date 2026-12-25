@@ -10,8 +10,10 @@ The CLI command has the name in the table, and the MCP tool has the same name wi
 | Refactoring | Name | Location |
 | --- | --- | --- |
 | [Chain Exclusive Ifs](chain-exclusive-ifs.md) | `chain-exclusive-ifs` | cursor |
+| [Collapse Else-If](collapse-else-if.md) | `collapse-else-if` | cursor |
 | [Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md) | `consolidate-duplicate-conditional-fragments` | cursor |
 | [Convert Static Method to Instance Method](convert-to-instance-method.md) | `convert-to-instance-method` | cursor |
+| [Expand Else-If](collapse-else-if.md#expand-else-if) | `expand-else-if` | cursor |
 | [Extract Constant](extract-constant.md) | `extract-constant` | range |
 | [Extract Non-capturing Lambda / IIFE](extract-iife.md) | `extract-iife` | range |
 | [Extract Method](extract-method.md) | `extract-method` | range |
@@ -19,10 +21,13 @@ The CLI command has the name in the table, and the MCP tool has the same name wi
 | [Extract Variable](extract-variable.md) | `extract-variable` | range |
 | [Inline Function](inline-function.md) | `inline-function` | cursor |
 | [Introduce Empty Conditional](introduce-empty-conditional.md) | `introduce-empty-conditional` | cursor |
+| [Introduce Parameter](introduce-parameter.md) | `introduce-parameter` | range |
 | [Join Nested Ifs](join-nested-ifs.md) | `join-nested-ifs` | cursor |
 | [Make Method Static](make-method-static.md) | `make-method-static` | cursor |
 | [Move Statement into Branches](move-statement-into-branches.md) | `move-statement-into-branches` | cursor |
 | [Move Static Member](move-static-member.md) | `move-static-member` | cursor |
+| [Remove Empty Conditional](remove-empty-conditional.md) | `remove-empty-conditional` | cursor |
+| [Remove Unused Returned Value](remove-unused-returned-value.md) | `remove-unused-returned-value` | cursor |
 | [Rename](rename.md) | `rename` | cursor |
 | [Reorder Parameters](reorder-parameters.md) | `reorder-parameters` | cursor |
 | [Replace Condition with Known Value](replace-condition-with-known-value.md) | `replace-condition-with-known-value` | range |

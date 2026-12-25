@@ -56,23 +56,20 @@ def price(age, ticket):
 1. [Introduce Empty Conditional](introduce-empty-conditional.md) before the first statement that tests it, here with `ticket == "night"`.
 1. [Move Statement into Branches](move-statement-into-branches.md) on the statement after the new `if`, until all code that tests the condition is inside.
 1. [Replace Condition with Known Value](replace-condition-with-known-value.md) on each repeat in each branch.
-   Select the whole of `a and b` where the known part decides it.
-1. Where the result is `True and b`, and there is no `else`, [Split And-Condition](split-and-condition.md).
-1. [Simplify Constant Condition](simplify-constant-condition.md) on each `if` that now has only `True` or `False`.
+1. [Simplify Constant Condition](simplify-constant-condition.md) on each `if` that now has a `True` or `False` in its condition: `True and b` becomes `b`, and `False and b` goes away with its branch.
+1. [Remove Empty Conditional](remove-empty-conditional.md) on each `if` that is left with nothing to do in a case, such as `if item.quality > 0: pass`.
 1. To lift the next condition, start again inside the `else` branch.
-1. To flatten, Introduce Guard Clause, when a branch ends with `return` or another jump.
+1. To flatten, [Collapse Else-If](collapse-else-if.md) on each `else` that holds only the next `if`, or Introduce Guard Clause, when a branch ends with `return` or another jump.
 
 **May be refused**:
 
 - Extract Variable of `item.name` with several occurrences needs `allowFewerEvaluations`: the tool cannot prove that nothing changes the attribute in between.
 - A comparison with a literal needs `allowCustomEquality` in Python for a parameter or a value from elsewhere, since its class could define `==`; `is None` never does.
-- `if verbose:` for a parameter `verbose` is refused in Python, with no option.
-- Simplify Constant Condition refuses `True and b`; with an `else` on that `if`, Split And-Condition does not help either.
-- After lifting several conditions, the result is `else:` with only an `if` in it.
-  No refactoring makes that an `else if` yet, and Introduce Guard Clause refuses unless a branch leaves.
-- `if item.quality > 0: pass`, which can stay when a case does nothing, is not removed by any refactoring yet.
+- `if verbose:` for a parameter, and `if self.verbose:`, need `allowUnprovenBoolean` in Python, since `verbose` could be a list and `self.verbose` a property.
+- Remove Empty Conditional needs `allowFewerEvaluations` for a condition such as `item.quality > 0`, which could raise or have an effect.
+- Introduce Guard Clause refuses unless a branch leaves.
 
-**Missing**: C#: Introduce Empty Conditional, Replace Condition with Known Value and Simplify Constant Condition; C++, Java and TypeScript: also Move Statement into Branches and Split And-Condition.
+**Missing**: C#: Introduce Empty Conditional, Replace Condition with Known Value, Simplify Constant Condition, Remove Empty Conditional and Collapse Else-If; C++, Java and TypeScript: also Move Statement into Branches.
 
 ## A row of ifs compares one field with different values
 

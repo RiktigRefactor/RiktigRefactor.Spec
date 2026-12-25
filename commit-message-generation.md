@@ -25,7 +25,9 @@ Each tool chooses whether to include the namespace or package.
 | --- | --- |
 | [Rename](refactorings/rename.md) | ``Rename `Order.Totl` -> `Order.Total` `` |
 | [Chain Exclusive Ifs](refactorings/chain-exclusive-ifs.md) | ``Chain Exclusive Ifs in `Order.Total` `` |
+| [Collapse Else-If](refactorings/collapse-else-if.md) | ``Collapse Else-If in `Order.Total` `` |
 | [Consolidate Duplicate Conditional Fragments](refactorings/consolidate-duplicate-conditional-fragments.md) | ``Consolidate Duplicate Conditional Fragments in `Order.Total` `` |
+| [Expand Else-If](refactorings/collapse-else-if.md#expand-else-if) | ``Expand Else-If in `Order.Total` `` |
 | [Extract Constant](refactorings/extract-constant.md) | ``Extract Constant `Pricing.TaxRate` `` |
 | [Extract Variable](refactorings/extract-variable.md) | ``Extract Variable `subtotal` in `Order.Total` `` |
 | [Extract Non-capturing Lambda / IIFE](refactorings/extract-iife.md) | ``Extract IIFE in `Order.Total` `` |
@@ -34,12 +36,15 @@ Each tool chooses whether to include the namespace or package.
 | [Inline Function](refactorings/inline-function.md) | ``Inline Function `Order.Total` `` |
 | Inline Variable | ``Inline Variable `subtotal` in `Order.Total` `` |
 | [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) | ``Introduce Empty Conditional in `Order.Total` `` |
+| [Introduce Parameter](refactorings/introduce-parameter.md) | ``Introduce Parameter `rate` of `Order.Total` `` |
 | [Join Nested Ifs](refactorings/join-nested-ifs.md) | ``Join Nested Ifs in `Order.Total` `` |
 | [Make Method Static](refactorings/make-method-static.md) | ``Make Static `Order.Total` `` |
 | [Convert Static Method to Instance Method](refactorings/convert-to-instance-method.md) | ``Make Instance `Pricing.Total` on `Order` `` |
 | [Move Statement into Branches](refactorings/move-statement-into-branches.md) | ``Move Statement into Branches in `Order.Total` `` |
 | [Move Static Member](refactorings/move-static-member.md) | ``Move `Order.Tax` -> `Pricing.Tax` `` |
 | Remove Dead Assignment | ``Remove Dead Assignment `subtotal` in `Order.Total` `` |
+| [Remove Empty Conditional](refactorings/remove-empty-conditional.md) | ``Remove Empty Conditional in `Order.Total` `` |
+| [Remove Unused Returned Value](refactorings/remove-unused-returned-value.md) | ``Remove Unused Returned Value `lead` of `Order.Endgame` `` |
 | [Reorder Parameters](refactorings/reorder-parameters.md) | ``Reorder Parameters of `Order.Quote` `` |
 | [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) | ``Replace Condition with Known Value in `Order.Total` `` |
 | [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md) | ``Replace `Order.Sum` with `Order.Total` `` |

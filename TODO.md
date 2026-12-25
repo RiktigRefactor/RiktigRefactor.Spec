@@ -22,10 +22,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 - [ ] Map the habit-hooks smells to refactorings in [when-and-why.md](refactorings/when-and-why.md), once their catalog is known.
 - [ ] Check which blind spots, cheating-audit and safety-net items (BS, CH, FZ, MA) in [reviews/2026-12-03.md](reviews/2026-12-03.md) are still open.
 
-- [ ] A refactoring that turns `else` with only an `if` in it into `else if`, the last step of [lifting several conditions](refactorings/recipes.md#the-same-condition-is-tested-again-and-again-in-nested-code).
-- [ ] [Simplify Constant Condition](refactorings/simplify-constant-condition.md): take a constant operand out of a condition, such as `True and a` to `a`.
-- [ ] Decide whether [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md#accepted-conditions) and Replace Condition with Known Value get an option for a flag parameter in Python (`if verbose:`), whose truth is not proven.
-
 ## Inverse refactorings
 
 Almost every refactoring should have its inverse available.
@@ -38,13 +34,12 @@ Specify, then implement, an inverse that no spec page or tool has:
 - [ ] Inline IIFE, for [Extract IIFE](refactorings/extract-iife.md): [Inline Function](refactorings/inline-function.md) does not accept the lambda or local function that it writes.
 - [ ] Inline Method, for [Extract Method](refactorings/extract-method.md) where it writes an instance method: Inline Function takes only free functions and static methods.
 - [ ] Inline Parameter Object, for [Extract Object from Arguments](refactorings/extract-object-from-arguments.md).
-- [ ] Introduce Parameter, for [Replace Parameter with Value](refactorings/replace-parameter-with-value.md).
 - [ ] Duplicate Method, sending chosen calls to the copy, for [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md).
 - [ ] Move the returns of the branches to one `return` after the `if`, for [Return from Each Branch](refactorings/return-from-each-branch.md).
 - [ ] Unchain Ifs, for [Chain Exclusive Ifs](refactorings/chain-exclusive-ifs.md).
 - [ ] Remove Guard Clause, back to a nested conditional, for Introduce Guard Clause.
 - [ ] Roll Loop, for [Unroll Loop](refactorings/unroll-loop.md).
-- [ ] Remove Empty Conditional, for [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md#inverse).
+- [ ] Introduce Parameter with a default value has no inverse: Replace Parameter with Value refuses a parameter with one.
 - [ ] Merge Variables, for [Split Variable](refactorings/split-variable.md).
 - [ ] Move into Function, for Move to Module Level (Python and TypeScript).
 - [ ] Inline Generator, for Extract Generator (Python).
@@ -96,6 +91,12 @@ Features:
 - [ ] [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) and [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) in C#, C++, Java and TypeScript, and a [lone empty statement replaced](refactorings/move-statement-into-branches.md#generated-form) by Move Statement into Branches in C#.
 - [ ] [Split Variable](refactorings/split-variable.md) and [Simplify Constant Condition](refactorings/simplify-constant-condition.md) in C#, C++, Java and TypeScript, which most [recipes](refactorings/recipes.md) need.
 - [ ] [`trustTypeHints`](refactorings/rename.md#type-hints) in Rename: Python; then decide for TypeScript whether `any` and assertions need it.
+- [ ] [Collapse Else-If, Expand Else-If](refactorings/collapse-else-if.md) and [Remove Empty Conditional](refactorings/remove-empty-conditional.md): Python, then C#, C++, Java and TypeScript.
+- [ ] Simplify Constant Condition for [a condition that is constant in part](refactorings/simplify-constant-condition.md#a-condition-that-is-constant-in-part): Python; the other languages with the refactoring itself.
+- [ ] [`allowUnprovenBoolean`](refactorings/introduce-empty-conditional.md#plain-booleans) in Python.
+- [ ] [Remove Unused Returned Value](refactorings/remove-unused-returned-value.md): Python, then C#, C++ and TypeScript.
+- [ ] [Introduce Parameter](refactorings/introduce-parameter.md): Python, then C#, C++, Java and TypeScript.
+- [ ] [Add Returned Value](refactorings/remove-unused-returned-value.md#add-returned-value), in every language, if someone needs it.
 - [ ] Python: module-qualified names in commit subjects.
 - [ ] Opt-in [telemetry](testing-releases-and-telemetry.md#telemetry).
 - [ ] Rust and Go are on hold.

@@ -52,8 +52,9 @@ When the tool refuses:
 | Test one part of a function | [Extract Method](extract-method.md), then [Make Method Static](make-method-static.md) if it needs no object |
 | Put behavior where its data is | [Make Method Static](make-method-static.md), [Move Static Member](move-static-member.md), [Convert Static Method to Instance Method](convert-to-instance-method.md) |
 | Remove duplication | [Replace Duplicate Method with Call](replace-duplicate-method.md), [Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md), [Extract Constant](extract-constant.md) |
-| Simplify a signature | [Extract Object from Arguments](extract-object-from-arguments.md), [Replace Parameter with Value](replace-parameter-with-value.md), [Reorder Parameters](reorder-parameters.md) |
-| Untangle conditions | [Split And-Condition](split-and-condition.md), [Join Nested Ifs](join-nested-ifs.md), [Chain Exclusive Ifs](chain-exclusive-ifs.md), [Return from Each Branch](return-from-each-branch.md) |
+| Simplify a signature | [Extract Object from Arguments](extract-object-from-arguments.md), [Replace Parameter with Value](replace-parameter-with-value.md), [Reorder Parameters](reorder-parameters.md), [Remove Unused Returned Value](remove-unused-returned-value.md) |
+| Let callers choose what a function has fixed | [Introduce Parameter](introduce-parameter.md) |
+| Untangle conditions | [Split And-Condition](split-and-condition.md), [Join Nested Ifs](join-nested-ifs.md), [Chain Exclusive Ifs](chain-exclusive-ifs.md), [Return from Each Branch](return-from-each-branch.md), [Collapse Else-If](collapse-else-if.md), [Remove Empty Conditional](remove-empty-conditional.md) |
 | Specialize code for one case, then simplify it | [Inline Function](inline-function.md), [Unroll Loop](unroll-loop.md), [Simplify Constant Condition](simplify-constant-condition.md) |
 | Give each case of a nested tangle its own branch | [Lift the condition](recipes.md#the-same-condition-is-tested-again-and-again-in-nested-code) |
 | Remove a needless layer | [Inline Function](inline-function.md) |
@@ -129,6 +130,19 @@ When the tool refuses:
 - **When**: every call passes the same literal.
 - **Why**: the parameter offers a choice that nobody makes, and branches on it may now be [constant](simplify-constant-condition.md).
 - **Not when**: callers outside the workspace pass something else.
+
+### [Introduce Parameter](introduce-parameter.md)
+
+- **When**: a test or a new caller needs another value than the one in the body, such as a rate, a clock or a framework's global.
+- **Why**: the choice moves to the callers, and the function depends on less.
+- **Not when**: every caller would pass the same value for good.
+  Give callers that you do not know a default value, with `useDefaultValue`.
+
+### [Remove Unused Returned Value](remove-unused-returned-value.md)
+
+- **When**: a function returns several values and nobody reads one, often after [Extract Method](extract-method.md).
+- **Why**: the callers lose a variable that means nothing.
+- **Not when**: the variable keeps something alive, such as a temporary directory.
 
 ### [Reorder Parameters](reorder-parameters.md)
 

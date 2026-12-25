@@ -9,6 +9,7 @@ Simplify Constant Condition itself looks only at literals and never at the code 
 
 - A range selection covering exactly one expression: the repeated condition, or a larger condition that contains it.
 - `allowCustomEquality` (optional, default `false`; Python only): as in [Chain Exclusive Ifs](chain-exclusive-ifs.md#custom-equality).
+- `allowUnprovenBoolean` (optional, default `false`; Python only): as in [Introduce Empty Conditional](introduce-empty-conditional.md#plain-booleans), assume that a variable or an attribute alone is a plain boolean.
 
 One selection is replaced at a time; the others stay.
 
@@ -61,7 +62,7 @@ That is how `kind != "night" and age < 6` above is false without knowing anythin
    Nothing else can assign it: calls, `await`, `yield` and other threads cannot, since no nested function, reference or pointer writes it.
 1. *Same answer for the same value.*
    The operators are built-in ones, which give the same answer each time.
-   Attributes, fields and calls are refused, because an assignment through another name, a property or another thread could change what they give.
+   Attributes, fields and calls are refused, because an assignment through another name, a property or another thread could change what they give; `allowUnprovenBoolean` accepts an attribute, under the [conditions below](#preconditions-refuse-otherwise).
 1. *Nothing else is lost.*
    What is no longer evaluated has no effect and cannot throw.
 1. *Same use of the value.*
@@ -82,6 +83,9 @@ The hazards that need a check are [H-2](../behavior-change-hazards.md#h-2-choice
   - all code of the statement that holds the repeat, since the order of evaluation is not the order of the text: in Python `found[x is None] = (x := 5)`, the assignment comes first.
 
   Code in other branches does not run in between, and neither does a loop around the outer `if`, which tests the variable again in each pass.
+- With `allowUnprovenBoolean`, for an attribute `name.flag`: nothing between the outer test and the repeat, as above, assigns or deletes an attribute named `flag` of any object, or the variable `name`.
+  Where the code in between may run other code (it has anything but local variables, literals, `is`, `not`, `and`, `or` and `pass`), no code of the workspace assigns an attribute `flag`, except `self.flag = ...` in an `__init__` that cannot run in between: the selection is not in an `__init__`, and nothing in the workspace calls `__init__` by name but `super().__init__(...)` in another one.
+  Assignments by spelling (`setattr`, `__dict__`) and by code outside the workspace are part of what the option assumes away.
 - The variable is one that [Chain Exclusive Ifs](chain-exclusive-ifs.md#the-variable) accepts, apart from the assignments that this page allows.
 - The selection gives a boolean, or only its truth is used: it is the condition of an `if`, a loop, an assertion or a conditional expression, or an operand of a logical operator whose own truth is all that is used.
   In Python, `if count: return count` is refused, since `count` may be `3`.
@@ -107,6 +111,7 @@ The way back from a lifted condition is to give the branches the same code again
 - An assignment in between, later in a loop around the repeat, in the same statement, in a nested function, and in a generator expression (refused); one in another branch, and one after the repeat (accepted).
 - A loop around the outer `if` that assigns the variable (accepted).
 - An attribute that is changed through another name (refused).
+- Python, with `allowUnprovenBoolean`: a flag that a method called in between sets (refused), and one that only `__init__` sets (replaced, with the warning).
 - A variable whose `==` counts its calls, one with `==` and `!=` that are both true, and a list whose truth a call changes (refused).
 - A selection whose value is used, and a variable alone in such a place (refused).
 - A dropped operand with an assignment expression, and one with the only `yield` of a function (refused).

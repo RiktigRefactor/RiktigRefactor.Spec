@@ -175,6 +175,7 @@ Making or sharing an object that can change, or that a call creates, is behavior
 A refactoring can keep a value alive longer, or let go of it earlier or in another order, so an object that garbage collection or reference counting frees is finalized at another time.
 Code can see that through a finalizer (Python `__del__`, C# `~T()`), a weak reference or its callback, Java's `Cleaner`, or JavaScript's `FinalizationRegistry`.
 No refactoring accounts for it, in any language, also where the time is predictable, as with CPython's reference counting.
+The exception is [Remove Unused Returned Value](refactorings/remove-unused-returned-value.md#the-end-of-the-value), since the variable that it removes may be there only to keep an object alive.
 
 Cleanup that the language ties to a place in the code is behavior: C++ destructors, Rust `Drop`, C# and TypeScript `using`, Java `try`-with-resources, Python `with`, and Go `defer`.
 
