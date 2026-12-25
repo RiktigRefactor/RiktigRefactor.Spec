@@ -84,7 +84,7 @@ Behavior can therefore change only through something that depends on spelling:
 
 ## Language-specific rules
 
-### C#
+### C #
 
 #### Names that may become data
 
