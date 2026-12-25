@@ -48,7 +48,7 @@ Shared rules, to audit in every refactoring:
 
 - [ ] [`input-has-errors`](correctness-and-refusal-principles.md#a-workspace-that-compiles): TypeScript still accepts a file that does not parse; refuse it.
 - [ ] Rename in C#: refuse with `name-may-be-data`, unless `allowNameTextChanges`, a rename that changes a string that [may become data](refactorings/rename.md#names-that-may-become-data).
-- [ ] The prefix `! r` for results that [warn that something may break](commit-message-generation.md#results-that-warn-that-something-may-break): C#, Java, Python, TypeScript, and C++ and Python 2 once they have commit messages.
+- [ ] The prefix `! r` for results that [warn that something may break](commit-message-generation.md#results-that-warn-that-something-may-break): C#, Java, TypeScript, and C++ and Python 2 once they have commit messages.
 - [ ] Use the [common codes](request-and-result-protocol.md#result):
   - Java: warn `framework-may-use` instead of `dynamic-access` for library annotations.
 - [ ] Refuse a conflict that a page predicts with a code of the language's own, not `internal-verification-failed`: C++, Python 2.
