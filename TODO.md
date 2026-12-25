@@ -48,7 +48,7 @@ Shared rules, to audit in every refactoring:
 
 - [ ] [`input-has-errors`](correctness-and-refusal-principles.md#a-workspace-that-compiles): TypeScript still accepts a file that does not parse; refuse it.
 - [ ] The prefix `! r` for results that [warn that something may break](commit-message-generation.md#results-that-warn-that-something-may-break): TypeScript, and C++ and Python 2 once they have commit messages.
-- [ ] Extract Method accepts an [attribute or annotation of a library](refactorings/extract-method.md), with `framework-may-use`: C#, Java.
+- [ ] Extract Method accepts an [attribute or annotation of a library](refactorings/extract-method.md), with `framework-may-use`: C#.
 - [ ] Write `(?:...)` with three dots in help and messages, since `…` comes out as `?` where the output is not UTF-8: C#, TypeScript, C++.
 - [ ] Refuse a conflict that a page predicts with a code of the language's own, not `internal-verification-failed`: C++, Python 2.
 - [ ] Succeed with the warning `comment-lost`, instead of refusing, when a comment or documentation would be lost: Python 2.
