@@ -83,7 +83,16 @@ Rename across 7 files (14 references).
 Behavior may change: warned framework-may-use, visible-outside-workspace.
 ```
 
-- This holds for `visible-outside-workspace`, `framework-may-use` and `dynamic-access`, and for a language's own warnings that code may stop working.
+- This holds for `framework-may-use` and `dynamic-access`, and for a language's own warnings that code may stop working.
+- `visible-outside-workspace` alone does not change the prefix, since almost every change to a public declaration has it.
+  The prefix stays `. r`, and the body names the warning after the usual line:
+
+  ```text
+  Behavior-preserving Rename across 7 files (14 references).
+  Code outside the workspace may be affected: warned visible-outside-workspace.
+  ```
+
+  Together with a warning that does change the prefix, or an `allow…` option, it is named in the `Behavior may change:` line, as above.
 - It does not hold for a warning about something else, such as `comment-lost` or `commit-failed`.
 - The body names each code once, in alphabetical order.
 - When the result also relies on an `allow…` option, the line names both: `Behavior may change: relied on allowDynamicAccess; warned dynamic-access.`
