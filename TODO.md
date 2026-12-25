@@ -7,8 +7,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 - [ ] Create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos).
 - [ ] Brand images: put them in `brand/` of the `.github` repo, with `banner.png` at the top of the org's profile page, once the owner attaches the files; then the owner uploads `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews.
-- [ ] Java: a folder without a `pom.xml` or Gradle build file of its own, but with Maven or Gradle projects in its subfolders, is read as loose `.java` files without their libraries; recommended: refuse, and name the folders to open instead.
-- [ ] Python still refuses names that pytest looks up (`test_*`, fixtures), though names that frameworks expect are out of scope; recommended: stop, as for other frameworks, and keep only `unittest`, which is in the standard library.
 - [ ] C#: 38 renames to names such as `Count` or `Slice` are accepted though `nameof` or caller information then shows the new name; recommended: keep accepting them, since [Rename changes those strings by design](limitations.md#rename-names-captured-as-strings-change).
 
 ## Spec work
@@ -46,11 +44,11 @@ From the decisions:
 - [ ] [`llms.txt`](ai-agent-support.md#llmstxt), and the table of [when-and-why.md](refactorings/when-and-why.md#by-goal) in `SKILL.md`: Python 2.
 - [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks that still use `-main.N` (C#, Python, TypeScript, C++), and in Java, which uses `-preview.N`.
   Switch right after a version bump, because `-ci.9` sorts before `-main.8` of the same version.
-- [ ] Python: accept recorded text that spans lines inside a string (Consolidate, Move Statement into Branches, Split, Join), and a one-line branch that gets no copy (Move Statement into Branches).
+- [ ] Python: accept a one-line branch that gets no copy (Move Statement into Branches).
 
 Shared rules, to audit in every refactoring:
 
-- [ ] [`input-has-errors`](correctness-and-refusal-principles.md#a-workspace-that-compiles): check that TypeScript refuses a file that does not parse.
+- [ ] [`input-has-errors`](correctness-and-refusal-principles.md#a-workspace-that-compiles): TypeScript still accepts a file that does not parse; refuse it.
 - [ ] Use the [common codes](request-and-result-protocol.md#result):
   - C++: rename `generated-file` to `generated-code`.
   - C#: refuse hard links with `several-file-names` instead of `file-outside-workspace`, and generated code in Rename with `generated-code` instead of `not-renameable`.
@@ -117,7 +115,6 @@ TypeScript:
 - [ ] Fuzzing: the nightly run covers riktig-py over the Python corpus, and local runs cover C#, Python, TypeScript and Java.
   Check that the nightly run passes; it needs the `CORPUS_TOKEN` secret.
   Add C++ and C# corpus entries, and reduce failures to test cases.
-  Make a local run write its report as it goes, so that a run that is killed keeps its results.
   Run C# again, with MediatR, now that its new evaluation-order rules are on `main`.
   Count, for each refactoring on a release commit, the applications, projects and breakages that the [threshold](testing-releases-and-telemetry.md#releases) needs.
   Round-trip Make Method Static and its inverse for [the forms that the inverse accepts](testing-releases-and-telemetry.md#fuzzing).
