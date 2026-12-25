@@ -155,13 +155,9 @@ TypeScript:
 
 Measured 2026-12-24.
 
-- [ ] Every repo: stop running Build and Test twice for one commit (`push` and `pull_request`).
 - [ ] C++: run `clang-tidy` in parallel (`run-clang-tidy`), and try a compiler cache.
-- [ ] Every repo: set `timeout-minutes` on the jobs that lack it.
 - [ ] C#, Java and TypeScript: build the packages without running `build-and-test` again after Build and Test passed on the same commit.
-- [ ] Fix the flaky TypeScript update-check tests.
 - [ ] C++: check that a later Release run on `main` restores the macOS x64 static LLVM cache (arm64 did after the tool caches were turned off); each active branch still adds a Linux mise cache of about 1.7 GB toward the 10 GB limit.
-- [ ] C++ and C#: the link check fails at times with HTTP 503 on links to the Spec repo; `--max-retries` does not help.
 - [ ] Spec: remove the lychee retry options from the link check unless they prove useful.
 
 ## Releases
@@ -193,6 +189,7 @@ Measured 2026-12-24.
 ## Process and tooling
 
 - [ ] Skills to write: the test-case format, with `RIKTIG_WRITE_EXPECTED=1` and what `./tidy-code` deletes; cloud .NET setup without `mise`; `cpp-libtooling`; `maven-projects`; `node-projects`; `spec-authoring`, with a link check; `cloud-session-pr`; testing code that calls git; adding a CLI flag to many refactorings; adopting the conventions in a new repo.
+- [ ] TypeScript: delete the temporary branches `diagnose-update-check` and `probe-links`, which a cloud session could not (HTTP 403).
 - [ ] Put the link-check command, and how to read CI logs without signing in, in the AGENTS.md files.
 - [ ] A default license (MIT) for the project, so that new-repo-setup doesn't ask.
 - [ ] Add this project's extension intentions, dependency-update prefixes and a prefix for doc-only commits to the arlos-commit-notation skill.
