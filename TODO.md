@@ -138,7 +138,7 @@ Measured 2026-12-24.
 ## Releases
 
 - [ ] Ship riktig-py2 [standalone](correctness-and-refusal-principles.md#standalone): an executable with an embedded interpreter, which asks the project's own Python for what depends on its version.
-- [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; set up PyPI trusted publishing for Python (project `riktigrefactor`, workflow `publish.yml`, environment `pypi`), without which a manual Python publish fails at PyPI and makes no GitHub release; publish Java to Maven Central.
+- [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; publish Python to PyPI for the first time, with `./release` in RiktigRefactor.Python (the pending trusted publisher is registered; the same run publishes to npm); publish Java to Maven Central.
 - [ ] Release automation as [the spec describes](testing-releases-and-telemetry.md#releases): an AI drafts the release and its notes, and a person approves it.
 
 ## Dependabot auto-merge
