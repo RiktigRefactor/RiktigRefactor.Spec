@@ -5,7 +5,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 ## Waiting for the owner
 
-- [ ] Create `RiktigRefactor.Rust` and `RiktigRefactor.Go` in the org (cloud sessions can't create repos).
 - [ ] Standalone, from [issue 55](https://github.com/RiktigRefactor/RiktigRefactor.Spec/issues/55) and the unmerged branch `standalone`.
   Whether to keep npm as a second way to install is answered: [npm is the standard way](library-cli-mcp-and-editor-interfaces.md#installing).
   Still open:
@@ -60,6 +59,7 @@ The inverse is there only for some languages or forms:
 ## Implement in the language repos
 
 Every language (C#, C++, Java, TypeScript and Python) unless noted.
+New refactorings and options go to Python first, then C#, then the others.
 What is named is what is missing on `main`.
 
 Writing files, requests and the MCP server:
@@ -89,7 +89,8 @@ Features:
 
 - [ ] Batch mode, and with it the MCP `batch` tool, in every language but Python.
 - [ ] The [commit message](commit-message-generation.md), with `--commit-message`, in C++, and always in the results of its MCP server.
-- [ ] `--commit` in C++, Java and TypeScript; `verify-commit` everywhere; batch commits.
+- [ ] `--commit` in C++, Java and TypeScript, one language at a time; not urgent.
+- [ ] `verify-commit` everywhere; batch commits.
 - [ ] Move Static Member: [`widenAccessibility`](refactorings/move-static-member.md#widening-accessibility) and [`createTarget`](refactorings/move-static-member.md#creating-the-target) in C++, Java and TypeScript (issues [C++ #5](https://github.com/RiktigRefactor/RiktigRefactor.CPP/issues/5), [Java #3](https://github.com/RiktigRefactor/RiktigRefactor.Java/issues/3) and [TypeScript #3](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript/issues/3)).
 - [ ] Reorder Parameters in C++, Java and TypeScript.
 - [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
@@ -97,7 +98,7 @@ Features:
 - [ ] [Split Variable](refactorings/split-variable.md) and [Simplify Constant Condition](refactorings/simplify-constant-condition.md) in C#, C++, Java and TypeScript, which most [recipes](refactorings/recipes.md) need.
 - [ ] Python: module-qualified names in commit subjects.
 - [ ] Opt-in [telemetry](testing-releases-and-telemetry.md#telemetry).
-- [ ] Rust and Go, once their repos exist: Rename, Extract IIFE, Make Method Static, Move Static Member, Convert Static Method to Instance Method, Extract Object from Arguments, and Reorder Parameters.
+- [ ] Rust and Go are on hold.
 
 ## Per-language gaps
 
