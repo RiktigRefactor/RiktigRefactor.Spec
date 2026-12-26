@@ -52,7 +52,7 @@ def price(age, ticket):
     return cost
 ```
 
-1. If the condition tests a field or an attribute, [Extract Variable](extract-variable.md) it to a local before the first test, with all the other reads as further occurrences.
+1. If the condition tests a field or an attribute, [Extract Variable](extract-variable.md) it to a local before the first test, with all the other reads: [`allOccurrences`](extract-variable.md#all-occurrences).
 1. [Introduce Empty Conditional](introduce-empty-conditional.md) before the first statement that tests it, here with `ticket == "night"`.
 1. [Move Statement into Branches](move-statement-into-branches.md) on the statement after the new `if`, until all code that tests the condition is inside.
 1. [Replace Condition with Known Value](replace-condition-with-known-value.md) on each repeat in each branch.
@@ -64,6 +64,7 @@ def price(age, ticket):
 **May be refused**:
 
 - Extract Variable of `item.name` with several occurrences needs `allowFewerEvaluations`: the tool cannot prove that nothing changes the attribute in between.
+  With `allOccurrences` it still refuses a change that it sees.
 - A comparison with a literal needs `allowCustomEquality` in Python for a parameter or a value from elsewhere, since its class could define `==`; `is None` never does.
 - `if verbose:` for a parameter, and `if self.verbose:`, need `allowUnprovenBoolean` in Python, since `verbose` could be a list and `self.verbose` a property.
 - Remove Empty Conditional needs `allowFewerEvaluations` for a condition such as `item.quality > 0`, which could raise or have an effect.
@@ -96,13 +97,13 @@ def name(self):
     return result
 ```
 
-1. [Extract Variable](extract-variable.md) on the first `self.points`, with the others as further occurrences.
+1. [Extract Variable](extract-variable.md) on `self.points`, with [`allOccurrences`](extract-variable.md#all-occurrences).
 1. [Chain Exclusive Ifs](chain-exclusive-ifs.md) on the first `if`, once for each `if` after it.
 
 **May be refused**: the first step needs `allowFewerEvaluations`, and the second `allowCustomEquality` in Python.
 [Return from Each Branch](return-from-each-branch.md) refuses the result, because the chain has no `else`.
 
-**Missing**: Chain Exclusive Ifs in C++, Java and TypeScript.
+**Missing**: Chain Exclusive Ifs in C++, Java and TypeScript, and `allOccurrences` in every language but Python; until then, `additionalOccurrences`.
 
 ## Something belongs between two parts of a condition
 
@@ -280,7 +281,7 @@ if size > 10:
 return str(size)
 ```
 
-1. [Extract Variable](extract-variable.md) with the other places as `additionalOccurrences`, or [`allOccurrences`](extract-variable.md#all-occurrences) for all of them.
+1. [Extract Variable](extract-variable.md) with [`allOccurrences`](extract-variable.md#all-occurrences), or with some of the other places as `additionalOccurrences`.
 
 If the value changes in between, a function is needed, which each place calls with the values of that moment:
 
@@ -292,19 +293,21 @@ second = width * height
 
 # After
 area = lambda width, height: width * height
-first = (area)(width, height)
+first = area(width, height)
 width = width * 2
-second = (area)(width, height)
+second = area(width, height)
 ```
 
-1. [Extract IIFE](extract-iife.md) with [`allOccurrences`](extract-iife.md#all-occurrences) does it in one step.
-1. Until a tool has that: Extract IIFE on each place, and then Extract Variable on the first lambda, with the others as `additionalOccurrences`.
+1. [Extract IIFE](extract-iife.md) with [`allOccurrences`](extract-iife.md#all-occurrences) and the name of the function.
+   The refusal of Extract Variable suggests it when it works.
 
 For a literal, use [Extract Constant](extract-constant.md).
 
-**May be refused**: `additionalOccurrences` of anything but a literal or a name that nothing rebinds needs `allowFewerEvaluations`, also for the lambdas in Python.
+**May be refused**: Extract Variable for several places of anything but a literal or a name that nothing rebinds needs `allowFewerEvaluations`, also for `width * height`, since an operator can run any code.
+Extract IIFE does not need it.
 
-**Missing**: `allOccurrences`, in every language; what was run in Python is the way with `additionalOccurrences`, which TypeScript and C++ lack, and C# for Extract Variable.
+**Missing**: `allOccurrences` in C#, C++, Java and TypeScript.
+Until then: Extract Variable with `additionalOccurrences`, which TypeScript and C++ lack, and C# for Extract Variable.
 
 ## One variable means different things
 
@@ -361,13 +364,13 @@ def handler():
     return {"cost": cost}
 ```
 
-1. [Extract Variable](extract-variable.md) on the first read of the global, with the other reads as `additionalOccurrences`.
+1. [Extract Variable](extract-variable.md) on a read of the global, with [`allOccurrences`](extract-variable.md#all-occurrences).
 1. [Extract Method](extract-method.md) on the statements after the new variable, which becomes a parameter.
 
-**May be refused**: when something may set the global again, or when a read is before the first selected one or in another function.
-Select the first read, and do each function separately.
+**May be refused**: when something may set the global again.
+Do each function separately.
 
-**Missing**: `additionalOccurrences` for Extract Variable in C#, C++ and TypeScript.
+**Missing**: `allOccurrences` in every language but Python, and `additionalOccurrences` for Extract Variable in C#, C++ and TypeScript.
 
 ## A method mixes a calculation about its object with other work
 

@@ -47,10 +47,12 @@ It also refuses when the value may change in the middle, and names each change t
 A change is in the middle when it can run after the variable is assigned and before the last match: it is written between the two, in a loop that holds a match, or in a function that may run there.
 
 - An assignment, deletion or other binding of a variable that the expression reads.
-- An assignment to, or deletion of, a member or element written like the expression or a part of it, such as `order.total = 0` for `order.total * rate`.
-  Another element of the same object counts too, since the indexes may be equal.
+- A visible change of an object that the expression reads, such as `prices[0] = 0`, `prices += more` or `prices.append(1)` for `sum(prices)`: an assignment to or deletion of a member, element or slice, a compound assignment, or a method call on the object, unless the method is known or likely to only read.
+  Another element counts too, since the indexes may be equal, but another member doesn't: `order.name = ""` changes nothing for `order.total * rate`.
+  The same through a likely alias, such as after `best = prices`.
 
-`allowFewerEvaluations` accepts what the tool can't prove, not a change that it sees.
+`allowFewerEvaluations` accepts what the tool can't prove, such as a call of a function that gets the object, not a change that it sees.
+With `additionalOccurrences`, where the caller chose the places, the option also accepts a visible change of an object, but not of a variable.
 
 ### When the value changes in the middle
 
@@ -159,5 +161,5 @@ This does not hold with `allowFewerEvaluations`, which lets the result behave di
 - A self-documenting f-string, and `[CallerArgumentExpression]` with and without `allowCallerInfoChanges`.
 - An expression that spans lines and has a comment inside it.
 - All occurrences: none but the selection; the selection is not the first; a match in parentheses or formatted differently; the same names bound to something else in a nested function; equal text in a string and a comment.
-- All occurrences, refused: a reassignment between two matches, in a loop that holds a match, and in a nested function; a member assigned between two matches; a match in the other branch, in a lambda, in a comprehension, and after a short-circuit operator as the first one.
+- All occurrences, refused: a reassignment between two matches, in a loop that holds a match, and in a nested function; a member or element assigned, and a method called, between two matches, also through an alias; a match in the other branch, in a lambda, in a comprehension, and after a short-circuit operator as the first one.
 - All occurrences: a reassignment before the first match and one after the last (accepted).
