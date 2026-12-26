@@ -17,11 +17,15 @@ Variables the code would capture from the surrounding scope are passed in as par
 
 Uses `Func`/`Action` with a `static` lambda.
 
-```csharp
-// Before
-var total = /*[*/price * qty/*]*/;
+#### Before
 
-// After
+```csharp
+var total = /*[*/price * qty/*]*/;
+```
+
+#### After
+
+```csharp
 var total = ((Func<decimal, int, decimal>)(static (price, qty) => price * qty))(price, qty);
 ```
 
@@ -141,15 +145,19 @@ With [`allOccurrences`](../request-and-result-protocol.md#all-occurrences), one 
 The expression is then in one place, and each call still evaluates it there and then, with the current values.
 So this works where [Extract Variable](extract-variable.md#when-the-value-changes-in-the-middle) must refuse because a value changes in the middle.
 
+### Before
+
 ```python
-# Before
 def report(a, b, log):
     log(a + b)
     a = a * 2
     log(a + b)
     return a + b
+```
 
-# After
+### After
+
+```python
 def report(a, b, log):
     foo = lambda a, b: a + b
     log(foo(a, b))
@@ -197,16 +205,20 @@ Anything else that the selection declares and later code uses, such as a functio
 A selection of statements may contain a `return` of the enclosing function when every path through it ends the function, and it is the function's tail or [no path goes on after it](#not-the-tail).
 The call then ends the function too: `return` is part of the generated form, and the moved `return` statements stay as they are.
 
+### Before
+
 ```csharp
-// Before
 decimal Shipping(Order order)
 {
     var weight = order.Weight;
     /*[*/if (weight > 20) return 15m;
     return 5m;/*]*/
 }
+```
 
-// After
+### After
+
+```csharp
 decimal Shipping(Order order)
 {
     var weight = order.Weight;
@@ -266,8 +278,9 @@ Where a function takes a bare call, a `return;` follows it, unless the selection
 So the selection cannot be a statement without braces there, which has room for one statement.
 A `using` declaration is accepted in a selection that returns, since its block ends with the function.
 
+#### Before
+
 ```python
-# Before
 def score(first, second):
     if first >= 4 or second >= 4:
         lead = first - second                           # [
@@ -275,8 +288,11 @@ def score(first, second):
             return "Win"
         return "Advantage"                              # ]
     return f"{first}-{second}"
+```
 
-# After
+#### After
+
+```python
 def endgame(first, second):
     lead = first - second
     if lead >= 2:
