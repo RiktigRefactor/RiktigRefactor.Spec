@@ -85,7 +85,11 @@ Shared rules, to audit in every refactoring:
 Features:
 
 - [ ] Batch mode, and with it the MCP `batch` tool, in every language but Python.
-- [ ] `verify-commit` everywhere; batch commits.
+- [ ] `verify-commit` everywhere.
+- [ ] Batch commits: `batch` refuses `--commit` (Python, the only one with `batch`), so a recipe with a commit for each step needs a command for each step.
+- [ ] `--version`: Python, Java, TypeScript and C++.
+- [ ] Specify a shorter way to run many steps on one file, which now repeat `--experimental --file FILE` on every command, such as opting in once for a project.
+- [ ] One command for the whole [Lift Conditional](refactorings/recipes.md#the-same-condition-is-tested-again-and-again-in-nested-code), for which the [Gilded Rose tutorial](https://github.com/RiktigRefactor/RiktigRefactor.Tutorial.GildedRose) needs 53 commands for three conditions.
 - [ ] Move Static Member: [`widenAccessibility`](refactorings/move-static-member.md#widening-accessibility) and [`createTarget`](refactorings/move-static-member.md#creating-the-target) in C++, Java and TypeScript (issues [C++ #5](https://github.com/RiktigRefactor/RiktigRefactor.CPP/issues/5), [Java #3](https://github.com/RiktigRefactor/RiktigRefactor.Java/issues/3) and [TypeScript #3](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript/issues/3)).
 - [ ] Reorder Parameters in C++, Java and TypeScript.
 - [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
