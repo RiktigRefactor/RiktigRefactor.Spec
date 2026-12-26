@@ -107,8 +107,23 @@ Features:
 - [ ] [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) and [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) in C#, C++, Java and TypeScript, and a [lone empty statement replaced](refactorings/move-statement-into-branches.md#generated-form) by Move Statement into Branches in C#.
 - [ ] [Split Variable](refactorings/split-variable.md) and [Simplify Constant Condition](refactorings/simplify-constant-condition.md) in C++, Java and TypeScript, which most [recipes](refactorings/recipes.md) need.
 - [ ] Decide whether Rename in TypeScript needs [`trustTypeHints`](refactorings/rename.md#type-hints) for `any` and assertions.
-- [ ] Rename of a method in real Python code: type hints alone accept none of about 750 methods of nine packages, because of the shape of the classes.
-  Decide whether to accept a class inside a function, a base class from outside that is known not to have the name (`Generic[T]`, `Exception`), two base classes, and a computed `getattr` on an object that a hint says is of another class.
+- [ ] Rename of a method in real Python code: decide what to accept next.
+  Measured with known base classes, several base classes and classes in functions accepted: of 749 methods of nine packages, 3 without options, 13 with `trustTypeHints` and `allowOpenClass`, and 102 with `allowDynamicAccess` too; of the 99 methods of an application (asciinema 2.4), 0, 0 and 36.
+  So reflection anywhere in the program refuses first: 89 of the 102, and all 36, need `allowDynamicAccess`, in asciinema for `import pty` alone.
+  With every option, this refuses the rest (methods refused, and how many would be accepted if only that reason were gone):
+
+  | Reason | Packages | Application |
+  | --- | --- | --- |
+  | A decorator on the method: a project's own (`@hookimpl`, 127 in pluggy), or `property` (30 and 19) | 190 (150) | 19 (18) |
+  | A test that unittest finds by its name (164), or a name of the base class (18); rightly refused | 182 (169) | 0 |
+  | A base class that is not known, such as one of another package | 77 (24) | 2 (2) |
+  | A class under an `if` at module level (tomlkit), or in another class | 77 (0) | 0 |
+  | Hints that are missing or say too little, such as `Any` | 36 (35) | 29 (29) |
+  | `__slots__`, `__getattr__` and other hooks | 31 (7) | 0 |
+  | The name is defined twice, as with `@overload` or a setter | 21 (0) | 0 |
+  | A private name (`__name`) | 1 (0) | 11 (11) |
+  | Other | 33 (12) | 2 (0) |
+
 - [ ] [Collapse Else-If, Expand Else-If](refactorings/collapse-else-if.md) and [Remove Empty Conditional](refactorings/remove-empty-conditional.md): C#, then C++, Java and TypeScript.
 - [ ] [Remove Unused Returned Value](refactorings/remove-unused-returned-value.md): C#, C++ and TypeScript.
 - [ ] [Introduce Parameter](refactorings/introduce-parameter.md): C#, C++, Java and TypeScript.

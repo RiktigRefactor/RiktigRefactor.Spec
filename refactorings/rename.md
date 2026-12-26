@@ -69,7 +69,7 @@ A use is settled only when every class that the hint allows gives the same answe
 So a union of the class with another class is refused when the other one may have the name, and accepted when it certainly does not; `None` never has it.
 
 The option lifts nothing else.
-These are refused as without it: a use by spelling (`allowDynamicAccess` and its parts), a class with a base class from outside the workspace, a string that has the name, and a class that is used as a value other than in an annotation.
+These are refused as without it: a use by spelling (`allowDynamicAccess` and its parts), a class with a base class from outside the workspace that may have the name or look it up, a string that has the name, and a class that is used as a value other than in an annotation.
 In Python, `allowOpenClass` lifts the last of these.
 The options are independent: each lifts what it lifts alone, and a rename that needs both must have both.
 Where a hint settles a use, the result has the warning `type-hint-trusted` and not `open-class`.
