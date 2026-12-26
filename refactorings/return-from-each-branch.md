@@ -12,8 +12,9 @@ Follow it with Inline Variable or Remove Dead Assignment to remove them.
 
 ## Generated form
 
+### Before
+
 ```python
-# Before
 def score(game):
     result = ""
     if game.is_tie():
@@ -23,8 +24,11 @@ def score(game):
     else:
         result = running_score(game, result)
     return result
+```
 
-# After
+### After
+
+```python
 def score(game):
     result = ""
     if game.is_tie():
