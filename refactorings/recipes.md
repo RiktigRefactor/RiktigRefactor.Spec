@@ -31,8 +31,9 @@ The condition moves to the top, and each case gets a simple branch of its own.
 
 **When**: tests of one value, such as the kind of an item, are mixed at several depths with other tests, and you want to know what happens for one kind.
 
+**Before**:
+
 ```python
-# Before
 def price(age, ticket):
     cost = 35
     if ticket == "night" and age < 6:
@@ -40,8 +41,11 @@ def price(age, ticket):
     if ticket != "night":
         cost = cost - 5
     return cost
+```
 
-# After
+**After**:
+
+```python
 def price(age, ticket):
     cost = 35
     if ticket == "night":
@@ -76,8 +80,9 @@ def price(age, ticket):
 
 **When**: at most one of the bodies can run, but the code does not show it.
 
+**Before**:
+
 ```python
-# Before
 def name(self):
     result = "Forty"
     if self.points == 0:
@@ -85,8 +90,11 @@ def name(self):
     if self.points == 1:
         result = "Fifteen"
     return result
+```
 
-# After
+**After**:
+
+```python
 def name(self):
     result = "Forty"
     points = self.points
@@ -109,12 +117,16 @@ def name(self):
 
 **When**: the second part needs a name, a message or a breakpoint, but can only be evaluated when the first part is true.
 
+**Before**:
+
 ```python
-# Before
 if "age" in args and int(args["age"]) < 6:
     return "free"
+```
 
-# After
+**After**:
+
+```python
 if "age" in args:
     age = int(args["age"])
     if age < 6:
@@ -133,8 +145,9 @@ Extract Variable alone refuses the original, since it would evaluate the second 
 
 **When**: the decision is worth a test, and the output around it is in the way.
 
+**Before**:
+
 ```python
-# Before
 def show_cost(response, kind):
     if kind == "night":
         cost = 19
@@ -142,8 +155,11 @@ def show_cost(response, kind):
     else:
         cost = 35
         response["cost"] = cost
+```
 
-# After
+**After**:
+
+```python
 def cost_of(kind):
     if kind == "night":
         return 19
@@ -168,8 +184,9 @@ Make them equal first with [Rename](rename.md) or [Extract Variable](extract-var
 
 **When**: the body asks which pass this is, such as `if i == 1`.
 
+**Before**:
+
 ```python
-# Before
 for i in range(1, 3):
     if i == 1:
         points = first
@@ -177,8 +194,11 @@ for i in range(1, 3):
         result += "-"
         points = second
     result += NAMES[points]
+```
 
-# After
+**After**:
+
+```python
 result += NAMES[first]
 result += "-"
 result += NAMES[second]
@@ -198,8 +218,9 @@ result += NAMES[second]
 
 **When**: a parameter offers a choice that nobody makes.
 
+**Before**:
+
 ```python
-# Before
 def total(prices, with_tax):
     result = sum(prices)
     if with_tax:
@@ -208,8 +229,11 @@ def total(prices, with_tax):
 
 def bill(prices):
     return total(prices, True)
+```
 
-# After
+**After**:
+
+```python
 def total(prices):
     result = sum(prices)
     result = result * 5 // 4
@@ -232,8 +256,9 @@ A warning says when callers outside the workspace may pass something else.
 
 **When**: a function has a flag for one caller, or a change is wanted for one caller only.
 
+**Before**:
+
 ```python
-# Before
 def line(name, wide):
     text = name.title()
     if wide:
@@ -243,8 +268,11 @@ def line(name, wide):
 def header():
     title = line("report", True)
     return title + "|"
+```
 
-# After (`line` stays for the others)
+**After** (`line` stays for the others):
+
+```python
 def header():
     name = "report"
     text = name.title()
@@ -268,13 +296,17 @@ def header():
 
 If its value stays the same between the places, one variable is enough:
 
+**Before**:
+
 ```python
-# Before
 if width * height > 10:
     return "big: " + str(width * height)
 return str(width * height)
+```
 
-# After
+**After**:
+
+```python
 size = width * height
 if size > 10:
     return "big: " + str(size)
@@ -285,13 +317,17 @@ return str(size)
 
 If the value changes in between, a function is needed, which each place calls with the values of that moment:
 
+**Before**:
+
 ```python
-# Before
 first = width * height
 width = width * 2
 second = width * height
+```
 
-# After
+**After**:
+
+```python
 area = lambda width, height: width * height
 first = area(width, height)
 width = width * 2
@@ -313,14 +349,18 @@ Until then: Extract Variable with `additionalOccurrences`, which TypeScript and 
 
 **When**: a `temp` or `result` is assigned again for another purpose, and an extraction is refused or returns too much because of it.
 
+**Before**:
+
 ```python
-# Before
 temp = sum(prices)
 lines = [f"Total: {temp}"]
 temp = max(prices)
 lines.append(f"Highest: {temp}")
+```
 
-# After
+**After**:
+
+```python
 total = sum(prices)
 lines = [f"Total: {total}"]
 highest = max(prices)
@@ -339,8 +379,9 @@ lines.append(f"Highest: {highest}")
 
 **When**: a test cannot set what the code reads, such as Flask's `request`, but could pass an object of its own.
 
+**Before**:
+
 ```python
-# Before
 def handler():
     cost = 35
     if request.args["age"] < 6:
@@ -348,8 +389,11 @@ def handler():
     if request.args["kind"] == "night":
         cost = 19
     return {"cost": cost}
+```
 
-# After
+**After**:
+
+```python
 def cost_of(current, cost):
     if current.args["age"] < 6:
         cost = 0
@@ -376,14 +420,18 @@ Do each function separately.
 
 **When**: the calculation deserves a name and a test, and belongs to the object.
 
+**Before**:
+
 ```python
-# Before
 class Order:
     def receipt(self, name):
         total = sum(self.prices) + 2
         return name + ": " + str(total)
+```
 
-# After
+**After**:
+
+```python
 class Order:
     def receipt(self, name):
         total = self.total_of()
