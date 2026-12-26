@@ -22,6 +22,8 @@ def total_cost(price, qty, shipping):
 - `allowFewerEvaluations` (optional, default `false`): replace additional occurrences even where one evaluation may not give what an evaluation at each occurrence would, such as a call or an operator.
   The result can behave differently, and the tool warns. Still refuse where the tool sees that a variable the expression reads is assigned from the statement on.
 
+- `allowRepeatedTruthTests` (optional, default `false`; Python only): name a condition although [an operand is then tested for truth twice](#naming-a-condition-in-python), with the warning `truth-tested-again`.
+
 - `additionalOccurrences` (optional): a list of locations, each covering exactly one expression, to replace with the variable too, as in [Extract Constant](extract-constant.md#input).
 
 - `allOccurrences` (optional, default `false`): replace every match in the function, or refuse (see [All occurrences](#all-occurrences)).
@@ -125,6 +127,26 @@ A language may add reads that it can prove unchanging, such as a `const`, a `rea
 - The selection must not be inside an f-string (the `=` specifier prints the source text) or a template string, and must not be a docstring.
 - The new variable keeps the value alive until the function returns or the variable is assigned again; a finalizer can run later than before, which is a [limitation](../limitations.md#when-the-runtime-frees-an-object).
 
+### Naming a condition in Python
+
+In `if a and b:`, CPython tests the truth of `a` once, by jumping.
+After `both = a and b`, `if both:` tests the operand that decided once more, which its `__bool__` or `__len__` can notice.
+The same holds for a function that returns `a and b`, so [Extract Method](extract-method.md) and [Extract IIFE](extract-iife.md) have the same rule, and [Inline Function](inline-function.md) in the other direction.
+
+So a selection with `and`, `or` or a chained comparison, in a place where only its truth is used, is accepted when every operand that is tested again certainly gives a value of an immutable built-in type:
+
+- `is`, `is not`, `in`, `not in` and `not` give a `bool` for any operands;
+- so do the built-ins `isinstance`, `issubclass`, `callable`, `hasattr`, `bool`, `any` and `all`, when the name certainly means the built-in;
+- literals, local variables that are only ever assigned such values, and operations and comparisons on them.
+
+The last operand of an `and` or `or` is tested once in both forms, so it can be anything; its own operands follow the same rule.
+
+A comparison such as `first < 4` of a parameter is not proven, since `__lt__` can return any object.
+`allowRepeatedTruthTests` accepts it, in Extract Variable and Extract Method, and the refusal names the option and the operand.
+It says nothing else: the order and count of evaluations stay as they are.
+
+The other languages do not need the option: the operands are of a boolean type, or testing them runs no code; where it does (C# `operator true`, C++ conversions), the selection is refused.
+
 ## Safety argument
 
 *What changes:* the expression is evaluated at the start of its statement instead of in the middle of it, and its value is held in a variable until the end of the scope.
@@ -149,6 +171,7 @@ This does not hold with `allowFewerEvaluations`, which lets the result behave di
 
 ## Edge cases that must be handled (tests required)
 
+- Python: a condition whose operands give a `bool` (accepted), one with a comparison whose result counts its truth tests (refused), and one that needs `allowRepeatedTruthTests`; `isinstance` that the module defines itself (refused).
 - An operand evaluated before the selection that has an effect (a trace of two calls in order).
 - A method looked up before its argument, where the argument replaces the method.
 - A global or field read before the selection that the selection changes.

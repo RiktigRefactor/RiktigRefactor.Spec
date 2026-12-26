@@ -30,6 +30,7 @@ def invoice(items, rate):
 
 - A range selection, as for [Extract IIFE](extract-iife.md#input): exactly one expression, or a contiguous sequence of whole statements in the same block.
 - `newName`: the name of the new function, chosen by the caller.
+- `allowRepeatedTruthTests` (optional, default `false`; Python only): as in [Extract Variable](extract-variable.md#naming-a-condition-in-python).
   It is required: every name check below depends on it, and a name the tool made up would have to be renamed afterwards.
 
 ## Generated form
