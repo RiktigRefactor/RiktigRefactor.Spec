@@ -82,10 +82,30 @@ An argument that is already a variable of the caller with the parameter's name, 
 ### Names
 
 - Every new local (a parameter or a local of the body, under its name in `newLocalNames` if given) follows the rules of [New names](../correctness-and-refusal-principles.md#new-names), in the caller and in functions nested in it.
-  Otherwise refuse, and suggest `newLocalNames`.
+  Otherwise it may [share the caller's variable](#a-name-that-the-caller-has-already), or refuse, and suggest `newLocalNames`.
 - Every name the body looks up outside itself (a global, a builtin, an import) finds the same thing at the call: no enclosing scope of the call binds it, and, when the call is in another module, that module's globals give the same thing.
 - Every name the arguments use keeps its meaning after it moves into an assignment.
 - No code that lists or reads the caller's locals by spelling (`eval`, `locals()`, reflection) could see the new locals.
+
+### A name that the caller has already
+
+(Python only, so far.)
+
+In `word = name_of(count, word)`, the function's parameter `word` and the caller's variable `word` have the same name, and need not clash.
+A local of the function may use a variable of the caller, itself and not in a nested function, when nothing can see that the inlined code assigns it:
+
+- *The call's statement assigns it.*
+  The statement is an assignment to the variable, or to a tuple with it, and nothing else in the statement reads the variable.
+  The inlined code can throw halfway, so inside a `try` or `with` no code outside the block of the innermost one reads the variable either.
+- *Or nothing needs its value any more.*
+  No code after the call reads it, and none in a loop around the call.
+  It only ever holds values of immutable built-in types, since another object could do something when it is [freed earlier](../limitations.md#when-the-runtime-frees-an-object), such as a `TemporaryDirectory`.
+
+In both cases no closure uses the variable, no argument assigns it, and no argument that is evaluated after the one for that parameter reads it: `pair(second, first)` for the parameters `first, second` would read the new `first`.
+
+A parameter that gets the variable of its own name needs no assignment, when the variable certainly has a value.
+When the call's statement would become `word = word`, it goes away.
+A variable of a nested function or comprehension with the same name is another variable, and no clash.
 
 ### Evaluation order
 
@@ -146,6 +166,7 @@ With `inlineAll`, when code outside the workspace could be calling the deleted f
 
 - A returned expression that needs parentheses where the call was (`f(x) * 2` where the body returns `a + b`).
 - A new local whose name the caller already uses, with and without `newLocalNames`.
+- Python: a name that the caller has: the argument and the result (inlined without extra assignments), read after the call, read by the next iteration, read after the function threw, read by a closure, arguments that change places, and a `TemporaryDirectory` in the variable (all refused).
 - A global of the function's module that another module, or an enclosing function of the call, binds differently.
 - A call evaluated after other code in its statement, and a call in a `while` condition or an `else if`.
 - A local assigned on only some paths, inlined into a loop.

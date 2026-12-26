@@ -102,7 +102,6 @@ In the [Tennis example](evaluating-ai-refactoring-with-katas.md#example-tennis-i
 Python first.
 
 - [ ] Extract Method for [a block whose every path returns](refactorings/extract-iife.md#not-the-tail): Python, then C#, C++, Java and TypeScript.
-- [ ] Inline Function where its variable is both the argument and the receiver of the result, which is refused as a name collision (`local-name-taken`).
 - [ ] Turn a ladder of `if`s into a lookup, without changing the results for other values.
 - [ ] Turn string building with `x = ""; x += a` into one expression, and concatenation into an f-string.
 - [ ] Drop checks that are always true, such as `points >= 0`, where that can be proven.
