@@ -18,3 +18,8 @@ This project uses these [extension intentions](https://github.com/RefactoringCom
 | `e` | Environment | Development setup and tooling changes that don't affect program behavior, such as CI, linting, and dependency-update configuration. |
 
 Dependency updates use `^ r` for packages and SDKs, and `. e` for CI actions.
+
+## Code examples in documents
+
+Give each part of an example, such as Before and After, its own heading followed by a code block that holds only the code, not a comment that names the part.
+Use a bold label such as `**Before:**` instead of a heading inside a list item or a table, or where a heading would break the page's structure.
