@@ -161,6 +161,7 @@ TypeScript:
   Add C++ and C# corpus entries, and reduce failures to test cases.
   Count, for each refactoring on a release commit, the applications, projects and breakages that the [threshold](testing-releases-and-telemetry.md#releases) needs.
   Round-trip Make Method Static and its inverse for [the forms that the inverse accepts](testing-releases-and-telemetry.md#fuzzing).
+  Find sites for Collapse and Expand Else-If, Remove Empty Conditional, Remove Unused Returned Value and Introduce Parameter in Python.
 - [ ] Differential execution against the corpus projects' own test suites.
 - [ ] Spec-coverage report: which sections of the language specification have no tests, from a shared list of section numbers per language so that citations can be checked.
 - [ ] Batch-mode test cases (overlap, collision, swap, nested selection, order independence).
