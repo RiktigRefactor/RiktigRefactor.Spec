@@ -49,17 +49,24 @@ The tool refuses when a match can't be replaced, and names each:
 - one in a nested function, lambda, comprehension or class, which can run at another time, unless the tool proves that the variable gives the same there;
 - one where a variable can't stand, such as in a pattern or as the target of `total += 1`, or where the source text can be observed.
 
-It also refuses when the value may change in the middle, and names each change that it sees.
+It also refuses when the value may change in the middle, and names each place.
 A change is in the middle when it can run after the variable is assigned and before the last match: it is written between the two, in a loop that holds a match, or in a function that may run there.
+What runs only after the last match, such as a call around it, is not.
 
 - An assignment, deletion or other binding of a variable that the expression reads.
-- A visible change of an object that the expression reads, such as `prices[0] = 0`, `prices += more` or `prices.append(1)` for `sum(prices)`: an assignment to or deletion of a member, element or slice, a compound assignment, or a method call on the object, unless the method is known or likely to only read.
-  Another element counts too, since the indexes may be equal, but another member doesn't: `order.name = ""` changes nothing for `order.total * rate`.
-  The same through a likely alias, such as after `best = prices`, an element of a filtered or copied list, a bound method (`push = prices.append`), or what a call may give back of an object that it gets, such as `min(lines)`.
-  A read that can change the object is a change as well, such as Python's `groups[key]` for a `defaultdict`.
+- For an expression that reads objects, any code that is not known to leave alone what it reads.
+  Looking for the ways to change an object finds only some of them, so the tool goes the other way.
+  Known to be harmless are:
+  - functions of the standard library that only read, such as `len` and `print`;
+  - functions of the program whose whole body is harmless;
+  - an assignment to another member: `order.name = ""` changes nothing for `order.total * rate`, but `other.total = 5` may, since `other` can be the same object;
+  - a change of an object that the function made itself, and that nothing else has got.
+- Nothing can change an expression that reads only variables with values of immutable built-in types.
 
-`allowFewerEvaluations` accepts what the tool can't prove, such as a call of a function that gets the object, not a change that it sees.
-With `additionalOccurrences`, where the caller chose the places, the option also accepts a visible change of an object, but not of a variable.
+What a statement does without a written call, such as an operator or an iteration, counts as harmless, unless the program defines it.
+
+With `allowFewerEvaluations`, the expression itself may be a call or another expression that the tool can't prove to give the same each time; what may change it in the middle is still refused.
+With `additionalOccurrences`, where the caller chose the places, the option also accepts a change of an object, but not of a variable.
 
 ### When the value changes in the middle
 
