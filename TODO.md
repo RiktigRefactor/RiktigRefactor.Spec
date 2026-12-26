@@ -86,9 +86,9 @@ Shared rules, to audit in every refactoring:
 
 Features:
 
-- [ ] Batch mode, and with it the MCP `batch` tool, in every language but Python.
+- [ ] Batch mode, and with it the MCP `batch` tool, in C++, Java and TypeScript.
 - [ ] `verify-commit` everywhere.
-- [ ] Batch commits: `batch` refuses `--commit` (Python, the only one with `batch`), so a recipe with a commit for each step needs a command for each step.
+- [ ] Batch commits: `batch` refuses `--commit` (Python and C#, which have `batch`), so a recipe with a commit for each step needs a command for each step.
 - [ ] `--version`: Python, Java, TypeScript and C++.
 - [ ] Specify a shorter way to run many steps on one file, which now repeat `--experimental --file FILE` on every command, such as opting in once for a project.
 - [ ] One command for the whole [Lift Conditional](refactorings/recipes.md#the-same-condition-is-tested-again-and-again-in-nested-code), for which the [Gilded Rose tutorial](https://github.com/RiktigRefactor/RiktigRefactor.Tutorial.GildedRose) needs 53 commands for three conditions.
@@ -97,7 +97,7 @@ Features:
 - [ ] Perhaps an option for Extract Variable with `allOccurrences` that trusts calls of other libraries [not to change the value in the middle](refactorings/extract-variable.md#all-occurrences), with a warning, if the refusals turn out to hurt in real use.
 - [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
 - [ ] [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) and [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) in C#, C++, Java and TypeScript, and a [lone empty statement replaced](refactorings/move-statement-into-branches.md#generated-form) by Move Statement into Branches in C#.
-- [ ] [Split Variable](refactorings/split-variable.md) and [Simplify Constant Condition](refactorings/simplify-constant-condition.md) in C#, C++, Java and TypeScript, which most [recipes](refactorings/recipes.md) need.
+- [ ] [Split Variable](refactorings/split-variable.md) and [Simplify Constant Condition](refactorings/simplify-constant-condition.md) in C++, Java and TypeScript, which most [recipes](refactorings/recipes.md) need.
 - [ ] Decide whether Rename in TypeScript needs [`trustTypeHints`](refactorings/rename.md#type-hints) for `any` and assertions.
 - [ ] Rename of a method in real Python code: type hints alone accept none of about 750 methods of nine packages, because of the shape of the classes.
   Decide whether to accept a class inside a function, a base class from outside that is known not to have the name (`Generic[T]`, `Exception`), two base classes, and a computed `getattr` on an object that a hint says is of another class.
