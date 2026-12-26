@@ -194,7 +194,7 @@ Anything else that the selection declares and later code uses, such as a functio
 
 ## A selection that returns
 
-A selection of statements may contain a `return` of the enclosing function when it is the function's tail and every path through it ends the function.
+A selection of statements may contain a `return` of the enclosing function when every path through it ends the function, and it is the function's tail or [no path goes on after it](#not-the-tail).
 The call then ends the function too: `return` is part of the generated form, and the moved `return` statements stay as they are.
 
 ```csharp
@@ -226,7 +226,7 @@ A `return` of a function nested in the selection does not count, and a selection
 The enclosing function is the innermost function, method, constructor, destructor, accessor, operator or lambda around the selection that has a block as its body.
 The selection is its **tail** when it is one or more consecutive statements directly in that block, and the last one is the block's last statement.
 
-These are not the tail, and are refused:
+These are not the tail, and are refused unless [no path goes on after them](#not-the-tail):
 
 - Statements in a block nested in the body: a plain block, a branch, a loop, a `switch`, a `try`, `using`, `lock` or `with`, even when nothing follows that statement.
 - A selection that another statement follows, even one that never runs, such as a C# local function declared after the last `return`.
@@ -245,6 +245,44 @@ In every other function a path that falls through is refused.
 C# and Java compilers already reject one.
 In C++ it is refused in every function that returns a value, `main` included: `main` returns 0 there, and the new function has undefined behavior.
 The tool proves that a C++ path does not fall through, and refuses when it cannot; a `switch` over all the enumerators of an `enum` without a `default` can fall through.
+
+### Not the tail
+
+(Python only, so far.)
+
+`return f(...)` ends the function from anywhere, so a selection in a branch, a loop, a `try` or a `with` is accepted too, also with code after it, when:
+
+- No path goes on after the selection: each one returns, throws or never ends.
+  The tool proves that by following the statements.
+  A loop counts as one that can end, except `while True:` without a `break`; a `with` as one that can suppress an exception, except for a file that the built-in `open` returns; and a `finally` clause with a `break` or `continue` as one that takes back the `return`.
+- No code that can run after the `return` sees a variable that the selection writes or deletes.
+  Within the function, that is only code of a `try` or `with` around the selection: a `finally` clause, a handler, and what follows when an exception is caught or suppressed.
+- The function is not an async generator, where the call is no `return`.
+
+A path that does fall through is accepted where the selection is last in a branch of an `if` or `match` that ends the function's body, by the rule for the tail.
+
+```python
+# Before
+def score(first, second):
+    if first >= 4 or second >= 4:
+        lead = first - second                           # [
+        if lead >= 2:
+            return "Win"
+        return "Advantage"                              # ]
+    return f"{first}-{second}"
+
+# After
+def endgame(first, second):
+    lead = first - second
+    if lead >= 2:
+        return "Win"
+    return "Advantage"
+
+def score(first, second):
+    if first >= 4 or second >= 4:
+        return endgame(first, second)
+    return f"{first}-{second}"
+```
 
 ### The call
 

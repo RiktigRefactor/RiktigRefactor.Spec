@@ -104,7 +104,7 @@ Features:
 In the [Tennis example](evaluating-ai-refactoring-with-katas.md#example-tennis-in-python), code edited by hand was much more readable than code refactored with Riktig.
 Python first.
 
-- [ ] Extract Method for a block whose every path returns (in riktig-py's list, for the body of an `if` or `else` that ends the function).
+- [ ] Extract Method for [a block whose every path returns](refactorings/extract-iife.md#not-the-tail): Python, then C#, C++, Java and TypeScript.
 - [ ] Name a compound condition (`truth-test-count-changes`; in [riktig-py's list](https://github.com/RiktigRefactor/riktigrefactor.python/blob/main/TODO.md)).
 - [ ] Inline Function where its variable is both the argument and the receiver of the result, which is refused as a name collision (`local-name-taken`).
 - [ ] Turn a ladder of `if`s into a lookup, without changing the results for other values.
