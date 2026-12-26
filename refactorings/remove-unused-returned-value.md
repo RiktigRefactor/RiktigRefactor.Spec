@@ -58,6 +58,15 @@ directory, path = make_files()   # directory is a TemporaryDirectory: without it
 
 So the tool accepts a value only when it certainly has an immutable built-in type: every assignment to the returned variable is a literal, or an operation on such values that gives one.
 Anything else needs `allowEarlierRelease`.
+
+The assignment that goes away can also be what lets go of an object that the caller's variable held before:
+
+```python
+_, path = make_files()           # _ holds the TemporaryDirectory
+_, result = endgame(1, 2)        # and lets go of it here
+```
+
+So when the variable may already hold something at the call, that must be a value of an immutable built-in type too, or the option is needed.
 The refusal names the option.
 In C++ and Rust, a type with a destructor or drop glue is refused, with no option.
 
@@ -82,11 +91,13 @@ The hazards that need a check are [H-7](../behavior-change-hazards.md#h-7-order-
 
 ## Preconditions (refuse otherwise)
 
-- The function is a free or static function that the workspace defines once, and every call of it can be found, as for [Replace Parameter with Value](replace-parameter-with-value.md#preconditions-refuse-otherwise): not decorated, not a method that is called through an object, not used as a value, and without a [role](../correctness-and-refusal-principles.md#members-with-a-role).
+- The function is a free or static function that the workspace defines once, and every call of it can be found, as for [Replace Parameter with Value](replace-parameter-with-value.md#preconditions-refuse-otherwise): not decorated, not a method that is called through an object, not used as a value, not named in a doctest or other text that may call it, and without a [role](../correctness-and-refusal-principles.md#members-with-a-role).
   A function used as a value, such as `map(endgame, scores)`, may have callers that read the result by its position.
   An overriding or overridden method would have to change with its whole family; that is not supported.
 - It is not a generator, and not `async`.
 - Every `return` of it is a tuple written out, with the same number of values, at least two, and no unpacking (`*rest`) in it; and the end of the body cannot be reached.
+  A manager of a `with` around the `return` can suppress an exception, after which the end is reached, unless the tool proves that it does not: a file, a lock, or a manager of the program that catches nothing.
+  Python: with three values or more, the end may be reached, since taking `None` apart raises the same error for two targets as for three.
 - In every `return`, the value at that place is a literal, or a local variable that is certainly assigned.
   Otherwise the refusal suggests [Extract Variable](extract-variable.md), which gives the value a name first.
 - Every call is one of:
