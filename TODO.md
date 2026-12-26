@@ -17,29 +17,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 ## Document formatting
 
-- [ ] Switch code blocks with commented sections to sections of code blocks. E.g.:
-
-```csharp
-// Before
-F();
-
-// After
-G();
-```
-
-vs.
-
-### Before
-
-```csharp
-F();
-```
-
-### After
-
-```csharp
-G();
-```
+- [ ] Switch code blocks with commented sections to headings and code blocks in the C# and Python repos, the only ones that remain.
 
 ## Spec work
 
