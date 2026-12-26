@@ -150,6 +150,7 @@ What is never believed:
 
 A hint is about types, and about nothing else.
 It does not show that no other code uses the name by its spelling, that a string means something else, or that a library does not look the name up, so the option lifts no refusal for those.
+Code that visibly gets a class from a hint, as Python's `functools.singledispatch` and `dataclasses.fields` can, is refused like other access by spelling.
 
 Every result that relies on a hint has the warning `type-hint-trusted` for each such hint, at the hint, which says what was believed and that the program can behave differently if it is false.
 A hint is named once, however many uses rest on it, and a hint that only confirms what is proven has no warning.
