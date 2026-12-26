@@ -17,6 +17,10 @@ Change one thing at a time and keep the rest fixed.
 One run per setup is an anecdote.
 Use at least three before claiming that one setup beats another.
 
+Include a run by hand, without Riktig, in a comparison.
+It shows what the tool costs and what it protects.
+Give it the same kata, model and tests, and let it edit freely.
+
 ## Prepare
 
 1. **Pick a kata that is only about refactoring.**
@@ -32,6 +36,8 @@ Models have probably seen well-known katas in training.
 Add an unfamiliar codebase now and then to check that the results carry over.
 
 ## Rules for the agent
+
+These rules are for runs with Riktig.
 
 - Every change to production code is a Riktig command.
   No hand edits, scripts or formatters, and no changes to tests.
@@ -77,7 +83,8 @@ with docs or messages. Mark what the tool's issues and TODO.md already list.
 | Measure | What it tells you |
 | --- | --- |
 | Tests pass at the end | Whether the tool kept its promise. Any failure is the top finding |
-| Hand edits | Must be zero, or the run doesn't count |
+| Hand edits | Must be zero in a run with Riktig, or the run doesn't count |
+| Behavior that the tests don't see | Whether behavior was kept where no test looks |
 | Commands applied and refused | How much the tool gets in the way |
 | Refusals judged over-cautious | Where the tool can safely accept more |
 | Steps kept and undone | How well the agent plans |
@@ -86,6 +93,16 @@ with docs or messages. Mark what the tool's issues and TODO.md already list.
 
 Check the claims yourself: rerun the tests, and look through the commits for changes that no command made.
 Passing tests don't prove that behavior was kept, only that the tests saw no difference.
+
+## Look for behavior that the tests don't see
+
+Run every version, including the one by hand, against the original on inputs that no test covers, and compare the results:
+
+- states that you set directly, even ones that normal use can't reach, such as negative points in Tennis
+- odd arguments, such as an unknown player name, `None`, or two players with the same name
+
+Also compare the public names of each version with the original: classes, functions, methods, attributes and parameters.
+A removed or renamed one can break a caller that the tests don't have.
 
 ## Judge readability blind
 
@@ -116,39 +133,26 @@ It then goes into the `TODO.md` of the language's repo, or of the Spec repo if i
 
 ## Example: Tennis in Python
 
-Riktig kept its promise in both runs, and Fable's code read slightly better than Sonnet's.
-Each model did versions 1 to 3 of the kata once, at `a8ecc94`, with riktig-py at `c478e2b`.
+Riktig kept behavior where hand edits didn't, and hand edits were faster and much more readable.
+Versions 1 to 3 of the kata at `a8ecc94`, one run for each setup, on 2026-12-25.
+"Before" is riktig-py at `c478e2b`, and "after" is riktig-py at `4d6486b9`.
+All 231 tests passed for every version.
 
-| Measure | Sonnet | Fable |
-| --- | --- | --- |
-| Tests at the end | All 231 pass | All 231 pass |
-| Hand edits | None reported | None reported |
-| Commands | 116 | 109 |
-| Applied | 75 | 70 |
-| Refused | 41 | 31 |
-| Previews | Not counted | 8 |
-| Commits kept | 57 | 61 |
-| Time | About 6 minutes | About 9 minutes |
-| Tokens | About 187,000 | About 176,000 |
-| Blind rank for readability | 2nd | 1st, narrowly |
+| Run | Time | Commands applied / refused | Different results in 117 negative-point states | Blind readability score |
+| --- | --- | --- | --- | --- |
+| By hand, Fable | 66 s | - | 72 | 8.5 |
+| By hand, Sonnet | 48 s | - | 69 | 7.5 |
+| Riktig after, Sonnet | 7 min | 99 / 30 | 0 | 4.5 |
+| Riktig after, Fable | 8 min | 80 / 28 | 0 | 4 |
+| Riktig before, Sonnet | 6 min | 75 / 41 | 0 | 3.5 |
+| Riktig before, Fable | 9 min | 70 / 31 | 0 | 3 |
+| Original | - | - | - | 1.5 to 2 |
 
-Two Opus judges ranked the code blind, in different orders, and agreed.
-Both put the original last with high confidence.
-Both put Fable ahead of Sonnet, with low or low-to-medium confidence: version 1 was a tie, and versions 2 and 3 were narrow.
+- The negative-point states were set directly, since playing can't reach them.
+- Every Riktig run and Fable by hand renamed public names, which Riktig did with a warning, and with an option where it could not prove the rename safe.
+  Sonnet by hand removed none.
+- Two Opus judges ranked the code blind, in different orders, and gave the same ranking.
 
-Findings from both runs:
-
-- Inline Variable leaves needless parentheses, as in `POINT_NAMES[(self.player1_points)]`.
-- Extract Method returns variables that nothing reads, and no refactoring removes them.
-- Methods could not be renamed.
-  That has since been added.
-- The repeated `if` blocks in version 2 stayed in both results.
-
-Findings from one run:
-
-- Convert to Instance Method wrongly refuses a call with a parenthesized argument (Sonnet).
-- Inline Function refuses code that Extract Method just wrote (Fable).
-- A compound condition can't be given a name (Fable).
-
-Treat the ranking as a hint, since each model ran only once.
-Sonnet's run also began before the rule about running tests only at the end, so it ran them after its early steps.
+Riktig also improved during the day.
+This is a small, well-tested kata that models have likely seen, and each setup ran once.
+Next: an unfamiliar codebase with few tests.
