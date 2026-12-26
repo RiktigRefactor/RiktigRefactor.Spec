@@ -4,7 +4,7 @@ These tools should work well for people using AI agents like Claude, and for the
 
 ## Mechanisms
 
-- **Skill per repo.** Each language repo ships a skill (`SKILL.md`) explaining: what each refactoring does and when to use it; how to express selections; how to read refusals and adjust; when to batch; that refactoring commits should be kept separate from behavior changes.
+- **Skill per repo.** Each language repo ships a skill (`SKILL.md`) explaining: what each refactoring does and when to use it; how to express selections; how to read refusals and adjust; that refactoring commits should be kept separate from behavior changes.
   For when to use what, it has the table [By goal](refactorings/when-and-why.md#by-goal), cut to what the tool supports, and a link to the page.
   The tool embeds it, and `skill` on the CLI prints it to stdout.
   It tells CLI callers to always pass `--selection-pattern`.

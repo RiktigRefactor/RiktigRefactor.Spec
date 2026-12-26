@@ -55,9 +55,6 @@ Each tool chooses whether to include the namespace or package.
 | [Split Variable](refactorings/split-variable.md) | ``Split Variable `tax` from `Order.Total.amount` `` |
 | [Unroll Loop](refactorings/unroll-loop.md) | ``Unroll Loop in `Order.Total` `` |
 
-The message of a [batch](request-and-result-protocol.md#batch-mode) that applies more than one action has as subject their number, then the name of each refactoring that was applied, once, in the order of the input: ``3 refactorings: Rename, Extract IIFE``.
-With one applied action, the subject is that action's own.
-
 Every subject starts with the prefix `. r`, or `! r` when the result relies on an `allow…` option or warns that something may break.
 The body and trailers are as below.
 
@@ -103,7 +100,6 @@ Behavior may change: warned framework-may-use, visible-outside-workspace.
 - It does not hold for a warning about something else, such as `comment-lost` or `commit-failed`.
 - The body names each code once, in alphabetical order.
 - When the result also relies on an `allow…` option, the line names both: `Behavior may change: relied on allowDynamicAccess; warned dynamic-access.`
-- In a batch, one such action is enough for `! r`.
 
 ## Body and trailers
 
@@ -118,7 +114,6 @@ Behavior may change: warned framework-may-use, visible-outside-workspace.
   Reviewers or CI can replay the refactoring on the parent commit and confirm the diff matches exactly (`riktig-cs verify-commit <sha>`).
   It leaves out the [`experimental`](correctness-and-refusal-principles.md#experimental-refactorings) opt-in, which changes no edit; whoever replays it gives the opt-in.
 - In a [result](request-and-result-protocol.md#result), `commit.trailer` holds all the trailer lines, `Refactor-Tool:` too, so that the subject, body and trailer make the complete message.
-- A [batch result](request-and-result-protocol.md#output) has one message for the whole batch, with one `Refactor:` trailer per applied action.
 - Tools warn when a working tree mixes a refactoring with other changes, and suggest committing them separately.
   A commit that mixes them is no longer `. r`.
 
@@ -134,11 +129,8 @@ There is no extra line in the body, and the git author stays whoever runs the to
   - any file the refactoring would edit has uncommitted changes, staged or unstaged, or is not tracked (`uncommitted-changes`), because a mixed commit is no longer `. r`;
   - any other source or build file that the workspace is built from has uncommitted changes, is not tracked, or is deleted (`uncommitted-changes`).
     The tool checked the change with the files on disk, but the commit has the last committed version of the files it does not edit, so it could change behavior though the result on disk does not.
-    Files that version control ignores, and files that the build does not read, do not count;
-  - it is combined with `batch` (`commit-unsupported-for-batch`).
+    Files that version control ignores, and files that the build does not read, do not count.
 - It never amends, never pushes, and never skips hooks (no `--no-verify`).
 - If applying succeeds but the commit fails, for example because a hook rejects it, the edits stay applied and are not rolled back, and the edited files stay staged, as git leaves them, ready to commit once the cause is fixed.
   The result is `success` with the edits, plus a warning `commit-failed` whose message holds git's output.
   The command exits with status 3, which nothing else uses, so callers can tell that the files changed but no commit was made.
-
-Batch commits are planned for later: one commit per batch, with one trailer per action, as for messages today.

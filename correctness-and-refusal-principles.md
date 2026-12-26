@@ -47,8 +47,8 @@ A refactoring is **experimental** in a language until it has earned its ✅ ther
 An experimental refactoring runs only when the caller opts in, and the README does not show it as available.
 The opt-in is the option `experimental` (optional, default `false`), which every refactoring takes, though its page does not list it:
 
-- on the command line, `--experimental`; `batch --experimental` gives it to every action;
-- in a request, through the library, a batch or the MCP server, `"experimental": true` in `options`.
+- on the command line, `--experimental`;
+- in a request, through the library or the MCP server, `"experimental": true` in `options`.
 
 Without it, every interface refuses with `experimental-refactoring`, before looking at the workspace, and the refusal suggests the option as that interface spells it.
 The check is in the library, so no interface can leave it out.

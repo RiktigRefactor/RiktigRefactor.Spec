@@ -33,7 +33,6 @@ Each language that has a native way to install tools can offer that way as well,
 riktig-cs rename --workspace App.sln --file src/Foo.cs --at 12:5 --selection-pattern Totl --new-name count
 riktig-cs extract-iife --workspace App.sln --file src/Foo.cs --range 12:5-14:20 --selection-pattern 'var total.*return total;'
 riktig-cs extract-method --workspace App.sln --file src/Foo.cs --range 12:5-14:20 --selection-pattern 'var total.*return total;' --new-name ComputeTotal
-riktig-cs batch --workspace App.sln actions.jsonl [--best-effort]
 riktig-cs request FILE|- [--apply] [--json]
 riktig-cs explain-refusal CODE
 riktig-cs mcp
@@ -58,7 +57,6 @@ riktig-cs doctor [--workspace App.sln]
 - Further locations have flags of their own (see [Several locations](#several-locations)).
 - `--commit-message` also prints a generated commit message, after the diff, or in the result with `--json` (see [commit-message-generation.md](commit-message-generation.md)).
 - `--commit` implies `--apply` and commits the result with that same generated message (see [Committing](commit-message-generation.md#committing)).
-  It is not supported with `batch`.
 - `explain-refusal` prints longer guidance for a refusal or warning code (see [Explaining a refusal](#explaining-a-refusal)).
 - `mcp` runs the [MCP server](#mcp).
 - `skill` prints the tool's `SKILL.md` for AI callers, matching the installed version (see [ai-agent-support.md](ai-agent-support.md)).
@@ -239,11 +237,8 @@ Each language tool has its own server, and all of them work as this section says
 | Tool | Arguments | Structured result |
 | --- | --- | --- |
 | one for each refactoring that the language tool has, named as in the [list](refactorings/README.md) with `_` for `-`, such as `extract_method` | `workspace`, `location`, `options`, `apply` | the protocol [result](request-and-result-protocol.md#result) |
-| `batch` | `workspace`, `actions`, `bestEffort`, `apply` | the [batch output](request-and-result-protocol.md#output) |
 | `explain_refusal` | `code` | see [Explaining a refusal](#explaining-a-refusal) |
 | `list_refactorings` | none | `refactorings`: a list of `name` (the tool's name, such as `extract_method`), `summary`, `location` (`cursor` or `range`) and `experimental` |
-
-`batch` is there once the language tool has [batch mode](request-and-result-protocol.md#batch-mode).
 
 A call of `rename` has these arguments:
 
@@ -267,9 +262,7 @@ A call of `rename` has these arguments:
 - The schema never requires `experimental`, so that a call without it gets the refusal that explains it.
   A missing required option does not fit the schema, so it is reported before that.
 - Every tool but `rename` takes [`allowCallerInfoChanges`](correctness-and-refusal-principles.md#caller-information), also in a language that has no caller information, so that one request works everywhere.
-- The older forms of [further locations](#several-locations), such as `keep` given by a name, are not in the schema, not even for `batch`.
-- `actions` is a list of objects with `refactoring`, `location` and `options`, in place of the JSON Lines of the CLI, and the `line` of a result is the 1-based position in it.
-- `bestEffort` (default `false`) is the CLI's `--best-effort`.
+- The older forms of [further locations](#several-locations), such as `keep` given by a name, are not in the schema.
 
 The input schema lists every property with its type and a description, marks the required ones, and forbids others at every level, so a misspelled option is an error instead of being ignored.
 

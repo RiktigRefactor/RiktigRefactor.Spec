@@ -127,7 +127,7 @@ For a refusal with several reasons, `refuse` is the code of the first.
 
 The runner removes markers before invoking the refactoring.
 Expected output contains no markers.
-A case has one selection without a label (batch tests use a JSONL file instead; see below).
+A case has one selection without a label.
 
 ## Assertions
 
@@ -150,19 +150,6 @@ A case has one selection without a label (batch tests use a JSONL file instead; 
    (Mismatch with a passing step 4 = cosmetic issue.)
 1. The output runs and passes its assertion.
    (Failure = correctness bug, highest severity.)
-
-## Batch tests
-
-```
-tests/batch/swap/
-  case.json
-  actions.jsonl      # one request per line, locations relative to input/
-  input/
-  expected/
-```
-
-Required batch cases: textual overlap, name collision (`a→c`, `b→c`), swap (`a→b`, `b→a`), IIFE containing a renamed reference.
-Property: for batches with no interactions, any ordering of lines gives the same result.
 
 ## Sources of tests
 

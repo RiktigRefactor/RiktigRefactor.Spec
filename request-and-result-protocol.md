@@ -59,7 +59,6 @@ Positions are the most common mistake when an agent writes a request, and a patt
 - A refactoring that takes a cursor puts it at the start of the group; one that takes a range takes the whole group.
   Each refactoring's page says which it takes.
 - The location found is then checked as in [Checking the location](#checking-the-location), so for a cursor the group must be the whole token.
-- In a [batch](#batch-mode), the pattern is matched in the original files, like every other location.
 
 ```json
 { "refactoring": "rename", "location": { "file": "src/Foo.cs", "selectionPattern": "var (count) = 0;" }, "options": { "newName": "total" } }
@@ -143,9 +142,6 @@ A **match** is an expression with the same syntax tree as the selection, in whic
 - Where the refactoring takes `additionalOccurrences`, and replacing only some of the matches would succeed, the suggestion gives the options that do it, as the caller passes them.
 - Any other advice in the suggestion, such as another refactoring, is there only when following it would succeed on this code.
 
-In a [batch](#batch-mode), the matches are those in the original files.
-When another action of the batch adds or removes one before this action is applied, the two conflict.
-
 ## Result
 
 Success:
@@ -201,59 +197,4 @@ Only these are common to all languages:
 - The warning `framework-may-use`: a changed name is one that a framework or test framework may look up, such as a name that pytest collects (see [Members with a role](correctness-and-refusal-principles.md#members-with-a-role)).
 - The warning `comment-lost`: a comment or documentation is dropped (see [Trivia](correctness-and-refusal-principles.md#trivia)).
 - The warning `visible-outside-workspace`: code outside the workspace could be using a declaration that is renamed, removed, moved, or given another signature (see [Visible outside the workspace](correctness-and-refusal-principles.md#visible-outside-the-workspace)).
-- The codes of `--commit` (see [commit-message-generation.md](commit-message-generation.md#committing)): `not-a-git-repository`, `uncommitted-changes` and `commit-unsupported-for-batch`; the warning `commit-failed` goes with them.
-
-## Batch mode
-
-Input: JSON Lines, one request per line.
-The workspace is loaded once.
-
-**Snapshot semantics only.** Every location refers to the original files, including one given only by `selectionPattern`.
-So does every name in `options` that names something that exists, such as `parameters` of Reorder Parameters or `target` of Move Static Member: it means what has that name in the original files, even when another action renames it or gives the name to something else.
-A tool that cannot follow such a name through the other actions reports a conflict.
-The tool maps each location through the edits of other actions.
-There is no sequential mode.
-
-### Conflicts
-
-- **Textual overlap**: two actions edit overlapping ranges.
-- **Semantic interaction**: edits that don't overlap still change each other's meaning, e.g.
-  `a→c` and `b→c` in the same scope; an IIFE capturing a variable renamed by another action (must use the new name).
-- **Swaps** (`a→b`, `b→a`) are valid under snapshot semantics and are supported.
-
-Each action is checked against the snapshot, and then the **combined result** gets a final re-binding check.
-Failures report which actions interact (see `conflictsWith` below).
-
-### Failure modes
-
-- `--atomic` (default): if any action refuses or conflicts, nothing is applied.
-- `--best-effort`: apply all actions that succeed without conflict; report the rest.
-
-### Output
-
-```json
-{
-  "status": "partial",
-  "workspaceRoot": "/home/ana/shop",
-  "edits": [ ... ],
-  "results": [
-    { "line": 1, "refactoring": "rename", "status": "success", "edits": [ ... ] },
-    { "line": 2, "refactoring": "rename", "status": "refused", "reasons": [ ... ], "conflictsWith": [1] }
-  ],
-  "commit": { "subject": "...", "body": "...", "trailer": "Refactor: ...\nRefactor-Tool: ..." }
-}
-```
-
-- `status` is `success` when every action is applied, `partial` when `--best-effort` applies only some of them, and `refused` when nothing is applied.
-- `edits` are the combined edits to apply, relative to the original files.
-  They are empty when `status` is `refused`.
-- `results` has one entry per request, in input order.
-  Each holds the request's 1-based `line` in the input, its `refactoring`, and the protocol [result](#result) for that action, without `workspaceRoot` and `commit`.
-  A successful action's `edits` are its share of the combined edits.
-  Where the shares of two actions insert text at the same place, only the combined `edits` tell the order.
-- `commit` is the one [commit message](commit-message-generation.md#body-and-trailers) for the combined edits, with one `Refactor:` trailer for each action that is applied.
-  It is left out when `status` is `refused`.
-- In a refused atomic batch, the actions that would have succeeded still report `success` and their edits, so a client can see which actions caused the refusal.
-- An action refused because it conflicts with others has `conflictsWith`: the `line`s of those actions.
-  When two actions conflict, the one later in the input is refused, so dropping it resolves that conflict.
-  The reason codes for conflicts are language-specific, like every other code.
+- The codes of `--commit` (see [commit-message-generation.md](commit-message-generation.md#committing)): `not-a-git-repository` and `uncommitted-changes`; the warning `commit-failed` goes with them.

@@ -82,9 +82,21 @@ Shared rules, to audit in every refactoring:
 
 Features:
 
-- [ ] Batch mode, and with it the MCP `batch` tool, in C++, Java and TypeScript.
+- [ ] Batch mode: several refactorings together, with locations in the original files.
+  It is switched off in every language, and out of the docs, until there is a reliable way to handle entries that affect each other.
+  Python and C# keep the implementation and its tests behind a switch; C++, Java, TypeScript and Python 2 never had it.
+  The specification had it in [the protocol](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/ccb49382b30c086535b2d52322f757caa0f6c94f/request-and-result-protocol.md#batch-mode), [the interfaces](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/ccb49382b30c086535b2d52322f757caa0f6c94f/library-cli-mcp-and-editor-interfaces.md#cli), [commit messages](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/ccb49382b30c086535b2d52322f757caa0f6c94f/commit-message-generation.md) and [test cases](https://github.com/RiktigRefactor/RiktigRefactor.Spec/blob/ccb49382b30c086535b2d52322f757caa0f6c94f/test-case-format.md#batch-tests).
+  Known problems:
+  - A name in an option, such as `parameters` of Reorder Parameters, is read after the batch's renames, not in the original files, so with two parameters swapped it means the other one.
+    Python has an unfinished fix in [#87](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/87), on the branch `batch-names-in-options`.
+    C# refuses instead, also when the option and the rename mean different things that have one name.
+  - When two actions insert text at the same place, their own shares of the edits don't tell the order.
+  - The location of an action can be in text that another one changed.
+  - Which of two conflicting actions is refused: the later in the input, as the specification had it, or the later in the files, as Python does for some.
+  - `--commit` for a batch: one commit with a trailer for each action, or one for each step, as a recipe needs.
+  - Loading the workspace once is most of what a batch saves, but each action runs alone and again after the others.
+  - Test cases for overlap, collision, swap, nested selection and order independence, in every language.
 - [ ] `verify-commit` everywhere.
-- [ ] Batch commits: `batch` refuses `--commit` (Python and C#, which have `batch`), so a recipe with a commit for each step needs a command for each step.
 - [ ] `--version`: Python, Java, TypeScript and C++.
 - [ ] Specify a shorter way to run many steps on one file, which now repeat `--experimental --file FILE` on every command, such as opting in once for a project.
 - [ ] One command for the whole [Lift Conditional](refactorings/recipes.md#the-same-condition-is-tested-again-and-again-in-nested-code), for which the [Gilded Rose tutorial](https://github.com/RiktigRefactor/RiktigRefactor.Tutorial.GildedRose) needs 53 commands for three conditions.
@@ -164,7 +176,6 @@ TypeScript:
   Find sites for Collapse and Expand Else-If, Remove Empty Conditional, Remove Unused Returned Value and Introduce Parameter in Python.
 - [ ] Differential execution against the corpus projects' own test suites.
 - [ ] Spec-coverage report: which sections of the language specification have no tests, from a shared list of section numbers per language so that citations can be checked.
-- [ ] Batch-mode test cases (overlap, collision, swap, nested selection, order independence).
 - [ ] Document filtered test runs in the TypeScript, Java and C++ AGENTS.md, and a recipe without `mise` in each repo.
 
 ## Performance dashboard (`perf/`)

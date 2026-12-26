@@ -112,7 +112,6 @@ With `trustTypeHints`, also: each hint that the result names in a warning is tru
 - An attribute that is looked up on an object at run time (Python `self.name`), when another class uses the new name: accepted only when no method of either class can get an object of the other, so that the two are never on one object.
   Refused where code hands out a class or one of its functions, as in `Match.total(game)`, a list of classes, or `handlers.append(total)` in a class body, unless `allowOpenClass` allows it, with the warning `open-class`.
 - With `trustTypeHints`: a hint of the class, a subclass, a base class, an unrelated class with the same member, a union of two classes with the member, `Any`, a protocol, a type variable, no hint, a hint that an assignment contradicts, a variable that is assigned again after a type test, and a hint that is wrong (the result changes behavior, and the warning names the hint).
-- Swaps and collisions in batch mode (see [request-and-result-protocol.md](../request-and-result-protocol.md)).
 
 ## Language-specific rules
 
