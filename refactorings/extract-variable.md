@@ -26,6 +26,8 @@ def total_cost(price, qty, shipping):
 - `allowFewerEvaluations` (optional, default `false`): replace additional occurrences even where one evaluation may not give what an evaluation at each occurrence would, such as a call or an operator.
   The result can behave differently, and the tool warns. Still refuse where the tool sees that a variable the expression reads is assigned from the statement on.
 
+- `allowAttributeReads` (optional, default `false`): the user vouches for [attribute reads](#attribute-reads-that-the-user-vouches-for) such as `item.name`, with the warning `attribute-reads-assumed`.
+
 - `allowRepeatedTruthTests` (optional, default `false`; Python only): name a condition although [an operand is then tested for truth twice](#naming-a-condition-in-python), with the warning `truth-tested-again`.
 
 - `additionalOccurrences` (optional): a list of locations, each covering exactly one expression, to replace with the variable too, as in [Extract Constant](extract-constant.md#input).
@@ -62,6 +64,19 @@ What runs only after the last match, such as a call around it, is not.
 
 With `allowFewerEvaluations`, the expression itself may be a call or another expression that the tool can't prove to give the same each time; what may change it in the middle is still refused.
 With `additionalOccurrences`, where the caller chose the places, the option also accepts a change of an object, but not of a variable.
+
+### Attribute reads that the user vouches for
+
+`item.name` can be a property, and almost any code in the middle might assign it, so few matches of it can be proven.
+With `allowAttributeReads`, the user vouches that reading the attributes gives the same value throughout and has no side effects.
+
+- It is only for an expression made of attribute (field or property) reads of a variable, such as `item.name` or `self.order.total`.
+  For an expression with anything else in it, such as a call, an index or an operator, the option changes nothing.
+- It never makes the tool skip a match.
+- What the function visibly does in the middle is still refused: assigning or deleting such an attribute of the same object, also through another name that a plain assignment gives the object, and binding the variable again.
+- The variable must be one of the function, or certainly not assigned again elsewhere.
+
+The refusal without the option names it, where it would succeed.
 
 ### When the value changes in the middle
 
