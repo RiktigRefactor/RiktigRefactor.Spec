@@ -19,6 +19,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 - [ ] Commit subject templates for the refactorings without a page, such as Remove Unused Import / Using and Introduce Guard Clause.
 - [ ] Pages for the refactorings that tools have and the spec does not: Inline Variable, Remove Dead Assignment, Introduce Guard Clause, Remove Unused Import / Using / Include, Move to Module, Move to Module Level, Extract Generator.
+- [ ] When a project targets several versions of its language or runtime, which one a change is checked against, and whether the user must say so, as in Python: C#, C++, Java and TypeScript.
 - [ ] Map the habit-hooks smells to refactorings in [when-and-why.md](refactorings/when-and-why.md), once their catalog is known.
 - [ ] Check which blind spots, cheating-audit and safety-net items (BS, CH, FZ, MA) in [reviews/2026-12-03.md](reviews/2026-12-03.md) are still open.
 
