@@ -13,8 +13,9 @@ It is the inverse of [Introduce Empty Conditional](introduce-empty-conditional.m
 
 ## Generated form
 
+### Before
+
 ```python
-# Before
 def cost(age, kind):
     price = 35
     if kind is None:
@@ -24,8 +25,11 @@ def cost(age, kind):
     else:
         pass
     return price
+```
 
-# After, with the cursor on `if`
+### After, with the cursor on `if`
+
+```python
 def cost(age, kind):
     price = 35
     return price
