@@ -5,8 +5,9 @@
 Give one assignment of a local variable that is assigned more than once, and the reads that only that assignment reaches, a new variable.
 After the split, each variable has one meaning, so it can be renamed or inlined on its own.
 
+## Before
+
 ```python
-# Before
 def score(first, second):
     player_number = 1
     if player_number == 1:
@@ -15,8 +16,13 @@ def score(first, second):
     if player_number == 1:
         result = second
     return result
+```
 
-# After (split at the second assignment, newName: second_player)
+## After
+
+Split at the second assignment, `newName`: `second_player`.
+
+```python
 def score(first, second):
     player_number = 1
     if player_number == 1:
