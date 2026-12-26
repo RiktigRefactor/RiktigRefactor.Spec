@@ -14,15 +14,21 @@ It is the first step of [lifting a condition](recipes.md#the-same-condition-is-t
 
 ## Generated form
 
+### Before
+
+With the condition `kind is None` and the cursor on `if age < 6`.
+
 ```python
-# Before, with the condition `kind is None` and the cursor on `if age < 6`
 def cost(age, kind):
     price = 35
     if age < 6:
         price = 0
     return price
+```
 
-# After
+### After
+
+```python
 def cost(age, kind):
     price = 35
     if kind is None:
