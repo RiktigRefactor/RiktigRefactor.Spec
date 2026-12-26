@@ -9,8 +9,9 @@ When every branch of an `if`/`else if`/`else` chain ends with the same statement
 
 ## Generated form
 
+### Before
+
 ```python
-# Before
 def fill_cost(res, kind, age):
     if kind == "night":
         cost = 0
@@ -21,8 +22,11 @@ def fill_cost(res, kind, age):
     else:
         cost = 35
         res["cost"] = cost
+```
 
-# After
+### After
+
+```python
 def fill_cost(res, kind, age):
     if kind == "night":
         cost = 0
@@ -44,8 +48,9 @@ A branch left with no statements gets the language's empty statement or block (P
 The same shape: `if`/`else if`/`else` blocks.
 Braces make an empty block valid.
 
+#### Before
+
 ```csharp
-// Before
 if (isNight)
 {
     cost = 0;
@@ -56,8 +61,11 @@ else
     cost = 35;
     Record(cost);
 }
+```
 
-// After
+#### After
+
+```csharp
 if (isNight)
 {
     cost = 0;
