@@ -9,6 +9,7 @@ Performance, memory and allocations, stack depth, the contents of exception stac
 A refactoring may add or remove a compiler warning (a C# nullable warning, a Python `SyntaxWarning`), which a build that treats warnings as errors could observe.
 When the refactoring can be written in a form that adds no warning, the tool writes that form; when it cannot, it still proceeds rather than refusing.
 For example, Extract Non-capturing Lambda / IIFE adds a stack frame and may allocate a delegate; code that inspects stack traces could observe that.
+The frame counts for each level of a recursion too, so code that recurses through an extracted function overflows the stack, or reaches a limit such as Python's `sys.setrecursionlimit`, at a smaller depth than before.
 We do not consider this a behavior change.
 
 ## Reflection and dynamic access

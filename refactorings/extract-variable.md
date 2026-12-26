@@ -51,7 +51,8 @@ A change is in the middle when it can run after the variable is assigned and bef
 - An assignment, deletion or other binding of a variable that the expression reads.
 - A visible change of an object that the expression reads, such as `prices[0] = 0`, `prices += more` or `prices.append(1)` for `sum(prices)`: an assignment to or deletion of a member, element or slice, a compound assignment, or a method call on the object, unless the method is known or likely to only read.
   Another element counts too, since the indexes may be equal, but another member doesn't: `order.name = ""` changes nothing for `order.total * rate`.
-  The same through a likely alias, such as after `best = prices`.
+  The same through a likely alias, such as after `best = prices`, an element of a filtered or copied list, a bound method (`push = prices.append`), or what a call may give back of an object that it gets, such as `min(lines)`.
+  A read that can change the object is a change as well, such as Python's `groups[key]` for a `defaultdict`.
 
 `allowFewerEvaluations` accepts what the tool can't prove, such as a call of a function that gets the object, not a change that it sees.
 With `additionalOccurrences`, where the caller chose the places, the option also accepts a visible change of an object, but not of a variable.

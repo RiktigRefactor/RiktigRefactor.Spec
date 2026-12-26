@@ -130,6 +130,7 @@ The member's body is the same code, called with the same arguments.
 - Thread-local storage moves only with its attribute (`[ThreadStatic]`, `thread_local`) intact.
 - A reference through an expression (`order.M()` in Java or C++, where `M` is static) evaluates the expression and discards it (in Java, without throwing when it is `null`).
   The rewrite drops the expression, so it must be side-effect free (a local, a parameter, `this`).
+- Python: no string that is evaluated as a type names the member, such as the annotation `"typing.Literal[Item.LEVELS]"`, since strings are not rewritten.
 - No reference the tool cannot see statically: reflection, string-based lookup, Python `getattr`, TypeScript bracket access with a computed key (see [limitations.md](../limitations.md)).
 - No conditional compilation spanning the member or a reference (see [limitations.md](../limitations.md)).
   C#: nor any elsewhere that depends on more than the target framework, as another configuration could give the source or the target a static constructor, or a moved or rewritten name another meaning.
