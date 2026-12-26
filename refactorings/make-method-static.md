@@ -18,12 +18,16 @@ The inverse is [Convert Static Method to Instance Method](convert-to-instance-me
 
 ### C #
 
+#### Before
+
 ```csharp
-// Before
 public decimal Total(int qty) => price * qty;
 var t = order.Total(3);
+```
 
-// After
+#### After
+
+```csharp
 public static decimal Total(Order order, int qty) => order.price * qty;
 var t = Order.Total(order, 3);
 ```
