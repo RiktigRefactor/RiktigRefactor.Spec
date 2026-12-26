@@ -11,8 +11,9 @@ It is the last step of [lifting several conditions](recipes.md#the-same-conditio
 
 ## Generated form
 
+### Before
+
 ```python
-# Before
 if kind == "night":
     cost = 19
 else:
@@ -20,8 +21,11 @@ else:
         cost = 0
     else:
         cost = 35
+```
 
-# After
+### After
+
+```python
 if kind == "night":
     cost = 19
 elif kind == "child":
