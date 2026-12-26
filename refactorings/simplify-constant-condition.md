@@ -60,15 +60,19 @@ For an `else if` / `elif` clause:
 - Condition true: its body becomes the chain's `else` block, and the clauses after it go away.
 - Condition false: the clause is removed, and the chain goes on with the next clause.
 
+### Before
+
 ```python
-# Before
 if 1 == 1:
     points = self.player1_points
 else:
     _result += "-"
     points = self.player2_points
+```
 
-# After
+### After
+
+```python
 points = self.player1_points
 ```
 
