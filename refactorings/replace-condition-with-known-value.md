@@ -15,16 +15,22 @@ One selection is replaced at a time; the others stay.
 
 ## Generated form
 
+### Before
+
 ```python
-# Before
 if kind == "night":
     if kind != "night" and age < 6:
         price = 0
 else:
     if kind != "night":
         price = 19
+```
 
-# After, with `kind != "night" and age < 6` selected, then the last `kind != "night"`
+### After
+
+With `kind != "night" and age < 6` selected, then the last `kind != "night"`.
+
+```python
 if kind == "night":
     if False:
         price = 0
