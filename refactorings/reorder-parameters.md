@@ -20,12 +20,16 @@ The examples move `qty` before `price`.
 
 ### Independent arguments
 
+#### Before
+
 ```csharp
-// Before
 decimal Quote(string sku, decimal price, int qty) => price * qty;
 var q = Quote(sku, price, 3);
+```
 
-// After
+#### After
+
+```csharp
 decimal Quote(string sku, int qty, decimal price) => price * qty;
 var q = Quote(sku, 3, price);
 ```
@@ -36,19 +40,27 @@ The body does not change, in any language.
 
 The arguments keep their written order, and are named:
 
-```csharp
-// Before
-var q = Quote(Sku(), Price(), Qty());
+**Before** (C#):
 
-// After
+```csharp
+var q = Quote(Sku(), Price(), Qty());
+```
+
+**After** (C#):
+
+```csharp
 var q = Quote(Sku(), price: Price(), qty: Qty());
 ```
 
-```python
-# Before
-q = quote(sku(), price(), qty())
+**Before** (Python):
 
-# After
+```python
+q = quote(sku(), price(), qty())
+```
+
+**After** (Python):
+
+```python
 q = quote(sku(), price=price(), qty=qty())
 ```
 
@@ -60,11 +72,15 @@ An argument that the call already names keeps its name and its place in both for
 
 Java, C++, TypeScript, Rust and Go have no named arguments, so the tool refuses, unless `allowEvaluationOrderChanges` is given:
 
-```java
-// Before
-var q = quote(sku(), price(), qty());
+#### Before
 
-// After, with allowEvaluationOrderChanges
+```java
+var q = quote(sku(), price(), qty());
+```
+
+#### After, with `allowEvaluationOrderChanges`
+
+```java
 var q = quote(sku(), qty(), price());
 ```
 
