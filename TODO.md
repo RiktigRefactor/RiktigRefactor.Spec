@@ -101,6 +101,22 @@ Features:
 - [ ] Opt-in [telemetry](testing-releases-and-telemetry.md#telemetry).
 - [ ] Rust and Go are on hold.
 
+## Close the readability gap that the Tennis kata shows
+
+In the [Tennis example](evaluating-ai-refactoring-with-katas.md#example-tennis-in-python), code edited by hand was much more readable than code refactored with Riktig.
+Python first.
+
+- [ ] Turn a ladder of `if`s into a lookup, without changing the results for other values.
+- [ ] Turn string building with `x = ""; x += a` into one expression, and concatenation into an f-string.
+- [ ] Drop checks that are always true, such as `points >= 0`, where that can be proven.
+- [ ] Name a compound condition (`truth-test-count-changes`; in [riktig-py's list](https://github.com/RiktigRefactor/riktigrefactor.python/blob/main/TODO.md)).
+- [ ] Split an overlong conditional return.
+- [ ] Invert If.
+- [ ] Extract Method for a block whose every path returns (in riktig-py's list, for the body of an `if` or `else` that ends the function).
+- [ ] Inline Function where its variable is both the argument and the receiver of the result, which is refused as a name collision (`local-name-taken`).
+- [ ] Replace Duplicate Function for functions that differ only in parameter names.
+- [ ] Remove leftover parentheses, and tidy the blank lines and long lines that refactorings leave.
+
 ## Per-language gaps
 
 C#:
