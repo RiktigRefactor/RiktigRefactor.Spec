@@ -74,6 +74,9 @@ Extract Method and Extract IIFE of [a selection that awaits](refactorings/extrac
 A library method can change one too, and nothing but its documentation says so.
 Code after the extracted call then sees the old value.
 
+An awaited function also captures the current synchronization context.
+With one that is not `SynchronizationContext.Current` while it runs its callbacks, unlike those of the known frameworks, the code after the call can go on in the context though the selection had left it.
+
 ## Rename: symbols only
 
 Rename updates symbols and their references.

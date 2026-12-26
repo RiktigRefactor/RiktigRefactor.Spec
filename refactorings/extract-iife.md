@@ -403,7 +403,9 @@ An awaited async function does three things that the selection did not, so refus
 - *It catches every exception, and throws it again at the `await`.*
   The `finally` clauses of the selection, and of what it calls, run before an exception filter of a `try` around it, instead of after it: refuse a filter there.
 - *It puts back the values that flow with the execution* when it returns: `AsyncLocal`, the current culture, `Activity.Current`, logging scopes.
-  Refuse a change of one in the selection, or in code of the workspace that it calls, unless a `using` in the selection ends it, or no code of the function runs after the selection.
+  Refuse a change of one in the selection, or in code of the workspace that it can run, unless no code of the function runs after the selection.
+  Any use that is not plainly a read is a change, and calls that the compiler makes count, such as `Dispose` of a `using`.
+  When the workspace has such a change anywhere, also refuse a selection that runs code which can't be followed, such as a delegate.
   A library method that changes one is a [limitation](../limitations.md#values-that-flow-with-the-execution).
 
 Also refuse a selection in an instance member of a struct, since an async method works on a copy of `this`.
