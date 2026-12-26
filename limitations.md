@@ -204,6 +204,12 @@ So is a project whose own targets may give the compiler files or options that ar
 Anything else that depends on the configuration is not accounted for: references, compiler options, and properties given on the build's command line.
 This includes code elsewhere that `#if` compiles differently there, such as a `using` alias that names another type or a method with other parameters, except where the page of a refactoring says that it refuses.
 
+Where a tool accepts `#if` because the build files define its symbol in every configuration, these can still compile the code without the symbol:
+
+- a configuration or platform that only the build's command line names, or only a solution that is not loaded;
+- `DefineConstants` given on the command line, which replaces what the build files say;
+- a project that is not loaded and compiles the same file, such as through a link, without defining the symbol. Load the solution that has both.
+
 ## Files that the build writes
 
 A tool does not edit a file that it can recognize as generated: by its name, its header, its directory, or because a build file names it as something the build may write.
