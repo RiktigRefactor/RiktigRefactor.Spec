@@ -17,8 +17,9 @@ The tool does not substitute the value for the uses; Inline Variable, where an i
 
 ### Python
 
+#### Before
+
 ```python
-# Before
 def running_score(game, _result):
     for n in range(1, 3):
         if n == 2:
@@ -27,8 +28,11 @@ def running_score(game, _result):
     return _result
 
 score = running_score(game, "")
+```
 
-# After
+#### After
+
+```python
 def running_score(game):
     _result = ""
     for n in range(1, 3):
@@ -45,12 +49,16 @@ An argument passed by keyword (`running_score(game, _result="")`) is removed the
 
 ### C #
 
+#### Before
+
 ```csharp
-// Before
 string RunningScore(Game game, string result) { result += "-"; return result; }
 var s = RunningScore(game, "");
+```
 
-// After
+#### After
+
+```csharp
 string RunningScore(Game game) { string result = ""; result += "-"; return result; }
 var s = RunningScore(game);
 ```
