@@ -51,7 +51,7 @@ Specify, then implement, an inverse that no spec page or tool has:
 The inverse is there only for some languages or forms:
 
 - [ ] Inline Function, for a method that returns nothing: only Java inlines one, and the [spec page](refactorings/inline-function.md) asks for a returned value.
-- [ ] Inline Function, for a body with statements before its `return`: C# and C++ inline only a body that is one returned expression.
+- [ ] Inline Function, for a body with statements before its `return`: C++ inlines only a body that is one returned expression.
 - [ ] Inline Variable, for any value that Extract Variable takes out: Java inlines no method call or field read, and C++ only variables of scalar types.
 - [ ] Convert Static Method to Instance Method does not accept [every form that Make Method Static gives](refactorings/convert-to-instance-method.md), such as a Python `@staticmethod` and a C# receiver passed by `ref` or `in`.
 
