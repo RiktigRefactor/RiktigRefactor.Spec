@@ -9,8 +9,9 @@ Copy the statement right after an `if`/`else if`/`else` chain to the end of each
 
 ## Generated form
 
+### Before
+
 ```python
-# Before
 def fill_cost(res, kind):
     if kind == "night":
         cost = 0
@@ -20,8 +21,11 @@ def fill_cost(res, kind):
         cost = 35
     res["cost"] = cost
     return res
+```
 
-# After
+### After
+
+```python
 def fill_cost(res, kind):
     if kind == "night":
         cost = 0
