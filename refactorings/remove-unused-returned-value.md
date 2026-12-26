@@ -12,8 +12,9 @@ When a function returns several values and no caller reads one of them, stop ret
 
 ## Generated form
 
+### Before
+
 ```python
-# Before
 def endgame(first, second):
     lead = "ahead" if first > second else "behind"
     result = "Win, " + lead
@@ -22,8 +23,11 @@ def endgame(first, second):
 def score(first, second):
     lead, result = endgame(first, second)
     return result
+```
 
-# After
+### After
+
+```python
 def endgame(first, second):
     lead = "ahead" if first > second else "behind"
     result = "Win, " + lead
