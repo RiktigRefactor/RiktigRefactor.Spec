@@ -9,14 +9,18 @@ Every variable the selection uses from the enclosing function is passed in as a 
 Only the place of the function changes: it is declared next to the enclosing function instead of where the selection was.
 The safety argument of Extract IIFE therefore carries over; this page lists only what the name and the new place add.
 
+## Before
+
 ```python
-# Before
 def invoice(items, rate):
     subtotal = sum(i.price for i in items)
     tax = subtotal * rate
     return subtotal + tax
+```
 
-# After
+## After
+
+```python
 def compute_tax(subtotal, rate):
     return subtotal * rate
 
@@ -58,11 +62,15 @@ Several writes are returned in a tuple, as in Extract IIFE.
 The tool does not use `ref` or `out` parameters: they write the caller's variables while the selection runs, which is not the copy-in, copy-out that Extract IIFE's argument is about.
 The method is `unsafe` when the selection is in an unsafe context that a member or a statement gave it.
 
-```csharp
-// Before
-var total = /*[*/price * qty/*]*/;
+#### Before
 
-// After
+```csharp
+var total = /*[*/price * qty/*]*/;
+```
+
+#### After
+
+```csharp
 var total = Total(price, qty);
 ...
 private static decimal Total(decimal price, int qty) => price * qty;
