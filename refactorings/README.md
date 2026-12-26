@@ -9,6 +9,7 @@ The CLI command has the name in the table, and the MCP tool has the same name wi
 
 | Refactoring | Name | Location |
 | --- | --- | --- |
+| [Add Type Annotation](add-type-annotation.md) | `add-type-annotation` | cursor |
 | [Chain Exclusive Ifs](chain-exclusive-ifs.md) | `chain-exclusive-ifs` | cursor |
 | [Collapse Else-If](collapse-else-if.md) | `collapse-else-if` | cursor |
 | [Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md) | `consolidate-duplicate-conditional-fragments` | cursor |

@@ -39,6 +39,7 @@ Specify, then implement, an inverse that no spec page or tool has:
 - [ ] Remove Guard Clause, back to a nested conditional, for Introduce Guard Clause.
 - [ ] Roll Loop, for [Unroll Loop](refactorings/unroll-loop.md).
 - [ ] Introduce Parameter with a default value has no inverse: Replace Parameter with Value refuses a parameter with one.
+- [ ] Remove Type Annotation, for [Add Type Annotation](refactorings/add-type-annotation.md) (Python).
 - [ ] Merge Variables, for [Split Variable](refactorings/split-variable.md).
 - [ ] Move into Function, for Move to Module Level (Python and TypeScript).
 - [ ] Inline Generator, for Extract Generator (Python).
@@ -187,7 +188,7 @@ TypeScript:
   Add C++ and C# corpus entries, and reduce failures to test cases.
   Count, for each refactoring on a release commit, the applications, projects and breakages that the [threshold](testing-releases-and-telemetry.md#releases) needs.
   Round-trip Make Method Static and its inverse for [the forms that the inverse accepts](testing-releases-and-telemetry.md#fuzzing).
-  Find sites for Collapse and Expand Else-If, Remove Empty Conditional, Remove Unused Returned Value and Introduce Parameter in Python.
+  Find sites for Collapse and Expand Else-If, Remove Empty Conditional, Remove Unused Returned Value, Introduce Parameter and Add Type Annotation in Python.
 - [ ] Differential execution against the corpus projects' own test suites.
 - [ ] Spec-coverage report: which sections of the language specification have no tests, from a shared list of section numbers per language so that citations can be checked.
 - [ ] Document filtered test runs in the TypeScript, Java and C++ AGENTS.md, and a recipe without `mise` in each repo.

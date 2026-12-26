@@ -24,6 +24,7 @@ Each tool chooses whether to include the namespace or package.
 | Refactoring | Subject template |
 | --- | --- |
 | [Rename](refactorings/rename.md) | ``Rename `Order.Totl` -> `Order.Total` `` |
+| [Add Type Annotation](refactorings/add-type-annotation.md) | ``Add Type Annotations to `Order.Total` `` |
 | [Chain Exclusive Ifs](refactorings/chain-exclusive-ifs.md) | ``Chain Exclusive Ifs in `Order.Total` `` |
 | [Collapse Else-If](refactorings/collapse-else-if.md) | ``Collapse Else-If in `Order.Total` `` |
 | [Consolidate Duplicate Conditional Fragments](refactorings/consolidate-duplicate-conditional-fragments.md) | ``Consolidate Duplicate Conditional Fragments in `Order.Total` `` |
