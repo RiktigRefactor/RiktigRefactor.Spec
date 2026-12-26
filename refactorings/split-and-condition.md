@@ -11,12 +11,16 @@ The second operand then has a statement boundary before it, so a later refactori
 
 ## Generated form
 
+### Before
+
 ```python
-# Before
 if "age" in request.args and request.args.get("age", type=int) < 6:
     return 0
+```
 
-# After
+### After
+
+```python
 if "age" in request.args:
     if request.args.get("age", type=int) < 6:
         return 0
@@ -38,14 +42,18 @@ The body stays as it is: braced, or a single statement after the inner header.
 The new braces are placed as the body's own, or in the language's usual style when it has none.
 An initializer (`if (init; a && b)` in C++, `if init; a && b` in Go) stays in the outer header.
 
+#### Before
+
 ```csharp
-// Before
 if (order != null && order.Total > limit)
 {
     Review(order);
 }
+```
 
-// After
+#### After
+
+```csharp
 if (order != null)
 {
     if (order.Total > limit)
