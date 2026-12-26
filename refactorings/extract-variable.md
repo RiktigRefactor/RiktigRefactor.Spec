@@ -4,12 +4,16 @@
 
 Assign a selected expression to a new local variable, declared in a statement inserted immediately before the statement that contains the expression, and replace the selected occurrence with the variable.
 
+## Before
+
 ```python
-# Before
 def total_cost(price, qty, shipping):
     return price * qty + shipping
+```
 
-# After
+## After
+
+```python
 def total_cost(price, qty, shipping):
     subtotal = price * qty
     return subtotal + shipping
