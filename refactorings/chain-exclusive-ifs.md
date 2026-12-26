@@ -2,14 +2,18 @@
 
 Turn an `if` statement and the `if` statement right after it into one `if` / `else if` chain, when at most one of their conditions can be true.
 
+## Before
+
 ```python
-# Before
 if points == 0:
     result = "Love"
 if points == 1:
     result = "Fifteen"
+```
 
-# After
+## After
+
+```python
 if points == 0:
     result = "Love"
 elif points == 1:
@@ -33,8 +37,9 @@ The `if` keyword of the second statement becomes `else if` (`elif` in Python).
 Its condition and body, and any `else if` clauses it has, stay as they are; so do comments and blank lines between the statements.
 Nothing is re-indented, so no caller information changes, and `allowCallerInfoChanges` has nothing to allow.
 
+### Before
+
 ```csharp
-// Before
 if (points == 0)
 {
     result = "Love";
@@ -44,8 +49,11 @@ if (points == 1)
 {
     result = "Fifteen";
 }
+```
 
-// After
+### After
+
+```csharp
 if (points == 0)
 {
     result = "Love";
