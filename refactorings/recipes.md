@@ -27,6 +27,7 @@ All steps but Rename and Extract Method are [experimental](../correctness-and-re
 ## The same condition is tested again and again in nested code
 
 *Lift Conditional*, as Emily Bache uses it on the [Gilded Rose kata](https://github.com/emilybache/GildedRose-Refactoring-Kata).
+The [Gilded Rose tutorial](https://github.com/RiktigRefactor/RiktigRefactor.Tutorial.GildedRose) walks through it step by step.
 The condition moves to the top, and each case gets a simple branch of its own.
 
 **When**: tests of one value, such as the kind of an item, are mixed at several depths with other tests, and you want to know what happens for one kind.
