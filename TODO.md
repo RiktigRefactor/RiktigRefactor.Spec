@@ -17,7 +17,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 ## Document formatting
 
-- [ ] Switch code blocks with commented sections to headings and code blocks in the C# and Python repos, the only ones that remain.
+- [ ] Switch code blocks with commented sections to headings and code blocks in the C# repo, the only one that remains.
 
 ## Spec work
 
