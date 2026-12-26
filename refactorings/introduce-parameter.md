@@ -18,15 +18,21 @@ One occurrence is replaced; the others stay.
 
 ## Generated form
 
+### Before
+
 ```python
-# Before
 def total(price, count):
     return price * count * 1.25
 
 def bill(price):
     return total(price, 2)
+```
 
-# After, with `1.25` selected and the name `tax`
+### After
+
+With `1.25` selected and the name `tax`.
+
+```python
 def total(price, count, tax):
     return price * count * tax
 
