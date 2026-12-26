@@ -17,15 +17,19 @@ With `inlineAll`, the tool refuses if any reference to the function is not a cal
 
 ## Generated form
 
+### Before
+
 ```python
-# Before
 def area(width, height):
     return width * height
 
 def room(w, h):
     return area(w, h) * 2
+```
 
-# After
+### After
+
+```python
 def area(width, height):
     return width * height
 
