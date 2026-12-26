@@ -99,7 +99,7 @@ Features:
 - [ ] [`trustTypeHints`](refactorings/rename.md#type-hints) in Rename: Python; then decide for TypeScript whether `any` and assertions need it.
 - [ ] [Collapse Else-If, Expand Else-If](refactorings/collapse-else-if.md) and [Remove Empty Conditional](refactorings/remove-empty-conditional.md): C#, then C++, Java and TypeScript.
 - [ ] [Remove Unused Returned Value](refactorings/remove-unused-returned-value.md): C#, C++ and TypeScript.
-- [ ] [Introduce Parameter](refactorings/introduce-parameter.md): Python, then C#, C++, Java and TypeScript.
+- [ ] [Introduce Parameter](refactorings/introduce-parameter.md): C#, C++, Java and TypeScript.
 - [ ] [Add Returned Value](refactorings/remove-unused-returned-value.md#add-returned-value), in every language, if someone needs it.
 - [ ] Python: module-qualified names in commit subjects.
 - [ ] Opt-in [telemetry](testing-releases-and-telemetry.md#telemetry).
