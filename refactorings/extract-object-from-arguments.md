@@ -19,12 +19,16 @@ The new parameter takes the position of the first grouped parameter.
 
 ### C #
 
+#### Before
+
 ```csharp
-// Before
 decimal Quote(string sku, decimal price, int qty = 1) => price * qty;
 var q = Quote(Sku(), Price(), Qty());
+```
 
-// After
+#### After
+
+```csharp
 public record QuoteLine(decimal Price, int Qty = 1);
 decimal Quote(string sku, QuoteLine line) => line.Price * line.Qty;
 var q = Quote(Sku(), new QuoteLine(Price(), Qty()));
