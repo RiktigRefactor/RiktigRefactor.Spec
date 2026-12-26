@@ -324,7 +324,7 @@ In TypeScript it is also needed: a `void` function can return a value at run tim
 The new function's return type is the enclosing function's declared one, never one inferred from the returned expressions.
 A Java method that returns `Object` and has `return 1;` and `return 2.0;` can return the `Integer` 1, which a new function that returned `double` would turn into 1.0.
 For a C# or TypeScript `async` function it is the type its `return` statements take: the result type, and in TypeScript also a promise of it.
-The new function itself is never `async` or a generator.
+The new function itself is never a generator, and never `async` unless [the selection awaits](#a-selection-that-awaits).
 
 No variable is copied back, because nothing in the function runs after the call.
 
@@ -388,6 +388,26 @@ The closure check above is the one that a Python implementation is most likely t
 
 Rust and Go refuse every `return` that leaves the selection: no argument has been made for them yet (drop order and `defer` with named results).
 
+## A selection that awaits
+
+(C# only, so far.)
+
+The new function is `async` and returns a `Task` or `Task<T>` of what it would return otherwise, and the call is awaited: `var order = await LoadOrder(id);`, or `return await LoadOrder(id);` for [a selection that returns](#a-selection-that-returns).
+Accepted in an `async` function that returns `void`, `Task` or `ValueTask`, or is an async iterator.
+
+An awaited async function does three things that the selection did not, so refuse (`contains-await`) where one of them can be seen:
+
+- *It goes on where its caller awaits it.*
+  When every `await` in the selection has `ConfigureAwait(false)`, the call gets it too, and when none has, it does not.
+  Refuse a mix, since where the code goes on then depends on which `await` had to wait, and an awaited object other than a task, a `ValueTask`, `Task.Yield()`, or an `IAsyncEnumerable` or `IAsyncDisposable`.
+- *It catches every exception, and throws it again at the `await`.*
+  The `finally` clauses of the selection, and of what it calls, run before an exception filter of a `try` around it, instead of after it: refuse a filter there.
+- *It puts back the values that flow with the execution* when it returns: `AsyncLocal`, the current culture, `Activity.Current`, logging scopes.
+  Refuse a change of one in the selection, or in code of the workspace that it calls, unless a `using` in the selection ends it, or no code of the function runs after the selection.
+  A library method that changes one is a [limitation](../limitations.md#values-that-flow-with-the-execution).
+
+Also refuse a selection in an instance member of a struct, since an async method works on a copy of `this`.
+
 ## Preconditions (refuse otherwise)
 
 - TypeScript: the selected statements do not start with a string literal. It can be a directive such as `"use strict"`, or become one of the new function (with or without `return`).
@@ -395,7 +415,7 @@ Rust and Go refuse every `return` that leaves the selection: no argument has bee
 - No non-local control flow leaves the selection: `return`, `break`, `continue`, `goto`, `yield`, labels.
   (Future refactorings will help users eliminate these first.)
   The one exception is `return` in the function's tail, under the rules of [A selection that returns](#a-selection-that-returns).
-- No `await` in the selection.
+- No `await` in the selection, except in C#; see [A selection that awaits](#a-selection-that-awaits).
 - The type of the expression and every parameter can be written out explicitly (no anonymous types in C#, etc.).
 - Wrapping does not change the type, conversion, or overload resolution of the expression (target typing: `null`, `default`, lambdas, `new()`, collection expressions, implicit conversions).
 - Evaluation order and evaluation count of every subexpression are unchanged.

@@ -67,6 +67,13 @@ Types are never proof that a value is not `null` or `undefined` where a page ask
 The tool assumes that a local variable is not written by another thread unless a closure or a reference makes that possible, and that the program has no data races on the state a refactoring touches.
 Moving code does not add or remove synchronization; a program that depends on an unsynchronized race can behave differently.
 
+## Values that flow with the execution
+
+A C# `async` method puts the values of every `AsyncLocal` back when it returns, and with them the current culture and the current `Activity`.
+Extract Method and Extract IIFE of [a selection that awaits](refactorings/extract-iife.md#a-selection-that-awaits) refuse a change of such a value that they find in the code of the workspace.
+A library method can change one too, and nothing but its documentation says so.
+Code after the extracted call then sees the old value.
+
 ## Rename: symbols only
 
 Rename updates symbols and their references.
