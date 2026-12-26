@@ -9,13 +9,17 @@ Turn an `if` whose body is only another `if` into one `if` whose condition is th
 
 ## Generated form
 
+### Before
+
 ```python
-# Before
 if count := len(items):
     if count > 2 if strict else count > 1:
         return count
+```
 
-# After
+### After
+
+```python
 if (count := len(items)) and (count > 2 if strict else count > 1):
     return count
 ```
@@ -34,8 +38,9 @@ C-like languages wrap a lower-precedence operand, such as `a || b`, a conditiona
 The outer body may have braces or not; its braces go away, and the inner body stays as it is: braced, or a single statement after the joined header.
 An initializer of the outer `if` (C++, Go) stays in the joined header.
 
+#### Before
+
 ```csharp
-// Before
 if (order != null)
 {
     if (order.IsLate || order.Total > limit)
@@ -43,8 +48,11 @@ if (order != null)
         Review(order);
     }
 }
+```
 
-// After
+#### After
+
+```csharp
 if (order != null && (order.IsLate || order.Total > limit))
 {
     Review(order);
