@@ -36,13 +36,7 @@ A refactoring answers every entry of the [hazard catalogue](behavior-change-haza
 
 ## Experimental refactorings
 
-A refactoring is **experimental** in a language until it has earned its ✅ there:
-
-1. Its page has a safety argument with its assumptions.
-1. Its preconditions are allow-lists.
-1. The language repo's `docs/hazards.md` answers every hazard for it.
-1. Each of its tests asserts on the code being refactored, so the test fails if the refactoring changes that code's behavior (see [test-case-format.md](test-case-format.md#assertions)).
-1. An adversarial pass by a different model than the one that wrote it finds no behavior change.
+A refactoring is **experimental** in a language until it has earned its ✅ there, by the steps in [hardening.md](hardening.md).
 
 An experimental refactoring runs only when the caller opts in, and the README does not show it as available.
 The opt-in is the option `experimental` (optional, default `false`), which every refactoring takes, though its page does not list it:

@@ -24,10 +24,7 @@ Models systematically review the spec for edge cases and correctness, section by
 
 ## Adversarial review
 
-Before a refactoring earns its ✅ in a language, a different model than the one that wrote it tries to break it: it writes small programs, applies the refactoring, and compares the output before and after.
-It gets the spec page, the hazard catalogue and the built tool, and not the tests or the author's reasoning.
-Every behavior change becomes a test case, its hazard is re-checked for every refactoring, and the pass is repeated until it finds nothing.
-The result of each pass, including what held, is recorded in the language repo's `docs/hazards.md`.
+See [step 5 of hardening](hardening.md#5-adversarial-pass).
 
 ## CI
 
