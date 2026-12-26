@@ -177,6 +177,7 @@ It reports:
   It skips the check under the same conditions.
 - **Workspace**: whether the workspace was found and loads, and what the tool loaded it with:
   the SDK for C#, the interpreter and its version for Python, `compile_commands.json` for C++, and the build or project file for the other languages (see [request-and-result-protocol.md](request-and-result-protocol.md#request)).
+  For Python, it also says which [version of Python](correctness-and-refusal-principles.md#one-version-at-a-time) a change is checked against and what names it, or the refusal.
   When a file the language needs is missing, it says so and names the refusal code a refactoring would get.
 - **Refactorings**: each refactoring the tool supports, marked [experimental](correctness-and-refusal-principles.md#experimental-refactorings) where it needs `--experimental`.
 - **Git**: whether `git` is on the path and the workspace is in a git repository, which `--commit` needs (see [Committing](commit-message-generation.md#committing)).
@@ -257,7 +258,7 @@ A call of `rename` has these arguments:
 - `location` requires `file` and `selectionPattern`; `start` and `end` may be left out.
   A further location, such as `keep`, requires `selectionPattern` too.
 - A `file` is relative to the `workspaceRoot` that results give, so one from a result can be passed back; an absolute path works too.
-- `options` holds the refactoring's own options and the ones that every refactoring takes, such as [`experimental`](correctness-and-refusal-principles.md#experimental-refactorings).
+- `options` holds the refactoring's own options and the ones that every refactoring takes, such as [`experimental`](correctness-and-refusal-principles.md#experimental-refactorings), and in Python [`python`](correctness-and-refusal-principles.md#one-version-at-a-time).
   It may be left out, and the schema requires it only when the refactoring has a required option.
 - The schema never requires `experimental`, so that a call without it gets the refusal that explains it.
   A missing required option does not fit the schema, so it is reported before that.

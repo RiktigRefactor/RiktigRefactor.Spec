@@ -8,8 +8,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 - [ ] Standalone, from [issue 55](https://github.com/RiktigRefactor/RiktigRefactor.Spec/issues/55) and the unmerged branch `standalone`.
   Whether to keep npm as a second way to install is answered: [npm is the standard way](library-cli-mcp-and-editor-interfaces.md#installing).
   Still open:
-  - Python: run the analysis on the project's own Python (recommended), or on an embedded one that asks the project's Python, as the [principles](correctness-and-refusal-principles.md#standalone) say now.
-  - Python: when `PATH` is the only sign of the project's Python, refuse (recommended) or warn.
   - C#: an executable with `BuildHost` folders beside it (recommended), or one file that unpacks itself; and whether to use ReadyToRun (about twice the download, renames twice as fast).
   - TypeScript: Node SEA (recommended) or bun.
   - Linux: the oldest glibc (C++ needs 2.34 now), and whether Alpine (musl) is needed.

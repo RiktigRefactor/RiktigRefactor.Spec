@@ -278,8 +278,8 @@ Each tool runs without anything else installed, apart from what installs it, and
 Where possible it ships as a standalone executable; otherwise it brings its own runtime along.
 It may call the repo's own build tool to learn about the code.
 The C# tool loads a solution with the MSBuild of the .NET SDK that the repo uses, which `MSBuildLocator` finds.
-The Python tool runs on a Python of its own, and asks the project's own Python for what depends on its version, such as its grammar, scopes and builtins.
-When it cannot find the project's Python, it refuses where the version matters.
+The Python tool starts with any Python that it finds, and then runs itself with [the version that the change is checked against](#one-version-at-a-time), since the grammar, scopes and builtins depend on it.
+When it cannot find that Python, it refuses.
 
 ## Opening a workspace may run its build
 
@@ -339,6 +339,19 @@ An import is not a declaration, except in Python, where it binds a name in the m
 Whitespace and comments are preserved exactly outside the edited region and as faithfully as possible inside it.
 A refactoring never refuses because a comment or documentation (a doc comment or a docstring) would be lost: it succeeds, drops it, and reports the warning `comment-lost`.
 Any other case where trivia cannot be preserved (e.g. comments inside a selection that moves into a generated lambda header) is reported as a warning on the result, and listed in each language repo.
+
+## One version at a time
+
+The Python tool checks a change against one version of Python, and does not ensure that it is valid on others that the project targets.
+Its documentation says so near the start.
+
+- The caller names the version with the option `python` (`--python 3.8`), or the project saves it as a setting of the tool.
+- Otherwise, a project that allows exactly one minor version, as `requires-python = "==3.8.*"` does, names it.
+- Anything else is refused: a range, no declaration, or one that cannot be read.
+  The refusal says what the project declares, and gives the option and the setting to add.
+- The version that happens to be installed, or to be first on `PATH`, never decides.
+
+For the other languages, this is [open](TODO.md#spec-work).
 
 ## Language versions
 

@@ -227,6 +227,11 @@ The change is still behavior-preserving, and the build says where the problem is
 The Python tool supports Python 3.5 and later when installed with npm, and Python 3.7 and later when installed from PyPI.
 For now, the other tools target only the latest stable version of their language; support for older versions is planned, see [correctness-and-refusal-principles.md](correctness-and-refusal-principles.md#language-versions).
 
+## Several versions at once
+
+The Python tool checks a change against [one version of Python](correctness-and-refusal-principles.md#one-version-at-a-time).
+If a project targets several, the change may not be valid on all of them.
+
 ## Trivia
 
 Whitespace and comments inside the edited region cannot always be preserved (see [Trivia](correctness-and-refusal-principles.md#trivia)).
