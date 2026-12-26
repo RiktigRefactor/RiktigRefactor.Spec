@@ -8,16 +8,14 @@ For a problem that takes several refactorings, see the [recipes](recipes.md).
 ## Why use the tool
 
 A refactoring changes how code is written, and not what it does.
-Done by hand, it needs tests to show that nothing broke.
-The tool needs none: it proves the change safe, or refuses.
-So it also works on the code that needs it most, which has no tests.
-Only an experimental refactoring still needs a review and tests, as it has not earned that trust yet.
+Done by hand, refactoring needs tests to catch mistakes, but tests are usually incomplete and expectations for refactoring correctness are very high.
+The tool needs no tests: it proves the change safe, or refuses.
+So it also works on the code that needs it most: code which has no tests.
 
-- Use the tool for every change that one of these refactorings covers, also when the edit looks easy.
-- Refactor for a reason: to make the next change easy, to make code testable, or to understand it.
-  Do not improve code that nobody has to read or change.
+- Use the tool for every change that one of these refactorings covers, even when the edit looks easy.
+- Refactor for a reason, for example to make the next change easy, to make code testable, to record your understanding, to reduce duplication, or to let one team own code.
 - Refactor first, then change behavior, in separate commits.
-  A reviewer can then skip the first and read the second.
+  A reviewer can then skip or skim the first and read the second more easily.
 - Take small steps.
   Several refactorings in a row, each committed, are easier to follow and to undo than one big change.
 - When the user asked only for a fix or a feature, make only the refactorings that it needs, and say which.
