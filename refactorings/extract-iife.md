@@ -248,7 +248,7 @@ The tool proves that a C++ path does not fall through, and refuses when it canno
 
 ### Not the tail
 
-(Python only, so far.)
+(Python and C#, so far.)
 
 `return f(...)` ends the function from anywhere, so a selection in a branch, a loop, a `try` or a `with` is accepted too, also with code after it, when:
 
@@ -260,6 +260,11 @@ The tool proves that a C++ path does not fall through, and refuses when it canno
 - The function is not an async generator, where the call is no `return`.
 
 A path that does fall through is accepted where the selection is last in a branch of an `if` or `match` that ends the function's body, by the rule for the tail.
+
+In C#, the compiler already decides whether the end of the selection can be reached.
+Where a function takes a bare call, a `return;` follows it, unless the selection is the tail or last in such a branch: `Send(order); return;`.
+So the selection cannot be a statement without braces there, which has room for one statement.
+A `using` declaration is accepted in a selection that returns, since its block ends with the function.
 
 ```python
 # Before
