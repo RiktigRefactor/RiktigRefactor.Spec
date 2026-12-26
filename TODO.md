@@ -187,7 +187,6 @@ Measured 2026-12-24.
 
 ## Releases
 
-- [ ] Publish `riktig-cpp` and `riktig-java` on npm for the first time, as [Installing](library-cli-mcp-and-editor-interfaces.md#installing) says: the packages are ready, and the steps are under "Publishing to npm" in each repo's CONTRIBUTING.md.
 - [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; publish Java to Maven Central.
 - [ ] Release automation as [the spec describes](testing-releases-and-telemetry.md#releases): an AI drafts the release and its notes, and a person approves it.
 
@@ -213,6 +212,7 @@ Measured 2026-12-24.
 
 ## Process and tooling
 
+- [ ] Check the languages table of the org profile (`.github/profile/README.md`) against the commands and `--experimental` markers of each tool's current main, in the profile repo's generation.
 - [ ] Skills to write: the test-case format, with `RIKTIG_WRITE_EXPECTED=1` and what `./tidy-code` deletes; cloud .NET setup without `mise`; `cpp-libtooling`; `maven-projects`; `node-projects`; `spec-authoring`, with a link check; `cloud-session-pr`; testing code that calls git; adding a CLI flag to many refactorings; adopting the conventions in a new repo.
 - [ ] TypeScript: delete the temporary branches `diagnose-update-check` and `probe-links`, which a cloud session could not (HTTP 403).
 - [ ] Put the link-check command, and how to read CI logs without signing in, in the AGENTS.md files.
