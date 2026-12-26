@@ -123,6 +123,9 @@ With `additionalOccurrences` too, the request is a [mistake](library-cli-mcp-and
 A **match** is an expression with the same syntax tree as the selection, in which every name can refer to what it refers to in the selection.
 
 - Formatting, comments, needless parentheses and other spellings of the same literal value (`16` and `0x10`) make no difference.
+  Neither does a written `this.`, or the name of a type or namespace before a member, where the language lets it be left out and the member is the same.
+- An expression that a reader could take for a match and that is none, because a name in it refers to something else or the operands of a commutative operator are the other way around, stays as it is.
+  The result warns about it with its location, so that nobody believes that it was changed too.
 - An expression in which some name certainly refers to something else, such as a local of a nested function that hides an outer one, is not a match, and stays as it is.
   When the tool can't tell, it is a match, and one that can't be replaced.
 - Text that is no expression, such as a comment or the text of a string, is not a match.

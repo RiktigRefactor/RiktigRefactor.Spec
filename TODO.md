@@ -69,8 +69,10 @@ Writing files, requests and the MCP server:
 From the decisions:
 
 - [ ] C++: Extract IIFE and Extract Method return [a variable declared in the selection and used after it](refactorings/extract-iife.md#a-variable-declared-in-the-selection-and-used-after-it), when there is one and its type is trivially copyable.
-- [ ] [`additionalOccurrences`](request-and-result-protocol.md#several-locations), with its [flags](library-cli-mcp-and-editor-interfaces.md#several-locations) and [labeled markers](test-case-format.md#labeled-markers): TypeScript and C++ for Extract Constant and Extract Variable; C# for Extract Variable, and for occurrences in other files in Extract Constant.
-- [ ] [`allOccurrences`](request-and-result-protocol.md#all-occurrences), with `--all`, `replacedOccurrences` and refusals that name every obstacle: Extract Variable, Extract Constant, and Extract IIFE with `newName`, in C#, C++, Java and TypeScript.
+- [ ] [`additionalOccurrences`](request-and-result-protocol.md#several-locations), with its [flags](library-cli-mcp-and-editor-interfaces.md#several-locations) and [labeled markers](test-case-format.md#labeled-markers): TypeScript and C++ for Extract Constant and Extract Variable; C# for occurrences in other files in Extract Constant.
+- [ ] [`allOccurrences`](request-and-result-protocol.md#all-occurrences), with `--all`, `replacedOccurrences` and refusals that name every obstacle: Extract Variable, Extract Constant, and Extract IIFE with `newName`, in C++, Java and TypeScript; and Extract Constant and Extract IIFE in C#.
+- [ ] With [`allOccurrences`](request-and-result-protocol.md#what-is-a-match), cover an expression that means the same though it is written with `this.` or the name of a type, or without: Python, where `self.` is always written, for a module's name before a function, TypeScript, C++ and Java.
+  Also say in the result, with its place, which expression looks the same to a reader but is not included, as C# does with the warning `similar-expression-left`: Python, and the others with `allOccurrences`.
 - [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks: C#, TypeScript and Python, which use `-main.N`.
   Switch right after a version bump, because `-ci.9` sorts before `-main.8` of the same version.
 - [ ] Check that C#, TypeScript and C++ treat [a workspace that is only a part of a project](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request) as a mistake in the request.
