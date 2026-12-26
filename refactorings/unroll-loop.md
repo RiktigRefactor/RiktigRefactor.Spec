@@ -31,11 +31,15 @@ Each copy binds the loop variable the way the loop did, then runs the body uncha
     So an assignment of that value (`i = 3;`, not the last iteration's 2) follows the last copy.
 - Where each iteration has its own variable (C# `foreach`, Java's enhanced `for`, a C++ range-based `for`, TypeScript `for (const x of ...)` and `for (let ...)`, Go 1.22 and later, Rust), each copy is a block that declares a fresh variable, so a closure created in one copy captures that copy's variable:
 
-```csharp
-// Before
-foreach (var player in new[] { 1, 2 }) { Score(player); }
+**Before**:
 
-// After
+```csharp
+foreach (var player in new[] { 1, 2 }) { Score(player); }
+```
+
+**After**:
+
+```csharp
 { var player = 1; Score(player); }
 { var player = 2; Score(player); }
 ```
@@ -49,16 +53,20 @@ An `else` or "completed normally" clause (Python `for ... else`) follows the las
 
 ### Python
 
+#### Before
+
 ```python
-# Before
 for player_number in range(1, 3):
     if player_number == 1:
         points = self.player1_points
     else:
         points = self.player2_points
     result += NAMES[points]
+```
 
-# After
+#### After
+
+```python
 player_number = 1
 if player_number == 1:
     points = self.player1_points
