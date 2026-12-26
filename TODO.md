@@ -30,11 +30,13 @@ G();
 vs.
 
 ### Before
+
 ```csharp
 F();
 ```
 
 ### After
+
 ```csharp
 G();
 ```
