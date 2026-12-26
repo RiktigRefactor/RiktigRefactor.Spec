@@ -19,12 +19,16 @@ In Python, which has no static types, `T` is the class that the tool proves ever
 
 ### C #
 
+#### Before
+
 ```csharp
-// Before
 public static class Pricing { public static decimal Total(Order order, int qty) => order.Price * qty; }
 var t = Pricing.Total(order, 3);
+```
 
-// After
+#### After
+
+```csharp
 public partial class Order { public decimal Total(int qty) => Price * qty; }
 var t = order.Total(3);
 ```
@@ -52,16 +56,20 @@ A `const T&` parameter gives a `const` member function, `T&` a non-`const` one.
 
 ### Python
 
+#### Before
+
 ```python
-# Before
 def total(order, qty):
     return order.price * qty
 
 class Order:
     def receipt(self):
         return total(self, 3)
+```
 
-# After
+#### After
+
+```python
 class Order:
     def receipt(self):
         return self.total(3)
