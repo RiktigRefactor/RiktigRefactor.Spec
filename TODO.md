@@ -96,7 +96,9 @@ Features:
 - [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
 - [ ] [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) and [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) in C#, C++, Java and TypeScript, and a [lone empty statement replaced](refactorings/move-statement-into-branches.md#generated-form) by Move Statement into Branches in C#.
 - [ ] [Split Variable](refactorings/split-variable.md) and [Simplify Constant Condition](refactorings/simplify-constant-condition.md) in C#, C++, Java and TypeScript, which most [recipes](refactorings/recipes.md) need.
-- [ ] [`trustTypeHints`](refactorings/rename.md#type-hints) in Rename: Python; then decide for TypeScript whether `any` and assertions need it.
+- [ ] Decide whether Rename in TypeScript needs [`trustTypeHints`](refactorings/rename.md#type-hints) for `any` and assertions.
+- [ ] Rename of a method in real Python code: type hints alone accept none of about 750 methods of nine packages, because of the shape of the classes.
+  Decide whether to accept a class inside a function, a base class from outside that is known not to have the name (`Generic[T]`, `Exception`), two base classes, and a computed `getattr` on an object that a hint says is of another class.
 - [ ] [Collapse Else-If, Expand Else-If](refactorings/collapse-else-if.md) and [Remove Empty Conditional](refactorings/remove-empty-conditional.md): C#, then C++, Java and TypeScript.
 - [ ] [Remove Unused Returned Value](refactorings/remove-unused-returned-value.md): C#, C++ and TypeScript.
 - [ ] [Introduce Parameter](refactorings/introduce-parameter.md): C#, C++, Java and TypeScript.
