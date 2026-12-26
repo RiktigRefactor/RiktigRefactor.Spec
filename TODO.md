@@ -109,7 +109,7 @@ Features:
 - [ ] Decide whether Rename in TypeScript needs [`trustTypeHints`](refactorings/rename.md#type-hints) for `any` and assertions.
 - [ ] Rename of a method in real Python code: decide what to accept next.
   Measured with known base classes, several base classes and classes in functions accepted: of 749 methods of nine packages, 3 without options, 13 with `trustTypeHints` and `allowOpenClass`, and 102 with `allowDynamicAccess` too; of the 99 methods of an application (asciinema 2.4), 0, 0 and 36.
-  So reflection anywhere in the program refuses first: 89 of the 102, and all 36, need `allowDynamicAccess`, in asciinema for `import pty` alone.
+  So reflection anywhere in the program refuses first: 89 of the 102, and all 36, need `allowDynamicAccess`; in asciinema, `import pty` is the first reason for 32.
   With every option, this refuses the rest (methods refused, and how many would be accepted if only that reason were gone):
 
   | Reason | Packages | Application |
@@ -122,7 +122,7 @@ Features:
   | `__slots__`, `__getattr__` and other hooks | 31 (7) | 0 |
   | The name is defined twice, as with `@overload` or a setter | 21 (0) | 0 |
   | A private name (`__name`) | 1 (0) | 11 (11) |
-  | Other | 33 (12) | 2 (0) |
+  | Other | 32 (12) | 2 (0) |
 
 - [ ] [Collapse Else-If, Expand Else-If](refactorings/collapse-else-if.md) and [Remove Empty Conditional](refactorings/remove-empty-conditional.md): C#, then C++, Java and TypeScript.
 - [ ] [Remove Unused Returned Value](refactorings/remove-unused-returned-value.md): C#, C++ and TypeScript.
