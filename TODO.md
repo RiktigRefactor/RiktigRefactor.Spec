@@ -15,10 +15,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
   - Linux: the oldest glibc (C++ needs 2.34 now), and whether Alpine (musl) is needed.
 - [ ] Brand images: from `brand/` of the `.github` repo, upload `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews.
 
-## Document formatting
-
-- [ ] Switch code blocks with commented sections to headings and code blocks in the C# repo, the only one that remains.
-
 ## Spec work
 
 - [ ] Commit subject templates for the refactorings without a page, such as Remove Unused Import / Using and Introduce Guard Clause.
