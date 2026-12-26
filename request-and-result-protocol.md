@@ -209,6 +209,8 @@ Input: JSON Lines, one request per line.
 The workspace is loaded once.
 
 **Snapshot semantics only.** Every location refers to the original files, including one given only by `selectionPattern`.
+So does every name in `options` that names something that exists, such as `parameters` of Reorder Parameters or `target` of Move Static Member: it means what has that name in the original files, even when another action renames it or gives the name to something else.
+A tool that cannot follow such a name through the other actions reports a conflict.
 The tool maps each location through the edits of other actions.
 There is no sequential mode.
 
@@ -248,6 +250,7 @@ Failures report which actions interact (see `conflictsWith` below).
 - `results` has one entry per request, in input order.
   Each holds the request's 1-based `line` in the input, its `refactoring`, and the protocol [result](#result) for that action, without `workspaceRoot` and `commit`.
   A successful action's `edits` are its share of the combined edits.
+  Where the shares of two actions insert text at the same place, only the combined `edits` tell the order.
 - `commit` is the one [commit message](commit-message-generation.md#body-and-trailers) for the combined edits, with one `Refactor:` trailer for each action that is applied.
   It is left out when `status` is `refused`.
 - In a refused atomic batch, the actions that would have succeeded still report `success` and their edits, so a client can see which actions caused the refusal.
