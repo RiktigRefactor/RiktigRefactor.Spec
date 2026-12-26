@@ -38,12 +38,16 @@ Interpolated strings (f-strings, template literals, `$"..."`) are not literals: 
 
 ### Python
 
+#### Before
+
 ```python
-# Before
 def running_score(points):
     return {0: "Love", 1: "Fifteen", 2: "Thirty", 3: "Forty"}[points]
+```
 
-# After
+#### After
+
+```python
 POINT_NAMES = {0: "Love", 1: "Fifteen", 2: "Thirty", 3: "Forty"}
 
 
