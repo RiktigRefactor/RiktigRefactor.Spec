@@ -73,7 +73,6 @@ From the decisions:
 
 Shared rules, to audit in every refactoring:
 
-- [ ] The prefix `! r` for results that [warn that something may break](commit-message-generation.md#results-that-warn-that-something-may-break): C++, once it has commit messages.
 - [ ] Write `(?:...)` with three dots in help and messages, since `…` comes out as `?` where the output is not UTF-8: C#, TypeScript, C++.
 - [ ] Refuse a conflict that a page predicts with a code of the language's own, not `internal-verification-failed`: C++.
 - [ ] Refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`: C++.
@@ -82,8 +81,6 @@ Shared rules, to audit in every refactoring:
 Features:
 
 - [ ] Batch mode, and with it the MCP `batch` tool, in every language but Python.
-- [ ] The [commit message](commit-message-generation.md), with `--commit-message`, in C++, and always in the results of its MCP server.
-- [ ] `--commit` in C++; not urgent.
 - [ ] `verify-commit` everywhere; batch commits.
 - [ ] Move Static Member: [`widenAccessibility`](refactorings/move-static-member.md#widening-accessibility) and [`createTarget`](refactorings/move-static-member.md#creating-the-target) in C++, Java and TypeScript (issues [C++ #5](https://github.com/RiktigRefactor/RiktigRefactor.CPP/issues/5), [Java #3](https://github.com/RiktigRefactor/RiktigRefactor.Java/issues/3) and [TypeScript #3](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript/issues/3)).
 - [ ] Reorder Parameters in C++, Java and TypeScript.
