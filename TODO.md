@@ -67,7 +67,7 @@ From the decisions:
 - [ ] C++: Extract IIFE and Extract Method return [a variable declared in the selection and used after it](refactorings/extract-iife.md#a-variable-declared-in-the-selection-and-used-after-it), when there is one and its type is trivially copyable.
 - [ ] [`additionalOccurrences`](request-and-result-protocol.md#several-locations), with its [flags](library-cli-mcp-and-editor-interfaces.md#several-locations) and [labeled markers](test-case-format.md#labeled-markers): TypeScript and C++ for Extract Constant and Extract Variable; C# for Extract Variable, and for occurrences in other files in Extract Constant.
 - [ ] [`allOccurrences`](request-and-result-protocol.md#all-occurrences), with `--all`, `replacedOccurrences` and refusals that name every obstacle: Extract Variable, Extract Constant, and Extract IIFE with `newName`, in C#, C++, Java and TypeScript.
-- [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks: C#, TypeScript, C++ and Python, which use `-main.N`, and Java, which uses `-preview.N`.
+- [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks: C#, TypeScript and Python, which use `-main.N`.
   Switch right after a version bump, because `-ci.9` sorts before `-main.8` of the same version.
 - [ ] Check that C#, TypeScript and C++ treat [a workspace that is only a part of a project](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request) as a mistake in the request.
 
@@ -177,7 +177,7 @@ Measured 2026-12-24.
 
 ## Releases
 
-- [ ] Publish `riktig-cpp` and `riktig-java` on npm, as [Installing](library-cli-mcp-and-editor-interfaces.md#installing) says.
+- [ ] Publish `riktig-cpp` and `riktig-java` on npm for the first time, as [Installing](library-cli-mcp-and-editor-interfaces.md#installing) says: the packages are ready, and the steps are under "Publishing to npm" in each repo's CONTRIBUTING.md.
 - [ ] Publishing: reserve the `RiktigRefactor.*` prefix on NuGet; publish Java to Maven Central.
 - [ ] Release automation as [the spec describes](testing-releases-and-telemetry.md#releases): an AI drafts the release and its notes, and a person approves it.
 
