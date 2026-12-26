@@ -125,10 +125,13 @@ The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-captur
 - The expression is [accepted](#the-expression), and so are [the names in it](#the-names-in-it).
 - Taking its value first does not change how often its truth is tested, as for [Extract Variable](extract-variable.md) (Python: `if a and b:` with `a and b` selected).
 - `newName` is a [new name](../correctness-and-refusal-principles.md#new-names) in the function and in what is nested in it.
-- The function has no [role](../correctness-and-refusal-principles.md#members-with-a-role), is not decorated, and takes no `*args` or `**kwargs`, which would take the new argument.
+- The function takes no `*args` or `**kwargs`, which would take the new argument, and is not decorated.
+  Python: with `useDefaultValue`, `@staticmethod` and `@classmethod` are fine.
 - Without `useDefaultValue`:
+  - the function has no [role](../correctness-and-refusal-principles.md#members-with-a-role); with a default value, whoever calls it because of its name still can, so a constructor may get one;
   - every call can be found, as for [Replace Parameter with Value](replace-parameter-with-value.md#preconditions-refuse-otherwise): no method that is called through an object, and no function used as a value;
   - every call binds exactly: no unpacking, and no argument missing or too many;
+  - no text that may call the function, such as a doctest;
   - the source text of the call is not observed.
 
   The refusal suggests `useDefaultValue` when the expression is a literal.
