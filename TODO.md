@@ -91,9 +91,7 @@ Features:
 - [ ] [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) and [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) in C#, C++, Java and TypeScript, and a [lone empty statement replaced](refactorings/move-statement-into-branches.md#generated-form) by Move Statement into Branches in C#.
 - [ ] [Split Variable](refactorings/split-variable.md) and [Simplify Constant Condition](refactorings/simplify-constant-condition.md) in C#, C++, Java and TypeScript, which most [recipes](refactorings/recipes.md) need.
 - [ ] [`trustTypeHints`](refactorings/rename.md#type-hints) in Rename: Python; then decide for TypeScript whether `any` and assertions need it.
-- [ ] [Collapse Else-If, Expand Else-If](refactorings/collapse-else-if.md) and [Remove Empty Conditional](refactorings/remove-empty-conditional.md): Python, then C#, C++, Java and TypeScript.
-- [ ] Simplify Constant Condition for [a condition that is constant in part](refactorings/simplify-constant-condition.md#a-condition-that-is-constant-in-part): Python; the other languages with the refactoring itself.
-- [ ] [`allowUnprovenBoolean`](refactorings/introduce-empty-conditional.md#plain-booleans) in Python.
+- [ ] [Collapse Else-If, Expand Else-If](refactorings/collapse-else-if.md) and [Remove Empty Conditional](refactorings/remove-empty-conditional.md): C#, then C++, Java and TypeScript.
 - [ ] [Remove Unused Returned Value](refactorings/remove-unused-returned-value.md): Python, then C#, C++ and TypeScript.
 - [ ] [Introduce Parameter](refactorings/introduce-parameter.md): Python, then C#, C++, Java and TypeScript.
 - [ ] [Add Returned Value](refactorings/remove-unused-returned-value.md#add-returned-value), in every language, if someone needs it.

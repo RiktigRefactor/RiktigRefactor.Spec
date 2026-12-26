@@ -84,7 +84,8 @@ The hazards that need a check are [H-2](../behavior-change-hazards.md#h-2-choice
 
   Code in other branches does not run in between, and neither does a loop around the outer `if`, which tests the variable again in each pass.
 - With `allowUnprovenBoolean`, for an attribute `name.flag`: nothing between the outer test and the repeat, as above, assigns or deletes an attribute named `flag` of any object, or the variable `name`.
-  Where the code in between may run other code (it has anything but local variables, literals, `is`, `not`, `and`, `or` and `pass`), no code of the workspace assigns an attribute `flag`, except `self.flag = ...` in an `__init__` that cannot run in between: the selection is not in an `__init__`, and nothing in the workspace calls `__init__` by name but `super().__init__(...)` in another one.
+  Where the code in between may run other code (it has anything but local variables, literals, `is`, `not`, `and`, `or` and `pass`; a sign before a variable and the truth of a variable count too), no code of the workspace assigns an attribute `flag`, except `self.flag = ...` in an `__init__` that cannot run in between: the selection is not in an `__init__`, and nothing in the workspace calls `__init__` by name but `super().__init__(...)` in another one.
+  No code may declare `global flag` then either, since the object may be a module.
   Assignments by spelling (`setattr`, `__dict__`) and by code outside the workspace are part of what the option assumes away.
 - The variable is one that [Chain Exclusive Ifs](chain-exclusive-ifs.md#the-variable) accepts, apart from the assignments that this page allows.
 - The selection gives a boolean, or only its truth is used: it is the condition of an `if`, a loop, an assertion or a conditional expression, or an operand of a logical operator whose own truth is all that is used.
