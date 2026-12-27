@@ -5,6 +5,18 @@ Until then it is [experimental](correctness-and-refusal-principles.md#experiment
 Each language earns its own ✅, by the steps below.
 "The author" is the model that wrote the refactoring in that language.
 
+## Before building: 10 real places
+
+Before anyone builds a new refactoring, or a large extension of one, the author does its job by hand in 10 places of real code.
+
+1. Take the 10 places from real projects, large and messy ones too, and choose them at random and not because they look easy.
+1. Make each change by hand, and write down every decision it took: what had to be found out, and where the answer was.
+1. Say which of these decisions the tool will make and which it leaves to the user, and in how many of the 10 the tool would then have done the job.
+
+If the tool would leave the hard part to the user, design that part first, or don't build the refactoring.
+
+- Recorded in: the pull request that adds the refactoring, and the reason for its scope on the refactoring's [page](refactorings/README.md).
+
 ## Steps
 
 ### 1. Write the safety argument

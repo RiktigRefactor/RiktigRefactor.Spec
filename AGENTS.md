@@ -10,6 +10,7 @@ Don't bother touching line endings and BOMs.
 ## Evidence first
 
 A proposal that changes what users see comes with numbers from real projects, such as how many of them it would refuse.
+Before you build a new refactoring, or a large extension of one, do its job by hand in [10 real places](hardening.md#before-building-10-real-places).
 Before claiming that something is ready, check it against the written checklist in [hardening.md](hardening.md).
 
 ## Skills
