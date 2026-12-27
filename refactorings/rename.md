@@ -148,6 +148,10 @@ A name that the compiler or the runtime acts on is refused even with the option 
 - Annotation elements: renaming `value()` breaks the `@A(5)` shorthand, so it is refused.
 - Names the runtime looks up by convention are refused: `main`, serialization members (`serialVersionUID`, `writeObject`, `readObject`, `readResolve`, `writeReplace`), enum `values`/`valueOf`.
 - Labels live in their own namespace.
+- Reading names: a library or reflection can read the name of a class or member only when it gets hold of the class.
+  So the tool refuses with `name-may-be-read` when an annotation that is kept until run time, a supertype outside the workspace, or an argument gives such code the class, an object of it, or a class whose members have its type.
+  Annotations and types of the JDK that are known to read no names are on an allow-list.
+  `allowAnnotationAccess` and `allowLibraryAccess` accept one kind each, and `allowDynamicAccess` both, with a warning.
 
 ### TypeScript
 

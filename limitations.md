@@ -34,6 +34,7 @@ Binding at run time that is part of the language is not reflection, and is not e
 
 Names that a framework or library expects are not accounted for: a function or member that it finds by its name, by a naming convention, or through an annotation or attribute, such as `upgrade` in an Alembic migration, a field that Jackson maps, or the fields that Mockito injects.
 The same goes for any other rule of a framework, such as JUnit running only test methods that are not static, or a mocking library replacing a module by its path: every framework has its own rules, and a tool can't know them all, so no refactoring refuses because of one.
+The exception is Rename in Java, which knows no framework either, but refuses when any code outside the workspace may read the name; see [its page](refactorings/rename.md#java).
 The names that the language, its runtime and its standard library look up still are (see [Members with a role](correctness-and-refusal-principles.md#members-with-a-role)), and so are the names that packaging metadata of the workspace gives.
 
 Reflection that lists members (Python `dir`, `inspect.getmembers`, `vars(obj)`; .NET `GetMembers`, `GetFields`; Java `getDeclaredFields`) sees members that moved or have another name.
