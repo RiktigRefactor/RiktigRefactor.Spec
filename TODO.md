@@ -107,6 +107,10 @@ Features:
 - [ ] [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) and [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) in C#, C++, Java and TypeScript, and a [lone empty statement replaced](refactorings/move-statement-into-branches.md#generated-form) by Move Statement into Branches in C#.
 - [ ] [Split Variable](refactorings/split-variable.md) and [Simplify Constant Condition](refactorings/simplify-constant-condition.md) in C++, Java and TypeScript, which most [recipes](refactorings/recipes.md) need.
 - [ ] Decide whether Rename in TypeScript needs [`trustTypeHints`](refactorings/rename.md#type-hints) for `any` and assertions.
+  This comes before anything else about types in TypeScript, since it decides how well Rename works in messy code.
+- [ ] Write out an inferred type, where the compiler already knows it: a missing annotation in TypeScript, and `var` to the type and back in C# and Java.
+  Adding a type annotation as in Python brings little in TypeScript: annotations are gone after compiling, a wrong one is a compile error, and editors already infer them.
+  Check what can still change: decorator metadata (`emitDecoratorMetadata`), imports that are no longer only types, and conversions in C# when the type is not exactly the inferred one.
 - [ ] Rename of a method in real Python code: decide what to accept next.
   Of 749 methods of nine packages, none is accepted, also with `trustTypeHints` and `allowOpenClass`, and 102 with `allowDynamicAccess` too; of the 99 methods of an application (asciinema 2.4), 8 without options, 32 with the two and 36 with all three.
   In the packages, reflection anywhere in the program refuses all 102.
