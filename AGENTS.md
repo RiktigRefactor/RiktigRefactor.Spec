@@ -7,6 +7,11 @@ Don't bother touching line endings and BOMs.
 - Surgical changes. Touch only what you must. Clean up only your own mess.
 - Goal-driven execution. Define success criteria. Loop until verified.
 
+## Evidence first
+
+A proposal that changes what users see comes with numbers from real projects, such as how many of them it would refuse.
+Before claiming that something is ready, check it against the written checklist in [hardening.md](hardening.md).
+
 ## Skills
 
 Follow these skills:
