@@ -78,6 +78,24 @@ Code after the extracted call then sees the old value.
 An awaited function also captures the current synchronization context.
 With one that is not `SynchronizationContext.Current` while it runs its callbacks, unlike those of the known frameworks, the code after the call can go on in the context though the selection had left it.
 
+## Code after an extracted `await` can run one callback later
+
+Extract Method and Extract IIFE of [a selection that awaits](refactorings/extract-iife.md#a-selection-that-awaits) add one more `await` in C#: that of the new function.
+With some synchronization contexts, the code after the call is then queued once more, when the new function completes, instead of running on in the callback that resumed the selection.
+A callback that was already waiting in the queue, such as an input event or another `await`, then runs before that code instead of after it.
+
+This happens when all of these hold:
+
+- the selection really suspends;
+- its `await`s have no `ConfigureAwait(false)`;
+- the context gives each callback a new copy of itself, as that of WPF does by default, so the captured context is not the same object as the current one.
+  A custom `TaskScheduler` that never runs a task inline does the same.
+
+The context of Windows Forms is one object, and a program without a context is not affected.
+
+The code still runs in the same context, and its results are the same, unless the program depends on the order of queued callbacks.
+The tool neither refuses nor warns, because nothing in the code at hand shows which context will be current.
+
 ## Rename: symbols only
 
 Rename updates symbols and their references.

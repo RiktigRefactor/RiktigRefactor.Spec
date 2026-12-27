@@ -400,6 +400,7 @@ An awaited async function does three things that the selection did not, so refus
 - *It goes on where its caller awaits it.*
   When every `await` in the selection has `ConfigureAwait(false)`, the call gets it too, and when none has, it does not.
   Refuse a mix, since where the code goes on then depends on which `await` had to wait, and an awaited object other than a task, a `ValueTask`, `Task.Yield()`, or an `IAsyncEnumerable` or `IAsyncDisposable`.
+  With some contexts, the code after the call [can run one callback later](../limitations.md#code-after-an-extracted-await-can-run-one-callback-later), which is a limitation.
 - *It catches every exception, and throws it again at the `await`.*
   The `finally` clauses of the selection, and of what it calls, run before an exception filter of a `try` around it, instead of after it: refuse a filter there.
 - *It puts back the values that flow with the execution* when it returns: `AsyncLocal`, the current culture, `Activity.Current`, logging scopes.
