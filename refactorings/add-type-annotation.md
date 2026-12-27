@@ -13,6 +13,8 @@ The tool proves that adding it does not change what the program does.
   On the name of a function, that is the type of the returned value.
 - `types` (optional, instead of `type`): several types of one function, by the names of the parameters, with `return` for the returned value.
 - `typeImports` (optional): import statements that the types need, such as `from shop import Order`.
+- `allowDynamicAccess` (optional, default `false`): accept a function that code which reads annotations could reach only by a name that it computes, by `eval`, or through a frame.
+  This gives up a guarantee, so the change is not marked as proven.
 
 Without a type, on the name of a function, the tool adds `-> None` when that is certain from the code: nothing is ever returned but `None`, the function is no generator, and its body does more than raise or `pass`.
 It never guesses another type.
@@ -61,6 +63,7 @@ That can be seen in four ways, and each must be ruled out.
 1. *The annotation is read.*
    `typing.get_type_hints`, `inspect.signature`, `singledispatch`, a decorator, or a framework may choose what to do by it.
    Either nothing in the workspace can read annotations, or the function is only called, so that nobody has it to read them from.
+   Code that reads annotations and code that gets objects by computed names may be together in one workspace without meeting; that is refused all the same, and only `allowDynamicAccess` accepts it.
 1. *The variable means something else.*
    An annotated variable in the body of a class is a field to `@dataclass`, `NamedTuple`, `Enum` helpers, attrs, pydantic and others.
    There is no list of such frameworks: only a class for which the plain `type` is certainly the only one to see the body is accepted.
