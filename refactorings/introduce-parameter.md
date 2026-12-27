@@ -43,6 +43,9 @@ def bill(price):
 - The parameter comes last, and so does its argument, so it is evaluated after the others.
 - The argument is positional, or named (`tax=1.25`) in a call that has named arguments.
 - Python: when the function has parameters with default values or keyword-only ones, the new one is keyword-only, and every call passes it by name: `def total(price, count=1, *, tax)`.
+- C#: when the function has optional parameters or `params`, the new one comes before the first of them, and its argument after those for the parameters that every call passes: `Total(price, 2, isNew)` becomes `Total(price, 2, 1.25, isNew)`.
+  Its argument is then not the last one evaluated in such a call, so only a stable expression is accepted there.
+  A [default value](#a-default-value) comes after the other optional parameters, and is refused for a function with `params`.
 - An expression that reads the function's own parameters is written with the call's arguments in their place: with `price * count` selected, the call `total(cost, 2)` becomes `total(cost, 2, cost * 2)`.
 - **The exact inverse.**
   When the selection is the whole value of an assignment to `newName` that is the first statement of the body, as Replace Parameter with Value leaves it (`tax = 1.25`), the assignment goes away, and the parameter takes the place of the local.
@@ -93,6 +96,8 @@ One can stand anywhere in the function: in a branch, a loop, or a nested functio
   No import is added.
 - A **local variable** of the function, or a variable of a function around it: refused, since the callers do not have it.
 - A name that a class would change (Python `__private`): refused.
+- C#: a **member of the function's object**: the call must be on `this`, too.
+  A parameter of a struct type, and the object of a function of a struct, are refused, since the caller would use another copy.
 
 ## Safety argument
 
@@ -125,6 +130,8 @@ The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-captur
 - The expression is [accepted](#the-expression), and so are [the names in it](#the-names-in-it).
 - Taking its value first does not change how often its truth is tested, as for [Extract Variable](extract-variable.md) (Python: `if a and b:` with `a and b` selected).
 - `newName` is a [new name](../correctness-and-refusal-principles.md#new-names) in the function and in what is nested in it.
+- C#: the expression is not in a lambda, which would capture the parameter and so be a new delegate for each call.
+- C#: for an expression that is not a constant, nothing that the call does before the body can matter: the function's type has no static constructor that the call may start, the object of the call cannot be null if the expression runs code, and neither place is in `checked` or `unchecked`.
 - The function takes no `*args` or `**kwargs`, which would take the new argument, and is not decorated.
   Python: with `useDefaultValue`, `@staticmethod` and `@classmethod` are fine.
 - Without `useDefaultValue`:
