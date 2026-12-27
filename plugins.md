@@ -1,9 +1,7 @@
 # Plugins
 
-An idea that is not designed yet.
-
-Riktig shouldn't know about frameworks and tools, but they can provide plugins that fill the gap.
-A plugin can do two things.
+Riktig doesn't know about frameworks and tools, but they can provide plugins that fill the gap.
+A plugin can do two things: refuse more or propagate a change further.
 
 ## Refuse more
 
