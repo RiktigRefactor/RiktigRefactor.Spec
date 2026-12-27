@@ -104,7 +104,7 @@ Features:
 - [ ] Reorder Parameters in C++, Java and TypeScript.
 - [ ] Perhaps an option for Extract Variable with `allOccurrences` that trusts calls of other libraries [not to change the value in the middle](refactorings/extract-variable.md#all-occurrences), with a warning, if the refusals turn out to hurt in real use.
 - [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
-- [ ] [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) and [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) in C#, C++, Java and TypeScript, and a [lone empty statement replaced](refactorings/move-statement-into-branches.md#generated-form) by Move Statement into Branches in C#.
+- [ ] [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) and [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) in C++, Java and TypeScript, and a [lone empty statement replaced](refactorings/move-statement-into-branches.md#generated-form) by Move Statement into Branches in C#.
 - [ ] [Split Variable](refactorings/split-variable.md) and [Simplify Constant Condition](refactorings/simplify-constant-condition.md) in C++, Java and TypeScript, which most [recipes](refactorings/recipes.md) need.
 - [ ] Decide whether Rename in TypeScript needs [`trustTypeHints`](refactorings/rename.md#type-hints) for `any` and assertions.
   This comes before anything else about types in TypeScript, since it decides how well Rename works in messy code.

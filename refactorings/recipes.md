@@ -75,7 +75,7 @@ def price(age, ticket):
 - Remove Empty Conditional needs `allowFewerEvaluations` for a condition such as `item.quality > 0`, which could raise or have an effect.
 - Introduce Guard Clause refuses unless a branch leaves.
 
-**Missing**: C#: Introduce Empty Conditional, Replace Condition with Known Value, Simplify Constant Condition, Remove Empty Conditional and Collapse Else-If; C++, Java and TypeScript: also Move Statement into Branches.
+**Missing**: C#: Remove Empty Conditional and Collapse Else-If; C++, Java and TypeScript: also Introduce Empty Conditional, Move Statement into Branches, Replace Condition with Known Value and Simplify Constant Condition.
 
 ## A row of ifs compares one field with different values
 
