@@ -72,18 +72,18 @@ Fuzzing is not a condition for the ✅, but a release has a [fuzzing threshold](
 - [ ] Together with that change, not before it, the mark becomes ✅ in the language repo's README and in the [org profile](https://github.com/RiktigRefactor/.github/blob/main/profile/README.md).
 - [ ] The to-do lists no longer have this work.
 
-## After each surprise
+## Safeguarding after each surprise
 
-A surprise is a behavior change that a pass or a user finds, a CI failure that a check on the author's machine could have shown, or a claim in the docs that turns out to be wrong.
-Fixing it removes one bug; this step removes what let it through.
-Take about 20 minutes, right after the fix:
+A surprise is a behavior change that a hardening pass or a user finds, or a nightly/weekly build failure that a check quick build_and_test could have shown, or a claim in the docs that turns out to be wrong.
+While fixing it removes one bug, this step removes what let it through or made it easy to create in the first place.
+Take about 10 minutes, right after the fix:
 
 1. Ask what let it happen, and what let it go unnoticed.
 1. Choose one change that makes the whole kind less likely, and that fits in the time: a check, a generator, a rule in a brief, or a step here.
 1. Make it, or put it in the to-do list with who does it if it takes longer.
 1. Say in the commit which surprise it is for.
 
-Several surprises with one cause need one change.
+Do this for each surprise. If a similar surprise arises in the future, repeat the process.
 
 ## When a behavior change turns up later
 
