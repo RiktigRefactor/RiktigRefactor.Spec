@@ -36,7 +36,7 @@ The table is in the [README](../README.md#performance).
 | `projects[].countPaths` | Where to count source lines, relative to the checkout; the default is the whole checkout. |
 | `projects[].countExclude` | A regular expression for file names that do not count, such as test files that the workspace does not build. |
 | `projects[].workspace` | The `--workspace` argument. |
-| `projects[].rename` | The symbol: `file`, `line`, `column`, `newName` and a `description`, and `options` for further command-line options, such as `["--allow-dynamic-access"]`. |
+| `projects[].rename` | The symbol: `file`, `line`, `column`, `newName` and a `description`. |
 
 Lines are non-blank lines of files with one of the language's extensions, comments included, and the count is recorded as it is.
 `.git`, `node_modules`, `bin`, `obj`, `build`, `dist` and virtual environments are skipped.
