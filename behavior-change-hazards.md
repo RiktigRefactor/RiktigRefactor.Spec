@@ -52,6 +52,7 @@ This is the language's own name lookup, not reflection, so it is refused or prov
 
 A string that a library resolves to a declaration: `getattr(x, "name")`, `mock.patch("module.name")`, `nameof`-like attributes.
 A string literal that spells an affected name in a form the language's common libraries resolve is refused (see [Dynamic access by name](correctness-and-refusal-principles.md#dynamic-access-by-name)).
+The lookup may ignore case, as C# reflection can, and the string may be the name that an object was given when it was made, as in Python's `Point = namedtuple("Point", ...)`, which `pickle` looks up.
 Names computed at run time are a [limitation](limitations.md#reflection-and-dynamic-access).
 Files that are not source can give names too, such as packaging metadata, `META-INF` entries, configuration files and code of another language that is compiled with the program (see [Files that are not source](limitations.md#files-that-are-not-source)).
 
@@ -88,6 +89,7 @@ A closure can be written without looking like one: the clauses of a C# query are
 
 A new object, function or type is created where one was shared, or the reverse: lambdas and delegates (which can be equal as long as they capture the same object), interned strings, literals, classes created in a function.
 This includes a change that only reference identity shows, where the delegates still compare equal.
+What a lambda captures can depend on the other lambdas around it: in C#, one that uses only `this` is a method of the object that holds the captured variables of the member, if there are any, so moving another lambda away changes its identity.
 The [identity of equal immutable literals](limitations.md#object-identity-of-equal-literals) is a limitation.
 
 ### H-13: Lifetime
