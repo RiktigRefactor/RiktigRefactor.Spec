@@ -111,6 +111,7 @@ Features:
 - [ ] Write out an inferred type, where the compiler already knows it: a missing annotation in TypeScript, and `var` to the type and back in C# and Java.
   Adding a type annotation as in Python brings little in TypeScript: annotations are gone after compiling, a wrong one is a compile error, and editors already infer them.
   Check what can still change: decorator metadata (`emitDecoratorMetadata`), imports that are no longer only types, and conversions in C# when the type is not exactly the inferred one.
+- [ ] Later: [decide whether Rename refuses when a class's short name is compared as text](https://github.com/RiktigRefactor/RiktigRefactor.Spec/issues/59), in C#, Java and Python.
 - [ ] Rename of a method in real Python code: decide what to accept next.
   Of 749 methods of nine packages, none is accepted, also with `trustTypeHints` and `allowOpenClass`, and 102 with `allowDynamicAccess` too; of the 99 methods of an application (asciinema 2.4), 8 without options, 32 with the two and 36 with all three.
   In the packages, reflection anywhere in the program refuses all 102.
