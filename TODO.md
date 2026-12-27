@@ -114,21 +114,7 @@ Features:
 - [ ] Rename of a method in real Python code: decide what to accept next.
   Of 749 methods of nine packages, none is accepted, also with `trustTypeHints` and `allowOpenClass`, and 102 with `allowDynamicAccess` too; of the 99 methods of an application (asciinema 2.4), 8 without options, 32 with the two and 36 with all three.
   In the packages, reflection anywhere in the program refuses all 102.
-  A prototype judged every use of reflection for each method, not only the first, also in 20 methods of pip (152,000 lines):
-
-  | Smarter check | Packages: none / hints / open class / both | asciinema | pip |
-  | --- | --- | --- | --- |
-  | 2: read the names (`getattr(x, "bump_" + part)`, `x.__dict__["a"]`) | +0 / 0 / 0 / 0 | +0 | +0 |
-  | 3: know the object (`getattr(self.table, name)`, `type(self)`) | +3 / 3 / 11 / 13, all in schedule | +0 | +0 |
-  | Both | the same | +0 | +0 |
-
-  Every other program also has uses that neither step can judge, such as `pickle.loads`, `exec`, `f.__code__`, `dir(plugin)` and `runpy`: about 950 of 1,130 uses stay in pip.
-  - How: 2 reads a string from literals, prefixes and variables that only ever get literals; 3 asks the analysis of receivers, or the type hints, for the class of the object.
-  - Where it could go wrong: in 2, the new name may match a prefix that the old one did not, and what a dictionary gives is an object that needs judging again; in 3, a subclass, a `__getattr__` that passes names on, or a wrong hint. Both need an attack.
-  - Cost: some hundred lines each, and 3 asks for a type at every use, for each method.
-
-  Recommended: build neither in general.
-  Only accept a class of the standard library that a test replaces by a subclass of it that is not of the family, and puts back (`datetime.datetime = MockDate`), which is all that 3 brings; then the decorators below.
+  A smarter reflection check is not worth building: a prototype that reads computed names (`"visit_" + kind`) and knows the class of the object accepted 13 more methods of 749, all in one project, none of asciinema and none of 20 in pip, since nearly every program also has uses that neither can judge, such as `pickle.loads`, `exec` and `f.__code__`.
   With every option, this refuses the rest (methods refused, and how many would be accepted if only that reason were gone):
 
   | Reason | Packages | Application |
