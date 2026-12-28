@@ -52,7 +52,7 @@ When the tool refuses:
 | Remove duplication | [Replace Duplicate Method with Call](replace-duplicate-method.md), [Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md), [Extract Constant](extract-constant.md) |
 | Simplify a signature | [Extract Object from Arguments](extract-object-from-arguments.md), [Replace Parameter with Value](replace-parameter-with-value.md), [Reorder Parameters](reorder-parameters.md), [Remove Unused Returned Value](remove-unused-returned-value.md) |
 | Let callers choose what a function has fixed | [Introduce Parameter](introduce-parameter.md) |
-| Say what type something has | [Add Type Annotation](add-type-annotation.md) |
+| Say what type something has | [Add Type Annotation](add-type-annotation.md), [Change Type Annotation](change-type-annotation.md) |
 | Untangle conditions | [Split And-Condition](split-and-condition.md), [Join Nested Ifs](join-nested-ifs.md), [Chain Exclusive Ifs](chain-exclusive-ifs.md), [Return from Each Branch](return-from-each-branch.md), [Collapse Else-If](collapse-else-if.md), [Remove Empty Conditional](remove-empty-conditional.md) |
 | Specialize code for one case, then simplify it | [Inline Function](inline-function.md), [Unroll Loop](unroll-loop.md), [Simplify Constant Condition](simplify-constant-condition.md) |
 | Give each case of a nested tangle its own branch | [Lift the condition](recipes.md#the-same-condition-is-tested-again-and-again-in-nested-code) |
@@ -142,6 +142,12 @@ When the tool refuses:
 - **When**: a type checker or a reader has to guess what a function takes and returns (Python).
 - **Why**: the checker finds more, and other refactorings can [trust the types](../correctness-and-refusal-principles.md).
 - **Not when**: you don't know the type; the tool does not check that it is right, so run a type checker afterwards.
+
+### [Change Type Annotation](change-type-annotation.md)
+
+- **When**: a type says too little, such as `Any`, `dict`, or a base class where only one subclass is possible (Python).
+- **Why**: the checker finds more, and no step in between is without a type.
+- **Not when**: the type is wrong because the code is; correct the code first.
 
 ### [Remove Unused Returned Value](remove-unused-returned-value.md)
 
