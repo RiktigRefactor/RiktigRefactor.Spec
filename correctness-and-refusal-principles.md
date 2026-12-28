@@ -125,6 +125,12 @@ The option `trustTypeHints` (optional, default `false`) accepts hints as if they
 Its name does not start with `allow`, because it adds a source of facts instead of lifting a check, but a result that relies on it is treated [the same way](commit-message-generation.md#results-that-rely-on-an-allow-option).
 Only [Rename](refactorings/rename.md#type-hints) has it now.
 
+The option assumes that the workspace passes a type checker, such as mypy for Python, with no errors, including on the code that uses the renamed member.
+An error that is suppressed, as with `# type: ignore`, still counts as an error, and code that the type checker skips, such as the body of a function without annotations in mypy's default mode, has not passed.
+The tool does not run the type checker or check that one was run.
+Where the type checker would report an error, the result can change behavior, and that is a limitation of the option, not a bug.
+The tool still refuses such code where it notices the problem.
+
 What may be believed:
 
 - The declared type of a parameter, a variable, a field or attribute, and a returned value: the object is of that class or of a subclass, or it is one of the members of the union.
@@ -133,7 +139,7 @@ What may be believed:
 - A type test, such as `isinstance`, where it is certain that the variable is not assigned between the test and the use.
 
 From these, a tool may infer only by steps that a reader would make without looking anything else up: an assignment, a call of a function with a declared result, a new object, an attribute of an object that is known, an item of a collection whose item type is declared.
-It need not run a type checker, and it may infer less than one does.
+It does not run a type checker, and it may infer less than one does.
 
 What is never believed:
 
