@@ -13,8 +13,6 @@ The tool proves that adding it does not change what the program does.
   On the name of a function, that is the type of the returned value.
 - `types` (optional, instead of `type`): several types of one function, by the names of the parameters, with `return` for the returned value.
 - `typeImports` (optional): import statements that the types need, such as `from shop import Order`.
-- `allowDynamicAccess` (optional, default `false`): accept a function that code which reads annotations could reach only by a name that it computes, by `eval`, or through a frame.
-  This gives up a guarantee, so the change is not marked as proven.
 
 Without a type, on the name of a function, the tool adds `-> None` when that is certain from the code: nothing is ever returned but `None`, the function is no generator, and its body does more than raise or `pass`.
 It never guesses another type.
@@ -62,8 +60,8 @@ That can be seen in four ways, and each must be ruled out.
    Annotations of variables and attributes in the body of a function are never evaluated.
 1. *The annotation is read.*
    `typing.get_type_hints`, `inspect.signature`, `singledispatch`, a decorator, or a framework may choose what to do by it.
-   Either nothing in the workspace can read annotations, or the function is only called, so that nobody has it to read them from.
-   Code that reads annotations and code that gets objects by computed names may be together in one workspace without meeting; that is refused all the same, and only `allowDynamicAccess` accepts it.
+   Either nothing in the workspace can read annotations, or the function is visibly only called, so that nobody has it to read them from.
+   Code that gets the function by a name that it computes, by `eval`, or through a frame is not looked for (see the assumptions).
 1. *The variable means something else.*
    An annotated variable in the body of a class is a field to `@dataclass`, `NamedTuple`, `Enum` helpers, attrs, pydantic and others.
    There is no list of such frameworks: only a class for which the plain `type` is certainly the only one to see the body is accepted.
@@ -71,7 +69,12 @@ That can be seen in four ways, and each must be ruled out.
    A type is made only of names of the module and built-ins, so no variable of a function around it becomes shared.
    An import that never runs binds nothing, so its names must be new in the file.
 
-*Assumptions:* code outside the workspace that reads annotations, such as a documentation generator or a web framework that is given the module, is a [limitation](../limitations.md#reflection-and-dynamic-access).
+*Assumptions:* these are [limitations](../limitations.md#reflection-and-dynamic-access):
+
+- Code outside the workspace that reads annotations, such as a documentation generator or a web framework that is given the module.
+- Code that finds the function by a name that it computes, by `eval`, or through a frame, and reads its annotations, such as `inspect.signature(getattr(order, name))`.
+  Many workspaces have code that reads annotations and code that computes names, mostly in tests, and the two rarely meet.
+- Code that lists the names of a module, and so sees the `__annotations__` that its first annotated variable adds.
 
 The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-capture-hiding-and-overloads) (what the names mean), [H-15](../behavior-change-hazards.md#h-15-failure) (evaluating the type fails) and [H-18](../behavior-change-hazards.md#h-18-attributes-and-markers-tied-to-a-declaration) (who reads it).
 

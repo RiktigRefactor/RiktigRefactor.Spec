@@ -17,6 +17,7 @@ We do not consider this a behavior change.
 Code we cannot see statically is not accounted for: reflection, `eval`/`exec`, `getattr`/`setattr` with computed strings, serialization by member name, external callers of public APIs, and generated code.
 Where the tool can detect a likely dynamic access to an affected symbol (e.g. a string literal equal to the old name passed to a reflection API, or `getattr` in Python), it refuses (see [Dynamic access by name](correctness-and-refusal-principles.md#dynamic-access-by-name)).
 It cannot detect all such cases.
+[Add Type Annotation](refactorings/add-type-annotation.md#safety-argument) does not look for them: code that finds a function that way and reads its annotations sees the new ones.
 This includes code outside the workspace's source that assigns the locals of a running function, such as a debugger, or an installed package that writes through Python's `f_locals`.
 
 Reflection also observes names as text, and a rename changes that text.
