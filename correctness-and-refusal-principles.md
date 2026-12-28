@@ -114,6 +114,7 @@ Line numbers, and the column of `std::source_location`, are not covered: see [li
 Code can use a declaration by spelling its name at run time, such as Python's `getattr` and `eval` (see [H-6](behavior-change-hazards.md#h-6-names-in-strings)).
 A refactoring refuses when the tool detects such code that may use an affected name.
 Only [Rename](refactorings/rename.md) has the option `allowDynamicAccess` (optional, default `false`), and finer ones: with them it proceeds and reports a warning at each such use.
+The exception is [Add Type Annotation](refactorings/add-type-annotation.md#safety-argument), which changes no name, and does not look for such code.
 
 ## Trusted type hints
 
