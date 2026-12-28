@@ -69,8 +69,9 @@ From the decisions:
 - [ ] [`allOccurrences`](request-and-result-protocol.md#all-occurrences), with `--all`, `replacedOccurrences` and refusals that name every obstacle: Extract Variable, Extract Constant, and Extract IIFE with `newName`, in C++, Java and TypeScript; and Extract Constant and Extract IIFE in C#.
 - [ ] With [`allOccurrences`](request-and-result-protocol.md#what-is-a-match), cover an expression that means the same though it is written with `this.` or the name of a type, or without: Python, where `self.` is always written, for a module's name before a function, TypeScript, C++ and Java.
   Also say in the result, with its place, which expression looks the same to a reader but is not included, as C# does with the warning `similar-expression-left`: Python, and the others with `allOccurrences`.
-- [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks: C#, TypeScript and Python, which use `-main.N`.
+- [ ] Prereleases as `-ci.N` in the npm packages, tags and update checks: C# and TypeScript, which use `-main.N`.
   Switch right after a version bump, because `-ci.9` sorts before `-main.8` of the same version.
+- [ ] Refuse to publish a version that is not above the latest release, and raise the version in `main` after a release, as Python's `scripts/release_version.py` does: TypeScript, whose `publish.yml` never commits the version.
 - [ ] Check that C#, TypeScript and C++ treat [a workspace that is only a part of a project](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request) as a mistake in the request.
 
 Shared rules, to audit in every refactoring:
