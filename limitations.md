@@ -18,7 +18,7 @@ Code we cannot see statically is not accounted for: reflection, `eval`/`exec`, `
 Where the tool can detect a likely dynamic access to an affected symbol (e.g. a string literal equal to the old name passed to a reflection API, or `getattr` in Python), it refuses (see [Dynamic access by name](correctness-and-refusal-principles.md#dynamic-access-by-name)).
 It cannot detect all such cases.
 This includes code outside the workspace's source that assigns the locals of a running function, such as a debugger, or an installed package that writes through Python's `f_locals`.
-[Add Type Annotation](refactorings/add-type-annotation.md#safety-argument) does not look for dynamic access: code that finds a function by a computed name and reads its annotations sees the new ones.
+[Add Type Annotation](refactorings/add-type-annotation.md#safety-argument) and [Change Type Annotation](refactorings/change-type-annotation.md#safety-argument) do not look for dynamic access: code that finds a function by a computed name and reads its annotations sees the new ones.
 
 Reflection also observes names as text, and a rename changes that text.
 The tool does not detect these cases:

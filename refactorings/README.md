@@ -11,6 +11,7 @@ The CLI command has the name in the table, and the MCP tool has the same name wi
 | --- | --- | --- |
 | [Add Type Annotation](add-type-annotation.md) | `add-type-annotation` | cursor |
 | [Chain Exclusive Ifs](chain-exclusive-ifs.md) | `chain-exclusive-ifs` | cursor |
+| [Change Type Annotation](change-type-annotation.md) | `change-type-annotation` | cursor |
 | [Collapse Else-If](collapse-else-if.md) | `collapse-else-if` | cursor |
 | [Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md) | `consolidate-duplicate-conditional-fragments` | cursor |
 | [Convert Static Method to Instance Method](convert-to-instance-method.md) | `convert-to-instance-method` | cursor |

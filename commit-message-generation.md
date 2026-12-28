@@ -26,6 +26,7 @@ Each tool chooses whether to include the namespace or package.
 | [Rename](refactorings/rename.md) | ``Rename `Order.Totl` -> `Order.Total` `` |
 | [Add Type Annotation](refactorings/add-type-annotation.md) | ``Add Type Annotations to `Order.Total` `` |
 | [Chain Exclusive Ifs](refactorings/chain-exclusive-ifs.md) | ``Chain Exclusive Ifs in `Order.Total` `` |
+| [Change Type Annotation](refactorings/change-type-annotation.md) | ``Change Type Annotations of `Order.Total` `` |
 | [Collapse Else-If](refactorings/collapse-else-if.md) | ``Collapse Else-If in `Order.Total` `` |
 | [Consolidate Duplicate Conditional Fragments](refactorings/consolidate-duplicate-conditional-fragments.md) | ``Consolidate Duplicate Conditional Fragments in `Order.Total` `` |
 | [Expand Else-If](refactorings/collapse-else-if.md#expand-else-if) | ``Expand Else-If in `Order.Total` `` |
