@@ -37,7 +37,7 @@ Names that a framework or library expects are not accounted for: a function or m
 The same goes for any other rule of a framework, such as JUnit running only test methods that are not static, or a mocking library replacing a module by its path: every framework has its own rules, and a tool can't know them all, so no refactoring refuses because of one.
 The names that the language, its runtime and its standard library look up still are (see [Members with a role](correctness-and-refusal-principles.md#members-with-a-role)), and so are the names that packaging metadata of the workspace gives.
 
-Reflection that lists members (Python `dir`, `inspect.getmembers`, `vars(obj)`; .NET `GetMembers`, `GetFields`; Java `getDeclaredFields`) sees members that moved or have another name.
+Reflection that lists members (Python `dir`, `inspect.getmembers`, `vars(obj)`; .NET `GetMembers`, `GetFields`; Java `getDeclaredFields`, `getDeclaredMethods`) sees members that moved or have another name.
 It also sees members that a refactoring adds, such as the function Extract Method creates or the constant Extract Constant creates: a listing of a module or type (`vars(module)`, `globals()`, `dir`, `help`, `pydoc`, `module.__dict__`, `GetMethods`) has one more entry, also when another process lists it.
 The tool does not account for it.
 A name is protected only where code spells it (see [H-5](behavior-change-hazards.md#h-5-binding-at-run-time) and [H-6](behavior-change-hazards.md#h-6-names-in-strings)); reaching a module or type as a value is not by itself a reason to refuse.
@@ -117,6 +117,11 @@ Code that depends on the exact text, such as tests that compare error messages, 
 
 Moving a member (Move Static Member, Convert Static Method to Instance Method) changes the type or module that reflection reports for it: C# `DeclaringType`, Java `getDeclaringClass()`, Python `__module__` and `__qualname__`, and stack traces.
 Python's `pickle` stores functions and classes by module and qualified name, so pickles written before the move may no longer load.
+
+In Java, a member that moves leaves the annotations of its old class, of the classes around it and of its package, and comes under those of the new ones.
+Code that reads such an annotation and lists the members of the class, or a framework that applies it to them, then treats the member differently, and no refactoring refuses because of it.
+What the compiler does with `@SuppressWarnings` and `@Deprecated` on the old class is accounted for in the moved code: a warning that they suppressed there is suppressed on the member.
+But a use of the member no longer gets the deprecation warning that a `@Deprecated` old class gave it.
 
 ## Extracted definitions: the qualified name changes
 
