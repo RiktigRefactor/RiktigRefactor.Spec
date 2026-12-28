@@ -73,7 +73,7 @@ That can be seen in four ways, and each must be ruled out.
 
 - Code outside the workspace that reads annotations, such as a documentation generator or a web framework that is given the module.
 - Code that finds the function by a name that it computes, by `eval`, or through a frame, and reads its annotations, such as `inspect.signature(getattr(order, name))`.
-  Many workspaces have code that reads annotations and code that computes names, mostly in tests, and the two rarely meet.
+  Both kinds of code can be in one workspace without meeting, and refusing for that refused all of 30 places in the source of riktig-py.
 - Code that lists the names of a module, and so sees the `__annotations__` that its first annotated variable adds.
 
 The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-capture-hiding-and-overloads) (what the names mean), [H-15](../behavior-change-hazards.md#h-15-failure) (evaluating the type fails) and [H-18](../behavior-change-hazards.md#h-18-attributes-and-markers-tied-to-a-declaration) (who reads it).
