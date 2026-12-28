@@ -59,7 +59,7 @@ After each pass:
 1. Every behavior change becomes a test case, and is refused or done differently.
 1. Its hazard is [re-checked for every refactoring](behavior-change-hazards.md#how-to-use-it).
 1. It is tried in every other language that has the refactoring, starting with those that have the ✅; what breaks there is fixed or put in that repo's to-do list.
-1. Its cause gets a [process change](#after-each-surprise).
+1. Its cause gets a [process change](#safeguarding-after-each-surprise).
 1. All attacks, also those that found nothing, go into the language's corpus, which runs every night.
 1. The result, including what held, is recorded.
 1. The pass is repeated until one is clean.
@@ -102,4 +102,4 @@ Do this for each surprise. If a similar surprise arises in the future, repeat th
 A ✅ refactoring that turns out to change behavior keeps its ✅ if the bug is fixed right away and a new adversarial pass is clean.
 Otherwise it loses the ✅ until both are done.
 
-The fix follows the list in [step 5](#5-adversarial-pass): a test case, the hazard re-checked for every refactoring, the other languages tried, a [process change](#after-each-surprise), and a record of the pass.
+The fix follows the list in [step 5](#5-adversarial-pass): a test case, the hazard re-checked for every refactoring, the other languages tried, a [process change](#safeguarding-after-each-surprise), and a record of the pass.
