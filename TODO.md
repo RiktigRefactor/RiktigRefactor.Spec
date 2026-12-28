@@ -188,7 +188,6 @@ TypeScript:
 
 ## Testing infrastructure
 
-- [ ] C#: run the *Mutations* workflow weekly, once it passes.
 - [ ] Check that CI is green on `main` in every language repo.
 - [ ] Attack corpora that run every night, as in C#, Java and Python: TypeScript, C++ and Python 2; and new random programs every night, also in C#.
 - [ ] Fuzzing: the nightly run covers riktig-py over the Python corpus, and local runs cover C#, Python, TypeScript and Java.
