@@ -108,8 +108,8 @@ Features:
   First change about 10 comments after or inside code by hand, which the evidence so far leaves out, and count C# `///` comments.
 - [ ] Answer hazard [H-21](behavior-change-hazards.md#h-21-comments-that-something-reads) for the existing refactorings in each `docs/hazards.md`: they can drop or move a comment that the language reads, with only `comment-lost`.
 - [ ] [Change Type Annotation](refactorings/change-type-annotation.md) in Python.
-  First do its job by hand in [10 real places](hardening.md#before-building-10-real-places) of other projects: so far there are only places in the source of riktig-py.
-  There, Add Type Annotation gave the type back in 11 of 14 places where a type was too wide, and in 28 of 40 random ones with `Any`, after the old type was removed.
+  [The trial](refactorings/change-type-annotation.md#trial-before-building) accepted 2 of 10 real places, where 3 were asked for, so it is not built yet.
+  Decided to build it anyway, after making riktig-py's check of changed globals more precise.
 - [ ] Perhaps an option for Extract Variable with `allOccurrences` that trusts calls of other libraries [not to change the value in the middle](refactorings/extract-variable.md#all-occurrences), with a warning, if the refusals turn out to hurt in real use.
 - [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
 - [ ] [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) and [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) in C++, Java and TypeScript, and a [lone empty statement replaced](refactorings/move-statement-into-branches.md#generated-form) by Move Statement into Branches in C#.

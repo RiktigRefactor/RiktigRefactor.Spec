@@ -82,3 +82,37 @@ It can be refused, since an old type may be one that the tool does not write, su
 - A variable in the body of a dataclass and of a plain class (refused, but for the plain class).
 - A method given to `singledispatchmethod`, and a function whose annotations the workspace reads (refused).
 - Several types of one function, where one parameter has no type yet (refused).
+
+## Trial before building
+
+The [10 real places](../hardening.md#before-building-10-real-places) were tried on 2026-12-28, by removing the old type and giving Add Type Annotation of riktig-py the new and the old one.
+**Not built yet: the tool would do the job in 2 of the 10.**
+
+- *Sampling*: one annotation with `Any` or a bare generic type, chosen at random with a fixed seed, in the own source of each of 10 projects that were chosen beforehand.
+- *Rule*: a place counts when the tool accepts both types in the project as it stands.
+  One that first needs an import or a class written by hand does not count, nor does a project that the tool cannot load.
+- *Threshold*: 3 of 10.
+  The session that did the trial chose the threshold and the rule; hardening.md has neither.
+  It wrote down the rule only after the first run, and left it unchanged for the second.
+
+The second run was after riktig-py learned which names are certainly bound above a `def`, that the type in `typing.cast` is no name to set, and that the marks of pytest itself read no annotations.
+It also learned to refuse where code may change the globals of any module.
+
+| Project | Old and new type | First run | Second run |
+| --- | --- | --- | --- |
+| ApprovalTests.Python | `Iterable[Sequence[Any]]`, `Iterable[Sequence[object]]` | old type refused: `annotation-may-fail` | both refused: `annotation-may-fail` |
+| humanize | `Any`, `dt.datetime \| dt.timedelta \| float \| None` | yes | yes |
+| mypy | `type`, `type[FakeInfo]` | `annotations-may-be-read` | the same |
+| pendulum | `t.Any`, `t.Unpack[...]` of a new `TypedDict` | no: needs the class first | the same |
+| asciinema | `Generator[List[Any], None, None]`, `"Generator[List[float \| str], None, None]"` | yes | yes |
+| pip | `Any`, `Criterion[Requirement, Candidate]` | not loaded: `unsupported-encoding` | the same |
+| rich | `Any`, `object` | `annotations-may-be-read` | the same |
+| black | `Any`, `dict[int, object]` | not loaded: `file-not-parseable` | the same |
+| sqlfluff | `Any`, `object` | `annotations-may-be-read` | the same |
+| scrapy | `Any`, which is right; `object` was tried | `annotations-may-be-read` | the same |
+
+- The caller made every decision about the types; the answers were in the body, the callers, or a base class.
+- Without the new refusal for changed globals, ApprovalTests.Python would be accepted too, which makes 3 of 10.
+  What it found there, `lambda o: o.__dict__` given to `json.dumps`, changes nothing.
+  It was not made more precise for this place after the result was known.
+- In wider samples, giving the same type back was accepted in 18 and then 19 of 56 random places of eight of these projects, and in 24 of 38 lines of RiktigRefactor.Python2 in both runs.
