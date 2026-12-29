@@ -105,7 +105,7 @@ Remove Comment deletes what the comment leaves behind:
    It decodes each version from its bytes, as the compiler does.
    They are equal, so whatever the edit does to the text, the code is the same.
    This also covers a new text that ends the comment early or hides the code after it.
-   In C# it is not enough for [a comment that contains a directive](#c), which another configuration reads.
+   In C# it is not enough for [a comment that contains a directive](#c-rules), which another configuration reads.
 1. *The comments that the language reads do the same.*
    The old and the new comment are none of [them](#comments-that-the-language-reads).
    The others in the file are the same ones before and after, and each applies to the same code: an edit can move an encoding declaration into the first two lines or out of them, or come between `@ts-ignore` and its line.
@@ -166,7 +166,7 @@ The refusal codes are the same in every language:
 | `code-would-change` | The compiler would read other code. |
 | `would-introduce-errors` | The compiler would report other errors. |
 
-### C #
+### C# rules
 
 - The tokens are compared as text, with directives.
 - Neither the old nor the new comment is a block comment with a line that starts with `#`, if it is between `#if` and `#endif`.
