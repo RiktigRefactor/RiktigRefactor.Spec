@@ -86,7 +86,7 @@ It can be refused, since an old type may be one that the tool does not write, su
 ## Trial before building
 
 The [10 real places](../hardening.md#before-building-10-real-places) were tried on 2026-12-28, by removing the old type and giving Add Type Annotation of riktig-py the new and the old one.
-**Not built yet: the tool would do the job in 2 of the 10.**
+The tool would have done the job in 2 of the 10, and the owner decided to build it anyway, mostly for our own code.
 
 - *Sampling*: one annotation with `Any` or a bare generic type, chosen at random with a fixed seed, in the own source of each of 10 projects that were chosen beforehand.
 - *Rule*: a place counts when the tool accepts both types in the project as it stands.
@@ -116,3 +116,13 @@ It also learned to refuse where code may change the globals of any module.
   What it found there, `lambda o: o.__dict__` given to `json.dumps`, changes nothing.
   It was not made more precise for this place after the result was known.
 - In wider samples, giving the same type back was accepted in 18 and then 19 of 56 random places of eight of these projects, and in 24 of 38 lines of RiktigRefactor.Python2 in both runs.
+
+### With the finished tool
+
+Measured once, with Change Type Annotation of riktig-py itself:
+
+- It does the job in the same 2 of the 10 places.
+  ApprovalTests.Python is still refused (`old-type-not-certain`): code there can change any module, so it is not certain that `json` is the one of the standard library.
+- It accepts 20 of the 56 places, with the new type `object`, and refuses 26 with `annotations-may-be-read` and 10 with `old-type-not-certain`.
+- In RiktigRefactor.Python2 it gave 24 of the 38 lines their type arguments, and refused 11 with `annotations-may-be-read` and 3 with `old-type-not-certain`.
+  `@pytest.mark.parametrize` is still refused there, because a set with `"__globals__"` is used for more than comparing.
