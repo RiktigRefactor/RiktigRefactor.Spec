@@ -13,6 +13,7 @@ The tool proves that adding it does not change what the program does.
   On the name of a function, that is the type of the returned value.
 - `types` (optional, instead of `type`): several types of one function, by the names of the parameters, with `return` for the returned value.
 - `typeImports` (optional): import statements that the types need, such as `from shop import Order`.
+- `allowAnnotationReaders` (optional, default `false`): the caller vouches that [nothing changes what it does because of the type](#readers-that-the-caller-vouches-for), with the warning `annotation-reader-assumed` at each reader.
 
 Without a type, on the name of a function, the tool adds `-> None` when that is certain from the code: nothing is ever returned but `None`, the function is no generator, and its body does more than raise or `pass`.
 It never guesses another type.
@@ -49,6 +50,36 @@ if TYPE_CHECKING:
 An existing block of that kind gets the import instead.
 The tool never adds `from __future__ import annotations`: that changes every other annotation in the file.
 
+## Readers that the caller vouches for
+
+Much code *could* read annotations and never does, or reads them only to show them: a decorator that logs, or a library that gets an object of the class.
+The tool cannot tell, so it refuses with `annotations-may-be-read`.
+With `allowAnnotationReaders`, the caller says: nothing here changes what it does because of this type.
+The tool then goes on, with a warning at each reader that it would have refused for: the same place and the same description.
+
+```text
+warning [annotation-reader-assumed] (main.py:3:2): the decorator check may read the annotations of total, and do something else when it has them.
+```
+
+**The rule for what stays refused:** a reader that the workspace visibly gives this very function, class or module, and that exists to use its types.
+Such a reader certainly does something with the type, so there is nothing to vouch for:
+
+- `functools.singledispatch` and `singledispatchmethod`, and `register` where the workspace uses one of them.
+- `typing.get_type_hints`, `get_annotations`, `__annotations__` and `__annotate__` of this function, class or module.
+- What makes fields of the variables of a class, in the standard library: `@dataclass`, `NamedTuple` and `TypedDict`.
+
+`inspect.signature` of this very function gives a warning, since most code uses it for the names and default values of the parameters.
+So does `get_type_hints` that may get the function in a roundabout way, such as through a parameter, and a framework outside the standard library that makes fields, such as attrs or pydantic.
+
+A method of the same name on an object that the tool does not know counts as this very one.
+
+The option lifts no refusal that is not about readers, such as a type that may fail when it is evaluated.
+That includes a type that is evaluated in a class whose metaclass may give its names another meaning, as that of any class from a library may.
+Where it is not needed, it changes nothing: there is no warning.
+A refusal suggests it only where the refactoring would be accepted with it.
+Where the function is given away in one place and several things in the workspace could read annotations, the warning at that place names one of them.
+The commit message follows the rules for [results that rely on an `allow…` option](../commit-message-generation.md#results-that-rely-on-an-allow-option).
+
 ## Safety argument
 
 *What changes:* the program has an annotation that it did not have.
@@ -57,11 +88,13 @@ That can be seen in four ways, and each must be ruled out.
 1. *The annotation is evaluated.*
    Python 3.13 and older evaluate those of a function when its `def` runs, and those of a variable in a module or class when the assignment runs, unless the file has `from __future__ import annotations`.
    Then the type must be known to evaluate on [the project's Python version](../correctness-and-refusal-principles.md#language-versions) without running code of the program: made of built-in and standard types, and classes that are certainly defined before.
+   For the names in it, only what the module itself shows counts: one statement that always runs binds the name before, and nothing there, such as `del`, unbinds it (see the assumptions).
    Annotations of variables and attributes in the body of a function are never evaluated.
 1. *The annotation is read.*
    `typing.get_type_hints`, `inspect.signature`, `singledispatch`, a decorator, or a framework may choose what to do by it.
    Either nothing in the workspace can read annotations, or the function is visibly only called, so that nobody has it to read them from.
    Code that gets the function by a name that it computes, by `eval`, or through a frame is not looked for (see the assumptions).
+   With `allowAnnotationReaders`, the caller vouches for the readers instead, except for those that [certainly use the types](#readers-that-the-caller-vouches-for).
 1. *The variable means something else.*
    An annotated variable in the body of a class is a field to `@dataclass`, `NamedTuple`, `Enum` helpers, attrs, pydantic and others.
    There is no list of such frameworks: only a class for which the plain `type` is certainly the only one to see the body is accepted.
@@ -74,7 +107,11 @@ That can be seen in four ways, and each must be ruled out.
 - Code outside the workspace that reads annotations, such as a documentation generator or a web framework that is given the module.
 - Code that finds the function by a name that it computes, by `eval`, or through a frame, and reads its annotations, such as `inspect.signature(getattr(order, name))`.
   Both kinds of code can be in one workspace without meeting, and refusing for that refused all of 30 places in the source of riktig-py.
+- Code that deletes or replaces the name of a type dynamically or from another module, such as `drop.__globals__.pop("Any")` above a `def` that gets the type `Any`.
+  The `def` then fails with a `NameError`, but only where Python evaluates annotations.
+- Code that replaces a decorator that is known not to read annotations, such as a mark of pytest, by one that reads them.
 - Code that lists the names of a module, and so sees the `__annotations__` that its first annotated variable adds.
+- With `allowAnnotationReaders`, that no reader with a warning does something else because of the type.
 
 The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-capture-hiding-and-overloads) (what the names mean), [H-15](../behavior-change-hazards.md#h-15-failure) (evaluating the type fails) and [H-18](../behavior-change-hazards.md#h-18-attributes-and-markers-tied-to-a-declaration) (who reads it).
 
@@ -84,6 +121,7 @@ The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-captur
 - It has none yet.
 - The type is one expression of names, attributes, subscripts, `|`, literals and quoted types, and each name in it is known in the module.
 - What the [safety argument](#safety-argument) needs is certain.
+  `allowAnnotationReaders` lifts only that nothing may read the annotation.
 
 The refusal says which of these fails, and suggests to quote the type where only its evaluation is the problem.
 
@@ -95,6 +133,8 @@ Remove Type Annotation, which is not specified yet.
 
 - `int | None` and `list[int]` evaluated on a Python that is too old for them, a class that is defined further down, and an import that comes later (refused, and accepted when quoted or with the future import).
 - A function given to `singledispatch`'s `register`, to an unknown decorator or as an argument, with something in the workspace that reads annotations (refused).
+- With `allowAnnotationReaders`: an unknown decorator, a library that gets the function, and `inspect.signature` of it (accepted, with the warning); several readers (a warning at each); no reader (accepted, without a warning).
+- With `allowAnnotationReaders`: `singledispatch`, its `register`, and `get_type_hints` of the function (still refused); a method whose class has a metaclass that answers the names in the type (still refused where the type is evaluated).
 - A variable in the body of a dataclass, a `NamedTuple`, an `Enum`, a `Protocol`, a class with an unknown base or metaclass, and a plain class whose subclass is a dataclass (refused, but for the plain class alone).
 - A local, a `global` name, and `a = b = 1`.
 - `return` without a value, `return None`, a generator, a nested function that returns something, a function that only raises, and `async def`, with the type left out.
