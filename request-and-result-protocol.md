@@ -196,5 +196,6 @@ Only these are common to all languages:
 - `experimental-refactoring`: the refactoring needs the option `experimental` (see [Experimental refactorings](correctness-and-refusal-principles.md#experimental-refactorings)).
 - The warning `framework-may-use`: a changed name is one that a framework or test framework may look up, such as a name that pytest collects (see [Members with a role](correctness-and-refusal-principles.md#members-with-a-role)).
 - The warning `comment-lost`: a comment or documentation is dropped (see [Trivia](correctness-and-refusal-principles.md#trivia)).
+- The warning `tool-may-read-comment`: a comment that is changed or removed, or its new text, looks like one that a linter or another tool reads (see [Comments that other tools read](refactorings/change-comment.md#comments-that-other-tools-read)).
 - The warning `visible-outside-workspace`: code outside the workspace could be using a declaration that is renamed, removed, moved, or given another signature (see [Visible outside the workspace](correctness-and-refusal-principles.md#visible-outside-the-workspace)).
 - The codes of `--commit` (see [commit-message-generation.md](commit-message-generation.md#committing)): `not-a-git-repository` and `uncommitted-changes`; the warning `commit-failed` goes with them.

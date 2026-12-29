@@ -16,6 +16,7 @@ This project uses these [extension intentions](https://github.com/RefactoringCom
 | `t` | Test-only | Change automated tests without changing product code, such as adding an edge-case test. |
 | `a` | Auto | Automatic formatting, code generation, or similar tasks. |
 | `e` | Environment | Development setup and tooling changes that don't affect program behavior, such as CI, linting, and dependency-update configuration. |
+| `c` | Comment | Change only comments, not code. `. c` is for a change that a tool proved safe, as [Change Comment and Remove Comment](refactorings/change-comment.md) do. |
 
 Dependency updates use `^ r` for packages and SDKs, and `. e` for CI actions.
 

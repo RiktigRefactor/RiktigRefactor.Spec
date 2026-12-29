@@ -104,6 +104,9 @@ Features:
 - [ ] One command for the whole [Lift Conditional](refactorings/recipes.md#the-same-condition-is-tested-again-and-again-in-nested-code), for which the [Gilded Rose tutorial](https://github.com/RiktigRefactor/RiktigRefactor.Tutorial.GildedRose) needs 53 commands for three conditions.
 - [ ] Move Static Member: [`widenAccessibility`](refactorings/move-static-member.md#widening-accessibility) and [`createTarget`](refactorings/move-static-member.md#creating-the-target) in C++, Java and TypeScript (issues [C++ #5](https://github.com/RiktigRefactor/RiktigRefactor.CPP/issues/5), [Java #3](https://github.com/RiktigRefactor/RiktigRefactor.Java/issues/3) and [TypeScript #3](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript/issues/3)).
 - [ ] Reorder Parameters in C++, Java and TypeScript.
+- [ ] [Change Comment and Remove Comment](refactorings/change-comment.md), in every language.
+  First change about 10 comments after or inside code by hand, which the evidence so far leaves out, and count C# `///` comments.
+- [ ] Answer hazard [H-21](behavior-change-hazards.md#h-21-comments-that-something-reads) for the existing refactorings in each `docs/hazards.md`: they can drop or move a comment that the language reads, with only `comment-lost`.
 - [ ] [Change Type Annotation](refactorings/change-type-annotation.md) in Python.
   First do its job by hand in [10 real places](hardening.md#before-building-10-real-places) of other projects: so far there are only places in the source of riktig-py.
   There, Add Type Annotation gave the type back in 11 of 14 places where a type was too wide, and in 28 of 40 random ones with `Any`, after the old type was removed.

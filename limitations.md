@@ -53,6 +53,11 @@ Refactorings add, remove and move lines, so line numbers seen at run time can di
 The tool does not account for code that depends on them, and does not refuse or warn, with or without [`allowCallerInfoChanges`](correctness-and-refusal-principles.md#caller-information).
 This includes what is keyed on a line or a frame: Python `warnings` (`stacklevel`, and the filter that shows a warning once per line) and `logging` (`stacklevel`, `funcName`).
 
+## Programs that read their own source
+
+A program can read its own text at run time, comments and layout included: Python `inspect.getsource` and `linecache`, a JavaScript function's `toString()`, or a source file opened by its path.
+The tool does not account for it, and does not refuse or warn.
+
 ## TypeScript types that the program does not keep
 
 TypeScript checks types when it compiles, and nothing checks them when the program runs.

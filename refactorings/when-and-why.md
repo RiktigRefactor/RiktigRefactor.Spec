@@ -53,6 +53,7 @@ When the tool refuses:
 | Simplify a signature | [Extract Object from Arguments](extract-object-from-arguments.md), [Replace Parameter with Value](replace-parameter-with-value.md), [Reorder Parameters](reorder-parameters.md), [Remove Unused Returned Value](remove-unused-returned-value.md) |
 | Let callers choose what a function has fixed | [Introduce Parameter](introduce-parameter.md) |
 | Say what type something has | [Add Type Annotation](add-type-annotation.md), [Change Type Annotation](change-type-annotation.md) |
+| Remove or correct a comment | [Remove Comment, Change Comment](change-comment.md) |
 | Untangle conditions | [Split And-Condition](split-and-condition.md), [Join Nested Ifs](join-nested-ifs.md), [Chain Exclusive Ifs](chain-exclusive-ifs.md), [Return from Each Branch](return-from-each-branch.md), [Collapse Else-If](collapse-else-if.md), [Remove Empty Conditional](remove-empty-conditional.md) |
 | Specialize code for one case, then simplify it | [Inline Function](inline-function.md), [Unroll Loop](unroll-loop.md), [Simplify Constant Condition](simplify-constant-condition.md) |
 | Give each case of a nested tangle its own branch | [Lift the condition](recipes.md#the-same-condition-is-tested-again-and-again-in-nested-code) |
@@ -87,6 +88,15 @@ When the tool refuses:
 - **When**: one variable holds different things one after another, such as `temp` or `result`.
 - **Why**: each value gets a name of its own, and an extraction that was refused for the shared variable becomes possible.
 - **Not when**: the variable collects one result over several assignments, such as a sum.
+
+## Comments
+
+### [Change Comment and Remove Comment](change-comment.md)
+
+- **When**: a comment says what the code says, is wrong, or is code that was commented out.
+- **Why**: a reader has less to read, and nothing false; the commit is proven to change no code.
+- **Not when**: the comment says why, which the code can't.
+  If a better name or an extracted method could say it, do that first, then remove the comment.
 
 ## Functions
 

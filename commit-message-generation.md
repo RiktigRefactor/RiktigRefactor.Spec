@@ -26,6 +26,7 @@ Each tool chooses whether to include the namespace or package.
 | [Rename](refactorings/rename.md) | ``Rename `Order.Totl` -> `Order.Total` `` |
 | [Add Type Annotation](refactorings/add-type-annotation.md) | ``Add Type Annotations to `Order.Total` `` |
 | [Chain Exclusive Ifs](refactorings/chain-exclusive-ifs.md) | ``Chain Exclusive Ifs in `Order.Total` `` |
+| [Change Comment](refactorings/change-comment.md) | ``Change Comment in `Order.Total` `` |
 | [Change Type Annotation](refactorings/change-type-annotation.md) | ``Change Type Annotations of `Order.Total` `` |
 | [Collapse Else-If](refactorings/collapse-else-if.md) | ``Collapse Else-If in `Order.Total` `` |
 | [Consolidate Duplicate Conditional Fragments](refactorings/consolidate-duplicate-conditional-fragments.md) | ``Consolidate Duplicate Conditional Fragments in `Order.Total` `` |
@@ -45,6 +46,7 @@ Each tool chooses whether to include the namespace or package.
 | [Move Statement into Branches](refactorings/move-statement-into-branches.md) | ``Move Statement into Branches in `Order.Total` `` |
 | [Move Static Member](refactorings/move-static-member.md) | ``Move `Order.Tax` -> `Pricing.Tax` `` |
 | Remove Dead Assignment | ``Remove Dead Assignment `subtotal` in `Order.Total` `` |
+| [Remove Comment](refactorings/change-comment.md) | ``Remove Comment in `Order.Total` `` |
 | [Remove Empty Conditional](refactorings/remove-empty-conditional.md) | ``Remove Empty Conditional in `Order.Total` `` |
 | [Remove Unused Returned Value](refactorings/remove-unused-returned-value.md) | ``Remove Unused Returned Value `lead` of `Order.Endgame` `` |
 | [Reorder Parameters](refactorings/reorder-parameters.md) | ``Reorder Parameters of `Order.Quote` `` |
@@ -58,7 +60,21 @@ Each tool chooses whether to include the namespace or package.
 | [Unroll Loop](refactorings/unroll-loop.md) | ``Unroll Loop in `Order.Total` `` |
 
 Every subject starts with the prefix `. r`, or `! r` when the result relies on an `allow…` option or warns that something may break.
+[Comment changes](#comment-changes) have `c` instead of `r`.
 The body and trailers are as below.
+
+## Comment changes
+
+[Change Comment and Remove Comment](refactorings/change-comment.md) have the intention `c`, for a change of comments only, because they don't change the structure of the code:
+
+```text
+. c Remove Comment in `Order.Total`
+```
+
+- The prefix is `! c` where another refactoring would have `! r`.
+- The subject names the innermost declaration around the comment, or the file, relative to the workspace root, when there is none.
+- The warning `tool-may-read-comment` does not change the prefix, since the program is the same.
+  The body names it after the usual line: `Other tools may be affected: warned tool-may-read-comment.`
 
 ## Results that rely on an `allow…` option
 

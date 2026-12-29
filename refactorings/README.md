@@ -11,6 +11,7 @@ The CLI command has the name in the table, and the MCP tool has the same name wi
 | --- | --- | --- |
 | [Add Type Annotation](add-type-annotation.md) | `add-type-annotation` | cursor |
 | [Chain Exclusive Ifs](chain-exclusive-ifs.md) | `chain-exclusive-ifs` | cursor |
+| [Change Comment](change-comment.md) | `change-comment` | range |
 | [Change Type Annotation](change-type-annotation.md) | `change-type-annotation` | cursor |
 | [Collapse Else-If](collapse-else-if.md) | `collapse-else-if` | cursor |
 | [Consolidate Duplicate Conditional Fragments](consolidate-duplicate-conditional-fragments.md) | `consolidate-duplicate-conditional-fragments` | cursor |
@@ -28,6 +29,7 @@ The CLI command has the name in the table, and the MCP tool has the same name wi
 | [Make Method Static](make-method-static.md) | `make-method-static` | cursor |
 | [Move Statement into Branches](move-statement-into-branches.md) | `move-statement-into-branches` | cursor |
 | [Move Static Member](move-static-member.md) | `move-static-member` | cursor |
+| [Remove Comment](change-comment.md) | `remove-comment` | range |
 | [Remove Empty Conditional](remove-empty-conditional.md) | `remove-empty-conditional` | cursor |
 | [Remove Unused Returned Value](remove-unused-returned-value.md) | `remove-unused-returned-value` | cursor |
 | [Rename](rename.md) | `rename` | cursor |

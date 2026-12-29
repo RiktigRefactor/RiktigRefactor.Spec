@@ -134,3 +134,9 @@ Conditional compilation, also [next to the code that changes](correctness-and-re
 Line numbers, stack frames, stack depth, `__name__`, reflection over members, caller information.
 Almost every edit changes some of these, so they are [limitations](limitations.md), except [caller information](correctness-and-refusal-principles.md#caller-information) and the cases the limitations page names.
 A position that the compiler resolves to a declaration or a call, such as C# `[InterceptsLocation]`, is not one of them.
+
+### H-21: Comments that something reads
+
+A comment that the compiler or runtime acts on, such as `// @ts-ignore`, a Python encoding declaration or Javadoc `@deprecated`, is changed, dropped, or moved away from the code it is about.
+The text of a comment can also end it early or hide the code after it, and a comment can separate tokens or count as a line break.
+See [Comments that the language reads](refactorings/change-comment.md#comments-that-the-language-reads).

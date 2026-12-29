@@ -345,6 +345,7 @@ An import is not a declaration, except in Python, where it binds a name in the m
 
 Whitespace and comments are preserved exactly outside the edited region and as faithfully as possible inside it.
 A refactoring never refuses because a comment or documentation (a doc comment or a docstring) would be lost: it succeeds, drops it, and reports the warning `comment-lost`.
+[Change Comment and Remove Comment](refactorings/change-comment.md) don't report it for the comment that they are asked to change.
 Any other case where trivia cannot be preserved (e.g. comments inside a selection that moves into a generated lambda header) is reported as a warning on the result, and listed in each language repo.
 
 ## One version at a time
