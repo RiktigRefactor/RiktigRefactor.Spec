@@ -181,6 +181,8 @@ The refusal codes are the same in every language:
   An interceptor that is generated again has a hash of the file in it, so this refuses more than it must.
   How often that happens is not counted yet.
 - The file is not generated, as in the other refactorings.
+- A project that may compile files that are not loaded, which the other refactorings refuse, is accepted, since the code stays the same in every configuration.
+  Refused is only what such a file could notice: a comment in an expression whose text a call could receive as caller information, and any comment where the project has a source generator that could read comments, or allows interceptors that are written by hand.
 
 ### C++
 
@@ -259,8 +261,8 @@ In the 10, no comment had aligned lines below it, and no Python comment was insi
 Random comments, of the projects above for Python and C#, each removed and replaced:
 
 - Python: all 400, with each file loaded alone.
-- C#: the edit is fine for 579 of 600.
-  The rule for files that only some build configurations compile, which all C# refactorings share, then refuses 222 of them, so 357 (59.5%) remain.
+- C#: 565 of 600.
+  14 are in generated files, 5 are read by the language, and 16 could be in an argument whose text a call receives in a configuration that is not loaded.
   The files were only parsed, so refusals because of source generators are not in these numbers.
 - TypeScript: 389 of 400, from Vue, Excalidraw, Playwright and TypeORM, with each file loaded alone.
   The other 11 are read by the language.
