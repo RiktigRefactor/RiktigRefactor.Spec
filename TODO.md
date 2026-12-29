@@ -105,7 +105,7 @@ Features:
 - [ ] Reorder Parameters in C++, Java and TypeScript.
 - [ ] [Change Type Annotation](refactorings/change-type-annotation.md) in Python.
   [The trial](refactorings/change-type-annotation.md#trial-before-building) accepted 2 of 10 real places, where 3 were asked for, so it is not built yet.
-  Decide whether to make riktig-py's check of changed globals more precise first, which would accept a third, or to build it anyway.
+  Decided to build it anyway, after making riktig-py's check of changed globals more precise.
 - [ ] Perhaps an option for Extract Variable with `allOccurrences` that trusts calls of other libraries [not to change the value in the middle](refactorings/extract-variable.md#all-occurrences), with a warning, if the refusals turn out to hurt in real use.
 - [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
 - [ ] [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) and [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) in C++, Java and TypeScript, and a [lone empty statement replaced](refactorings/move-statement-into-branches.md#generated-form) by Move Statement into Branches in C#.
