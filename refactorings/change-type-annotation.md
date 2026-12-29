@@ -86,7 +86,7 @@ It can be refused, since an old type may be one that the tool does not write, su
 ## Trial before building
 
 The [10 real places](../hardening.md#before-building-10-real-places) were tried on 2026-12-28, by removing the old type and giving Add Type Annotation of riktig-py the new and the old one.
-The tool would have done the job in 2 of the 10, and the owner decided to build it anyway, mostly for our own code.
+The tool would have done the job in 2 of the 10, and the owner decided to build it anyway.
 
 - *Sampling*: one annotation with `Any` or a bare generic type, chosen at random with a fixed seed, in the own source of each of 10 projects that were chosen beforehand.
 - *Rule*: a place counts when the tool accepts both types in the project as it stands.
