@@ -72,7 +72,8 @@ The body and trailers are as below.
 ```
 
 - The prefix is `! c` where another refactoring would have `! r`.
-- The subject names the innermost declaration around the comment, or the file, relative to the workspace root, when there is none.
+- The subject names the declaration that the comment is directly above, with no blank line between them, such as the method below a `///` comment.
+  Otherwise, it names the innermost declaration around the comment, or the file, relative to the workspace root, when there is none.
 - The warning `tool-may-read-comment` does not change the prefix, since the program is the same.
   The body names it after the usual line: `Other tools may be affected: warned tool-may-read-comment.`
 
