@@ -52,6 +52,22 @@ The inverse is there only for some languages or forms:
 - [ ] Inline Variable, for any value that Extract Variable takes out: Java inlines no method call or field read, and C++ only variables of scalar types.
 - [ ] Convert Static Method to Instance Method does not accept [every form that Make Method Static gives](refactorings/convert-to-instance-method.md), such as a Python `@staticmethod` and a C# receiver passed by `ref` or `in`.
 
+## Loop conversions
+
+Convert between the ways to write the same iteration, each with its inverse.
+None has a spec page or a tool yet.
+Before building each one, do its job by hand in [10 real places](hardening.md#before-building-10-real-places).
+
+- [ ] Index loop to for-each, and back.
+  Refuse when the index is used for more than reading the element, or when the body can change the collection.
+- [ ] Loop that builds a list to an eager pipeline, and back: a Python list comprehension, C# `Select` and `Where` with `ToList`, TypeScript `map` and `filter`, and Java streams that are collected at once.
+  Refuse `break`, `return` and `await` in the body, and a closure that could tell one loop variable from several.
+- [ ] Function that builds and returns a list to a generator, and back.
+  It runs later, perhaps never or more than once, so effects and exceptions move: decide what to refuse.
+- [ ] Between two pipeline forms: LINQ query and method syntax, and Python `map` or `filter` and a comprehension.
+- [ ] After the synchronous ones, the async forms that keep the awaits one after another: first a Python async comprehension, then async generators, then `await foreach` and async LINQ in C#.
+  Refuse to make awaits overlap (`Task.WhenAll`, `Promise.all`, `asyncio.gather`), which changes behavior, and to pass an async lambda to a synchronous `Select`, `map`, `filter` or `forEach`.
+
 ## Implement in the language repos
 
 Every language (C#, C++, Java, TypeScript and Python) unless noted.
