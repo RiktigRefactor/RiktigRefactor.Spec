@@ -37,6 +37,7 @@ Specify, then implement, an inverse that no spec page or tool has:
 - [ ] Move the returns of the branches to one `return` after the `if`, for [Return from Each Branch](refactorings/return-from-each-branch.md).
 - [ ] Unchain Ifs, for [Chain Exclusive Ifs](refactorings/chain-exclusive-ifs.md).
 - [ ] Remove Guard Clause, back to a nested conditional, for Introduce Guard Clause.
+  Introduce Else and then Invert If, both below, do most of it.
 - [ ] Roll Loop, for [Unroll Loop](refactorings/unroll-loop.md).
 - [ ] Introduce Parameter with a default value has no inverse: Replace Parameter with Value refuses a parameter with one.
 - [ ] Remove Type Annotation, for [Add Type Annotation](refactorings/add-type-annotation.md) (Python).
@@ -152,7 +153,15 @@ Python first.
 - [ ] Turn string building with `x = ""; x += a` into one expression, and concatenation into an f-string.
 - [ ] Drop checks that are always true, such as `points >= 0`, where that can be proven.
 - [ ] Split an overlong conditional return.
-- [ ] Invert If.
+- [ ] Invert If: negate the condition and swap the branches, for an `if` with an `else` and a condition that is a plain boolean.
+  It is its own inverse, and writes the condition as Simplify Negation does.
+- [ ] Simplify Negation: write the exact opposite of a negated condition, such as `x is null` for `!(x is not null)`, `a != b` for `!(a == b)` and `i >= n` for `!(i < n)`.
+  Leave the `!` where the opposite is not exact: operators that the program defines, and `<` and the like with `NaN` or a missing value.
+  De Morgan's laws only on request, since the result is not always easier to read.
+  Invert If and Introduce Guard Clause use the same rules for the conditions that they negate.
+- [ ] Remove Redundant Else: move the statements of an `else` after the `if`, when the end of the `if` body can't be reached.
+  Refuse when a name that the `else` declares would conflict there.
+- [ ] Introduce Else, its inverse: move the statements after such an `if` into an `else`.
 - [ ] Replace Duplicate Function for functions that differ only in parameter names.
 - [ ] Remove leftover parentheses, and tidy the blank lines and long lines that refactorings leave.
 
