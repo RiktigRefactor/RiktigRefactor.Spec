@@ -18,6 +18,6 @@ Before claiming that something is ready, check it against the written checklist 
 Follow these skills:
 
 - committing: how to commit and when to push.
-- after-every-task: the end-of-task report, and keeping guidance out of persistent memory.
+- after-every-task: keeping guidance out of persistent memory.
 - decisions: how to present a decision.
 - todo-list: where remaining work and open decisions are tracked.
