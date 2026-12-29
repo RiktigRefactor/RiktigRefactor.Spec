@@ -104,8 +104,9 @@ Features:
 - [ ] One command for the whole [Lift Conditional](refactorings/recipes.md#the-same-condition-is-tested-again-and-again-in-nested-code), for which the [Gilded Rose tutorial](https://github.com/RiktigRefactor/RiktigRefactor.Tutorial.GildedRose) needs 53 commands for three conditions.
 - [ ] Move Static Member: [`widenAccessibility`](refactorings/move-static-member.md#widening-accessibility) and [`createTarget`](refactorings/move-static-member.md#creating-the-target) in C++, Java and TypeScript (issues [C++ #5](https://github.com/RiktigRefactor/RiktigRefactor.CPP/issues/5), [Java #3](https://github.com/RiktigRefactor/RiktigRefactor.Java/issues/3) and [TypeScript #3](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript/issues/3)).
 - [ ] Reorder Parameters in C++, Java and TypeScript.
-- [ ] [Change Comment and Remove Comment](refactorings/change-comment.md), in every language.
-  In C#, then count in real projects how often a generated interceptor makes the tool refuse, and decide whether to accept a change of its locations only.
+- [ ] [Change Comment and Remove Comment](refactorings/change-comment.md) in C++.
+- [ ] Change Comment and Remove Comment in C#: count in real projects how often a generated interceptor makes the tool refuse, and decide whether to accept a change of its locations only.
+- [ ] [Harden](hardening.md#steps) Change Comment and Remove Comment, which are built and experimental: the adversarial pass by another model is missing in every language.
 - [ ] Answer hazard [H-21](behavior-change-hazards.md#h-21-comments-that-something-reads) for the existing refactorings in each `docs/hazards.md`: they can drop or move a comment that the language reads, with only `comment-lost`.
 - [ ] [Harden](hardening.md#steps) Change Type Annotation in Python, which is built and experimental: the adversarial pass by another model is missing.
 - [ ] Perhaps an option for Extract Variable with `allOccurrences` that trusts calls of other libraries [not to change the value in the middle](refactorings/extract-variable.md#all-occurrences), with a warning, if the refusals turn out to hurt in real use.
