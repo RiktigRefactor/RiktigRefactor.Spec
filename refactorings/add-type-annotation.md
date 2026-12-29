@@ -57,6 +57,7 @@ That can be seen in four ways, and each must be ruled out.
 1. *The annotation is evaluated.*
    Python 3.13 and older evaluate those of a function when its `def` runs, and those of a variable in a module or class when the assignment runs, unless the file has `from __future__ import annotations`.
    Then the type must be known to evaluate on [the project's Python version](../correctness-and-refusal-principles.md#language-versions) without running code of the program: made of built-in and standard types, and classes that are certainly defined before.
+   For the names in it, only what the module itself shows counts: one statement that always runs binds the name before, and nothing there, such as `del`, unbinds it (see the assumptions).
    Annotations of variables and attributes in the body of a function are never evaluated.
 1. *The annotation is read.*
    `typing.get_type_hints`, `inspect.signature`, `singledispatch`, a decorator, or a framework may choose what to do by it.
@@ -74,6 +75,9 @@ That can be seen in four ways, and each must be ruled out.
 - Code outside the workspace that reads annotations, such as a documentation generator or a web framework that is given the module.
 - Code that finds the function by a name that it computes, by `eval`, or through a frame, and reads its annotations, such as `inspect.signature(getattr(order, name))`.
   Both kinds of code can be in one workspace without meeting, and refusing for that refused all of 30 places in the source of riktig-py.
+- Code that deletes or replaces the name of a type dynamically or from another module, such as `drop.__globals__.pop("Any")` above a `def` that gets the type `Any`.
+  The `def` then fails with a `NameError`, but only where Python evaluates annotations.
+- Code that replaces a decorator that is known not to read annotations, such as a mark of pytest, by one that reads them.
 - Code that lists the names of a module, and so sees the `__annotations__` that its first annotated variable adds.
 
 The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-capture-hiding-and-overloads) (what the names mean), [H-15](../behavior-change-hazards.md#h-15-failure) (evaluating the type fails) and [H-18](../behavior-change-hazards.md#h-18-attributes-and-markers-tied-to-a-declaration) (who reads it).

@@ -54,7 +54,7 @@ For the old one:
    A name in it that belongs to a function around it can decide which variables are shared with the function, so only names of the module and built-ins are accepted, also where the type is not evaluated.
    The same holds for `:=`, `yield` and `await`, which can make a variable or change what the function is.
 
-*Assumptions:* those of [Add Type Annotation](add-type-annotation.md#safety-argument).
+*Assumptions:* those of [Add Type Annotation](add-type-annotation.md#safety-argument), for the old type too: where the program deletes its name dynamically, a `def` that failed can now succeed.
 
 The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-capture-hiding-and-overloads), [H-7](../behavior-change-hazards.md#h-7-order-and-count) (the old type is not evaluated any more), [H-15](../behavior-change-hazards.md#h-15-failure) and [H-18](../behavior-change-hazards.md#h-18-attributes-and-markers-tied-to-a-declaration).
 
@@ -119,10 +119,11 @@ It also learned to refuse where code may change the globals of any module.
 
 ### With the finished tool
 
-Measured once, with Change Type Annotation of riktig-py itself:
+Measured with Change Type Annotation of riktig-py itself, after the owner decided that code that deletes the name of a type or replaces a mark of pytest dynamically is a [limitation](add-type-annotation.md#safety-argument):
 
-- It does the job in the same 2 of the 10 places.
-  ApprovalTests.Python is still refused (`old-type-not-certain`): code there can change any module, so it is not certain that `json` is the one of the standard library.
-- It accepts 20 of the 56 places, with the new type `object`, and refuses 26 with `annotations-may-be-read` and 10 with `old-type-not-certain`.
-- In RiktigRefactor.Python2 it gave 24 of the 38 lines their type arguments, and refused 11 with `annotations-may-be-read` and 3 with `old-type-not-certain`.
-  `@pytest.mark.parametrize` is still refused there, because a set with `"__globals__"` is used for more than comparing.
+- It does the job in 3 of the 10 places: humanize, asciinema, and now ApprovalTests.Python.
+  In pendulum it accepts `object`, which does not count, as the right type needs a class first.
+- It accepts 25 of the 56 places, with the new type `object`, and refuses 26 with `annotations-may-be-read` and 5 with `old-type-not-certain`.
+- In RiktigRefactor.Python2 it gave 33 of the 38 lines their type arguments, and refused 2 with `annotations-may-be-read` and 3 with `old-type-not-certain`, because `pytest.CaptureFixture` is not from the standard library.
+
+Before that decision, it accepted 2 of the 10, 20 of the 56, and 24 of the 38.
