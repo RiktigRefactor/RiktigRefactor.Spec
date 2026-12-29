@@ -267,6 +267,8 @@ Random comments, of the projects above for Python and C#, each removed and repla
 - Java: 398 of 400, from Gson, Commons Lang, Guava and RxJava.
   The other 2 have `@deprecated`.
   The files were only parsed, so refusals because of annotation processors are not in these numbers.
+- C++: 279 of 300 removed and 278 changed, from yaml-cpp, leveldb, spdlog and GoogleTest, in the files that a few translation units of each read.
+  The other 21 are in code that all of these translation units leave out, such as that for Windows; one new text would have joined the comment below it.
 
 ## Edge cases that must be handled (tests required)
 
