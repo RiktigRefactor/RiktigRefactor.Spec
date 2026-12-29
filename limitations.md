@@ -56,6 +56,7 @@ This includes what is keyed on a line or a frame: Python `warnings` (`stacklevel
 ## Programs that read their own source
 
 A program can read its own text at run time, comments and layout included: Python `inspect.getsource` and `linecache`, a JavaScript function's `toString()`, or a source file opened by its path.
+So can what the compiler takes from comments, such as the XML documentation file of C#.
 The tool does not account for it, and does not refuse or warn.
 
 ## TypeScript types that the program does not keep
