@@ -154,11 +154,23 @@ The warning does not change the [commit prefix](../commit-message-generation.md#
 
 The warning `comment-lost` is not reported for the comment, since losing it is what the caller asked for.
 
+The refusal codes are the same in every language:
+
+| Code | Reason |
+| --- | --- |
+| `not-one-whole-comment` | The range is not exactly one whole comment. |
+| `new-text-not-one-comment` | `newText` is empty, or not one whole comment, also after the change. |
+| `comment-unchanged` | The comment already has that text. |
+| `comment-read-by-language` | The language reads the old or the new comment, or the edit moves another one that it reads. |
+| `code-would-change` | The compiler would read other code. |
+
 ### C# and C++
 
 - The tokens are compared as text, before preprocessing and with directives.
 - Neither the old nor the new comment is a block comment with a line that starts with `#`, if it is between `#if` and `#endif`.
   A configuration that leaves out that code does not see the comment there, but does see a line such as `#else` in it, so the token comparison in the configurations that include the code can't show the change.
+- In a file with `#if`, no comment and no string literal goes on past a line that starts with `#`.
+  Otherwise, another configuration can see the comment as a part of a longer one, or of a string, which a `*/` or a quote in `newText` would end.
 - In a directive, the comment is a `//` comment, and stays one in C#.
   The text of `#region`, `#error` and `#warning` is not a comment.
 - C++: inside a directive and in the arguments of a macro, whether there is whitespace between two tokens stays the same too, since `#x` turns it into a space of the string.
@@ -184,6 +196,8 @@ The warning `comment-lost` is not reported for the comment, since losing it is w
 ### Python
 
 - The comment is not in a replacement field of an f-string or template string whose text is recorded, as with `=`.
+  The recorded text can leave out the comment, but keeps the whitespace and line breaks around it.
+- An encoding declaration that applies stays on its line, even where it would also apply on the other one.
 
 ## Inverse
 
@@ -229,6 +243,15 @@ The tool would make the edit in all 10.
 With the whitespace rules of [the generated form](#generated-form), removing each of the 51 comments with code after them left tidy code; removing only the whitespace before each would have left 23 of them untidy.
 In the 10, no comment had aligned lines below it, and no Python comment was inside an expression.
 
+### What the first versions accept
+
+Random comments of the projects above, each removed and replaced:
+
+- Python: all 400, with each file loaded alone.
+- C#: the edit is fine for 579 of 600.
+  The rule for files that only some build configurations compile, which all C# refactorings share, then refuses 222 of them, so 357 (59.5%) remain.
+  The files were only parsed, so refusals because of source generators are not in these numbers.
+
 ## Edge cases that must be handled (tests required)
 
 - A range over one line of a run, over two comments, over a comment and code, and over part of a block comment (refused).
@@ -247,6 +270,7 @@ In the 10, no comment had aligned lines below it, and no Python comment was insi
 - `newText` of several lines that are indented, and with other line breaks than the file.
 - A block comment with a line `#else` or `#endif`, as the old and as the new one, between `#if` and `#endif` (C# and C++, refused).
 - A comment in code that only one of two target frameworks includes, and one that none does (C#, refused in the last).
+- A `//` comment that is a part of a block comment in another configuration, and `newText` with `*/` for it (C# and C++, refused).
 - A line comment ending in `\`, as the old and as the new one (C++).
 - `return`, a block comment that spans lines, and a value (TypeScript, refused).
 - A comment inside an argument whose text is caller information (refused, and changed with `allowCallerInfoChanges`).
