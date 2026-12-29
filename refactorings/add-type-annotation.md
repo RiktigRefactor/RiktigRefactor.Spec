@@ -71,7 +71,10 @@ Such a reader certainly does something with the type, so there is nothing to vou
 `inspect.signature` of this very function gives a warning, since most code uses it for the names and default values of the parameters.
 So does `get_type_hints` that may get the function in a roundabout way, such as through a parameter, and a framework outside the standard library that makes fields, such as attrs or pydantic.
 
+A method of the same name on an object that the tool does not know counts as this very one.
+
 The option lifts no refusal that is not about readers, such as a type that may fail when it is evaluated.
+That includes a type that is evaluated in a class whose metaclass may give its names another meaning, as that of any class from a library may.
 Where it is not needed, it changes nothing: there is no warning.
 A refusal suggests it only where the refactoring would be accepted with it.
 Where the function is given away in one place and several things in the workspace could read annotations, the warning at that place names one of them.

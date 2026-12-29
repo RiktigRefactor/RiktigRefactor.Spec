@@ -132,3 +132,11 @@ Measured with Change Type Annotation of riktig-py itself, after the owner decide
 - In RiktigRefactor.Python2 it gave 33 of the 38 lines their type arguments, and refused 2 with `annotations-may-be-read` and 3 with `old-type-not-certain`, because `pytest.CaptureFixture` is not from the standard library.
 
 Before that decision, it accepted 2 of the 10, 20 of the 56, and 24 of the 38.
+
+With `allowAnnotationReaders`, given for every place without looking whether the caller could vouch for it:
+
+- It accepts 8 of the 10 places, and still cannot load pip and black.
+  It does the job in 6: in pendulum and scrapy, the type that was tried is not the right one.
+- It accepts 44 of the 56 places, and refuses 11 with `old-type-not-certain` and 1 with `annotations-may-be-read`, for a script that calls `get_type_hints` with an `__init__`.
+  Of the 19 places that need the option, 10 have one warning, and the others 2 to 26.
+- In RiktigRefactor.Python2 it accepts 35 of the 38 lines, and refuses 3 with `old-type-not-certain`.
