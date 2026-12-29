@@ -232,6 +232,7 @@ If you need this, please open an issue; we'll prioritize based on demand.
 A tool loads the workspace in one configuration, on one platform, with every target framework.
 A project that may compile different source files in another configuration is refused, as far as its own build files tell; those of the SDK and of packages are not read.
 So is a project whose own targets may give the compiler files or options that are not loaded.
+[Change Comment and Remove Comment](refactorings/change-comment.md#c-rules) refuse such a project only where what is not loaded could notice the comment.
 Anything else that depends on the configuration is not accounted for: references, compiler options, and properties given on the build's command line.
 This includes code elsewhere that `#if` compiles differently there, such as a `using` alias that names another type or a method with other parameters, except where the page of a refactoring says that it refuses.
 
