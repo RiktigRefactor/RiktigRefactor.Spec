@@ -103,6 +103,9 @@ Features:
 - [ ] Specify a shorter way to run many steps on one file, which now repeat `--experimental --file FILE` on every command, such as opting in once for a project.
 - [ ] One command for the whole [Lift Conditional](refactorings/recipes.md#the-same-condition-is-tested-again-and-again-in-nested-code), for which the [Gilded Rose tutorial](https://github.com/RiktigRefactor/RiktigRefactor.Tutorial.GildedRose) needs 53 commands for three conditions.
 - [ ] Move Static Member: [`widenAccessibility`](refactorings/move-static-member.md#widening-accessibility) and [`createTarget`](refactorings/move-static-member.md#creating-the-target) in C++, Java and TypeScript (issues [C++ #5](https://github.com/RiktigRefactor/RiktigRefactor.CPP/issues/5), [Java #3](https://github.com/RiktigRefactor/RiktigRefactor.Java/issues/3) and [TypeScript #3](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript/issues/3)).
+- [ ] Make Method Static: [`pass: "members"`](refactorings/make-method-static.md#passing-members) in C#, C++, Java and TypeScript, C# first.
+  It gives copies of a method in several classes the same signature, which Replace Duplicate Method needs; passing the receiver gives each a parameter of its own class.
+  The tests of the C# repo have 20 copies of `PathOf` and 16 of `RestoreAsync` that differ only in their class.
 - [ ] Reorder Parameters in C++, Java and TypeScript.
 - [ ] Change Comment and Remove Comment in C#: count in real projects how often a generated interceptor makes the tool refuse, and decide whether to accept a change of its locations only.
 - [ ] [Harden](hardening.md#steps) Change Comment and Remove Comment, which are built and experimental: the adversarial pass by another model is missing in every language.
@@ -117,6 +120,8 @@ Features:
 - [ ] Write out an inferred type, where the compiler already knows it: a missing annotation in TypeScript, and `var` to the type and back in C# and Java.
   Adding a type annotation as in Python brings little in TypeScript: annotations are gone after compiling, a wrong one is a compile error, and editors already infer them.
   Check what can still change: decorator metadata (`emitDecoratorMetadata`), imports that are no longer only types, and conversions in C# when the type is not exactly the inferred one.
+- [ ] Decide whether Rename warns, or refuses without `allowNameTextChanges`, when a record or a member of one is renamed and its synthesized text may be used: C# and Java.
+  It is now only [a limitation](limitations.md), so the output changes without a word.
 - [ ] Later: [decide whether Rename refuses when a class's short name is compared as text](https://github.com/RiktigRefactor/RiktigRefactor.Spec/issues/59), in C#, Java and Python.
 - [ ] Rename of a method in real Python code: decide what to accept next.
   Of 749 methods of nine packages, none is accepted, also with `trustTypeHints` and `allowOpenClass`, and 102 with `allowDynamicAccess` too; of the 99 methods of an application (asciinema 2.4), 8 without options, 32 with the two and 36 with all three.
@@ -251,6 +256,10 @@ Measured 2026-12-24.
   - Moving types and instance state, extracting a class or module, a forwarding stub for gradual migration, and narrowing visibility.
   - Near-duplicates and fragments; Replace Duplicate Method handles only whole identical methods.
   - Large classes, switch statements, primitive obsession and shotgun surgery.
+- [ ] Refactorings that running habit-hooks on the C# repo showed to be missing:
+  - Extract Superclass, or Pull Up for fields and methods, for setup that test classes share, such as a temporary directory and its `Dispose`.
+  - Moving an instance method that does not use its receiver, such as a test, to another class, to split a large test class: 43 of the 111 oversized files in the C# repo are classes of test cases.
+  - Turning a run of `if (x is not null) return x;` checks into one `a ?? b ?? c`, which would also let Extract Method take the checks out: `RenameInCompilingCodeAsync` in the C# repo has 55 statements, mostly such checks.
 
 ## Process and tooling
 
