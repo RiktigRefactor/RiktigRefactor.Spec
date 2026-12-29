@@ -16,6 +16,8 @@ The same as for [Add Type Annotation](add-type-annotation.md#input), except that
 - What gets a type must have one.
 - `type` or `types` is needed: the tool never derives the new type from the old one, or from the code.
 
+`allowAnnotationReaders` is the [same option](add-type-annotation.md#readers-that-the-caller-vouches-for): the caller vouches that nothing changes what it does because of the new type, or for lack of the old one.
+
 ## Generated form
 
 ### Before
@@ -50,6 +52,7 @@ For the old one:
    Otherwise the program could lose an effect, or go on where it stopped before.
 1. *It is no longer read.*
    What could read the new type could read the old one, so the same check covers both.
+   With `allowAnnotationReaders`, so does what the caller vouches for.
 1. *Its names are no longer used.*
    A name in it that belongs to a function around it can decide which variables are shared with the function, so only names of the module and built-ins are accepted, also where the type is not evaluated.
    The same holds for `:=`, `yield` and `await`, which can make a variable or change what the function is.
@@ -82,6 +85,8 @@ It can be refused, since an old type may be one that the tool does not write, su
 - A variable in the body of a dataclass and of a plain class (refused, but for the plain class).
 - A method given to `singledispatchmethod`, and a function whose annotations the workspace reads (refused).
 - Several types of one function, where one parameter has no type yet (refused).
+- With `allowAnnotationReaders`: an unknown decorator, and a variable of a class with an unknown base class (accepted, with the warning); no reader (accepted, without a warning); a method given to `singledispatchmethod`, a field of a dataclass, a `NamedTuple` or a `TypedDict`, and `get_type_hints` of the function (still refused).
+- With `allowAnnotationReaders`: an old type that is not certain to evaluate without effect (still refused).
 
 ## Trial before building
 
