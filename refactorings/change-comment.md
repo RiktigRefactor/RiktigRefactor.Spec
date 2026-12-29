@@ -105,7 +105,7 @@ Remove Comment deletes what the comment leaves behind:
    It decodes each version from its bytes, as the compiler does.
    They are equal, so whatever the edit does to the text, the code is the same.
    This also covers a new text that ends the comment early or hides the code after it.
-   In C# and C++ it is not enough for [a comment that contains a directive](#c-and-c).
+   In C# it is not enough for [a comment that contains a directive](#c), which another configuration reads.
 1. *The comments that the language reads do the same.*
    The old and the new comment are none of [them](#comments-that-the-language-reads).
    The others in the file are the same ones before and after, and each applies to the same code: an edit can move an encoding declaration into the first two lines or out of them, or come between `@ts-ignore` and its line.
@@ -166,23 +166,30 @@ The refusal codes are the same in every language:
 | `code-would-change` | The compiler would read other code. |
 | `would-introduce-errors` | The compiler would report other errors. |
 
-### C# and C++
+### C #
 
-- The tokens are compared as text, before preprocessing and with directives.
+- The tokens are compared as text, with directives.
 - Neither the old nor the new comment is a block comment with a line that starts with `#`, if it is between `#if` and `#endif`.
-  A configuration that leaves out that code does not see the comment there, but does see a line such as `#else` in it, so the token comparison in the configurations that include the code can't show the change.
+  Where a configuration leaves code out, the compiler looks only for directives and does not see comments.
+  So it reads a line such as `#else` in the comment, and the token comparison in the configurations that include the code can't show the change.
 - In a file with `#if`, no comment and no string literal goes on past a line that starts with `#`.
   Otherwise, another configuration can see the comment as a part of a longer one, or of a string, which a `*/` or a quote in `newText` would end.
-- In a directive, the comment is a `//` comment, and stays one in C#.
+- In a directive, the comment is a `//` comment, and stays one.
   The text of `#region`, `#error` and `#warning` is not a comment.
-- C++: inside a directive and in the arguments of a macro, whether there is whitespace between two tokens stays the same too, since `#x` turns it into a space of the string.
-- C++: a line comment that ends in `\` goes on in the next line, which the comparison catches.
-
-- C#: no `[InterceptsLocation]` in source that is not generated again points into the file, since any edit can make it point elsewhere.
-- C#: what the source generators write stays the same.
+- No `[InterceptsLocation]` in source that is not generated again points into the file, since any edit can make it point elsewhere.
+- What the source generators write stays the same.
   An interceptor that is generated again has a hash of the file in it, so this refuses more than it must.
   How often that happens is not counted yet.
-- C#: the file is not generated, as in the other refactorings.
+- The file is not generated, as in the other refactorings.
+
+### C++
+
+- The tokens are compared as text, before preprocessing and with directives.
+  That holds in every configuration: comments go before directives run, also in code that a configuration leaves out, so a line such as `#else` in a comment is never a directive, unlike in C#.
+- What the text means can depend on the language version, as for raw strings, and on C or C++ for a header that both include.
+  So the tokens are compared with the options of each translation unit that includes the file.
+- Inside a directive and in the arguments of a macro, whether there is whitespace between two tokens stays the same too, since `#x` turns it into a space of the string.
+- A line comment that ends in `\` goes on in the next line, which the comparison catches.
 
 ### Java
 
@@ -277,9 +284,9 @@ Random comments, of the projects above for Python and C#, each removed and repla
 - `a/**/b`, and the same in a macro argument that is turned into a string (C++).
 - `f(/* x */ 4)`, `a /* b */;`, `f(a /* b */, c)`, `f(a, /* b */c)`, and a block comment before the code of its line.
 - `newText` of several lines that are indented, and with other line breaks than the file.
-- A block comment with a line `#else` or `#endif`, as the old and as the new one, between `#if` and `#endif` (C# and C++, refused).
+- A block comment with a line `#else` or `#endif`, as the old and as the new one, between `#if` and `#endif` (refused in C#, changed in C++).
 - A comment in code that only one of two target frameworks includes, and one that none does (C#, refused in the last).
-- A `//` comment that is a part of a block comment in another configuration, and `newText` with `*/` for it (C# and C++, refused).
+- A `//` comment that is a part of a block comment in another configuration, and `newText` with `*/` for it (C#, refused).
 - A line comment ending in `\`, as the old and as the new one (C++).
 - `return`, a block comment that spans lines, and a value (TypeScript, refused).
 - A comment inside an argument whose text is caller information (refused, and changed with `allowCallerInfoChanges`).
