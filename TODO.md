@@ -140,8 +140,8 @@ Features:
 - [ ] Write out an inferred type, where the compiler already knows it: a missing annotation in TypeScript, and `var` to the type and back in C# and Java.
   Adding a type annotation as in Python brings little in TypeScript: annotations are gone after compiling, a wrong one is a compile error, and editors already infer them.
   Check what can still change: decorator metadata (`emitDecoratorMetadata`), imports that are no longer only types, and conversions in C# when the type is not exactly the inferred one.
-- [ ] Rename: refuse or warn where [a record's text](refactorings/rename.md#a-records-text) is visibly used: C#, then Java, which also needs `allowNameTextChanges`.
-- [ ] Decide whether renaming an enum member follows the same rule as a record's text, since its name is visible through `ToString()`, `toString()` and `name()`: C# and Java.
+- [ ] Rename: refuse where [generated text](refactorings/rename.md#generated-text) that contains the name is visibly used, or warn with `allowNameTextChanges`: every language that generates such text, C# first.
+- [ ] Decide whether renaming an enum member follows the same rule as [generated text](refactorings/rename.md#generated-text), where the language converts the member to its name.
 - [ ] Later: [decide whether Rename refuses when a class's short name is compared as text](https://github.com/RiktigRefactor/RiktigRefactor.Spec/issues/59), in C#, Java and Python.
 - [ ] Rename of a method in real Python code: decide what to accept next.
   Of 749 methods of nine packages, none is accepted, also with `trustTypeHints` and `allowOpenClass`, and 102 with `allowDynamicAccess` too; of the 99 methods of an application (asciinema 2.4), 8 without options, 32 with the two and 36 with all three.
