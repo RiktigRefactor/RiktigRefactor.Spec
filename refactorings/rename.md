@@ -15,7 +15,7 @@ Rename a symbol (variable, parameter, field, property, method, type, namespace/m
   A kind is named for the construct written in the code, not for what it can reach.
 - `trustTypeHints` (optional, default `false`), for languages whose types are optional and not enforced at run time: believe the type hints of the workspace about which object a member is used on; see [Type hints](#type-hints).
 
-- `allowNameTextChanges` (optional, default `false`), C# and Java: see [Names that may become data](#names-that-may-become-data) and [A record's text](#a-records-text).
+- `allowNameTextChanges` (optional, default `false`), for languages that turn names into text: see [Generated text](#generated-text) and, for C#, [Names that may become data](#names-that-may-become-data).
 
 ## Scope
 
@@ -43,7 +43,7 @@ C# examples:
 - A `[DllImport]` method with no `EntryPoint`: renaming `strlen` writes `[DllImport("c", EntryPoint = "strlen")]`, so the native function called stays the same.
   The attribute can be on another part of a partial method than the cursor, or on an accessor, whose name comes from the property: refuse where the entry point can't be written.
 
-This differs from names captured as strings (`nameof` and similar), which change on purpose (see [limitations.md](../limitations.md) and, for C# and Java, [Names that may become data](#names-that-may-become-data) and [A record's text](#a-records-text)).
+This differs from names captured as strings (`nameof` and similar), which change on purpose (see [limitations.md](../limitations.md), [Generated text](#generated-text) and, for C#, [Names that may become data](#names-that-may-become-data)).
 An inferred `.name` of a JavaScript function or class changes too, which is a limitation (see [TypeScript](#typescript)).
 
 Conflict repairs that insert casts are never accepted: the tool refuses instead.
@@ -77,6 +77,24 @@ Where a hint settles a use, the result has the warning `type-hint-trusted` and n
 A use that no hint settles refuses the rename.
 The refusal says where the use is, and what is missing: no hint, `Any`, a protocol or interface that other classes can satisfy, a type variable, a union, or hints that contradict each other.
 When the rename is refused without the option and hints would settle the use, the refusal suggests the option.
+
+## Generated text
+
+This applies where the language, or its standard library, generates a type's conversion to text, and that text contains the name of the type or of its members.
+Renaming the type or such a member then changes the text.
+
+Where the changed text is visibly used, the rename is refused with `name-may-be-data` at each such use, unless `allowNameTextChanges` is given or the text is known not to be data, such as in the message of an exception.
+Where the language has rules for [names that may become data](#names-that-may-become-data), they also say what is known not to be data here.
+With the option, the tool proceeds and reports a warning at each such use.
+
+The text is visibly used where an expression whose type is the renamed type or the type that declares the renamed member, or a type derived from it whose text has the renamed name, is:
+
+- converted to text explicitly;
+- interpolated in a string or concatenated with one;
+- passed directly to a call that formats its arguments, such as formatting, printing or logging, also where the parameter accepts any type.
+
+This does not apply where the type writes its own text, which does not contain the renamed name.
+The tool does not detect other uses, which are a [limitation](../limitations.md#rename-names-captured-as-strings-change): text reached through a more general static type, such as an interface or a type parameter, reflection, serializers and telemetry.
 
 ## Safety argument
 
@@ -136,23 +154,6 @@ A project's own guard method, such as `Guard.Against.Zero(count)`, counts as suc
 An attribute argument that is itself data, such as `[JsonPropertyName(nameof(Total))]`, needs it too.
 A name that the compiler or the runtime acts on is refused even with the option (see [limitations.md](../limitations.md#rename-names-captured-as-strings-change)).
 
-##### A record's text
-
-These rules are for C# and Java.
-The `ToString()` (Java `toString()`) that the compiler gives a record prints the record's name and its members: in C# its public instance properties and fields, in Java its components.
-So renaming the record or such a member changes that text.
-Where the changed text is visibly used, the rename follows the rules for `nameof` strings in [Names that may become data](#names-that-may-become-data): it is refused with `name-may-be-data` at each such use, unless `allowNameTextChanges` is given or the text is known not to be data, such as inside the message of an exception.
-With the option, the tool proceeds and reports a warning at each such use.
-
-The text is visibly used by:
-
-- an explicit `ToString()` call on an expression whose type is the record, or a type derived from it whose text has the renamed name;
-- string interpolation or string concatenation of such an expression;
-- passing such an expression directly to a call that formats its arguments, such as C# `string.Format`, `Console.WriteLine` or a logger, or Java `String.valueOf`, `String.format`, `System.out.println` or a logger, also where the parameter is an `object`.
-
-This does not apply where the record writes its own text and so does not print the renamed name: with its own `ToString` (Java `toString`), or, in C#, for members, with its own `PrintMembers`.
-The tool does not detect other uses, which are a [limitation](../limitations.md#rename-names-captured-as-strings-change): text reached through `object`, an interface or a type parameter, reflection, serializers and telemetry.
-
 ### Java
 
 - Spelling: keywords and reserved names (`_`, `var`, `record`, `yield`, `sealed`, `permits` where they are restricted) are refused as new names; references written with Unicode escapes (`\u0061` for `a`) are found and rewritten.
@@ -162,7 +163,7 @@ The tool does not detect other uses, which are a [limitation](../limitations.md#
 - Field hiding across subclasses, static imports shadowed by members, and single-type imports shadowing on-demand imports.
 - Overloads with varargs, boxing and generics; renaming a method must cover every override and implementation, including bridge methods the compiler generates, or refuse.
 - Records: renaming a component renames its field, accessor, canonical and compact constructor parameter together.
-  The component name is visible in `toString()` (see [A record's text](#a-records-text)) and in reflection (see [limitations.md](../limitations.md#reflection-and-dynamic-access)).
+  The component name is visible in `toString()` (see [Generated text](#generated-text)) and in reflection (see [limitations.md](../limitations.md#reflection-and-dynamic-access)).
 - Annotation elements: renaming `value()` breaks the `@A(5)` shorthand, so it is refused.
 - Names the runtime looks up by convention are refused: `main`, serialization members (`serialVersionUID`, `writeObject`, `readObject`, `readResolve`, `writeReplace`), enum `values`/`valueOf`.
 - Labels live in their own namespace.
@@ -194,7 +195,7 @@ The tool does not detect other uses, which are a [limitation](../limitations.md#
 - `use` declarations, `as` renames, and glob imports (an explicit item shadows a glob-imported one, so a new name can hide a glob import).
 - Lifetimes and loop labels have their own namespaces.
 - Exported symbols: renaming a `#[no_mangle]` or `extern "C"` function writes `#[export_name = "old"]`, and renaming a foreign function in an `extern` block writes `#[link_name = "old"]`, so the linker-visible name stays (implicit names, as described above).
-- `#[derive(Debug)]` and serialization derives use field and type names as text; see [limitations.md](../limitations.md).
+- `#[derive(Debug)]` and serialization derives use field and type names as text; see [Generated text](#generated-text) and [limitations.md](../limitations.md).
 
 ### Go
 

@@ -26,10 +26,10 @@ The tool does not detect these cases:
 
 - `typeof(T).Name`: it returns the new type name, and so do the names that libraries take from it, such as the default name of a C# `EventSource`.
 - Member and parameter names seen through expression trees: for `b => b.Count`, code that prints or inspects the tree sees the new names after the rename.
-- Java: `getClass().getName()`, `Enum.name()`, a record's `toString()` where [its use is not visible](refactorings/rename.md#a-records-text), and Java serialization's field names.
+- Java: `getClass().getName()`, `Enum.name()`, a record's `toString()` where [its use is not visible](refactorings/rename.md#generated-text), and Java serialization's field names.
   Also what code compares with `Method.getName()`, as a `Proxy` handler or a `switch` does, where a string that equals the old name gets a warning.
 - TypeScript and JavaScript: a function's or class's `.name`, including names inferred from the variable a function is assigned to.
-- Rust: output of `#[derive(Debug)]`, `std::any::type_name`, and serialization derives such as serde's.
+- Rust: output of `#[derive(Debug)]` where [its use is not visible](refactorings/rename.md#generated-text), `std::any::type_name`, and serialization derives such as serde's.
 - Go: `%+v` and `%T` output, `reflect`, and `encoding/json` field names when a field has no tag.
 
 Binding at run time that is part of the language is not reflection, and is not excluded: C# `dynamic`, and Python's own attribute and global lookups, are refused or proven (see [H-5](behavior-change-hazards.md#h-5-binding-at-run-time)).
@@ -117,9 +117,9 @@ Likewise, renaming a C++ function changes what `__func__` and `std::source_locat
 For example, renaming `customer` to `client` in `ArgumentNullException.ThrowIfNull(customer)` changes the exception's parameter name from `"customer"` to `"client"`.
 A string that the compiler or the runtime itself acts on is not covered: if a rename would change the entry point of a `[DllImport]` or the symbol of a `[Conditional]` through `nameof`, it is refused.
 Renaming an enum member likewise changes its name as text: `ToString()`, `Enum.Parse`, and serializers that write enum names (such as JSON) use the new name.
-Renaming a record, or a member that its synthesized `ToString()` (Java `toString()`) prints, changes that text, in C# and Java.
-The tool refuses or warns only where it [sees the text used](refactorings/rename.md#a-records-text).
-It does not detect text reached through `object`, an interface or a type parameter, or by reflection, serializers or telemetry.
+Where a type's conversion to text is generated and contains the name of the type or of its members, such as that of a C# record, renaming them changes that text.
+The tool refuses or warns only where it [sees the text used](refactorings/rename.md#generated-text).
+It does not detect text reached through a more general static type, such as an interface or a type parameter, or by reflection, serializers or telemetry.
 Code that depends on the exact text, such as tests that compare error messages, tools that parse logs, or stored data and config files that contain these names, may see a difference.
 
 ## Moved members: the container is visible
