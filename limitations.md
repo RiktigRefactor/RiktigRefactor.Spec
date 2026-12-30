@@ -119,7 +119,7 @@ A string that the compiler or the runtime itself acts on is not covered: if a re
 Renaming an enum member likewise changes its name as text: `ToString()`, `Enum.Parse`, and serializers that write enum names (such as JSON) use the new name.
 Where a type's conversion to text is generated and contains the name of the type or of its members, such as that of a C# record, renaming them changes that text.
 The tool refuses or warns only where it [sees the text used](refactorings/rename.md#generated-text).
-It does not detect text reached through a more general static type, such as an interface or a type parameter, or by reflection, serializers or telemetry.
+It does not detect text reached through a more general static type, such as an interface or a type parameter, through a collection or tuple, or by reflection, serializers or telemetry.
 Code that depends on the exact text, such as tests that compare error messages, tools that parse logs, or stored data and config files that contain these names, may see a difference.
 
 ## Moved members: the container is visible

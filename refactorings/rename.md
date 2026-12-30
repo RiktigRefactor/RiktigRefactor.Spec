@@ -93,8 +93,28 @@ The text is visibly used where an expression whose type is the renamed type or t
 - interpolated in a string or concatenated with one;
 - passed directly to a call that formats its arguments, such as formatting, printing or logging, also where the parameter accepts any type.
 
+Generated text also contains the text of each member that it prints.
+So a visible use of a type is also one of the declared type of each such member, and of the members of that type in turn.
+For example, in C#:
+
+```csharp
+record Address(string City);
+record Order(int Id, Address Address);
+
+Console.WriteLine($"Shipping {order}");
+// Shipping Order { Id = 7, Address = Address { City = Oslo } }
+```
+
+Every name in that output is refused: the types `Order` and `Address`, and the members `Id`, `Address` and `City`.
+The refusal is at the place that prints the `Order`, and says through which members the renamed name gets there, since that place need not mention `Address` at all.
+
+The search through the members:
+
+- stops at a type that writes its own text;
+- visits each type once, so that a type with a member of its own type, such as a tree node, ends it.
+
 This does not apply where the type writes its own text, which does not contain the renamed name.
-The tool does not detect other uses, which are a [limitation](../limitations.md#rename-names-captured-as-strings-change): text reached through a more general static type, such as an interface or a type parameter, reflection, serializers and telemetry.
+The tool does not detect other uses, which are a [limitation](../limitations.md#rename-names-captured-as-strings-change): text reached through a more general static type, such as an interface or a type parameter, through a collection or tuple, reflection, serializers and telemetry.
 
 ## Safety argument
 
@@ -118,6 +138,7 @@ With `trustTypeHints`, also: each hint that the result names in a warning is tru
 
 ## Edge cases that must be handled (tests required)
 
+- [Generated text](#generated-text): a visible use of the type itself, of a derived type, and of a type that has it as a member, directly and through another type; a type in between that writes its own text (accepted); a type with a member of its own type; an exception message (accepted); and each of the refused ones with `allowNameTextChanges` (a warning).
 - **Capture**: renaming `x` to `y` where an inner reference to `x` would now bind to an existing inner `y`.
 - **Un-shadowing**: renaming an inner `x` away so a reference that used to bind to it now binds to an outer `x`, or the reverse, where a reference that bound to an outer symbol is captured by the renamed one.
 - Shadowing across every scope kind the language has (block, lambda, class, namespace/module, comprehension, etc.).
