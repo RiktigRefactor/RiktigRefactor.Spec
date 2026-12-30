@@ -147,7 +147,7 @@ Before filing:
 
 riktig-cs 0.1.1
 Windows 10.0.26300
-.NET 10.0.1
+.NET 11.0.1
 
 ### Command or request
 
