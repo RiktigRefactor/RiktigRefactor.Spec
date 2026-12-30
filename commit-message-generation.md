@@ -51,7 +51,7 @@ Each tool chooses whether to include the namespace or package.
 | [Remove Unused Returned Value](refactorings/remove-unused-returned-value.md) | ``Remove Unused Returned Value `lead` of `Order.Endgame` `` |
 | [Reorder Parameters](refactorings/reorder-parameters.md) | ``Reorder Parameters of `Order.Quote` `` |
 | [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) | ``Replace Condition with Known Value in `Order.Total` `` |
-| [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md) | ``Replace `Order.Sum` with `Order.Total` `` |
+| [Replace Duplicate Method with Call](refactorings/replace-duplicate-method.md) | ``Replace Duplicate `Order.Sum` with `Order.Total` `` |
 | [Replace Parameter with Value](refactorings/replace-parameter-with-value.md) | ``Replace Parameter `rate` of `Order.Total` with Value`` |
 | [Return from Each Branch](refactorings/return-from-each-branch.md) | ``Return from Each Branch in `Order.Total` `` |
 | [Simplify Constant Condition](refactorings/simplify-constant-condition.md) | ``Simplify Constant Condition in `Order.Total` `` |

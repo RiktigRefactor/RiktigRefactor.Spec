@@ -118,6 +118,7 @@ Features:
   - `--commit` for a batch: one commit with a trailer for each action, or one for each step, as a recipe needs.
   - Loading the workspace once is most of what a batch saves, but each action runs alone and again after the others.
   - Test cases for overlap, collision, swap, nested selection and order independence, in every language.
+- [ ] Start the [commit subject](commit-message-generation.md#subject) of Replace Duplicate Method with Call with `Replace Duplicate`, not just `Replace`.
 - [ ] `verify-commit` everywhere.
 - [ ] `--version`: Python, Java, TypeScript and C++.
 - [ ] Specify a shorter way to run many steps on one file, which now repeat `--experimental --file FILE` on every command, such as opting in once for a project.
