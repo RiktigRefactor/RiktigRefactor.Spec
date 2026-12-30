@@ -259,7 +259,8 @@ Measured 2026-12-24.
 
 ## Dependabot auto-merge
 
-- [ ] Check that a Dependabot pull request in Spec, Python, FuzzTesting and `.github` merges by itself.
+- [ ] Check that a Dependabot pull request in Python and FuzzTesting merges by itself.
+- [ ] Check that the first Dependabot update of the .NET SDK in `global.json` passes CI and merges by itself.
 - [ ] A Dependabot pull request that someone else pushed to, or had rebased by comment, is not merged automatically, because the checks run as that person: merge it by hand, or comment `@dependabot recreate`.
 - [ ] Auto-merge cannot merge a Dependabot pull request that changes a workflow file that `main` has changed since the branch was made, because `GITHUB_TOKEN` may not: merge it by hand, or comment `@dependabot recreate`.
 
