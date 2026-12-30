@@ -93,8 +93,12 @@ The text is visibly used where an expression whose type is the renamed type or t
 - interpolated in a string or concatenated with one;
 - passed directly to a call that formats its arguments, such as formatting, printing or logging, also where the parameter accepts any type.
 
+Generated text also contains the text of each member that it prints.
+So a visible use of a type is also one of the declared type of each such member, and of the members of that type in turn.
+For example, where an `Order` with an `Address` is logged, renaming `Address` or its `City` is refused.
+
 This does not apply where the type writes its own text, which does not contain the renamed name.
-The tool does not detect other uses, which are a [limitation](../limitations.md#rename-names-captured-as-strings-change): text reached through a more general static type, such as an interface or a type parameter, reflection, serializers and telemetry.
+The tool does not detect other uses, which are a [limitation](../limitations.md#rename-names-captured-as-strings-change): text reached through a more general static type, such as an interface or a type parameter, through a collection or tuple, reflection, serializers and telemetry.
 
 ## Safety argument
 
