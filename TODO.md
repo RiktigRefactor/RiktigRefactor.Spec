@@ -52,6 +52,31 @@ The inverse is there only for some languages or forms:
 - [ ] Inline Variable, for any value that Extract Variable takes out: Java inlines no method call or field read, and C++ only variables of scalar types.
 - [ ] Convert Static Method to Instance Method does not accept [every form that Make Method Static gives](refactorings/convert-to-instance-method.md), such as a Python `@staticmethod` and a C# receiver passed by `ref` or `in`.
 
+## Missing refactorings that cleaning up the C# repo showed
+
+From [the cleanup of the C# repo](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/106) with only Riktig.
+The counts are estimates from reading that code.
+Before building each one, do its job by hand in [10 real places](hardening.md#before-building-10-real-places).
+
+- [ ] Replace Duplicate Constant or Field: use one of several equal ones everywhere, and delete the others.
+  About 27 copies, such as `ProjectFile` in 21 test classes.
+- [ ] Replace Duplicate Type, for types with the same members: 4 places, such as the private record `Problem`.
+- [ ] Remove Unused Member, aware of tests: a member that only tests use is kept alive by them, so say so, and which tests.
+  `RunAsync` of 12 command classes is such a member.
+- [ ] Remove Unused Parameter, with its arguments: 3 places, each hidden by a discard such as `_ = method;`.
+- [ ] Extract Method with early return: for a selection where only some paths return, the new method says whether to return, and the caller does, as in `if (F() is { } result) return result;`.
+  At least 5 long methods.
+- [ ] Change a parameter or return type to a wider or narrower one, including nullable or not: 3 places, where it kept Replace Duplicate Method from merging equal bodies.
+- [ ] Convert between `=>` and a block, and between `if`-return and `?:`, each in both directions.
+  The difference keeps Replace Duplicate Method from merging methods.
+- [ ] Slide Statement: reorder a statement past others that it does not affect, and that do not affect it.
+  4 places, where it would make two pieces of code equal.
+- [ ] Instructions, as [recipes](refactorings/recipes.md), for what takes several steps:
+  - Replace code with a call to an existing method: Extract Method, then Replace Duplicate Method.
+    Over 100 places.
+  - Turn differing code into a function parameter, for functions that are otherwise equal.
+    About 25 entry points of refactorings differ only in a title and a lambda.
+
 ## Loop conversions
 
 Convert between the ways to write the same iteration, each with its inverse.
