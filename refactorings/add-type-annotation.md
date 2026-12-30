@@ -12,7 +12,7 @@ The tool proves that adding it does not change what the program does.
 - `type` (optional): the type of what the cursor is on.
   On the name of a function, that is the type of the returned value.
 - `types` (optional, instead of `type`): several types of one function, by the names of the parameters, with `return` for the returned value.
-- `typeImports` (optional): import statements that the types need, such as `from shop import Order`.
+- `typeImports` (optional): a list of [import statements that the types need](#imports-that-the-types-need), such as `from shop import Order`.
 - `allowAnnotationReaders` (optional, default `false`): the caller vouches that [nothing changes what it does because of the type](#readers-that-the-caller-vouches-for), with the warning `annotation-reader-assumed` at each reader.
 
 Without a type, on the name of a function, the tool adds `-> None` when that is certain from the code: nothing is ever returned but `None`, the function is no generator, and its body does more than raise or `pass`.
@@ -47,8 +47,27 @@ if TYPE_CHECKING:
     from shop import Line
 ```
 
-An existing block of that kind gets the import instead.
+An existing block of that kind, directly in the module, gets the import instead.
 The tool never adds `from __future__ import annotations`: that changes every other annotation in the file.
+
+## Imports that the types need
+
+- The caller names every import; where a name in a type is bound by nothing in the file, the refusal suggests `typeImports`.
+- Each is one import statement on one line that says which names it binds: not `import *`, and not `from __future__`.
+  Each name that it binds is used by a type.
+- An import that the module already has, of the same name from the same place, is left out.
+- The tool does not check that the import finds something: that is the job of a type checker.
+- `TYPE_CHECKING` must certainly be that of `typing`, and nothing in the workspace may set it, or the import could run.
+- Where the file does not have it, `from typing import TYPE_CHECKING` is new code that runs: it loads `typing`, and gives the module a global.
+  So the tool refuses where loading `typing` can be seen, and where something may see the global: a star import of the module, code that gets the module as a value, or code that spells the name.
+
+A type that names such an import cannot be evaluated while the program runs:
+
+- Where Python evaluates the type when it runs the statement, the tool refuses, and suggests to quote it.
+- With `allowAnnotationReaders`, the warning at each reader says that evaluating the type there fails, since the caller may only have thought of readers that ignore it.
+  The same holds for a name that the file already imports only under `if TYPE_CHECKING:`.
+- Since Python 3.14, reading the annotations evaluates a type that is not quoted, unless the file has `from __future__ import annotations`.
+  Then a reader fails even when it ignores the type, as `inspect.signature` does, so the caller cannot vouch for it: the tool refuses, and suggests to quote the type.
 
 ## Readers that the caller vouches for
 
@@ -100,7 +119,7 @@ That can be seen in four ways, and each must be ruled out.
    There is no list of such frameworks: only a class for which the plain `type` is certainly the only one to see the body is accepted.
 1. *The names mean something else.*
    A type is made only of names of the module and built-ins, so no variable of a function around it becomes shared.
-   An import that never runs binds nothing, so its names must be new in the file.
+   An import that never runs binds nothing, so its names must be new in the file, and no other file may use them on the module.
 
 *Assumptions:* these are [limitations](../limitations.md#reflection-and-dynamic-access):
 
@@ -110,7 +129,7 @@ That can be seen in four ways, and each must be ruled out.
 - Code that deletes or replaces the name of a type dynamically or from another module, such as `drop.__globals__.pop("Any")` above a `def` that gets the type `Any`.
   The `def` then fails with a `NameError`, but only where Python evaluates annotations.
 - Code that replaces a decorator that is known not to read annotations, such as a mark of pytest, by one that reads them.
-- Code that lists the names of a module, and so sees the `__annotations__` that its first annotated variable adds.
+- Code that lists the names of a module, and so sees the `__annotations__` that its first annotated variable adds, or the `TYPE_CHECKING` that `typeImports` adds.
 - With `allowAnnotationReaders`, that no reader with a warning does something else because of the type.
 
 The hazards that need a check are [H-1](../behavior-change-hazards.md#h-1-capture-hiding-and-overloads) (what the names mean), [H-15](../behavior-change-hazards.md#h-15-failure) (evaluating the type fails) and [H-18](../behavior-change-hazards.md#h-18-attributes-and-markers-tied-to-a-declaration) (who reads it).
@@ -141,3 +160,7 @@ Remove Type Annotation, which is not specified yet.
 - Default values with and without spaces, `*args`, `**kwargs`, positional-only and keyword-only parameters, trailing commas, a comment before the parenthesis, and a one-line `def`.
 - A type that names a local class or variable, a type parameter, or a name that nobody binds (refused).
 - A type import whose name the file already uses, and `typing.TYPE_CHECKING` set by the program (refused).
+- A type import that no type uses, a star import, and several statements in one (refused); one that the file already has (left out).
+- An existing `if TYPE_CHECKING:` with an `else`, on one line, or inside something else; `TYPE_CHECKING` imported by another name or through `typing`; and a file without it, with a docstring, a `__future__` import, or nothing at the top.
+- A star import that takes the new `TYPE_CHECKING` from the module (refused).
+- A type import in a type that Python evaluates, and, since Python 3.14, in one that a vouched-for reader evaluates (refused, and accepted when quoted).
