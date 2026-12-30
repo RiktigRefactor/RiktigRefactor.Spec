@@ -53,6 +53,7 @@ When the tool refuses:
 | Simplify a signature | [Extract Object from Arguments](extract-object-from-arguments.md), [Replace Parameter with Value](replace-parameter-with-value.md), [Reorder Parameters](reorder-parameters.md), [Remove Unused Returned Value](remove-unused-returned-value.md) |
 | Let callers choose what a function has fixed | [Introduce Parameter](introduce-parameter.md) |
 | Say what type something has | [Add Type Annotation](add-type-annotation.md), [Change Type Annotation](change-type-annotation.md) |
+| Say that a method overrides another | [Add Override Marker](add-override-marker.md) |
 | Remove or correct a comment | [Remove Comment, Change Comment](change-comment.md) |
 | Untangle conditions | [Split And-Condition](split-and-condition.md), [Join Nested Ifs](join-nested-ifs.md), [Chain Exclusive Ifs](chain-exclusive-ifs.md), [Return from Each Branch](return-from-each-branch.md), [Collapse Else-If](collapse-else-if.md), [Remove Empty Conditional](remove-empty-conditional.md) |
 | Specialize code for one case, then simplify it | [Inline Function](inline-function.md), [Unroll Loop](unroll-loop.md), [Simplify Constant Condition](simplify-constant-condition.md) |
@@ -158,6 +159,12 @@ When the tool refuses:
 - **When**: a type says too little, such as `Any`, `dict`, or a base class where only one subclass is possible (Python).
 - **Why**: the checker finds more, and no step in between is without a type.
 - **Not when**: the type is wrong because the code is; correct the code first.
+
+### [Add Override Marker](add-override-marker.md)
+
+- **When**: a method overrides one of a base class and doesn't say so, or a compiler or type checker is to ask for the marker everywhere.
+- **Why**: a reader sees that something else calls the method by this name, and a base method that is renamed or removed becomes an error instead of a method that nobody calls.
+- **Not when**: the project has no type checker and no reader who knows the marker (Python): nothing would check it.
 
 ### [Remove Unused Returned Value](remove-unused-returned-value.md)
 

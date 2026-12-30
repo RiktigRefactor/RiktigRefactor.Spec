@@ -9,6 +9,7 @@ The CLI command has the name in the table, and the MCP tool has the same name wi
 
 | Refactoring | Name | Location |
 | --- | --- | --- |
+| [Add Override Marker](add-override-marker.md) | `add-override-marker` | cursor |
 | [Add Type Annotation](add-type-annotation.md) | `add-type-annotation` | cursor |
 | [Chain Exclusive Ifs](chain-exclusive-ifs.md) | `chain-exclusive-ifs` | cursor |
 | [Change Comment](change-comment.md) | `change-comment` | range |
