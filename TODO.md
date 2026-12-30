@@ -77,6 +77,10 @@ From the decisions:
 
 Shared rules, to audit in every refactoring:
 
+- [ ] Look for checks that recognize a function, type or module by how its name is spelled, and so miss it under another name: C#, TypeScript, Java, C++ and Python 2.
+  In Python, 82 of the combinations that were tried changed behavior; its test `test_functions_under_another_name.py` tries each dangerous function under every form of name.
+  Such forms are `using X = ...` and `using static` in C#, `import { a as b }`, `import * as m`, re-exports and `const g = f` in TypeScript, static imports and method references in Java, `using`, `typedef`, namespace aliases and function pointers in C++, and `import ... as` and `g = f` in Python 2.
+  First only investigate: count as a bug only a program that behaves differently after the change, where the same program with the plain name is refused.
 - [ ] Write `(?:...)` with three dots in help and messages, since `…` comes out as `?` where the output is not UTF-8: C#, TypeScript, C++.
 - [ ] Refuse a conflict that a page predicts with a code of the language's own, not `internal-verification-failed`: C++.
 - [ ] Refuse detected access by name, and warn instead only in Rename with `allowDynamicAccess`: C++.
