@@ -210,6 +210,14 @@ Java:
   Code that uses features of Java 26 or later is not supported until then.
 - [ ] Rename records together, and labels.
 
+Python:
+
+- [ ] Run riktig-py directly on the last 4 versions of Python (3.12 to 3.15 now, and 3.13 to 3.16 once 3.16 is released), and check older projects through a probe.
+  For an older project, the tool runs on the newest of these versions that is installed, and a small probe runs on the Python that the project uses, as in Python 2.
+  No version loses support or refactorings, and the code of the tool can use what the oldest of the 4 versions has.
+  The steps are in [Python's to-do list](https://github.com/RiktigRefactor/RiktigRefactor.Python/blob/main/TODO.md).
+  When the probe is there, update [Standalone](correctness-and-refusal-principles.md#standalone), which says that the tool runs itself with the version that it checks against.
+
 TypeScript:
 
 - [ ] TypeScript is pinned to 6.0.3 because 7.x has no classic compiler API, and Dependabot ignores majors; revisit when 7.x has one.
