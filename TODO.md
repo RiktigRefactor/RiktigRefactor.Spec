@@ -242,7 +242,6 @@ Measured 2026-12-24.
 - [ ] Check that a Dependabot pull request in Spec, Python, FuzzTesting and `.github` merges by itself.
 - [ ] A Dependabot pull request that someone else pushed to, or had rebased by comment, is not merged automatically, because the checks run as that person: merge it by hand, or comment `@dependabot recreate`.
 - [ ] Auto-merge cannot merge a Dependabot pull request that changes a workflow file that `main` has changed since the branch was made, because `GITHUB_TOKEN` may not: merge it by hand, or comment `@dependabot recreate`.
-- [ ] An update of the .NET SDK in `global.json` fails in CI until `.mise.toml` and `mise.lock` have the same version (C++, FuzzTesting); update them by hand, or let Mise read `global.json`, as [C# does](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/99).
 
 ## Planned features (documented as limitations)
 
