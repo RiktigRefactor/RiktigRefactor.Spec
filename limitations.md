@@ -20,6 +20,7 @@ It cannot detect all such cases.
 This includes code outside the workspace's source that assigns the locals of a running function, such as a debugger, or an installed package that writes through Python's `f_locals`.
 [Add Type Annotation](refactorings/add-type-annotation.md#safety-argument) and [Change Type Annotation](refactorings/change-type-annotation.md#safety-argument) do not look for dynamic access: code that finds a function by a computed name and reads its annotations sees the new ones.
 Nor do they look for code that deletes or replaces the name of a type, such as `drop.__globals__.pop("Any")`: where Python evaluates the type, the `def` then fails.
+[Add Override Marker](refactorings/add-override-marker.md#safety-argument) does not look for code that replaces the marker, a base class or a metaclass while the program runs, or that copies or lists all attributes of a function, which can have `__override__` then.
 
 Reflection also observes names as text, and a rename changes that text.
 The tool does not detect these cases:

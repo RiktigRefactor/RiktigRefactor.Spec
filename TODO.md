@@ -41,6 +41,7 @@ Specify, then implement, an inverse that no spec page or tool has:
 - [ ] Roll Loop, for [Unroll Loop](refactorings/unroll-loop.md).
 - [ ] Introduce Parameter with a default value has no inverse: Replace Parameter with Value refuses a parameter with one.
 - [ ] Remove Type Annotation, for [Add Type Annotation](refactorings/add-type-annotation.md) (Python).
+- [ ] Remove Override Marker, for [Add Override Marker](refactorings/add-override-marker.md).
 - [ ] Merge Variables, for [Split Variable](refactorings/split-variable.md).
 - [ ] Move into Function, for Move to Module Level (Python and TypeScript).
 - [ ] Inline Generator, for Extract Generator (Python).
@@ -156,6 +157,9 @@ Features:
 - [ ] [Harden](hardening.md#steps) Change Comment and Remove Comment, which are built and experimental: the adversarial pass by another model is missing in every language.
 - [ ] Answer hazard [H-21](behavior-change-hazards.md#h-21-comments-that-something-reads) for the existing refactorings in each `docs/hazards.md`: they can drop or move a comment that the language reads, with only `comment-lost`.
 - [ ] [Harden](hardening.md#steps) Change Type Annotation in Python, which is built and experimental: the adversarial pass by another model is missing.
+- [ ] [Add Override Marker](refactorings/add-override-marker.md): Python first, then Java, TypeScript and C++, and then [harden](hardening.md#steps) it in each.
+  C# has none, since `override` changes behavior there.
+  The [10 real places](hardening.md#before-building-10-real-places) were only in Python: before building it in another language, look at 10 there.
 - [ ] Perhaps an option for Extract Variable with `allOccurrences` that trusts calls of other libraries [not to change the value in the middle](refactorings/extract-variable.md#all-occurrences), with a warning, if the refusals turn out to hurt in real use.
 - [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
 - [ ] [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) and [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) in C++, Java and TypeScript, and a [lone empty statement replaced](refactorings/move-statement-into-branches.md#generated-form) by Move Statement into Branches in C#.
