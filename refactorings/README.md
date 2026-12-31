@@ -1,11 +1,9 @@
 # Refactorings
 
-The one list of the refactorings in this spec.
-Each page has the options and the rules.
-[When and why to refactor](when-and-why.md) helps to choose one.
-The [recipes](recipes.md) combine several of them, by the problem that you see in the code.
-The tool for [Python 2](https://github.com/RiktigRefactor/RiktigRefactor.Python2) has a short list of refactorings on purpose.
-The CLI command has the name in the table, and the MCP tool has the same name with `_` for `-`.
+The one list of the refactorings in this spec; each page has the options and rules.
+To choose, see [When and why to refactor](when-and-why.md); to combine them, the [recipes](recipes.md).
+The [Python 2](https://github.com/RiktigRefactor/RiktigRefactor.Python2) tool has a short list on purpose.
+CLI commands have these names; MCP tools use `_` for `-`.
 
 | Refactoring | Name | Location |
 | --- | --- | --- |

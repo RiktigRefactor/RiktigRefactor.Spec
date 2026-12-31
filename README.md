@@ -11,17 +11,17 @@ When Riktig cannot prove a transformation is safe, it refuses with a clear reaso
 
 A conservative tool that is always right beats a clever one that is right 99.9% of the time.
 
-This repo holds the cross-language specification, with a page for each [refactoring](refactorings/README.md) and guidance on [when and why](refactorings/when-and-why.md) to use it.
-The [recipes](refactorings/recipes.md) show how to combine refactorings, by the problem in the code.
+This repo is the cross-language specification: a page for each [refactoring](refactorings/README.md) and guidance on [when and why](refactorings/when-and-why.md) to use it.
+[Recipes](refactorings/recipes.md) combine refactorings, by the problem in the code.
 To learn by doing, follow the [Gilded Rose tutorial](https://github.com/RiktigRefactor/RiktigRefactor.Tutorial.GildedRose).
 A refactoring earns its ✅ in a language by [hardening](hardening.md).
-This repo also says [how to evaluate AI refactoring with katas](evaluating-ai-refactoring-with-katas.md).
+Also: [how to evaluate AI refactoring with katas](evaluating-ai-refactoring-with-katas.md).
 Each language has its own implementation repo.
 
 ## Performance
 
 Wall-clock time of Rename, the median of several runs, in projects of three sizes.
-The table is rewritten every night from the results that each language repo's nightly workflow publishes; see [perf/README.md](perf/README.md).
+Rewritten nightly; see [perf/README.md](perf/README.md).
 
 <!-- perf:start -->
 

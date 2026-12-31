@@ -2,25 +2,24 @@
 
 ## Language specification review
 
-Each language repo maintains a checklist of language-spec sections relevant to each refactoring.
-Tests cite sections (see [test-case-format.md](test-case-format.md)); CI reports sections with no tests.
-Models systematically review the spec for edge cases and correctness, section by section.
+Each language repo keeps a checklist of spec sections relevant to each refactoring.
+Models review the spec section by section for edge cases and correctness.
+Tests [cite sections](test-case-format.md#citations); CI reports sections with no tests.
 
 ## Fuzzing
 
-- Corpus: open-source code from GitHub, with license recorded per project.
-  It is one list, in RiktigRefactor.FuzzTesting, and also holds the projects that the performance tests use.
-  Each language repo's `perf/config.json` names a project in that list instead of pinning its own commit.
-- Random inputs over the corpus for each [refactoring](refactorings/README.md): locations, and values for its other inputs, such as new names, destinations and groups of parameters; for Replace Duplicate Method with Call, pairs of identical methods.
-- Signature-changing refactorings are also checked by applying them followed by their inverse (Make Method Static, then Convert Static Method to Instance Method).
-  This covers only the forms that the inverse [accepts](refactorings/convert-to-instance-method.md#preconditions-refuse-otherwise), so not a Python `@staticmethod` or a C# receiver passed by `ref` or `in`.
+- Corpus: open-source GitHub code, license recorded per project.
+  It is one list, in RiktigRefactor.FuzzTesting, which also holds the performance test projects; each language repo's `perf/config.json` names a project in it instead of pinning its own commit.
+- Random inputs over the corpus for each [refactoring](refactorings/README.md): locations and other values (new names, destinations, parameter groups); for Replace Duplicate Method with Call, pairs of identical methods.
+- Signature-changing refactorings are also checked by applying their inverse after (Make Method Static, then Convert Static Method to Instance Method).
+  This covers only forms the inverse [accepts](refactorings/convert-to-instance-method.md#preconditions-refuse-otherwise), so not a Python `@staticmethod` or a C# receiver passed by `ref` or `in`.
   For those forms, the round trip must pass the same oracle and, where the inverse can restore the original text, reproduce it.
   A refusal by the inverse is not a failure.
-- Oracle: compile, re-binding check, and where the project has tests, run them before and after.
-- Runs nightly, not on every commit.
-- Any failure is reduced to a minimal test case and added to the suite.
-- A corpus entry that fails is never replaced by another that passes.
-  It stays until the tool refuses or is fixed, or the entry is marked as an expected failure that links the [limitation](limitations.md) it shows.
+- Oracle: compile, re-binding check, and the project's tests, where it has them, before and after.
+- Runs nightly, not per commit.
+- A failure is reduced to a minimal test case and added to the suite.
+- A failing corpus entry is never replaced by a passing one.
+  It stays until the tool refuses or is fixed, or it is marked an expected failure linking the [limitation](limitations.md) it shows.
 
 ## Adversarial review
 
@@ -32,26 +31,20 @@ GitHub Actions on every commit: build, full test suite, naive-implementation mut
 
 ## Releases
 
-- Versions follow [Semantic Versioning](https://semver.org/).
-  A breaking change is a major version; an additive feature is a minor version; a fix is a patch.
-- A new refusal code is not a breaking change: clients must handle codes they don't recognize.
-  It is usually a patch version, and the release notes list each new code with a one-line meaning.
-- Every commit to `main` builds the packages and keeps them as workflow artifacts, but publishes nothing.
-- A prerelease is made on request, by running the publishing workflow by hand, and is versioned `<next version>-ci.<run number>` everywhere: the tool's own `--version`, git tags, and package registries.
-  PyPI does not allow that form, so there it is `<next version>a<run number>`.
+- [Semantic Versioning](https://semver.org/): breaking change = major, additive feature = minor, fix = patch.
+- A new refusal code is not breaking (clients must handle unknown codes); it is usually a patch, and release notes list each new code with a one-line meaning.
+- Every commit to `main` builds packages as workflow artifacts and publishes nothing.
+- A prerelease is made on request, by running the publishing workflow by hand, and is versioned `<next version>-ci.<run number>` everywhere (`--version`, git tags, registries); PyPI disallows that, so there `<next version>a<run number>`.
   On npm it gets the dist-tag `next`.
-- `<next version>` is worked out from the [commit notation](CONTRIBUTING.md) since the last release:
-  a breaking change means a major version, an additive feature (an uppercase `F` commit) means a minor version, any other uppercase commit means a patch, and lowercase commits alone mean no release.
-  The AI proposes a major version only when it sees a breaking change, and the person approving the draft confirms or changes it.
-- The AI creates the release, but only as a draft.
-  It reads the commit history since the last release, works out the version, and writes the release notes.
-  It flags commits whose prefix doesn't match the change, and anything that looks like an incompatible protocol change.
-  A person reviews the draft, edits it if needed, and approves it; only then is it published.
-- A release is promoted when it passes the full edge-case suite and the fuzzing threshold: on the release commit, each refactoring that is not [experimental](correctness-and-refusal-principles.md#experimental-refactorings) has been applied at least 100 times over at least 5 corpus projects, with no behavior change, broken build or crash.
-  The threshold is for each language, and the applications can accumulate over several nights.
-- Every tool is [installed with npm](library-cli-mcp-and-editor-interfaces.md#installing), and packaged as well with its ecosystem's native tooling (NuGet/dotnet tool, PyPI, vcpkg/Conan/Homebrew); [Naming](library-cli-mcp-and-editor-interfaces.md#naming) has the package names.
+- `<next version>` comes from the [commit notation](CONTRIBUTING.md) since the last release: a breaking change means major, an uppercase `F` commit (additive feature) minor, any other uppercase commit patch, lowercase alone no release.
+  The AI proposes major only when it sees a breaking change; the draft's approver confirms or changes it.
+- The AI creates the release only as a draft: it reads the history since the last release, works out the version, writes release notes, and flags commits whose prefix doesn't match the change and anything that looks like an incompatible protocol change.
+  A person reviews, edits if needed, and approves; only then is it published.
+- A release is promoted when it passes the full edge-case suite and the fuzzing threshold: on the release commit, each non-[experimental](correctness-and-refusal-principles.md#experimental-refactorings) refactoring has been applied at least 100 times over at least 5 corpus projects, with no behavior change, broken build or crash.
+  The threshold is per language, and may accumulate over several nights.
+- Every tool is [installed with npm](library-cli-mcp-and-editor-interfaces.md#installing), and also packaged natively (NuGet/dotnet tool, PyPI, vcpkg/Conan/Homebrew) under [these names](library-cli-mcp-and-editor-interfaces.md#naming).
 
 ## Telemetry
 
 Opt-in only.
-Refusal codes (not code) are the most useful signal for prioritizing future refactorings.
+Refusal codes (not code) are the most useful signal for prioritizing refactorings.

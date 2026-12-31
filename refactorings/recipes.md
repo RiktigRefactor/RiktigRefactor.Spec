@@ -1,36 +1,18 @@
 # Recipes
 
-How to combine refactorings, for problems that no single one solves.
-Look for the problem that you see in the code; the [list of refactorings](README.md) and [when and why](when-and-why.md) are about single steps.
+Combinations of [refactorings](README.md), by the problem you see in the code.
 
-Each step is a separate, safe refactoring: check it, commit it, and stop anywhere.
-Between two steps the code can look worse than before.
+Each step is a separate, safe refactoring: check it, commit it, and stop anywhere, even if the code looks worse between steps.
 
-Every recipe was run with `riktig-py` on the example that it shows, or a few lines around it.
-The other languages' recipes have not been run; **Missing** says which steps their tools do not have yet, so that the recipe stops there.
+Every recipe was run with `riktig-py` on its example, or a few lines around it.
+The other languages' recipes have not been run; **Missing** lists steps their tools lack, where the recipe stops.
 All steps but Rename and Extract Method are [experimental](../correctness-and-refusal-principles.md#experimental-refactorings) in Python.
-
-| You see | Recipe |
-| --- | --- |
-| Nested code that tests the same condition again and again | [Lift Conditional](#the-same-condition-is-tested-again-and-again-in-nested-code) |
-| A row of ifs that compare one field with different values | [Chain on a local](#a-row-of-ifs-compares-one-field-with-different-values) |
-| Something should happen between two parts of a condition | [Split, then extract](#something-belongs-between-two-parts-of-a-condition) |
-| Each branch computes a value and then does the same with it | [Separate the computation](#every-branch-computes-a-value-and-then-does-the-same-with-it) |
-| A loop whose passes do different things | [Unroll and simplify](#a-loop-does-something-else-in-each-pass) |
-| A flag that every call sets the same way | [Remove the flag](#every-call-passes-the-same-flag) |
-| One caller needs its own version of a function | [Inline and specialize](#one-caller-needs-its-own-version-of-a-function) |
-| The same expression in many places | [One place to change it](#the-same-expression-is-in-many-places) |
-| A variable that means one thing, and later another | [Split, name, extract](#one-variable-means-different-things) |
-| Code that cannot be tested because it reads a framework's global | [Give it a parameter](#code-reads-a-global-of-a-framework) |
-| A method that computes something about its object in the middle of other work | [Extract a method of its own](#a-method-mixes-a-calculation-about-its-object-with-other-work) |
 
 ## The same condition is tested again and again in nested code
 
-*Lift Conditional*, as Emily Bache uses it on the [Gilded Rose kata](https://github.com/emilybache/GildedRose-Refactoring-Kata).
-The [Gilded Rose tutorial](https://github.com/RiktigRefactor/RiktigRefactor.Tutorial.GildedRose) walks through it step by step.
-The condition moves to the top, and each case gets a simple branch of its own.
+Emily Bache's *Lift Conditional* moves the condition to the top, with a branch for each case; the [Gilded Rose tutorial](https://github.com/RiktigRefactor/RiktigRefactor.Tutorial.GildedRose) walks through it.
 
-**When**: tests of one value, such as the kind of an item, are mixed at several depths with other tests, and you want to know what happens for one kind.
+**When**: tests of one value, such as an item's kind, are mixed at several depths with other tests, and you want to know what happens for one kind.
 
 **Before**:
 
@@ -68,10 +50,10 @@ def price(age, ticket):
 
 **May be refused**:
 
-- Extract Variable of `item.name` with several occurrences needs `allowFewerEvaluations`: the tool cannot prove that nothing changes the attribute in between.
-  With `allOccurrences` it still refuses a change that it sees.
-- A comparison with a literal needs `allowCustomEquality` in Python for a parameter or a value from elsewhere, since its class could define `==`; `is None` never does.
-- `if verbose:` for a parameter, and `if self.verbose:`, need `allowUnprovenBoolean` in Python, since `verbose` could be a list and `self.verbose` a property.
+- Extract Variable of `item.name` with several occurrences needs `allowFewerEvaluations`, as something may change the attribute in between.
+  With `allOccurrences` it still refuses a change it sees.
+- In Python, comparing a parameter or a value from elsewhere with a literal needs `allowCustomEquality` (its class could define `==`); `is None` never does.
+- In Python, `if verbose:` for a parameter, and `if self.verbose:`, need `allowUnprovenBoolean` (could be a list, or a property).
 - Remove Empty Conditional needs `allowFewerEvaluations` for a condition such as `item.quality > 0`, which could raise or have an effect.
 - Introduce Guard Clause refuses unless a branch leaves.
 
@@ -116,7 +98,7 @@ def name(self):
 
 ## Something belongs between two parts of a condition
 
-**When**: the second part needs a name, a message or a breakpoint, but can only be evaluated when the first part is true.
+**When**: the second part needs a name, message or breakpoint, but can only be evaluated when the first is true.
 
 **Before**:
 
@@ -138,7 +120,7 @@ if "age" in args:
 1. [Extract Variable](extract-variable.md) on the expression in the inner condition.
 
 **May be refused**: Split And-Condition refuses an `if` that has an `else`.
-Extract Variable alone refuses the original, since it would evaluate the second part always.
+Extract Variable alone refuses the original, as it would always evaluate the second part.
 
 **Missing**: Split And-Condition in C++, Java and TypeScript.
 
@@ -348,7 +330,7 @@ Until then: Extract Variable with `additionalOccurrences`, which TypeScript and 
 
 ## One variable means different things
 
-**When**: a `temp` or `result` is assigned again for another purpose, and an extraction is refused or returns too much because of it.
+**When**: a reused `temp` or `result` makes an extraction refused or return too much.
 
 **Before**:
 
@@ -378,7 +360,7 @@ lines.append(f"Highest: {highest}")
 
 ## Code reads a global of a framework
 
-**When**: a test cannot set what the code reads, such as Flask's `request`, but could pass an object of its own.
+**When**: a test can't set what the code reads, such as Flask's `request`, but could pass its own object.
 
 **Before**:
 
