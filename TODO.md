@@ -24,7 +24,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 
 ## After the adversarial passes of 2026-12-30
 
-- [ ] Merge the fixes of the passes: [Python #143](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/143), [C# #111](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/111) and then [C# #110](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/110), which builds on it.
+- [ ] Merge the fixes of the passes: [Python #143](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/143), [C# #111](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/111) and [C# #110](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/110).
 - [ ] Run another [adversarial pass](hardening.md#5-adversarial-pass) on each of these until one is clean, since none was, so they [need it to keep their ✅](hardening.md#when-a-behavior-change-turns-up-later): Rename and Move Static Member in C#; Rename, Extract Non-capturing Lambda / IIFE, Extract Method and Move Static Member in Python.
 - [ ] Count on real projects how much the new refusals of both languages refuse: they are broad, and were [not measured](AGENTS.md#evidence-first).
 - [ ] Try in Python what the passes found in C#:
