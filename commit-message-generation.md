@@ -18,7 +18,7 @@ Refactor-Tool: riktig-cs 1.4.0
 ## Subject
 
 The subject is terse: the refactoring's name, then the names involved in backticks, with `->` between a before and an after.
-Names are qualified (`Type.member`, in the language's own syntax), so they are unambiguous.
+Names should be short but clear, e.g. `Type.member`, in the language's own syntax.
 Each tool chooses whether to include the namespace or package.
 
 | Refactoring | Subject template |
@@ -93,7 +93,6 @@ Behavior may change: relied on allowEvaluationOrderChanges.
 - This holds for every option whose name starts with `allow`, in every refactoring, and for [`trustTypeHints`](correctness-and-refusal-principles.md#trusted-type-hints).
 - An option that was given but not needed changes nothing: the prefix stays `. r`.
 - The body names each option that the result relied on, and does not say "Behavior-preserving".
-  When either of two options would have been enough, naming one of them is too.
 
 ## Results that warn that something may break
 
@@ -143,7 +142,6 @@ Behavior may change: warned framework-may-use, visible-outside-workspace.
 The message always includes the `Refactor-Tool:` trailer, which is how the commit shows that Riktig made it.
 There is no extra line in the body, and the git author stays whoever runs the tool.
 
-- It stages and commits only the files the refactoring edited, never anything else in the tree.
 - It refuses, before applying anything, when:
   - the workspace is not a git repository (`not-a-git-repository`);
   - anything in the repository is not committed, whether the workspace uses it or not: a staged or unstaged change, or an untracked file (`uncommitted-changes`).
