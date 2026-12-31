@@ -23,7 +23,8 @@ There is one list for all languages and refactorings, so a hazard learned in one
 A name binds to another declaration, or an overload set gains or loses a candidate.
 A name can also stop being a name: a word that is a keyword only in some places, such as C# `field`, `not` and `_`, is parsed differently there.
 This is what the [re-binding check](correctness-and-refusal-principles.md#verification-after-transformation) compares, and it must compare the changed text parsed again, not the tree the tool made.
-An analysis API may give no meaning for a name that the compiler uses, such as one in the size of a C# `fixed` buffer, and then no meaning before equals no meaning after, so such a name is refused.
+Sometimes the analysis API can't say what a name refers to, although the compiler knows, such as a name in the size of a C# `fixed` buffer.
+The check would then compare nothing with nothing and wrongly pass, so such a name is refused.
 
 ### H-2: Choices made without a name
 
