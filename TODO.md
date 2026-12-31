@@ -32,7 +32,6 @@ Each repo's own `TODO.md` holds that repo's remaining work.
   - A name that a library builds from another name.
   - A name that the runtime resolves again.
   - A place where the analysis gives no binding.
-  - `--commit` with `assume-unchanged` or `skip-worktree` files, and unusual build inputs.
   - Generated text, such as a dataclass's `repr`.
 - [ ] Try in C# what the passes found in Python:
   - A name in a string that is matched only when equal, and not as a word.
