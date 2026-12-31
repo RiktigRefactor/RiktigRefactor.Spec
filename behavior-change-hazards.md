@@ -1,70 +1,68 @@
 # Hazards
 
 The ways a refactoring can change behavior while every name still refers to the same declaration.
-There is one list for all languages and refactorings, so a hazard learned in one place is checked everywhere.
 
 ## How to use it
 
-- Every refactoring answers every hazard, in every language that implements it.
-  Each language repo keeps its answers in `docs/hazards.md`.
-- An answer is one of:
-  - **Cannot arise**, with the reason.
-  - **Refused** or **Preserved**, naming the check that does it and a test case that fails without that check.
-  - **Limitation**, linking the entry in [limitations.md](limitations.md) that covers it.
-- "We have not seen it" is not an answer.
-- When a behavior change is found, first find its hazard here, or add one.
-  Then re-read the answers of every refactoring to that hazard, not only the one that failed.
-- IDs are stable: a hazard is never renumbered, and a removed one leaves its number unused.
+- Every refactoring answers every hazard, in every language that implements it, in the language repo's `docs/hazards.md`.
+- An answer is **Cannot arise**, with the reason ("we have not seen it" is none); **Refused** or **Preserved**, with the check that does it and a test case that fails without that check; or **Limitation**, with a link to the entry in [limitations.md](limitations.md).
+- When a behavior change is found, find its hazard here, or add one, and re-read every refactoring's answer to it.
+- A hazard is never renumbered, and a removed one leaves its number unused.
 
 ## Which names mean what
 
 ### H-1: Capture, hiding and overloads
 
 A name binds to another declaration, or an overload set gains or loses a candidate.
-A name can also stop being a name: a word that is a keyword only in some places, such as C# `field`, `not` and `_`, is parsed differently there.
-This is what the [re-binding check](correctness-and-refusal-principles.md#verification-after-transformation) compares, and it must compare the changed text parsed again, not the tree the tool made.
-Sometimes the analysis API can't say what a name refers to, although the compiler knows, such as a name in the size of a C# `fixed` buffer.
-The check would then compare nothing with nothing and wrongly pass, so such a name is refused.
+A word that is a keyword only in some places, such as C# `field`, `not` and `_`, can also stop being a name.
+
+The [re-binding check](correctness-and-refusal-principles.md#verification-after-transformation) compares this, on the changed text parsed again, not on the tree the tool made.
+Where the analysis API can't say what a name refers to, such as a name in the size of a C# `fixed` buffer, the check would compare nothing with nothing, so such a name is refused.
 
 ### H-2: Choices made without a name
 
 The compiler or runtime picks a declaration for code that does not spell it: constructors, operators, conversions, indexers, deconstruction, enumeration, disposal, awaiting, interpolated-string handlers, collection builders.
 The re-binding check must compare these too, or the refactoring must refuse where they can change.
-An analysis API may not tell all of them; where the compiler writes code that can be compared, comparing it before and after a rename or a move finds them all.
+Where the analysis API does not tell all of them, comparing the code that the compiler writes, before and after the change, finds them.
 
 ### H-3: Relationships that no reference names
 
 Which member overrides which, and which member fills an interface slot.
-A member that gains a name, a signature, or a container can start to override or implement something, and one that loses them can stop.
+A member that gains or loses a name, a signature, or a container can start or stop to override or implement something.
 Includes default interface members, explicit re-implementation, `static virtual` members, and members of library types.
 
 ### H-4: Names the language or runtime looks up by convention
 
 Entry points, `Dispose`, `GetEnumerator`, `toString`, dunder methods, finalizers, serialization hooks, module initializers.
-Types count as well: a compiler can recognize an attribute or a type by its full name, such as `System.Diagnostics.ConditionalAttribute`, also when the workspace declares it.
-So do members that only compiled code calls, such as those of a C# `async` method builder, and members matched by name with something else, such as a property with the positional parameter of its record.
 A member can gain or lose such a role by its name, its signature, or its container.
+Also:
+
+- types and attributes that a compiler recognizes by full name, such as `System.Diagnostics.ConditionalAttribute`, also when the workspace declares them;
+- members that only compiled code calls, such as those of a C# `async` method builder;
+- members matched by name with something else, such as a property with the positional parameter of its record.
 
 ### H-5: Binding at run time
 
 Code that binds by spelling or by run-time type as part of the language: C# `dynamic`, every Python attribute and global lookup, JavaScript property access.
-This is the language's own name lookup, not reflection, so it is refused or proven, not documented away.
+This is refused or proven, not documented away as reflection.
 It includes a name that the runtime resolves again by other rules than the compiler's, such as a named argument of a .NET attribute, or a Python annotation kept as a string and evaluated in other globals.
 
 ### H-6: Names in strings
 
 A string that a library resolves to a declaration: `getattr(x, "name")`, `mock.patch("module.name")`, `nameof`-like attributes.
-A string literal that spells an affected name in a form the language's common libraries resolve is refused (see [Dynamic access by name](correctness-and-refusal-principles.md#dynamic-access-by-name)).
-The lookup may ignore case, as C# reflection can, and the string may be the name that an object was given when it was made, as in Python's `Point = namedtuple("Point", ...)`, which `pickle` looks up.
-Names computed at run time are a [limitation](limitations.md#reflection-and-dynamic-access).
-Files that are not source can give names too, such as packaging metadata, `META-INF` entries, configuration files and code of another language that is compiled with the program (see [Files that are not source](limitations.md#files-that-are-not-source)).
+A string literal that spells an affected name in a form the language's common libraries resolve is [refused](correctness-and-refusal-principles.md#dynamic-access-by-name).
+
+- The lookup may ignore case, as C# reflection can.
+- The string may be the name that an object was given when it was made, as in Python's `Point = namedtuple("Point", ...)`, which `pickle` looks up.
+- Names computed at run time are a [limitation](limitations.md#reflection-and-dynamic-access).
+- [Files that are not source](limitations.md#files-that-are-not-source) can give names too.
 
 ## What is evaluated
 
 ### H-7: Order and count
 
 An expression runs earlier, later, twice, or not at all, including conversions and property reads that look like plain values.
-Something that no expression shows can run before the first argument or operand, such as the initialization of the class whose static method is called, or the check that a receiver is not null, so code that is moved in front of it changes the order.
+Something that no expression shows can run before the first argument or operand, such as the initialization of the class whose static method is called, or the null check of a receiver.
 
 ### H-8: Arguments that are not always evaluated
 
@@ -84,16 +82,18 @@ Checked or unchecked arithmetic, integer width, and floating-point evaluation di
 ### H-11: Copies of values
 
 A variable is replaced by a copy of its value, so a later write to one is not seen through the other: structs, by-reference variables, pointers, spans, closures, `ref` returns, boxing.
-The write can be in a member that the code does not name, such as a getter called by a pattern.
-A reference can be made without saying so: a C# operator or conversion with an `in` parameter, and an extension that a pattern, a deconstruction or a loop calls, get a reference to the variable itself.
-A closure can be written without looking like one: the clauses of a C# query are lambdas, and can assign what they capture.
+
+- The write can be in a member that the code does not name, such as a getter called by a pattern.
+- A reference can be made without saying so: by a C# operator or conversion with an `in` parameter, or an extension that a pattern, a deconstruction or a loop calls.
+- The clauses of a C# query are lambdas, and can assign what they capture.
 
 ### H-12: Identity of objects and functions
 
 A new object, function or type is created where one was shared, or the reverse: lambdas and delegates (which can be equal as long as they capture the same object), interned strings, literals, classes created in a function.
-This includes a change that only reference identity shows, where the delegates still compare equal.
-What a lambda captures can depend on the other lambdas around it: in C#, one that uses only `this` is a method of the object that holds the captured variables of the member, if there are any, so moving another lambda away changes its identity.
-The [identity of equal immutable literals](limitations.md#object-identity-of-equal-literals) is a limitation.
+
+- It counts also when the delegates still compare equal.
+- A C# lambda that uses only `this` is a method of the object that holds the captured variables of the member, if there are any, so moving another lambda away changes its identity.
+- The [identity of equal immutable literals](limitations.md#object-identity-of-equal-literals) is a limitation.
 
 ### H-13: Lifetime
 
@@ -115,15 +115,18 @@ An exception is raised at another point, has another type, or leaves variables i
 ### H-16: Suspension and concurrency
 
 Code moves across an `await`, a `yield`, or a lock, or a variable that another thread can write is read at another time.
-An `await` can also be added without being written: `return` with a value in a TypeScript async generator awaits it, and `return` without one does not.
+An `await` can be added without being written: `return` with a value in a TypeScript async generator awaits it, and `return` without one does not.
 
 ## Where code lives
 
 ### H-17: Access, linkage and scope of the new place
 
 Private and protected access, nullable and `unsafe` contexts, `checked` options, pragmas, file-local types, and type parameters of the old container.
-Code can also depend on the class or module that it is in without naming it, such as Java's `MethodHandles.lookup()` or a reflective call, whose access checks use the calling class.
-A library can also ask which module or function calls it, as Python's `namedtuple` and `importlib.resources.files()` without an argument do, and .NET's `Assembly.GetCallingAssembly` and `MethodBase.GetCurrentMethod`, so code moved to a new function or module is seen differently.
+
+Code can also depend on where it is without naming it:
+
+- Java's `MethodHandles.lookup()`, or a reflective call, whose access checks use the calling class.
+- A library that asks which module or function calls it: Python's `namedtuple` and `importlib.resources.files()` without an argument, .NET's `Assembly.GetCallingAssembly` and `MethodBase.GetCurrentMethod`.
 
 ### H-18: Attributes and markers tied to a declaration
 
@@ -136,16 +139,13 @@ Conditional compilation, also [next to the code that changes](correctness-and-re
 ### H-20: Where code runs, seen from inside
 
 Line numbers, stack frames, stack depth, `__name__`, reflection over members, caller information.
-Almost every edit changes some of these, so they are [limitations](limitations.md), except [caller information](correctness-and-refusal-principles.md#caller-information) and the cases the limitations page names.
-A position that the compiler resolves to a declaration or a call, such as C# `[InterceptsLocation]`, is not one of them.
+These are [limitations](limitations.md), except [caller information](correctness-and-refusal-principles.md#caller-information), a position that the compiler resolves to a declaration or a call, such as C# `[InterceptsLocation]`, and the cases the limitations page names.
 
 ### H-21: Comments that something reads
 
-A comment that the compiler or runtime acts on, such as `// @ts-ignore`, a Python encoding declaration or Javadoc `@deprecated`, is changed, dropped, or moved away from the code it is about.
+A comment that the compiler or runtime acts on, such as `// @ts-ignore`, a Python encoding declaration or Javadoc `@deprecated`, is changed, dropped, or moved away from the code it is about ([list](refactorings/change-comment.md#comments-that-the-language-reads)).
 The text of a comment can also end it early or hide the code after it, and a comment can separate tokens or count as a line break.
-See [Comments that the language reads](refactorings/change-comment.md#comments-that-the-language-reads).
 
 ### H-22: Files and types found by listing
 
 A new file or type is picked up by code or a tool that lists a directory or the modules of a package, or finds types by reflection, such as a plugin loader, a test runner or a serializer.
-No name in the program refers to it.
