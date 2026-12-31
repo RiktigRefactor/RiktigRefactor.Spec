@@ -23,6 +23,8 @@ There is one list for all languages and refactorings, so a hazard learned in one
 A name binds to another declaration, or an overload set gains or loses a candidate.
 A name can also stop being a name: a word that is a keyword only in some places, such as C# `field`, `not` and `_`, is parsed differently there.
 This is what the [re-binding check](correctness-and-refusal-principles.md#verification-after-transformation) compares, and it must compare the changed text parsed again, not the tree the tool made.
+Sometimes the analysis API can't say what a name refers to, although the compiler knows, such as a name in the size of a C# `fixed` buffer.
+The check would then compare nothing with nothing and wrongly pass, so such a name is refused.
 
 ### H-2: Choices made without a name
 
@@ -47,6 +49,7 @@ A member can gain or lose such a role by its name, its signature, or its contain
 
 Code that binds by spelling or by run-time type as part of the language: C# `dynamic`, every Python attribute and global lookup, JavaScript property access.
 This is the language's own name lookup, not reflection, so it is refused or proven, not documented away.
+It includes a name that the runtime resolves again by other rules than the compiler's, such as a named argument of a .NET attribute, or a Python annotation kept as a string and evaluated in other globals.
 
 ### H-6: Names in strings
 
@@ -120,6 +123,7 @@ An `await` can also be added without being written: `return` with a value in a T
 
 Private and protected access, nullable and `unsafe` contexts, `checked` options, pragmas, file-local types, and type parameters of the old container.
 Code can also depend on the class or module that it is in without naming it, such as Java's `MethodHandles.lookup()` or a reflective call, whose access checks use the calling class.
+A library can also ask which module or function calls it, as Python's `namedtuple` and `importlib.resources.files()` without an argument do, and .NET's `Assembly.GetCallingAssembly` and `MethodBase.GetCurrentMethod`, so code moved to a new function or module is seen differently.
 
 ### H-18: Attributes and markers tied to a declaration
 
@@ -140,3 +144,8 @@ A position that the compiler resolves to a declaration or a call, such as C# `[I
 A comment that the compiler or runtime acts on, such as `// @ts-ignore`, a Python encoding declaration or Javadoc `@deprecated`, is changed, dropped, or moved away from the code it is about.
 The text of a comment can also end it early or hide the code after it, and a comment can separate tokens or count as a line break.
 See [Comments that the language reads](refactorings/change-comment.md#comments-that-the-language-reads).
+
+### H-22: Files and types found by listing
+
+A new file or type is picked up by code or a tool that lists a directory or the modules of a package, or finds types by reflection, such as a plugin loader, a test runner or a serializer.
+No name in the program refers to it.

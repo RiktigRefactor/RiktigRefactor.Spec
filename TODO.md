@@ -12,6 +12,37 @@ Each repo's own `TODO.md` holds that repo's remaining work.
   - TypeScript: Node SEA (recommended) or bun.
   - Linux: the oldest glibc (C++ needs 2.34 now), and whether Alpine (musl) is needed.
 - [ ] Brand images: from `brand/` of the `.github` repo, upload `avatar.png` as the org's picture and `social-preview.png` as the repos' social previews.
+- [ ] Whether [C#'s rule](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/110) becomes the rule of the spec for every language: in Rename and Move Static Member, a string that is exactly the name refuses, unless it is only shown or compared.
+  - ⭐ O1: Count first how many renames and moves it refuses on real projects, and make it the rule if they are few.
+  - ❌ O2: Make it the rule now: there are no numbers from real projects, which [AGENTS.md](AGENTS.md#evidence-first) asks for.
+  - ❌ O3: Leave it to each language: the hole that it closes is not particular to C#.
+- [ ] Whether "fix by effect" with a table of effects, as in [Python's effects](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/143), becomes a page of the spec for every language.
+  - ⭐ O4: Yes, with the effects and their observers in the spec, and each language's checkers in its repo.
+  - ❌ O5: Keep it in each repo: an observer found in one language is then not looked for in the others.
+- [ ] The other open decisions of the passes of 2026-12-30 about Python: its `TODO.md`, from [#143](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/143).
+- [ ] The other open decisions of the passes of 2026-12-30 about C#: its `TODO.md`, from [#110](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/110).
+
+## After the adversarial passes of 2026-12-30
+
+- [ ] Merge the fixes of the passes: [Python #143](https://github.com/RiktigRefactor/RiktigRefactor.Python/pull/143), [C# #111](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/111) and [C# #110](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/110).
+- [ ] Run another [adversarial pass](hardening.md#5-adversarial-pass) on each of these until one is clean, since none was, so they [need it to keep their ✅](hardening.md#when-a-behavior-change-turns-up-later): Rename and Move Static Member in C#; Rename, Extract Non-capturing Lambda / IIFE, Extract Method and Move Static Member in Python.
+- [ ] Count on real projects how much the new refusals of both languages refuse: they are broad, and were [not measured](AGENTS.md#evidence-first).
+- [ ] Try in Python what the passes found in C#:
+  - A name that reaches a lookup through a conditional, a variable, a list, a default value or a decorator argument.
+  - A name that a library builds from another name.
+  - A name that the runtime resolves again.
+  - A place where the analysis gives no binding.
+  - Generated text, such as a dataclass's `repr`.
+- [ ] Try in C# what the passes found in Python:
+  - A name in a string that is matched only when equal, and not as a word.
+  - A trusted base class of a framework that looks members up on `this`.
+  - APIs that ask who calls them.
+  - A new file that is found by listing.
+  - A serializer that finds types by name.
+  - A type parameter named in a string.
+- [ ] Try what the passes found in C# and in Python, as listed above, in Java, TypeScript and C++.
+- [ ] In each language repo's `docs/hazards.md`, answer [H-22](behavior-change-hazards.md#h-22-files-and-types-found-by-listing), and check the answers to [H-1](behavior-change-hazards.md#h-1-capture-hiding-and-overloads), [H-5](behavior-change-hazards.md#h-5-binding-at-run-time) and [H-17](behavior-change-hazards.md#h-17-access-linkage-and-scope-of-the-new-place) again, which say more now.
+  C# and Python have a test that counts the hazards.
 
 ## Spec work
 
