@@ -85,6 +85,8 @@ In this order:
    This comes before `typing`, because what a project does everywhere is what its readers expect.
 1. Every Python version that the project declares to accept, such as by `requires-python`, is 3.12 or later: the tool adds `from typing import override`.
    For a project that declares none, the version that is checked counts, unless another file imports a marker from anywhere but `typing`: that is only of use for older versions.
+   An import of the marker in a branch or a function, a fallback that the file uses, and `typing_extensions.override` say the same.
+   Versions that the build computes, as with `dynamic = ["requires-python"]`, are declared but not known, so this rule does not apply.
 1. The project declares that it always needs `typing_extensions`, with 4.4 or later as the lowest version, which is the first with `override`: the tool adds `from typing_extensions import override`.
    - Being installed is not enough, since mypy brings it to the machines of developers.
    - A dependency with a condition, such as `python_version < "3.13"`, counts only when it holds on every version that the project accepts.
@@ -132,6 +134,8 @@ There is no other proof: that another file has the import does not make the pack
    - A module in no package only serves files next to it that run together with others there, and only where the project has no file that says what is installed, such as `pyproject.toml`.
 1. *The import finds it, however the file is run.*
    A script finds what is next to it, and neither its own package nor a relative import.
+   A file whose name a string of the workspace has, as in `subprocess.run([sys.executable, "shop/report.py"])`, may run as one.
+   Refused where code names `__path__`, which lets a package find its modules elsewhere.
    So the imports at the top of the file already need the same package or as many dots, or some file imports this one, and all do so by its full name or a relative one.
    A file with a main guard or `#!` needs the first.
 1. *Nobody sees that the module is loaded.*
@@ -182,7 +186,7 @@ mypy 1.4.1 only reports markers on methods that override nothing, and 1.3.0 and 
    It is certainly bound before the class, nothing in the class or a function around it binds the name, and no metaclass that the source shows has a `__prepare__` that could answer it.
 1. *The import does nothing else.*
    `typing`, `typing_extensions` and [a module that only defines the marker](#the-same-import-as-in-the-other-files) do nothing else, by the [rules above](#where-pythons-marker-comes-from) they are there, and the name is new in the file.
-   Refused where loading them could be seen: where a file of the workspace has the name of the module, where code looks in `sys.modules` for a module of the standard library, or where it uses a submodule such as `collections.abc` that nothing else certainly loads.
+   Refused where loading them could be seen: where a file of the workspace has the name of the module, or of one that it loads in turn and is first on the import path, such as a `reprlib.py` next to the program; where code looks in `sys.modules` for a module of the standard library, also under another name of that dictionary; or where it uses a submodule such as `collections.abc` that nothing else certainly loads.
 1. *Nobody reads the attribute.*
    Refused where the workspace spells `__override__`.
 
@@ -238,7 +242,7 @@ Remove Override Marker, which is not specified yet.
 ## Edge cases that must be handled (tests required)
 
 - Python: a method below `@property`, `@classmethod`, `@staticmethod`, `@abstractmethod`, a decorator of the project, and one that returns an object whose `__setattr__` raises.
-- Python: a class that binds the name `override`, a function around the class that does, and a metaclass with `__prepare__` (refused).
+- Python: a class that binds the name `override`, a function around the class that does, and a metaclass with `__prepare__`, also one that it gets by an assignment (refused).
 - Python: each form of [marker](#what-is-a-marker), a fallback that does something else (refused), and a name that is a marker in one branch only (refused).
 - Python: `requires-python` of 3.11 and of 3.12, and none, without a marker in the file (the first refused, also when the version that is checked is newer).
 - Python: `typing_extensions` as a dependency with a lowest version of 4.4 and of 4.3, without one, with a condition, and as an extra (only the first accepted).
@@ -247,7 +251,10 @@ Remove Override Marker, which is not specified yet.
 - Python: a marker of the workspace for a script of its package, for a module that a script imports by its short name, and for a file outside that package that imports nothing from it (refused).
 - Python: a marker of `shop.tests` for `shop`, one in no package where a project file says what is installed, and one whose module does something else, imports the file, or fails on a version that the project accepts (refused).
 - Python: a package whose `__init__` does something (accepted), one that binds the name of the marker's module, and code that asks whether that module is loaded (refused).
-- Python: code that asks whether `typing` is in `sys.modules`, and code for `exec` that names the import (refused).
+- Python: code that asks whether `typing` is in `sys.modules`, also under another name of the dictionary, and code for `exec` that names the import (refused).
+- Python: a file of the workspace with the name of a module that `typing` loads, next to the program (refused).
+- Python: no declared version, and another file with a fallback for `ImportError` that it uses, or with `typing_extensions.override` (refused); `dynamic = ["requires-python"]` (refused).
+- Python: a package that changes its `__path__`, and a file that another one imports and that code also runs by its path (refused).
 - Python: a base member that is an assignment, one that only a class further up has, and one that a base class only annotates, such as `total: int` (refused).
 - Python: `visit_Name`, `visit_Nmae`, and `visit_Name` in a class that is no visitor.
 - Python: a class with a base of a third party and one of the workspace that has the member (accepted; refused with `metaclass=` something that is not known).

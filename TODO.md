@@ -160,6 +160,8 @@ Features:
 - [ ] [Add Override Marker](refactorings/add-override-marker.md): Python first, then Java, TypeScript and C++, and then [harden](hardening.md#steps) it in each.
   C# has none, since `override` changes behavior there.
   The [10 real places](hardening.md#before-building-10-real-places) were only in Python: before building it in another language, look at 10 there.
+  In Python, the [first adversarial pass](https://github.com/RiktigRefactor/RiktigRefactor.Python/blob/main/docs/hazards.md#adversarial-passes) was not clean, so it needs another one.
+  It left two decisions: whether classifiers such as `Programming Language :: Python :: 3.8` count as a declared version, and whether an import hook that sees the new import is refused or a limitation.
 - [ ] Perhaps an option for Extract Variable with `allOccurrences` that trusts calls of other libraries [not to change the value in the middle](refactorings/extract-variable.md#all-occurrences), with a warning, if the refusals turn out to hurt in real use.
 - [ ] Consolidate Duplicate Conditional Fragments, Move Statement into Branches, Split And-Condition, Join Nested Ifs and Chain Exclusive Ifs in C++, Java and TypeScript.
 - [ ] [Introduce Empty Conditional](refactorings/introduce-empty-conditional.md) and [Replace Condition with Known Value](refactorings/replace-condition-with-known-value.md) in C++, Java and TypeScript, and a [lone empty statement replaced](refactorings/move-statement-into-branches.md#generated-form) by Move Statement into Branches in C#.
