@@ -58,7 +58,7 @@ After each pass:
 
 1. Every behavior change becomes a test case, and is refused or done differently.
 1. It is traced to the assumption of the design that let it happen, and fixed for the whole class in the shared check of the effect, not as a special case for the reported shape.
-   Python's [effects](https://github.com/RiktigRefactor/RiktigRefactor.Python/blob/3110ebef592457a13cf322e36275bdd58c142856/docs/effects.md) is an example.
+   Python's [effects](https://github.com/RiktigRefactor/RiktigRefactor.Python/blob/08f3667e189abf194a54ae24cf0fba2e8364e863/docs/effects.md) is an example.
 1. Its hazard is [re-checked for every refactoring](behavior-change-hazards.md#how-to-use-it).
 1. It is tried in every other language that has the refactoring, starting with those that have the ✅; what breaks there is fixed or put in that repo's to-do list.
 1. Its cause gets a [process change](#safeguarding-after-each-surprise).
