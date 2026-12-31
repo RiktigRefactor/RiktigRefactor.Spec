@@ -134,6 +134,7 @@ What is named is what is missing on `main`.
 Writing files, requests and the MCP server:
 
 - [ ] The [`request` command](library-cli-mcp-and-editor-interfaces.md#cli), which takes a JSON request: Java, TypeScript, C++, Python.
+- [ ] `--commit` refuses when [anything in the repository is not committed](commit-message-generation.md#committing), and no longer looks for the files that matter: Python, C++, Java and TypeScript.
 - [ ] Report a file outside the workspace, or a position outside its file, as a [mistake in the request](library-cli-mcp-and-editor-interfaces.md#mistakes-in-a-request): C++ (positions, `invalid-location`).
 
 From the decisions:

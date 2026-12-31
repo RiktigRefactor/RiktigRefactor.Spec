@@ -18,7 +18,7 @@ Refactor-Tool: riktig-cs 1.4.0
 ## Subject
 
 The subject is terse: the refactoring's name, then the names involved in backticks, with `->` between a before and an after.
-Names are qualified (`Type.member`, in the language's own syntax), so they are unambiguous.
+Names should be short but clear, e.g. `Type.member`, in the language's own syntax.
 Each tool chooses whether to include the namespace or package.
 
 | Refactoring | Subject template |
@@ -93,7 +93,6 @@ Behavior may change: relied on allowEvaluationOrderChanges.
 - This holds for every option whose name starts with `allow`, in every refactoring, and for [`trustTypeHints`](correctness-and-refusal-principles.md#trusted-type-hints).
 - An option that was given but not needed changes nothing: the prefix stays `. r`.
 - The body names each option that the result relied on, and does not say "Behavior-preserving".
-  When either of two options would have been enough, naming one of them is too.
 
 ## Results that warn that something may break
 
@@ -143,13 +142,13 @@ Behavior may change: warned framework-may-use, visible-outside-workspace.
 The message always includes the `Refactor-Tool:` trailer, which is how the commit shows that Riktig made it.
 There is no extra line in the body, and the git author stays whoever runs the tool.
 
-- It stages and commits only the files the refactoring edited, never anything else in the tree.
 - It refuses, before applying anything, when:
   - the workspace is not a git repository (`not-a-git-repository`);
-  - any file the refactoring would edit has uncommitted changes, staged or unstaged, or is not tracked (`uncommitted-changes`), because a mixed commit is no longer `. r`;
-  - any other source or build file that the workspace is built from has uncommitted changes, is not tracked, or is deleted (`uncommitted-changes`).
-    The tool checked the change with the files on disk, but the commit has the last committed version of the files it does not edit, so it could change behavior though the result on disk does not.
-    Files that version control ignores, and files that the build does not read, do not count.
+  - anything in the repository is not committed, whether the workspace uses it or not: a staged or unstaged change, or an untracked file (`uncommitted-changes`).
+    The tool checked the change with the files on disk, so only then is the commit exactly what was checked, and `. r` true.
+    It does not try to tell which files matter, because a build can read any file;
+  - version control was told not to look at a file, with `git update-index --assume-unchanged` or `--skip-worktree`, so that a change in it would not show, or ignores a file that the refactoring would edit (`uncommitted-changes`).
+    A file that a sparse checkout leaves out does not count, and neither does any other ignored file.
 - It never amends, never pushes, and never skips hooks (no `--no-verify`).
 - If applying succeeds but the commit fails, for example because a hook rejects it, the edits stay applied and are not rolled back, and the edited files stay staged, as git leaves them, ready to commit once the cause is fixed.
   The result is `success` with the edits, plus a warning `commit-failed` whose message holds git's output.
