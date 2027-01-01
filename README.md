@@ -28,10 +28,10 @@ Rewritten nightly; see [perf/README.md](perf/README.md).
 | Language | 1 line | About 10,000 lines | About 100,000 lines | Run |
 | --- | --- | --- | --- | --- |
 | [Python](https://github.com/RiktigRefactor/RiktigRefactor.Python) | 1.27 s | 3 s | pending | [2026-12-31](https://github.com/RiktigRefactor/RiktigRefactor.Python/actions/runs/52938274267) |
-| [C#](https://github.com/RiktigRefactor/RiktigRefactor.CSharp) | 4.27 s | 40 s | 59 s | [2026-12-31](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/actions/runs/52939465709) |
-| [Java](https://github.com/RiktigRefactor/RiktigRefactor.Java) | 0.59 s | 3 s | 20 s | [2026-12-31](https://github.com/RiktigRefactor/RiktigRefactor.Java/actions/runs/52941003779) |
-| [TypeScript](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript) | 3.18 s | 22 s | 44 s | [2026-12-31](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript/actions/runs/52941265923) |
-| [C++](https://github.com/RiktigRefactor/RiktigRefactor.CPP) | 0.02 s | 21 s | 152 s | [2026-12-31](https://github.com/RiktigRefactor/RiktigRefactor.CPP/actions/runs/52942296387) |
+| [C#](https://github.com/RiktigRefactor/RiktigRefactor.CSharp) | 4.02 s | 39 s | 57 s | [2027-01-01](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/actions/runs/53121281060) |
+| [Java](https://github.com/RiktigRefactor/RiktigRefactor.Java) | 0.50 s | 3 s | 15 s | [2027-01-01](https://github.com/RiktigRefactor/RiktigRefactor.Java/actions/runs/53122276787) |
+| [TypeScript](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript) | 3.15 s | 22 s | 44 s | [2027-01-01](https://github.com/RiktigRefactor/RiktigRefactor.TypeScript/actions/runs/53122405408) |
+| [C++](https://github.com/RiktigRefactor/RiktigRefactor.CPP) | 0.03 s | 26 s | 197 s | [2027-01-01](https://github.com/RiktigRefactor/RiktigRefactor.CPP/actions/runs/53123340165) |
 
 <!-- perf:end -->
 
