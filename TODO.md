@@ -90,6 +90,12 @@ Before building one, do its job by hand in [10 real places](hardening.md#before-
   - Replace code with a call to an existing method: Extract Method, then Replace Duplicate Method (100+ places).
   - Turn differing code into a function parameter, for otherwise equal functions (about 25 refactoring entry points differ only in a title and a lambda).
 
+## Extension methods
+
+- [ ] Static method ↔ extension method (C#), each the inverse of the other, also changing the calls.
+  A changed call can bind to another method, so decide what to refuse.
+  Before building it, do its job by hand in [10 real places](hardening.md#before-building-10-real-places).
+
 ## Loop conversions
 
 Ways to write the same iteration, each with its inverse; no spec page or tool yet.
