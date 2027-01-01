@@ -177,6 +177,8 @@ If the target exists, the option has no effect.
 - A new module goes in the source file's directory, so the target's package must be the source's.
   Refuse if the new module could shadow another module: one of the standard library or the environment, or one that an import or a string in the workspace names, under any name the new file may be imported as (a test runner can make a directory an import root, so `tests/helpers.py` may be `helpers`).
 - Refuse bodies that use `global`, and decorators other than `@staticmethod`.
+- Refuse a new import in a file that, or whose package, the workspace imports by a shorter name (`from pricing import RATE` for `app/pricing.py`): run from there, the names of the workspace may not work.
+  This also holds for Move to Module, and for an import of the workspace that it copies into the target.
 
 ### TypeScript
 
