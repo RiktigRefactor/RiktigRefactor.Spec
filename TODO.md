@@ -40,6 +40,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
 - [ ] Pages for the refactorings that tools have and the spec lacks: Inline Variable, Remove Dead Assignment, Introduce Guard Clause, Remove Unused Import / Using / Include, Move to Module, Move to Module Level, Extract Generator.
   Also commit subject templates for refactorings without a page.
 - [ ] C#, C++, Java and TypeScript: when a project targets several versions of its language or runtime, decide which one a change is checked against, and whether the user must say so, as in Python.
+- [ ] A refactoring that adds or replaces a docstring, like [Change Comment](refactorings/change-comment.md), which leaves docstrings out, and [Add Type Annotation](refactorings/add-type-annotation.md).
 - [ ] Map the habit-hooks smells to refactorings in [when-and-why.md](refactorings/when-and-why.md), once their catalog is known.
 
 ## Inverse refactorings
@@ -243,6 +244,7 @@ Python first.
   Refuse when a name declared in the `else` would conflict there.
 - [ ] Introduce Else, its inverse: move the statements after such an `if` into an `else`.
 - [ ] Replace Duplicate Function for functions differing only in parameter names.
+- [ ] Replace Duplicate Function: an option, such as `--allow-different-doc-string`, to accept functions that differ in their docstrings.
 - [ ] Remove leftover parentheses, and tidy blank and long lines that refactorings leave.
 
 ## Per-language gaps
