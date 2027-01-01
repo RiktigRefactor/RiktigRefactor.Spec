@@ -80,6 +80,7 @@ Before building one, do its job by hand in [10 real places](hardening.md#before-
 
 - [ ] Replace Duplicate Constant or Field: use one of several equal ones everywhere and delete the others (about 27 copies, such as `ProjectFile` in 21 test classes).
 - [ ] Replace Duplicate Type, for types with the same members (4 places, such as the private record `Problem`).
+  Also to use an existing class, with more members, for an extracted one, as [C# PR 112](https://github.com/RiktigRefactor/RiktigRefactor.CSharp/pull/112/commits/fe76edeffcd8678dcdbfc4bc674f927ebe374eb1) did with `SampleProject` by hand.
 - [ ] Remove Unused Member, aware of tests: a member only tests use is kept alive by them, so say so, and which tests (`RunAsync` of 12 command classes).
 - [ ] Remove Unused Parameter, with its arguments (3 places, each hidden by a discard such as `_ = method;`).
 - [ ] Extract Method with early return, for a selection where only some paths return: the new method says whether to return, and the caller does, as in `if (F() is { } result) return result;` (5+ long methods).
@@ -339,6 +340,7 @@ Merge by hand, or comment `@dependabot recreate`, when a Dependabot pull request
 - [ ] Refactorings [when-and-why.md](refactorings/when-and-why.md#what-the-tools-cannot-do-yet) says are missing:
   - Extract Interface, dependency injection, replacing a global with a parameter.
   - Moving types and instance state, extracting a class or module, a forwarding stub for gradual migration, narrowing visibility.
+    Extracting a class with its instance state comes before Replace Duplicate Type in that C# PR 112 commit; it also changed behavior (creation order, restore, cleanup), which stays manual.
   - Near-duplicates and fragments (Replace Duplicate Method handles only whole identical methods).
   - Large classes, switch statements, primitive obsession, shotgun surgery.
 - [ ] Refactorings that habit-hooks on the C# repo showed missing:
