@@ -37,7 +37,7 @@ Each repo's own `TODO.md` holds that repo's remaining work.
   - [Extract Variable](refactorings/extract-variable.md) refuses `a + b` out of `a + b + c`; the protocol says [it is a node](request-and-result-protocol.md#what-is-a-match).
   - Extract Variable says that Extract IIFE and Inline Function have its [rule on truth tests](refactorings/extract-variable.md#naming-a-condition-in-python); their pages don't state it.
 - [ ] Whether every page that re-indents Python refuses a form feed in the indentation, as three do, and whether every page that refuses `locals()` refuses [the whole list](correctness-and-refusal-principles.md#locals-by-spelling), such as `exec` and `vars()`.
-- [ ] Pages for the refactorings that tools have and the spec lacks: Inline Variable, Remove Dead Assignment, Introduce Guard Clause, Remove Unused Import / Using / Include, Move to Module, Move to Module Level, Extract Generator.
+- [ ] Pages for the refactorings that tools have and the spec lacks: Inline Variable, Remove Dead Assignment, Introduce Guard Clause, Remove Unused Import / Using / Include (not in Python, where an import can run any code), Move to Module, Move to Module Level, Extract Generator.
   Also commit subject templates for refactorings without a page.
 - [ ] C#, C++, Java and TypeScript: when a project targets several versions of its language or runtime, decide which one a change is checked against, and whether the user must say so, as in Python.
 - [ ] A refactoring that adds or replaces a docstring, like [Change Comment](refactorings/change-comment.md), which leaves docstrings out, and [Add Type Annotation](refactorings/add-type-annotation.md).
